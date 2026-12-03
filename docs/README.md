@@ -12,6 +12,7 @@
 - Current workflow authority: [`operations/workflows.md`](operations/workflows.md)
 - Current feed-contract authority: [`data-contracts/feed.md`](data-contracts/feed.md)
 - Research catalog: [`research/index.md`](research/index.md)
+- Active refactor plan (supersedes unexecuted Stage 2–4): [`refactor-plan.md`](refactor-plan.md)
 - Accepted target summary: [`rfcs/target-architecture.md`](rfcs/target-architecture.md)
 - Full accepted refactor design: [`superpowers/specs/2026-07-16-stock-analysis-refactor-design.md`](superpowers/specs/2026-07-16-stock-analysis-refactor-design.md)
 - Repository entry point: [`../README.md`](../README.md)
