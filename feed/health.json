@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-04T09:13:27Z",
+  "checked_at": "2026-12-04T10:34:41Z",
   "ok": true,
   "critical": 0,
   "warn": 0,
@@ -12,54 +12,54 @@
     {
       "level": "info",
       "code": "bundle-drift",
-      "message": "捆绑快照 public/feed 落后 177.0 天(部署时 CI 会刷新;raw 远端为主源,仅提示)"
+      "message": "捆绑快照 public/feed 落后 177.1 天(部署时 CI 会刷新;raw 远端为主源,仅提示)"
     }
   ],
   "sources": {
     "signals_book": {
       "exists": true,
       "asof": "2026-12-03",
-      "age_days": 1.38
+      "age_days": 1.44
     },
     "market_state": {
       "exists": true,
       "asof": "2026-12-03",
-      "age_days": 1.38
+      "age_days": 1.44
     },
     "screener": {
       "exists": true,
       "asof": "2026-12-03",
-      "age_days": 1.38
+      "age_days": 1.44
     },
     "rs_ranks": {
       "exists": true,
       "asof": "2026-12-03",
-      "age_days": 1.38
+      "age_days": 1.44
     },
     "stock_notes": {
       "exists": true,
       "asof": "2026-12-04T01:37:14Z",
-      "age_days": 0.32
+      "age_days": 0.37
     },
     "intraday": {
       "exists": true,
       "asof": "2026-12-03T15:11:27+00:00",
-      "age_days": 0.75
+      "age_days": 0.81
     },
     "market_history": {
       "exists": true,
       "asof": "2026-12-03T21:46:37+00:00",
-      "age_days": 0.48
+      "age_days": 0.53
     },
     "funds_13f": {
       "exists": true,
       "asof": "2026-11-16",
-      "age_days": 18.38
+      "age_days": 18.44
     },
     "crypto_state": {
       "exists": true,
       "asof": "2026-12-04T08:55:22Z",
-      "age_days": 0.01
+      "age_days": 0.07
     }
   }
 }
