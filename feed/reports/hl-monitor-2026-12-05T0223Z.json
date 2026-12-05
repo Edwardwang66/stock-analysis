@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "id": "hl-monitor-2026-12-05T0223Z",
+  "kind": "routine",
+  "produced_at": "2026-12-05T02:23:00Z",
+  "asof_data": "2026-12-05",
+  "producer": {
+    "name": "hyperliquid-monitor",
+    "agent_role": "crowding-monitor",
+    "run_url": "https://github.com/Edwardwang66/stock-analysis/actions/runs/47467164140"
+  },
+  "alerts": [
+    {
+      "level": "info",
+      "code": "funding-extreme",
+      "message": "COMP 资金费年化 591%(OI $4M)——挤压/单边持仓信号。",
+      "tickers": [
+        "COMP"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "funding-extreme",
+      "message": "kPEPE 资金费年化 -145%(OI $9M)——挤压/单边持仓信号。",
+      "tickers": [
+        "kPEPE"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "afterhours-proxy",
+      "message": "24/7 美股代理:SP500 永续 24h -1.37% (mark 7268.8,$568M/日)——盘后/周末缺口参考。",
+      "tickers": []
+    }
+  ],
+  "contribution": {
+    "type": "regime_update",
+    "summary": "HL 衍生品情报:44 流动永续持仓面,跨所错位 91,HIP-3 24/7 资产 124。"
+  },
+  "notes": "数据源 Hyperliquid 公开 info 接口;HIP-3 永续价为 mark 价,仅作参考,非证券报价。",
+  "signature": {
+    "alg": "HMAC-SHA256",
+    "key_id": "default",
+    "value": "649c40a4a711904a6357eb327a1d0e6de099e83daa35e067cf640bcb7ca9fcf0"
+  }
+}
