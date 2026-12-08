@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "id": "study-downshift-2026-12-02T1810Z",
+  "kind": "manual",
+  "produced_at": "2026-12-02T18:10:05Z",
+  "asof_data": "2026-12-02",
+  "producer": {
+    "name": "study-downshift",
+    "agent_role": "engine"
+  },
+  "alerts": [
+    {
+      "level": "info",
+      "code": "downshift-study",
+      "message": "D5 下沉实验:小盘毛SR +0.25 vs 大盘 +0.05(增益 +0.20);净SR -0.19 vs -0.32。详见 docs/study-downshift-2026-12-02.md",
+      "tickers": []
+    }
+  ],
+  "contribution": {
+    "type": "regime_update",
+    "summary": "Universe 下沉实验:毛SR增益 +0.20,净SR增益 +0.12;容量地板将小盘实现杠杆压至 0.48。"
+  },
+  "notes": "同参零调参对照;幸存者偏差小盘更重(结果为上界);不据此直接切生产 universe。",
+  "signature": {
+    "alg": "HMAC-SHA256",
+    "key_id": "default",
+    "value": "1d10be6a89439a1d057d2bb44cda8149901bd6a1efe0ddd2daa8e69036b2e341"
+  }
+}

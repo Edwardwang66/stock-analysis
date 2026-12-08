@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "id": "hl-monitor-2026-11-29T1653Z",
+  "kind": "routine",
+  "produced_at": "2026-11-29T16:53:30Z",
+  "asof_data": "2026-11-29",
+  "producer": {
+    "name": "hyperliquid-monitor",
+    "agent_role": "crowding-monitor",
+    "run_url": "https://github.com/Edwardwang66/stock-analysis/actions/runs/46286493708"
+  },
+  "alerts": [
+    {
+      "level": "info",
+      "code": "funding-extreme",
+      "message": "WLFI 资金费年化 -263%(OI $7M)——挤压/单边持仓信号。",
+      "tickers": [
+        "WLFI"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "funding-extreme",
+      "message": "WCT 资金费年化 -241%(OI $0M)——挤压/单边持仓信号。",
+      "tickers": [
+        "WCT"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "afterhours-proxy",
+      "message": "24/7 美股代理:SP500 永续 24h +0.74% (mark 7337.1,$91M/日)——盘后/周末缺口参考。",
+      "tickers": []
+    }
+  ],
+  "contribution": {
+    "type": "regime_update",
+    "summary": "HL 衍生品情报:22 流动永续持仓面,跨所错位 74,HIP-3 24/7 资产 110。"
+  },
+  "notes": "数据源 Hyperliquid 公开 info 接口;HIP-3 永续价为 mark 价,仅作参考,非证券报价。",
+  "signature": {
+    "alg": "HMAC-SHA256",
+    "key_id": "default",
+    "value": "0ed127956c4a9d16c5501d5d31008cec0680a9c903c8a892b75b4946dd9f39bd"
+  }
+}
