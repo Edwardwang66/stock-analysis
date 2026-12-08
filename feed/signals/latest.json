@@ -1,22 +1,12 @@
 {
-  "updated_at": "2026-12-08T03:39:15Z",
-  "source_report": "routine-2026-12-08T0339Z",
+  "updated_at": "2026-12-08T07:49:28Z",
+  "source_report": "routine-2026-12-08T0749Z",
   "asof": "2026-12-07",
   "n_long": 29,
   "n_short": 30,
   "gross_leverage": 0.607,
   "net_exposure": 0.0075,
   "positions": [
-    {
-      "ticker": "DIS",
-      "side": "SHORT",
-      "weight": -0.0223,
-      "s_score": 1.233,
-      "halflife_days": 6.6,
-      "kappa": 26.32,
-      "hurst": 0.355,
-      "sector": "Communication Services"
-    },
     {
       "ticker": "O",
       "side": "SHORT",
@@ -26,6 +16,16 @@
       "kappa": 30.89,
       "hurst": 0.304,
       "sector": "Real Estate"
+    },
+    {
+      "ticker": "DIS",
+      "side": "SHORT",
+      "weight": -0.0223,
+      "s_score": 1.233,
+      "halflife_days": 6.6,
+      "kappa": 26.32,
+      "hurst": 0.355,
+      "sector": "Communication Services"
     },
     {
       "ticker": "KLAC",
@@ -198,16 +198,6 @@
       "sector": "Industrials"
     },
     {
-      "ticker": "VZ",
-      "side": "SHORT",
-      "weight": -0.0047,
-      "s_score": 1.289,
-      "halflife_days": 5.0,
-      "kappa": 34.81,
-      "hurst": 0.4,
-      "sector": "Communication Services"
-    },
-    {
       "ticker": "TXN",
       "side": "SHORT",
       "weight": -0.0047,
@@ -216,6 +206,16 @@
       "kappa": 18.44,
       "hurst": 0.557,
       "sector": "Information Technology"
+    },
+    {
+      "ticker": "VZ",
+      "side": "SHORT",
+      "weight": -0.0047,
+      "s_score": 1.289,
+      "halflife_days": 5.0,
+      "kappa": 34.81,
+      "hurst": 0.4,
+      "sector": "Communication Services"
     },
     {
       "ticker": "AMAT",
@@ -568,16 +568,6 @@
       "sector": "Communication Services"
     },
     {
-      "ticker": "MSFT",
-      "side": "LONG",
-      "weight": 0.0223,
-      "s_score": -1.574,
-      "halflife_days": 8.9,
-      "kappa": 19.63,
-      "hurst": 0.427,
-      "sector": "Information Technology"
-    },
-    {
       "ticker": "PM",
       "side": "LONG",
       "weight": 0.0223,
@@ -586,6 +576,16 @@
       "kappa": 17.49,
       "hurst": 0.483,
       "sector": "Consumer Staples"
+    },
+    {
+      "ticker": "MSFT",
+      "side": "LONG",
+      "weight": 0.0223,
+      "s_score": -1.574,
+      "halflife_days": 8.9,
+      "kappa": 19.63,
+      "hurst": 0.427,
+      "sector": "Information Technology"
     },
     {
       "ticker": "XOM",
