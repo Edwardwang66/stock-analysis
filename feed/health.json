@@ -1,33 +1,13 @@
 {
-  "checked_at": "2026-12-07T08:43:46Z",
+  "checked_at": "2026-12-08T11:05:24Z",
   "ok": true,
   "critical": 0,
-  "warn": 5,
+  "warn": 1,
   "issues": [
     {
       "level": "warn",
       "code": "aging",
-      "message": "signals_book 已 3.4 天未更新(SLA 3d)"
-    },
-    {
-      "level": "warn",
-      "code": "aging",
-      "message": "market_state 已 3.4 天未更新(SLA 3d)"
-    },
-    {
-      "level": "warn",
-      "code": "aging",
-      "message": "screener 已 2.4 天未更新(SLA 2d)"
-    },
-    {
-      "level": "warn",
-      "code": "aging",
-      "message": "rs_ranks 已 2.4 天未更新(SLA 2d)"
-    },
-    {
-      "level": "warn",
-      "code": "aging",
-      "message": "intraday 已 2.5 天未更新(SLA 2d)"
+      "message": "stock_notes 已 3.1 天未更新(SLA 2d)"
     },
     {
       "level": "info",
@@ -37,54 +17,54 @@
     {
       "level": "info",
       "code": "bundle-drift",
-      "message": "捆绑快照 public/feed 落后 180.0 天(部署时 CI 会刷新;raw 远端为主源,仅提示)"
+      "message": "捆绑快照 public/feed 落后 181.1 天(部署时 CI 会刷新;raw 远端为主源,仅提示)"
     }
   ],
   "sources": {
     "signals_book": {
       "exists": true,
-      "asof": "2026-12-04",
-      "age_days": 3.36
+      "asof": "2026-12-07",
+      "age_days": 1.46
     },
     "market_state": {
       "exists": true,
-      "asof": "2026-12-04",
-      "age_days": 3.36
+      "asof": "2026-12-07",
+      "age_days": 1.46
     },
     "screener": {
       "exists": true,
-      "asof": "2026-12-05",
-      "age_days": 2.36
+      "asof": "2026-12-08",
+      "age_days": 0.46
     },
     "rs_ranks": {
       "exists": true,
-      "asof": "2026-12-05",
-      "age_days": 2.36
+      "asof": "2026-12-08",
+      "age_days": 0.46
     },
     "stock_notes": {
       "exists": true,
       "asof": "2026-12-05T08:39:14Z",
-      "age_days": 2.0
+      "age_days": 3.1
     },
     "intraday": {
       "exists": true,
-      "asof": "2026-12-04T20:00:39+00:00",
-      "age_days": 2.53
+      "asof": "2026-12-07T20:41:43+00:00",
+      "age_days": 0.6
     },
     "market_history": {
       "exists": true,
-      "asof": "2026-12-05T03:48:21+00:00",
-      "age_days": 2.21
+      "asof": "2026-12-08T07:51:45+00:00",
+      "age_days": 0.13
     },
     "funds_13f": {
       "exists": true,
       "asof": "2026-11-16",
-      "age_days": 21.36
+      "age_days": 22.46
     },
     "crypto_state": {
       "exists": true,
-      "asof": "2026-12-07T03:19:09Z",
-      "age_days": 0.23
+      "asof": "2026-12-08T04:57:04Z",
+      "age_days": 0.26
     }
   }
 }
