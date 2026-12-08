@@ -33,10 +33,12 @@ jobs:
         with:
           python-version-file: .python-version
           cache: pip
-          cache-dependency-path: backend/requirements.txt
-      - run: python -m pip install --require-hashes -r backend/requirements.txt
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install --require-hashes -r requirements.txt
       - name: 扫描并生成清单
-        run: python scripts/daily_screener.py --threshold ${{ github.event.inputs.threshold || '80' }} --concurrency 10
+        env:
+          THRESH: ${{ github.event.inputs.threshold || '80' }}
+        run: python scripts/daily_screener.py --threshold "$THRESH" --concurrency 10
 
       - name: 提交清单到 feed/screener
         run: |
@@ -55,9 +57,9 @@ jobs:
       - name: 创建/更新当日 Issue(同日去重防刷屏,旧日自动关闭)
         env:
           GH_TOKEN: ${{ github.token }}
+          THRESH: ${{ github.event.inputs.threshold || '80' }}
         run: |
           DATE=$(date -u +%F)
-          THRESH="${{ github.event.inputs.threshold || '80' }}"
           COUNT=$(python -c "import json;print(json.load(open('feed/screener/latest.json'))['count'])")
           TITLE="📈 每日选股 技术评分≥$THRESH · $DATE($COUNT 只)"
           gh label create daily-screener --color 0E8A16 --description "每日技术评分选股清单" 2>/dev/null || true

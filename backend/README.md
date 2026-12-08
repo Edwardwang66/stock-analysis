@@ -1,123 +1,80 @@
-# FastAPI Market Data Service
+# FastAPI 行情服务
 
 > **Status:** Current
-> **Scope:** Optional server-profile market-data, cache, OHLCV, and compatibility-analysis service.
-> **Last verified commit:** `8cff75b8e31d6b3a07a9d6198e0bc54bcb3b594a`
+> **Scope:** 可选的本地行情、缓存、K 线与兼容分析服务。
 
-## Role and optionality
+## 定位
 
-FastAPI is an optional data path for both frontend build profiles. The static application can run without it through Edge, feed, and browser-provider fallbacks; retaining Next.js route handlers in the server profile also does not make FastAPI mandatory. Set `NEXT_PUBLIC_API_BASE` only when an operator owns a reachable deployment, and omit its trailing slash.
+托管部署已下线（重构决策 D2）：仓库不再提供 Render、Dockerfile 或 Procfile，也没有保活任务。服务只作为本地可选进程运行；前端两种构建都不依赖它。阶段 3 会把 `app/providers` 与 `app/analysis` 并入 `stock_core` 包，HTTP 层随之移除。
 
-The service exposes market data plus deterministic Python calculations. The frontend still has separate TypeScript indicator, signal, Chan, chip, and money-flow implementations, while scheduled Chan statistics use another Python implementation. These are compatibility endpoints, not one proven-identical analysis core; duplication remains until the Stage 3 authority migration.
+服务里的指标、信号、缠论是 Python 实现，与前端 TypeScript 实现、`scripts/chan_engine.py` 各自独立，尚无对拍测试保证一致（阶段 4 处理）。
 
-SEC EDGAR fundamentals are a separate frontend-side path in `frontend/lib/fundamentals.ts`. That path is US-only, can miss ADRs and other issuers without usable SEC XBRL data, and is not a FastAPI route.
+## 安装与运行
 
-## Requirements and installation
-
-Python `3.11.15` is the primary local, container, CI, and Render runtime. Python `3.12.13` is compatibility coverage, not the deployment target. `requirements.in` is the editable direct-dependency source; the committed `requirements.txt` is the hash-locked direct-service install contract.
-
-From `backend/`:
+依赖统一在仓库根目录的 `requirements.txt`（Python 3.11）。在仓库根目录：
 
 ```bash
-test "$(python3.11 --version 2>&1)" = "Python 3.11.15" &&
-python3.11 -m venv .venv &&
-source .venv/bin/activate &&
-test "$(python --version 2>&1)" = "Python 3.11.15" &&
-python -m pip install --require-hashes -r requirements.txt
+python3.11 -m venv .venv
+.venv/bin/python -m pip install --require-hashes -r requirements.txt
 ```
 
-Both runtime assertions fail closed unless the command and activated environment are exactly Python `3.11.15`. CI compatibility uses the repository lock for Python `3.12.13`; do not regenerate or loosen either lock during installation. The repository-wide lock reproduction and runtime commands are the [controlled Python gates](../docs/superpowers/plans/2026-07-16-stage-1c-truth-first-docs.md#controlled-stage-1b-acceptance-gates).
-
-## Run locally
-
-From `backend/`, after installing the locked environment:
+在 `backend/` 目录启动：
 
 ```bash
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+../.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-The interactive OpenAPI UI is at `/docs`. For a frontend process, set `NEXT_PUBLIC_API_BASE=http://127.0.0.1:8000`; this enables the adapter but does not force every quote or OHLCV request through FastAPI.
+OpenAPI 页面在 `/docs`。前端设置 `NEXT_PUBLIC_API_BASE=http://127.0.0.1:8000`（不带结尾斜杠）即可启用该适配器，但不是每个请求都会经过它。
 
-## Test locally
+## 测试
 
-Run the two offline backend entry points from `backend/` with the locked Python environment:
+在 `backend/` 目录：
 
 ```bash
-python tests/test_backend.py
-python tests/test_api.py
+../.venv/bin/python tests/test_backend.py
+../.venv/bin/python tests/test_api.py
 ```
 
-The first covers cache, bar-store, provider fallback, circuit breaker, batch, and single-flight behavior. The second uses fake providers to exercise the HTTP routes; neither is a live-provider health check. Use the controlled Python `3.11.15` and `3.12.13` gates for the repository acceptance matrix.
+前者覆盖缓存、K 线存储、数据源回退、熔断、批量与 single-flight；后者用假数据源测试 HTTP 路由。两者都不访问真实数据源。
 
-## Configuration
+## 配置
 
-| Name | Default | Current behavior |
+| 变量 | 默认值 | 说明 |
 |---|---|---|
-| `CACHE_DB` | `/tmp/stock_cache.db` | JSON response-cache SQLite path; open failure falls back to process memory. |
-| `STORE_DB` | `/tmp/stock_store.db` | OHLCV SQLite path; open failure disables the bar store. |
-| `CACHE_STALE_GRACE` | `86400` seconds | Retains expired JSON entries for bounded stale reads. |
-| `CACHE_MAX_ENTRIES` | `20000` | Cleanup threshold and post-purge ceiling for SQLite. The memory fallback only removes entries beyond stale grace when over the threshold and can remain above it. |
-| `PORT` | Docker default `8000` | Uvicorn bind port in container/Procfile/Render contracts. |
-| `NEXT_PUBLIC_API_BASE` | Unset | Frontend-owned public base URL; it must omit a trailing slash. |
+| `CACHE_DB` | `/tmp/stock_cache.db` | JSON 响应缓存的 SQLite 路径；打不开时退回进程内存 |
+| `STORE_DB` | `/tmp/stock_store.db` | K 线存储的 SQLite 路径；打不开时禁用 |
+| `CACHE_STALE_GRACE` | `86400` 秒 | 过期条目保留多久以供陈旧读取 |
+| `CACHE_MAX_ENTRIES` | `20000` | SQLite 清理阈值 |
 
-See [Configuration](../docs/configuration.md) for ownership and [Deployment Matrix](../docs/deployment-matrix.md) for frontend source selection. These variables do not add authentication, shared persistence, or provider entitlements.
+## 路由
 
-## API routes
+全部是 `/api/v1` 下无认证的 `GET`。代码格式为 `MARKET:CODE`，市场限 `US`、`HK`、`CN`、`CRYPTO`、`IDX`、`JP`、`KR`、`DE`、`GB`，例如 `US:AAPL`、`HK:0700`、`CRYPTO:BTCUSDT`、`IDX:^GSPC`。
 
-All current application routes are unauthenticated `GET` endpoints under `/api/v1`.
-
-| Route | Inputs and limits | Current output |
+| 路由 | 输入 | 输出 |
 |---|---|---|
-| `/api/v1/health` | None | Uptime plus JSON-cache, bar-store, and active provider-breaker state. |
-| `/api/v1/cache` | None | JSON-cache and bar-store state without provider breakers. |
-| `/api/v1/search` | Required `q`; blank text returns an empty list; results are deduplicated and capped at 12 | Local crypto/equity matches plus Yahoo and Tencent search results. Search discovers only CRYPTO and US/HK/CN forms; it does not discover IDX/JP/KR/DE/GB even though direct routes accept those markets. |
-| `/api/v1/quotes` | Required comma-separated `symbols`; blank items are ignored; maximum 50 nonblank symbols | One result per requested symbol, including per-symbol error rows when providers fail. |
-| `/api/v1/ohlcv` | Required `symbol`; `interval=1d`; `range=1y` | Provider OHLCV, normally backed by the SQLite bar store. |
-| `/api/v1/analysis` | Required `symbol`; `interval=1d`; `range=1y` | Deterministic Python indicators, signals, score, verdict, and rule-generated summary. |
-| `/api/v1/moneyflow` | Required `symbol`; `interval=5m`; `range=1d` | K-line volume/price-direction estimate; not exchange-reported order flow or identified “main-force” activity. |
-| `/api/v1/chips` | Required `symbol`; `interval=1d`; `range=1y` | K-line-derived cost-distribution estimate; not exchange-reported holder positions. |
-| `/api/v1/chan` | Required `symbol`; `interval=1d`; `range=1y` | Simplified Python Chan structures and MACD-divergence annotations. |
+| `/health`、`/cache` | 无 | 运行时间、缓存与 K 线存储状态、熔断状态 |
+| `/search` | `q`，最多 12 条 | 只能发现 CRYPTO 与部分 US/HK/CN |
+| `/quotes` | `symbols`，最多 50 个 | 每个代码一行，失败时返回错误行 |
+| `/ohlcv` | `symbol`、`interval=1d`、`range=1y` | K 线，通常由 SQLite 存储支撑 |
+| `/analysis`、`/chan` | 同上 | 规则指标、信号、评分、缠论结构 |
+| `/moneyflow`、`/chips` | 同上 | 由 K 线推算的资金流与筹码估计，不是交易所真值 |
 
-Symbols must contain `MARKET:CODE`. The parser uppercases both parts, accepts only `US`, `HK`, `CN`, `CRYPTO`, `IDX`, `JP`, `KR`, `DE`, or `GB`, and does not validate an exchange-specific code grammar before provider dispatch. Examples include `US:AAPL`, `HK:0700`, `CN:600519`, `CRYPTO:BTCUSDT`, and `IDX:^GSPC`.
+区间与周期参数在 HTTP 层不做枚举校验，请使用 `1m/5m/15m/30m/1h/1d/1wk/1mo` 与 `1d/5d/1mo/3mo/6mo/1y/2y/5y/max`，并检查返回的 `source` 与条数。
 
-Canonical interval names used by the provider and store code are `1m`, `5m`, `15m`, `30m`, `1h`, `1d`, `1wk`, and `1mo`; canonical ranges are `1d`, `5d`, `1mo`, `3mo`, `6mo`, `1y`, `2y`, `5y`, and `max`. In the bar store, `max` means 3,660 requested days, not unlimited history. The HTTP layer does not enforce those enums. Unsupported or unknown values can be rejected, silently defaulted, or capped differently by a selected provider, so callers must use the canonical values and inspect `source` and returned bar count.
+## 数据源
 
-## Providers and market coverage
-
-| Market | Quote/OHLCV chain | Important boundary |
+| 市场 | 链路 | 边界 |
 |---|---|---|
-| US | Yahoo → Tencent → Stooq | Tencent is quote-only for US in this adapter; Stooq is delayed daily fallback. |
-| HK, CN | Tencent → Yahoo | Tencent supports batch quotes; intraday OHLCV returns a fixed window of about 320 bars and period OHLCV is capped at 800 bars. Public endpoints are unofficial and intended for personal research. |
-| CRYPTO | Binance mirror → OKX | Public spot-style pairs; OKX candle fallback is capped at 300 rows and Binance at 1000. |
-| IDX | Yahoo | Yahoo code is passed through, for example `^GSPC` or `000001.SS`. |
-| JP, KR, DE, GB | Yahoo | Single-provider suffix mapping; market registration is not equal coverage across all data features. |
+| US | Yahoo → Tencent → Stooq | Tencent 只提供美股报价；Stooq 是延迟日线 |
+| HK、CN | Tencent → Yahoo | 分时约 320 根，周期 K 线上限 800 根 |
+| CRYPTO | Binance 镜像 → OKX | OKX 上限 300 根，Binance 1000 根 |
+| IDX、JP、KR、DE、GB | Yahoo | 单一数据源 |
 
-Provider failures are tracked per provider and operation. Three consecutive failures open a 120-second circuit breaker; if every source is cooling, the chain still attempts a half-open pass. Licensing flags are descriptive only and do not prevent routing or redistribution.
+每个数据源按操作独立熔断：连续 3 次失败冷却 120 秒。许可信息只做描述，不阻止路由。
 
-The Binance adapter does not map `30m`. A `CRYPTO` request for `interval=30m` therefore silently requests Binance `1d` klines, labels the returned object as `30m`, and can store those daily bars under the requested `30m` key. This is a severe semantic mismatch; do not treat Binance-backed `CRYPTO` `30m` results as 30-minute data until the adapter is fixed.
+## 已知问题
 
-Search coverage is narrower than direct `MARKET:CODE` coverage: the local lists cover CRYPTO plus selected US/HK/CN names, Yahoo search maps only unqualified US symbols and `.HK`/`.SS`/`.SZ`, and Tencent search maps CN/HK/US.
-
-## SQLite cache and bar store
-
-The JSON cache stores search, quote, and derived-computation payloads. Search entries are fresh for 24 hours. Quote freshness is market-session aware: 15 seconds while open and 300 seconds while closed; stale quote responses can be returned during a 45-second open-session or one-hour closed-session cap while at most one background refresh runs per identical request key. Different overlapping batch keys can still refresh the same symbol more than once. Derived calculations have two- or five-minute server cache lifetimes.
-
-The separate bar store upserts `(symbol, interval, timestamp)` rows, normalizes daily/weekly/monthly timestamps, retains intraday rows for 35 days, and refreshes a short tail after the requested range is marked covered. If providers fail and stored rows exist, OHLCV can be returned with a `stale` source marker; the backend does not apply an age ceiling to that stored fallback.
-
-Both databases are process-local SQLite by default and `/tmp` can be ephemeral across hosted restarts. Neither is shared across instances or with browser storage. The bar-store `full_days` field is a requested-range high-water mark, not verified historical coverage: provider caps or short histories can mark a range covered even when fewer days were returned. Treat bar count and source as evidence; do not treat the high-water mark as completeness.
-
-## Deployment
-
-`render.yaml` is the tracked Render contract: `rootDir: backend`, hash-locked installation, Python `3.11.15`, Uvicorn on `$PORT`, and `/api/v1/health` as the health path. `backend/Dockerfile` pins `python:3.11.15-slim`, installs the same hash lock, and runs as UID/GID `10001`; `backend/runtime.txt` also pins `python-3.11.15`.
-
-Python `3.12.13` remains CI compatibility coverage. The Dockerfile and Procfile are generic building blocks for other hosts, but the repository has no Railway- or Fly-specific deployment configuration and does not prove a live deployment there. A reachable health route proves only that one process responded, not that frontend configuration, revision identity, providers, or every market path is healthy.
-
-## Current limitations
-
-- FastAPI allows any origin for `GET`, has no user authentication, and has no application rate limiting. Do not expose it as a private or multi-tenant boundary without additional controls.
-- Yahoo, Tencent, Stooq, Binance, and OKX availability, licensing, history depth, and symbol coverage are external and uneven. Provider metadata is not an enforcement gate.
-- Search cannot discover all direct-route markets, symbol code syntax is not exchange-validated, and interval/range values are not route-level enums.
-- Python and TypeScript compatibility analysis can drift; there is no current generated contract or parity gate.
-- Money flow and chip distribution are OHLCV-derived heuristics, not exchange position, account, trade-tape, or order-flow truth.
-- SQLite defaults are ephemeral and the requested-range bar-store high-water mark can overstate actual provider coverage.
-- SEC fundamentals are US-only frontend data and are neither a FastAPI capability nor equal global fundamental coverage.
+- **Binance 适配器没有映射 `30m`**：`CRYPTO` 的 `30m` 请求实际取到日线，却以 `30m` 标记并存储。修复前不要把它当 30 分钟数据。
+- 默认 SQLite 在 `/tmp`，重启后可能丢失；K 线存储的 `full_days` 只是请求范围的高水位，不代表数据完整。
+- 允许任意来源访问，没有认证和限流，不要公开暴露。
+- 公共数据源的可用性、许可与历史深度不受仓库控制。

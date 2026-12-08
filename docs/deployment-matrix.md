@@ -2,7 +2,6 @@
 
 > **Status:** Current
 > **Scope:** Supported current deployment variants, commands, dependencies, and limitations.
-> **Last verified commit:** `8cff75b8e31d6b3a07a9d6198e0bc54bcb3b594a`
 
 ## Profile model
 
@@ -78,11 +77,9 @@ npm run build:server
 npm run start
 ```
 
-### Hosted frontend and hosted FastAPI
+### Hosted frontend; FastAPI local only
 
-`render.yaml` is the tracked FastAPI deployment contract: `backend` is the root directory, dependencies install with hashes, Uvicorn binds to the platform-provided `PORT`, and `/api/v1/health` is the health path. The deploy/runtime Python contract is 3.11.15; Python 3.12.13 is CI compatibility coverage only.
-
-The generic backend Dockerfile and Procfile are building blocks that could be used by other hosts. There is no tracked Railway-specific or Fly-specific application configuration and no live Railway or Fly deployment was verified. Treat them as repository-file-based options, not active deployments.
+Hosting for FastAPI is retired (refactor decision D2): the repository ships no Render, Docker, or Procfile configuration and no keep-warm workflow, and the Pages build does not receive a FastAPI base. FastAPI remains an optional local process.
 
 FastAPI and both implemented Next Edge routes permit cross-origin requests and have no current user authentication or application rate limiting. Operators must not infer a private trust boundary from hosting them.
 
@@ -160,7 +157,6 @@ npm run smoke:server
 | `NEXT_PUBLIC_API_BASE` | Optional and must omit trailing slash | Optional and must omit trailing slash |
 | `NEXT_PUBLIC_EDGE_BASE` | Optional; unset still permits hard-coded attempt | Optional; same-origin Vercel can be selected |
 | `NEXT_PUBLIC_FEED_BASE` | Optional raw-feed origin | Optional raw-feed origin |
-| `PORT` | Not used by exported files | Render/backend runtime port; Next host has its own runtime configuration |
 
 See [Configuration](configuration.md) for ownership, secrecy, defaults, and all internal execution names.
 
@@ -182,26 +178,16 @@ For local FastAPI:
 curl -fsS http://127.0.0.1:8000/api/v1/health
 ```
 
-For an environment value, normalize it before a manual diagnostic, then separately test the literal client construction:
-
-```bash
-curl -fsS "${API_BASE%/}/api/v1/health"
-curl -sS -o /dev/null -w '%{http_code}\n' "${API_BASE}/api/v1/health"
-```
-
-The second command intentionally reproduces current literal concatenation when `API_BASE` ends in `/`.
-
 ## External-state observation (dated; not a repository contract)
 
 The following observations were collected on **2026-07-24**. They are observational, drift-prone external state and must be refreshed before making a deployment decision:
 
-- The GitHub `API_BASE` Variable pointed to the Render service and included a trailing slash. No `EDGE_BASE` Variable was configured. The value itself is intentionally not reproduced here.
-- The canonical single-slash Render `/api/v1/health` route returned HTTP 200. The double-slash URL produced by current literal `API_BASE + "/api/v1/..."` construction returned HTTP 404. The configured FastAPI integration therefore must not be called healthy until the Variable loses its trailing slash or clients normalize it.
+- No `EDGE_BASE` Variable was configured.
 - GitHub Pages and the hard-coded Vercel alias returned successfully.
 - The latest successful Pages deployment and the latest READY production deployment bound to the hard-coded alias represented commits from 2026-06-11 rather than Stage 1B. A newer READY Vercel preview existed, but the hard-coded alias did not serve it.
 - The Vercel project setting reports Node 24.x, matching the repository's Node 24 contract.
 
-Before relying on these hosted paths for a new production deployment, resolve both the `API_BASE` trailing-slash mismatch and the Vercel runtime mismatch, then verify the deployed commit.
+Before relying on these hosted paths for a new production deployment, verify the deployed commit.
 
 Refresh references:
 
@@ -222,7 +208,7 @@ vercel inspect https://stock-analysis-ten-phi.vercel.app
 
 - Frontend or backend code: create a reviewed revert or corrective commit and redeploy that commit.
 - Pages: rerun or deploy a known-good commit through the Pages workflow after checking its feed snapshot.
-- Vercel or Render: use the provider's deployment history only after confirming revision and runtime settings; the repository does not automate hosted rollback.
+- Vercel: use the provider's deployment history only after confirming revision and runtime settings; the repository does not automate hosted rollback.
 - Feed: publish a forward corrective or revert commit. Do not force-push shared feed history.
 
 The local static builder's transactional replacement of `frontend/out` protects local publication from a partial build. It is not a hosted rollback mechanism.

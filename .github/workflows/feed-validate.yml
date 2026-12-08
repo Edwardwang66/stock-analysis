@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths: ["feed/inbox/**"]
-  pull_request_target:
+  pull_request_target: # zizmor: ignore[dangerous-triggers] 校验器来自可信 base SHA,PR 内容只作为数据读取
     types: [opened, synchronize, reopened]
     paths: ["feed/inbox/**"]
   repository_dispatch:
@@ -38,14 +38,14 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           path: submission
           persist-credentials: false
-          allow-unsafe-pr-checkout: true
+          allow-unsafe-pr-checkout: true # zizmor: ignore[unsafe-checkout] 检出到 submission/ 仅作数据,不执行
       - uses: actions/setup-python@v7
         with:
           python-version-file: trusted/.python-version
           cache: pip
-          cache-dependency-path: trusted/scripts/requirements.txt
+          cache-dependency-path: trusted/requirements.txt
       - name: Install trusted validator dependencies
-        run: python -m pip install --require-hashes -r trusted/scripts/requirements.txt
+        run: python -m pip install --require-hashes -r trusted/requirements.txt
       - name: Validate signed PR inbox files with trusted code
         env:
           FEED_HMAC_SECRET: ${{ secrets.FEED_HMAC_SECRET }}
@@ -92,8 +92,8 @@ jobs:
         with:
           python-version-file: .python-version
           cache: pip
-          cache-dependency-path: scripts/requirements.txt
-      - run: python -m pip install --require-hashes -r scripts/requirements.txt
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install --require-hashes -r requirements.txt
       - name: Merge signed push submission
         if: github.event_name == 'push'
         env:

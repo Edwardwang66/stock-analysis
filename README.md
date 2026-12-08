@@ -2,7 +2,6 @@
 
 > **Status:** Current
 > **Scope:** Repository entry point, runtime selection, verified quick start, and product limitations.
-> **Last verified commit:** `5157635cf88c9d3cb42c98e5376faec790a4ef1e`
 
 面向个人研究与自托管的多市场行情、技术分析和自动化情报工作台。
 
@@ -12,7 +11,7 @@
 
 它不是券商交易执行系统，也没有多用户认证、账户隔离或后台推送服务。公开数据源、代理、缓存与定时任务不能保证实时性、完整性或持续可用；所有界面、规则、报告和研究结果都不是投资建议。
 
-当前实现和目标架构必须分开阅读：[Current Architecture](docs/current-architecture.md) 记录本 checkout 的真实边界，[Target Architecture RFC](docs/rfcs/target-architecture.md) 只描述已接受但尚未完成的迁移目标。
+当前实现和目标架构必须分开阅读：[Current Architecture](docs/current-architecture.md) 记录本 checkout 的真实边界，[重构执行计划](docs/refactor-plan.md) 只描述已确认但尚未完成的迁移目标。
 
 ## 当前能力
 
@@ -32,19 +31,18 @@
 | 本地 deterministic/non-LLM formula-factor factory | Implemented | 当前只评估本地公式候选；breadth gate 未实现、PIT 缺失时可跳过过滤、切分是回顾式。见 [Research Index](docs/research/index.md#equity-factor-and-walk-forward-studies)。 |
 | FastAPI 数据与兼容分析服务 | Optional | 两种 frontend build profile 都可不启用；无应用认证或 rate limit，且与前端分析代码可能漂移。见 [Backend Guide](backend/README.md)。 |
 | 自定义 `NEXT_PUBLIC_EDGE_BASE` 或自有 Next Edge 部署 | Optional | 可替代默认外部别名；当前没有受支持的配置能完全禁用 hard-coded hosted attempt。见 [Configuration](docs/configuration.md)。 |
-| Hosted FastAPI backend | Optional | 仓库提供 Render、Dockerfile 与 Procfile building blocks；在线 revision、provider 健康和持久性仍由 operator/host 负责。见 [Deployment Matrix](docs/deployment-matrix.md#hosted-frontend-and-hosted-fastapi)。 |
 | Winter/PostgreSQL projection | Optional | `scripts/winter_pg/` 是独立投影/本地分析仓库，不是 FastAPI persistence，也不是基础 profile 依赖。见 [Current Architecture](docs/current-architecture.md#state-and-persistence)。 |
 | `https://stock-analysis-ten-phi.vercel.app` 默认别名 | External | checkout 不拥有其在线 revision 或可用性；未配置 custom Edge 且不在 same-origin Vercel 时会尝试它，当前没有受支持的完全禁用开关。见 [Deployment Matrix](docs/deployment-matrix.md#vercel-edge-assisted-variant)。 |
 | Public market providers 与 CORS proxies | External | Yahoo、Tencent、Stooq、Binance、OKX、SEC 等的可用性、许可、深度、延迟和返回语义不由仓库保证。见 [Compliance](docs/compliance.md)。 |
 | 外部提交的 OpenClaw narrative/agent artifacts | External | Signed external report path 在启用 signature enforcement 时有 HMAC/schema/path 边界；stock-note 是不共享这些边界的独立 privileged direct-write path。Provenance 字段也不是执行证明。见 [OpenClaw Integration](docs/openclaw-integration.md)。 |
 | Hyperliquid 数据与服务 | External | 研究和夜盘/衍生品视图依赖外部 API；可达性、内容与历史复现不受 checkout 控制。见 [Research Index](docs/research/index.md#crypto-and-hyperliquid-studies)。 |
 | GitHub Actions scheduling/control plane | External | YAML 中的 triggers、job permissions、commands 和 concurrency 是仓库实现；实际 scheduler、runner、Secrets/Variables、platform enforcement 和执行状态属于 GitHub 外部状态，成功 run 也可能只覆盖部分数据。见 [Workflow Operations](docs/operations/workflows.md)。 |
-| Hosting platforms | External | GitHub Pages、Vercel、Render 等托管面的 revision、runtime、路由和回滚状态必须在平台侧验证。见 [Deployment Matrix](docs/deployment-matrix.md)。 |
+| Hosting platforms | External | GitHub Pages、Vercel 等托管面的 revision、runtime、路由和回滚状态必须在平台侧验证。见 [Deployment Matrix](docs/deployment-matrix.md)。 |
 | Factor-factory LLM proposer | Planned | 当前 tracked entry matrix 只有 deterministic formula-candidate factory，没有 LLM proposer implementation。见 [Backtest Guide](backtest/README.md#entry-point-matrix)。 |
-| Generated cross-language contracts | Planned | TypeScript/Python models 仍手写且会漂移；尚无生成管线。见 [Target Architecture RFC](docs/rfcs/target-architecture.md#contract-authority)。 |
+| Generated cross-language contracts | Planned | TypeScript/Python models 仍手写且会漂移；尚无生成管线。见 [重构执行计划](docs/refactor-plan.md)。 |
 | Explicit DataGateway profiles | Planned | 页面目前直接调用 library modules；profile abstraction 尚未落地。见 [Current Architecture](docs/current-architecture.md#frontend-pages-and-responsibilities)。 |
-| Shared deterministic `analysis-core` | Planned | 前端指标/信号与 Python 分析仍是多个实现，尚无共享权威。见 [Target Architecture RFC](docs/rfcs/target-architecture.md#deterministic-analysis-authority)。 |
-| Python `stock_core` package | Planned | 研究与自动化仍通过不稳定 import path 共享代码，稳定 package 尚未建立。见 [Target Architecture RFC](docs/rfcs/target-architecture.md#python-research-boundary)。 |
+| Shared deterministic `analysis-core` | Planned | 前端指标/信号与 Python 分析仍是多个实现，尚无共享权威。见 [重构执行计划](docs/refactor-plan.md)。 |
+| Python `stock_core` package | Planned | 研究与自动化仍通过不稳定 import path 共享代码，稳定 package 尚未建立。见 [重构执行计划](docs/refactor-plan.md)。 |
 | Staged atomic reader-facing feed manifests | Planned | 当前 `FEED_PUBLICATION_MANIFEST` 只是 workflow-local Git staging allowlist，不是 reader snapshot 或回滚协议。见 [Feed Contract](docs/data-contracts/feed.md#current-publication-limitations)。 |
 | Full semantic parity CI | Planned | Static/Server 共享目标语义，但当前 source order、failure timing 与重复分析代码仍可能不同。见 [Deployment Matrix](docs/deployment-matrix.md#current-gaps-before-semantic-parity)。 |
 
@@ -54,7 +52,7 @@ Static 与 Server 是两个同等支持的 frontend build profile。它们共享
 
 | 维度 | Static profile | Server profile |
 |---|---|---|
-| Prerequisites | Node `24.14.0`、npm `11.9.0`。 | Node `24.14.0`、npm `11.9.0`；只有启用可选 FastAPI 时才要求 primary Python `3.11.15`。Python `3.12.13` 仅用于 compatibility CI。 |
+| Prerequisites | Node `24.14.0`、npm `11.9.0`。 | Node `24.14.0`、npm `11.9.0`；只有启用可选本地 FastAPI 时才需要 Python `3.11`。 |
 | Primary data path | `frontend/out` 中的 UI、bundled/raw Git feed、browser-safe providers，以及当前 Edge selector/fallback 链。 | 同一 frontend，加上保留的 Next quote/OHLCV handlers；仍使用相同 browser/feed fallbacks。 |
 | Optional adapters | FastAPI (`NEXT_PUBLIC_API_BASE`)；custom `NEXT_PUBLIC_EDGE_BASE` 或 self-owned Edge deployment。 | FastAPI (`NEXT_PUBLIC_API_BASE`)；custom/same-origin Next Edge deployment。 |
 | Persistence | 当前 browser profile 的 `localStorage`；repository/bundled feed snapshot。 | 同样的 browser/feed state；FastAPI 可选 SQLite JSON cache 和 OHLCV bar store，默认 `/tmp` 在 hosted restart 后可能丢失。 |
@@ -106,9 +104,11 @@ npm run smoke:server
 cd ..
 ```
 
-下面只是 compact local smoke subset，不是完整 Python CI matrix。它假设当前环境已经由 union CI/release-gate lock 准备好；仅安装 `backend/requirements.txt` 不保证根目录的 feed test 拥有 `jsonschema`。权威 release acceptance 是 [Stage 1C plan 的 exact Python 3.11/3.12 container gates](docs/superpowers/plans/2026-07-16-stage-1c-truth-first-docs.md#controlled-stage-1b-acceptance-gates)。
+Python 依赖统一在根目录的 `requirements.txt`（Python 3.11）。下面是本地冒烟子集，完整测试列表见 `.github/workflows/tests.yml`：
 
 ```bash
+python3.11 -m venv .venv && . .venv/bin/activate
+python -m pip install --require-hashes -r requirements.txt
 cd backend
 python tests/test_backend.py
 python tests/test_api.py
@@ -137,7 +137,7 @@ python scripts/tests/test_validate_feed.py
 
 市场目录包含八个普通组 `US`、`CN`、`HK`、`CRYPTO`、`JP`、`KR`、`DE`、`GB`，以及独立的 `IDX`。直接使用 `MARKET:CODE` 的 route coverage 比搜索发现范围更广；FastAPI search 主要发现 CRYPTO 与部分 US/HK/CN，不能据此推断 IDX/JP/KR/DE/GB 不可直查，也不能把目录存在解释为各市场能力等深。
 
-FastAPI 的大致 provider chains 是 US 的 Yahoo → Tencent → Stooq、HK/CN 的 Tencent → Yahoo、CRYPTO 的 Binance mirror → OKX，以及 IDX/JP/KR/DE/GB 的 Yahoo。具体 history cap、interval、freshness、license 和 fallback 会随 provider/market 改变，详见 [Backend Guide](backend/README.md#providers-and-market-coverage)。
+FastAPI 的大致 provider chains 是 US 的 Yahoo → Tencent → Stooq、HK/CN 的 Tencent → Yahoo、CRYPTO 的 Binance mirror → OKX，以及 IDX/JP/KR/DE/GB 的 Yahoo。具体 history cap、interval、freshness、license 和 fallback 会随 provider/market 改变，详见 [Backend Guide](backend/README.md#数据源)。
 
 Watchlist、`alerts:v1` 和 `portfolio:v1` 保存在这个 browser profile 的 `localStorage`，没有账号、服务端同步或跨设备一致性。`/symbol` 只配置提醒；只有首页或 `/alerts` 保持打开且可见时才会轮询并触发浏览器通知，没有后台 push service。
 
@@ -190,8 +190,8 @@ Hyperliquid 与其他 live research inputs 属于 External。忽略的 cache、�
 ## 部署
 
 - Static profile 可发布 `frontend/out` 到 GitHub Pages，也可保留为本地静态 build。Pages workflow 使用临时、fail-closed feed snapshot；普通 feed-only 更新通常不会重建 bundle。
-- Server profile 可部署保留 Next route handlers 的 server output。FastAPI 是独立可选进程，可本地运行或按已跟踪 Render/Docker building blocks 托管。
-- Hard-coded Vercel alias、GitHub Pages、Render 与其他 hosting platform 的在线 revision、runtime、配置、路由和回滚都属于外部状态；可达不等于与当前 checkout 一致。
+- Server profile 可部署保留 Next route handlers 的 server output。FastAPI 是独立可选进程，托管已下线，只在本地运行。
+- Hard-coded Vercel alias、GitHub Pages 与其他 hosting platform 的在线 revision、runtime、配置、路由和回滚都属于外部状态；可达不等于与当前 checkout 一致。
 - Production start、health、base path、rollback 和 host-specific caveat 统一以 [Deployment Matrix](docs/deployment-matrix.md) 为准；环境变量所有权见 [Configuration](docs/configuration.md)。
 
 不要从一次 smoke test 推断外部 provider、FastAPI 或 hosted deployment 健康。`smoke:server` 验证的是 Next UI/routes，不是 FastAPI。
@@ -203,15 +203,15 @@ Hyperliquid 与其他 live research inputs 属于 External。忽略的 cache、�
 ├── .github/      # GitHub Actions definitions and repository automation
 ├── backend/      # Optional FastAPI market-data/cache/analysis service
 ├── backtest/     # Executable research and backtest programs
-├── docs/         # Current authorities, RFCs, plans, and historical studies
+├── docs/         # Current authorities, refactor plan, research index and history
 ├── feed/         # Git-backed generated JSON/Markdown publication surface
 ├── frontend/     # Next.js UI, data adapters, routes, and static/server builds
-├── requirements/ # Hash-locked union requirements for CI/automation contexts
-├── research/     # Two dated historical external-research snapshots
 ├── routines/     # Operational playbooks and agent task definitions
 ├── scripts/      # Producers, validators, monitors, and operations tooling
 └── state/        # Current Winter polling cursor/state
 ```
+
+根目录的 `requirements.in` / `requirements.txt` 是唯一的 Python 依赖来源与哈希锁。
 
 ## 文档导航
 
@@ -223,7 +223,7 @@ Hyperliquid 与其他 live research inputs 属于 External。忽略的 cache、�
 - 审计 workflow trigger、权限、writer 与 failure mode：[Workflow Operations](docs/operations/workflows.md)
 - 理解 OpenClaw 边界：[OpenClaw Integration](docs/openclaw-integration.md) / [OpenClaw Stock Notes](docs/openclaw-stock-notes.md)
 - 运行和解释研究：[Backtest Guide](backtest/README.md) / [Research Index](docs/research/index.md)
-- 区分目标与现状：[Target Architecture RFC](docs/rfcs/target-architecture.md)
+- 区分目标与现状：[重构执行计划](docs/refactor-plan.md)
 - 检查许可、隐私与使用限制：[Compliance](docs/compliance.md)
 
 ## 已知限制

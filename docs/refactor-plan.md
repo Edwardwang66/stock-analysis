@@ -2,7 +2,6 @@
 
 > **Status:** Accepted implementation plan
 > **Scope:** 2026-12 起的仓库瘦身、结构重构与语言规范；取代 2026-07 程序设计中尚未执行的 Stage 2–4。
-> **Last verified commit:** `99deb3ce21a7f311728e4b214431913fb3bab313`
 
 ## 1. 为什么重构
 
@@ -32,17 +31,17 @@
 
 ## 3. 目标指标
 
-| 指标 | 基线 | 目标 |
-|---|---|---|
-| `main` 跟踪文件数 | 2922 | ≤ 400 |
-| `main` 每月机器人提交 | ≈ 330 | 0 |
-| 未关闭 Issue | ≈ 400 | ≤ 10 |
-| 工作流数量 | 19 | ≈ 7 |
-| Python 锁文件 | 7 | 1 |
-| 文档行数 | ≈ 15300 | ≤ 2500 |
-| 治理代码行数 | ≈ 11600 | ≤ 1500 |
-| 修改 `sys.path` 的文件 | 26 | 0 |
-| 顶层目录 | 11 | 6 |
+| 指标 | 基线（2026-12-03） | 当前（2026-12-08，本分支） | 目标 |
+|---|---|---|---|
+| `main` 跟踪文件数 | 2922 | 2896 | ≤ 400 |
+| `main` 每月机器人提交 | ≈ 330 | ≈ 330 | 0 |
+| 未关闭 Issue | ≈ 400 | ≈ 400（待本分支合入后自动清理） | ≤ 10 |
+| 工作流数量 | 19 | 17 | ≈ 7 |
+| Python 锁文件 | 7 | 1 | 1 |
+| 文档行数 | ≈ 15300 | 2960（维护文档 1430，其余为历史研究） | ≤ 2500 |
+| 治理代码行数 | ≈ 11600 | 438 | ≤ 1500 |
+| 修改 `sys.path` 的文件 | 26 | 23 | 0 |
+| 顶层目录 | 11 | 8 | 6 |
 
 ## 4. 执行清单
 
@@ -70,23 +69,25 @@
 
 验收：`main` 连续 7 天零机器人提交，线上数据新鲜度不下降。
 
-### 阶段 2：治理瘦身与后端下线
+### 阶段 2：治理瘦身与后端下线（因 `data` 分支待批准，先于阶段 1 执行）
 
-- [ ] 删除 12 个跳转占位页与已执行的阶段计划；9 个 backtest README 合为 1 个；`research/`、`routines/`、`state/` 并入 `docs/` 或删除。
-- [ ] 文档最终只保留：README、架构、运维、feed 数据契约、研究索引、合规、贡献规范（含语言规范）。
-- [ ] 取消「Last verified commit」盖章与 `verification.json`，以普通链接检查替换 `check_docs.py`。
-- [ ] `test_workflow_security.py`：保留 HMAC、路径穿越、ingress 等行为测试；工作流正文哈希快照改为 actionlint + zizmor + 小型策略测试。
-- [ ] 依赖：单一 `pyproject.toml` + 一份锁文件，只保留 Python 3.11，重配 Dependabot。
-- [ ] 工作流合并为约 7 个（ci、deploy、每日数据、盘中数据、周期数据、依赖、文档），公共步骤抽为 composite action。
-- [ ] 修复已知吞错点（`tee` 吞退出码、推送重试无最终失败、发布失败退出码为 0 等）。
-- [ ] 后端下线（D2）：删除 `render.yaml`、`keep-warm.yml`、Dockerfile/Procfile、`API_BASE` 变量及各工作流中的 health curl。
+- [x] 删除 12 个跳转占位页、已执行的阶段计划、`docs/rfcs/` 与 `docs/archive/`；8 份 backtest 历史研究 README、`research/` 与两份历史调研移入 `docs/research/history/`，`backtest/` 只留一份 README。
+- [ ] `routines/`、`state/` 随阶段 3 的 Agent 层重构处理（外部代理可能按路径读取，先不动）。
+- [ ] 文档最终只保留：README、架构、运维、feed 数据契约、研究索引、合规、贡献规范（含语言规范）。目前 `configuration.md`、`deployment-matrix.md`、`operations/workflows.md` 仍分立，阶段 6 合并为运维文档。
+- [x] 取消「Last verified commit」盖章与 `verification.json`，以 `scripts/check_links.py`（约 100 行，含测试）替换 `check_docs.py`；`docs.yml` 并入 CI。
+- [x] 删除 `test_workflow_security.py`（工作流正文快照）；HMAC、路径穿越、ingress 行为测试原本就在 `test_feed_*` 中保留。新增 `test_workflow_policy.py`（权限显式、禁止宽泛暂存 feed、`pull_request_target` 只读数据、Dependabot 合并固定 SHA、只读任务不保留凭据），CI 加 actionlint 与 zizmor。顺带修复 3 处模板注入与 1 处只读任务保留凭据。
+- [x] 依赖：根目录 `requirements.in` + 带 pip-compile 文件头的哈希锁 `requirements.txt`，只保留 Python 3.11；删除 6 份旧锁、`check_lock_consistency` 与 3.12 矩阵。`pyproject.toml` 随阶段 3 的 `stock_core` 包引入。
+- [x] Dependabot：pip 指向根目录锁文件并分组；`dependabot_merge_gate.py` 与旧自动合并工作流替换为 `dependabot-merge.yml`（CI 成功后按 CI 验证的 SHA 合并）。
+- [ ] 工作流合并为约 7 个（ci、deploy、每日数据、盘中数据、周期数据、依赖），公共步骤抽为 composite action。改到阶段 1 与统一发布脚本一起做，避免 writer 改两遍。
+- [ ] 修复已知吞错点：`tee` 吞退出码与推送重试无最终失败已随 #305 修复；发布失败退出码为 0（Hyperliquid、研究发布脚本）随阶段 1 统一发布脚本处理。
+- [x] 后端下线（D2）：删除 `render.yaml`、`keep-warm.yml`、Dockerfile/Procfile/runtime.txt，Pages 构建不再注入 `API_BASE`，盘中任务去掉 health curl。仓库 Variable `API_BASE` 需由你在 GitHub 设置里删除。
 
 ### 阶段 3：Python 单包、Agent 层重构与研究引擎
 
 - [ ] 建立 `stock_core` 包：`providers`、`analysis`、`feed`、`research`，来源为 `backend/app` 与 `scripts/`、`backtest/` 的公共库。
 - [ ] 合并 `scripts/chan_engine.py` 与 `backend/app/analysis/chan.py`。
 - [ ] 定时任务改为薄 CLI；回测实验单独目录；删除全部 `sys.path` 修改。
-- [ ] 测试统一迁移到 pytest。
+- [ ] 测试统一迁移到 pytest（pytest 已进锁文件，现有 unittest 测试可直接被收集）。
 - [ ] Agent 层（D3）：以仓库内定时任务直接调用托管 LLM API（密钥存 Actions Secret）生成盘前/收盘报告与个股解读，取代外部 OpenClaw/Winter 进程；输出走统一发布脚本与 report schema；失败时保留确定性兜底；删除 `openclaw-watchdog.yml`、`scripts/winter_*`、`state/` 与 `routines/winter-inbox.md`。先做选型对比（稳定性、成本、可观测性）再实施。
 - [ ] 深度研究引擎（D5）：参考已关闭的 #177，在 `stock_core.research` 上重做，规模控制在原方案的一部分。
 
@@ -105,7 +106,7 @@
 
 ### 阶段 6：收尾
 
-- [ ] 按语言规范重写 README（≤ 120 行）。
+- [ ] 按语言规范重写 README（≤ 120 行），并把现有英文维护文档统一改写为中文。
 - [ ] 顶层目录收敛到 6 个，更新工作流路径。
 - [ ] 对照第 3 节指标逐项验收，删除兼容代码。
 

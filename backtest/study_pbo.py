@@ -89,7 +89,7 @@ def main():
     lines = [
         f"# 参数网格 × CSCV-PBO 研究({date})",
         "",
-        # 文档契约(scripts/check_docs.py):每份 tracked Markdown 必须自带 Status/Scope 头,否则 docs 门禁变红
+        # 历史研究快照头:标明这是带日期的研究结果,不是当前产品行为
         "> **Status:** Historical research snapshot; not maintained",
         "> **Scope:** Dated research result preserved for methodology and provenance, not current product behavior.",
         "",

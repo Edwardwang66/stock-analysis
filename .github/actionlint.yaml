@@ -1,0 +1,10 @@
+# actionlint 配置。只豁免有意为之的 shellcheck info,逐文件列出原因。
+paths:
+  .github/workflows/feed-watchdog.yml:
+    ignore:
+      # printf 格式串里的反引号是 Markdown 代码块,不需要变量展开
+      - 'SC2016:'
+  .github/workflows/openclaw-watchdog.yml:
+    ignore:
+      # $OPEN 是换行分隔的 Issue 编号,有意分词
+      - 'SC2086:'

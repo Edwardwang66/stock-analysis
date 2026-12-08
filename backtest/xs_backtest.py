@@ -1,6 +1,6 @@
 """横截面多因子回测 —— Rank-IC / 分层单调性 / Purged walk-forward。
 
-方法论严格对齐 research/quant-factor-deep-research.md:
+方法论严格对齐 docs/research/history/quant-factor-deep-research.md:
   - 评估指标用 Rank-IC(而非"命中率"):每个 rebalance 日,横截面上"因子值排序"与
     "未来 H 日收益排序"的 Spearman 相关。报告 均值 Rank-IC、ICIR、t 统计、分层 decile spread。
   - 多周期:H = 5(周)/21(月)/63(季)。

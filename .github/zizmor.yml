@@ -1,0 +1,8 @@
+# zizmor 配置。CI 以 --min-severity medium 运行。
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        # GitHub 官方 action 用版本标签固定,由 Dependabot 更新;其余 action 必须固定到提交 SHA。
+        "actions/*": ref-pin
+        "*": hash-pin

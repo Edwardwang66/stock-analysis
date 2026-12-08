@@ -62,8 +62,6 @@ jobs:
             else
               echo "Winter 循环在岗,本轮退位"
             fi
-            # 顺手保活 Render(替代 keep-warm 高频 schedule)
-            curl -fsS --max-time 20 "${{ vars.API_BASE }}/api/v1/health" >/dev/null 2>&1 || true
             [ "$i" -lt 3 ] && sleep 310 || true
           done
       - name: 自续链:调起下一棒(GITHUB_TOKEN 实验;失败则靠 cron/watchdog 重新点火)

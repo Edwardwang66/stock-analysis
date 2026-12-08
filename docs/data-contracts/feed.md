@@ -2,7 +2,6 @@
 
 > **Status:** Current
 > **Scope:** Current repository-backed feed artifacts, report schema, validation, consumers, and known limitations.
-> **Last verified commit:** `8cff75b8e31d6b3a07a9d6198e0bc54bcb3b594a`
 
 ## Transport and consumers
 
@@ -145,10 +144,10 @@ Stage only paths recorded by a participating workflow:
 python scripts/feed_publication.py stage "$FEED_PUBLICATION_MANIFEST"
 ```
 
-Run the pinned feed regression gate:
+Run the feed regression tests:
 
 ```bash
-scripts/run-python311 python -m unittest \
+python -m unittest \
   scripts.tests.test_feed_ingress \
   scripts.tests.test_feed_validation_security \
   scripts.tests.test_validate_feed_cli \

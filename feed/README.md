@@ -63,10 +63,10 @@ python scripts/tests/test_feed_validation_security.py
 python scripts/tests/test_feed_ingress.py
 python scripts/tests/test_validate_feed_cli.py
 python scripts/tests/test_feed_publication.py
-python scripts/tests/test_workflow_security.py
+python scripts/tests/test_workflow_policy.py
 ```
 
-These tests cover report schema behavior, strict parsing, HMAC and ingress boundaries, path containment, the publication ledger, and workflow policy. They do not validate the current contents or semantics of all 12 artifact families. Use the repository-wide [controlled Python gate](../docs/superpowers/plans/2026-07-16-stage-1c-truth-first-docs.md#controlled-stage-1b-acceptance-gates) for lock reproduction and the full process matrix.
+These tests cover report schema behavior, strict parsing, HMAC and ingress boundaries, path containment, the publication ledger, and workflow policy. They do not validate the current contents or semantics of all 12 artifact families. The full Python test list is in the `python` job of `.github/workflows/tests.yml`.
 
 ## Publication entry points
 

@@ -2,7 +2,6 @@
 
 > **Status:** Current
 > **Scope:** Implemented external report submission modes, validation, authentication, publication, and failure behavior.
-> **Last verified commit:** `8cff75b8e31d6b3a07a9d6198e0bc54bcb3b594a`
 
 ## 1. Client boundary
 
@@ -29,7 +28,7 @@ Repository automation has two relevant but distinct entry points:
 - `.github/workflows/feed-validate.yml` receives signed report submissions and publishes accepted reports.
 - `.github/workflows/openclaw-notes.yml` runs `openclaw_daily.py --mode local --stocks-only`; it is deterministic OHLCV/SEC logic and does not require an external LLM provider.
 
-The accepted future agent/council design belongs to [the target architecture RFC](rfcs/target-architecture.md). It is not current submission behavior.
+The accepted future agent/council design belongs to [the target architecture RFC](refactor-plan.md). It is not current submission behavior.
 
 ## 2. Report contract
 

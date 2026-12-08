@@ -5,7 +5,7 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 2
-    # 只允许 minor/patch;major(Next/React/图表库)由人评估后手动升,防一锅端式破坏
+    # 只自动处理 minor/patch;major(Next/React/图表库)由人评估后手动升级
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
@@ -14,13 +14,18 @@ updates:
         patterns: ["*"]
         update-types: ["minor", "patch"]
   - package-ecosystem: pip
-    directory: /backend
+    # requirements.in → requirements.txt 由 pip-compile 生成(文件头保留生成命令),Dependabot 会重新编译锁文件
+    directory: /
     schedule:
       interval: monthly
     open-pull-requests-limit: 2
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+    groups:
+      pip-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
