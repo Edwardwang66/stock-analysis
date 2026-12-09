@@ -2,7 +2,6 @@
 
 > **Status:** Current
 > **Scope:** Implemented repository architecture before the contract-first refactor.
-> **Last verified commit:** `8cff75b8e31d6b3a07a9d6198e0bc54bcb3b594a`
 
 ## System boundary
 
@@ -142,4 +141,4 @@ Comments in several implementations describe intended parity, but there is no cu
 
 ## Target architecture
 
-The accepted target is summarized in [`rfcs/target-architecture.md`](rfcs/target-architecture.md). It is a migration design, not current implementation guidance. The complete accepted program design is [`superpowers/specs/2026-07-16-stock-analysis-refactor-design.md`](superpowers/specs/2026-07-16-stock-analysis-refactor-design.md).
+The accepted target is summarized in [`refactor-plan.md`](refactor-plan.md). It is a migration design, not current implementation guidance.

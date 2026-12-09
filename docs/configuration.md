@@ -2,7 +2,6 @@
 
 > **Status:** Current
 > **Scope:** User-settable, secret, and platform-provided configuration used by current code and workflows.
-> **Last verified commit:** `e74ad00c026b410db9a1438e46c26c09dad32bd8`
 
 ## Configuration rules
 
@@ -10,11 +9,11 @@ Configuration belongs to one of three groups:
 
 - user-facing deployment and runtime settings, such as public frontend bases and backend cache paths;
 - repository Variables and Secrets mapped explicitly into GitHub Actions jobs;
-- internal execution contracts supplied by build scripts, containers, GitHub Actions, or Render.
+- internal execution contracts supplied by build scripts or GitHub Actions.
 
 Only `NEXT_PUBLIC_*` values are embedded in browser bundles. They must never contain credentials. An endpoint being configured enables an adapter; it does not make that adapter authoritative for every request or prove that the endpoint is healthy.
 
-The FastAPI clients concatenate `API_BASE` or `NEXT_PUBLIC_API_BASE` literally with `/api/v1/...`. Until client normalization is implemented, both values must omit a trailing slash. The Edge selector removes exactly one trailing slash before adding route paths.
+The FastAPI client concatenates `NEXT_PUBLIC_API_BASE` literally with `/api/v1/...`. Until client normalization is implemented, the value must omit a trailing slash. The Edge selector removes exactly one trailing slash before adding route paths.
 
 ## Frontend build-time variables
 
@@ -45,10 +44,9 @@ If `CACHE_DB` cannot be opened, the response cache falls back to process memory.
 
 | Name | Owner | Requirement | Default | Secret | Consumers |
 |---|---|---|---|---|---|
-| `API_BASE` | Repository administrator | Optional | Unset | No | Pages build mapping, backend health and keep-warm workflow calls |
 | `EDGE_BASE` | Repository administrator | Optional | Unset | No | Pages build mapping to `NEXT_PUBLIC_EDGE_BASE` |
 
-`API_BASE` must omit a trailing slash because current workflow and frontend clients append `/api/v1/...` literally. An unset `API_BASE` skips workflow health calls and leaves the Pages frontend without FastAPI. An unset `EDGE_BASE` leaves `NEXT_PUBLIC_EDGE_BASE` empty, after which the current browser Edge selector can still choose same-origin Vercel or the hard-coded hosted deployment.
+The hosted FastAPI backend is offline, so the Pages build no longer receives a FastAPI base. An unset `EDGE_BASE` leaves `NEXT_PUBLIC_EDGE_BASE` empty, after which the current browser Edge selector can still choose same-origin Vercel or the hard-coded hosted deployment.
 
 ## Feed and OpenClaw secrets and options
 
@@ -79,7 +77,6 @@ GitHub does not automatically inject `GITHUB_RUN_URL`; current workflows compose
 | `INTRADAY_PRODUCER` | Intraday producer | Optional | `winter-loop` | No | Intraday artifact provenance |
 | `WINTER_PG_DSN` | Winter operator | Required by direct Winter PostgreSQL tools; optional for OpenClaw daily archive | Unset | Yes | Winter ingest, event heat, win-rate, OpenClaw daily archive |
 | `WINTER_INTRADAY_LATEST` | Winter operator | Optional | Repository `feed/intraday/latest.json` | No | Winter PostgreSQL ingest |
-| `PORT` | Render or container operator | Platform-provided when hosted; optional in the Docker image | Docker uses `8000`; Render and Procfile rely on injected `$PORT` | No | Uvicorn bind port |
 
 `WINTER_PG_DSN` enables an independent optional projection; it is not FastAPI storage. Some direct tools can read a local Winter configuration when the environment name is absent. An explicitly empty process value disables the OpenClaw daily PostgreSQL archive rather than falling through to a local configuration file.
 
@@ -110,20 +107,15 @@ These names are internal execution contracts, not settings most users should exp
 | `REPO` | Dependabot workflow | Internal, context-derived | Current repository | No | Merge-gate API calls |
 | `PR_NUMBER` | Dependabot workflow | Internal, event-derived | Current pull request or sweep item | No | Merge gate |
 | `REPORT` | Feed watchdog | Internal, step-derived | Multiline audit output | No | Issue body and diagnostic output |
+| `EXIT_CODE` | Feed watchdog | Internal, step-derived | Exit status of `audit_feed.py` (`0` means no critical finding) | No | Decides whether the `feed-stale` Issue is opened or closed |
 | `HEAD_SHA` | Dependabot workflow | Internal, event-derived | Attested pull-request head | No | Hardened attestation and merge path |
 | `FRONTEND_RESULT` | Test workflow | Internal, needs-derived | Frontend matrix result | No | Aggregate test gate |
 | `PYTHON_RESULT` | Test workflow | Internal, needs-derived | Python matrix result | No | Aggregate test gate |
 | `PACKAGE_ECOSYSTEM` | Dependabot workflow | Internal, metadata-derived | Current dependency ecosystem | No | Eligibility policy |
 | `UPDATE_TYPE` | Dependabot workflow | Internal, metadata-derived | Current semantic update type | No | Eligibility policy |
 | `PYTHONDONTWRITEBYTECODE` | Python containers and workflows | Internal, optional | Repository gates set `1` | No | Controlled Python runs |
-| `PYTHONUNBUFFERED` | Backend container | Internal, optional | Docker image sets `1` | No | Uvicorn container logs |
 | `PIP_DISABLE_PIP_VERSION_CHECK` | Python dependency gates | Internal, optional | Repository gates set `1` | No | Deterministic pip runs |
 | `PYTHONPATH` | Python workflows | Internal, optional | Workflow-selected repository paths | No | Script and test imports |
-| `PYTHON_VERSION` | Render | Internal, pinned | `3.11.15` | No | Render Python runtime |
-| `EXPECTED_UID` | `scripts/run-python311` | Internal, required in its container check | Host UID | No | Mounted-worktree UID assertion |
-| `EXPECTED_GID` | `scripts/run-python311` | Internal, required in its container check | Host GID | No | Mounted-worktree GID assertion |
-
-`EXPECTED_UID` and `EXPECTED_GID` are tracked consumers of `scripts/run-python311`. The controlled Node/Python acceptance gates use the same host-identity concept, but those plan commands are not additional tracked runtime or workflow consumers.
 
 ## Defaults and fallback behavior
 
@@ -177,12 +169,6 @@ The implemented Edge and FastAPI HTTP routes have no application authentication 
 
 ## Verification
 
-Use the pinned repository checker after changing configuration use or documentation:
-
-```bash
-scripts/run-python311 python scripts/check_docs.py
-```
-
 For build-profile behavior, run:
 
 ```bash
@@ -194,4 +180,4 @@ npm run build:server
 npm run smoke:server
 ```
 
-Repository discovery and this inventory must change together. The documentation gate compares discovered environment names with this maintained authority and treats the configured platform-provided names separately.
+Update this inventory in the same change that adds, renames, or removes an environment variable.

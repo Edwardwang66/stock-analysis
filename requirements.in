@@ -1,0 +1,23 @@
+# 唯一的 Python 依赖来源(Python 3.11)。修改后在仓库根目录重新生成锁文件:
+#   pip-compile --generate-hashes --allow-unsafe --strip-extras requirements.in
+# 运行时与 CI 都只安装 requirements.txt(pip install --require-hashes -r requirements.txt)。
+
+# 行情与分析服务代码(backend/app;托管已下线,阶段 3 并入 stock_core)
+fastapi==0.139.0
+uvicorn==0.49.0
+httpx==0.28.1
+pydantic>=2,<3
+
+# 自动化与研究
+numpy>=1.26,<3
+scikit-learn>=1.4,<2
+jsonschema>=4,<5
+
+# Winter PostgreSQL 投影(阶段 3 随外部代理重构移除)
+psycopg2-binary>=2.9,<3
+
+# 测试与工作流检查
+pytest>=8,<10
+pyyaml>=6,<7
+actionlint-py>=1.7,<2
+zizmor>=1,<2

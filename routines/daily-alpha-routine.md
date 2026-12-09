@@ -1,7 +1,6 @@
 # Routine:每日/每小时做多做空模型优化与情报投递
 > **Status:** Current
 > **Scope:** Implemented alpha-routine playbook plus explicitly labeled planned LLM extension.
-> **Last verified commit:** `8cff75b8e31d6b3a07a9d6198e0bc54bcb3b594a`
 
 Current runtime and publication authorities: [Workflow Operations](../docs/operations/workflows.md) and [Feed Data Contracts](../docs/data-contracts/feed.md).
 
@@ -65,7 +64,7 @@ python scripts/run_routine.py --demo-candidate
 
 ## Planned LLM factor factory
 
-There is no `propose_factory_candidates` implementation in the current routine. The future extension, including model execution, PIT inputs, validation, and kill-switch boundaries, belongs to the accepted [target architecture RFC](../docs/rfcs/target-architecture.md). Until it is implemented and verified, use `--demo-candidate` only as the explicitly rejected contract/display example documented above.
+There is no `propose_factory_candidates` implementation in the current routine. The future extension, including model execution, PIT inputs, validation, and kill-switch boundaries, belongs to the accepted [target architecture RFC](../docs/refactor-plan.md). Until it is implemented and verified, use `--demo-candidate` only as the explicitly rejected contract/display example documented above.
 
 > 诚实提醒:在当前免费数据(含幸存者偏差的流动大盘)上,引擎净 alpha ≈0/为负。
 > routine 的价值不是制造圣杯,而是把「净·扣成本的真实增量」量化清楚,并把每次发现可审计地记录到看板。

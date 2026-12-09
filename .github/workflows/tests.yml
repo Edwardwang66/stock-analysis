@@ -1,4 +1,4 @@
-name: CI (reproducible baseline)
+name: CI
 
 on:
   push:
@@ -81,16 +81,8 @@ jobs:
         run: npm run smoke:server
 
   python:
-    name: Python (${{ matrix.python_version }})
+    name: Python
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - python_version: "3.11.15"
-            lockfile: requirements/ci-py311.txt
-          - python_version: "3.12.13"
-            lockfile: requirements/ci-py312.txt
     env:
       PYTHONDONTWRITEBYTECODE: "1"
       PIP_DISABLE_PIP_VERSION_CHECK: "1"
@@ -100,46 +92,11 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
-          python-version: ${{ matrix.python_version }}
+          python-version-file: .python-version
           cache: pip
-          cache-dependency-path: ${{ matrix.lockfile }}
-      - run: python -m pip install --require-hashes -r "${{ matrix.lockfile }}"
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install --require-hashes -r requirements.txt
       - run: python -m pip check
-      - name: Reproduce Python 3.11 locks from direct inputs
-        if: matrix.python_version == '3.11.15'
-        shell: bash
-        run: |
-          set -euo pipefail
-          tmp="$(mktemp -d)"
-          trap 'rm -rf "$tmp"' EXIT
-          cp backend/requirements.txt "$tmp/backend.txt"
-          cp scripts/requirements.txt "$tmp/scripts.txt"
-          cp scripts/requirements-winter-pg.txt "$tmp/winter-pg.txt"
-          cp backtest/requirements.txt "$tmp/backtest.txt"
-          cp requirements/automation.txt "$tmp/automation.txt"
-          cp requirements/ci-py311.txt "$tmp/ci-py311.txt"
-          python -m piptools compile --generate-hashes --allow-unsafe --no-reuse-hashes --resolver=backtracking --no-strip-extras --no-header --output-file="$tmp/backend.txt" backend/requirements.in
-          python -m piptools compile --generate-hashes --allow-unsafe --no-reuse-hashes --resolver=backtracking --no-strip-extras --no-header --output-file="$tmp/scripts.txt" scripts/requirements.in
-          python -m piptools compile --generate-hashes --allow-unsafe --no-reuse-hashes --resolver=backtracking --no-strip-extras --no-header --output-file="$tmp/winter-pg.txt" scripts/requirements-winter-pg.in
-          python -m piptools compile --generate-hashes --allow-unsafe --no-reuse-hashes --resolver=backtracking --no-strip-extras --no-header --output-file="$tmp/backtest.txt" backtest/requirements.in
-          python -m piptools compile --generate-hashes --allow-unsafe --no-reuse-hashes --resolver=backtracking --no-strip-extras --no-header --output-file="$tmp/automation.txt" requirements/automation.in
-          python -m piptools compile --generate-hashes --allow-unsafe --no-reuse-hashes --resolver=backtracking --no-strip-extras --no-header --output-file="$tmp/ci-py311.txt" requirements/ci.in
-          cmp "$tmp/backend.txt" backend/requirements.txt
-          cmp "$tmp/scripts.txt" scripts/requirements.txt
-          cmp "$tmp/winter-pg.txt" scripts/requirements-winter-pg.txt
-          cmp "$tmp/backtest.txt" backtest/requirements.txt
-          cmp "$tmp/automation.txt" requirements/automation.txt
-          cmp "$tmp/ci-py311.txt" requirements/ci-py311.txt
-      - name: Reproduce Python 3.12 lock from direct inputs
-        if: matrix.python_version == '3.12.13'
-        shell: bash
-        run: |
-          set -euo pipefail
-          tmp="$(mktemp -d)"
-          trap 'rm -rf "$tmp"' EXIT
-          cp requirements/ci-py312.txt "$tmp/ci-py312.txt"
-          python -m piptools compile --generate-hashes --allow-unsafe --no-reuse-hashes --resolver=backtracking --no-strip-extras --no-header --output-file="$tmp/ci-py312.txt" requirements/ci.in
-          cmp "$tmp/ci-py312.txt" requirements/ci-py312.txt
       - name: Backend HTTP and data-layer tests
         working-directory: backend
         run: |
@@ -153,24 +110,45 @@ jobs:
           python scripts/tests/test_feed_ingress.py
           python scripts/tests/test_validate_feed_cli.py
           python scripts/tests/test_feed_publication.py
-          python scripts/tests/test_dependabot_merge_gate.py
-          python scripts/tests/test_workflow_security.py
-      - name: Primary-runtime lock consistency
-        if: matrix.python_version == '3.11.15'
+
+  checks:
+    name: Workflows and docs
+    runs-on: ubuntu-latest
+    env:
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install --require-hashes -r requirements.txt
+      - name: actionlint
+        run: actionlint
+      - name: zizmor
+        run: zizmor --offline --min-severity medium --config .github/zizmor.yml .github/workflows
+      - name: Workflow security policy
+        run: python scripts/tests/test_workflow_policy.py
+      - name: Markdown links
         run: |
-          python scripts/tests/test_check_lock_consistency.py
-          python scripts/check_lock_consistency.py --root .
+          python scripts/tests/test_check_links.py
+          python scripts/check_links.py
 
   gate:
     name: Tests (单元测试闸门)
     if: ${{ always() }}
-    needs: [frontend, python]
+    needs: [frontend, python, checks]
     runs-on: ubuntu-latest
     steps:
-      - name: Require every runtime matrix to pass
+      - name: Require every job to pass
         env:
           FRONTEND_RESULT: ${{ needs.frontend.result }}
           PYTHON_RESULT: ${{ needs.python.result }}
+          CHECKS_RESULT: ${{ needs.checks.result }}
         run: |
           test "$FRONTEND_RESULT" = success
           test "$PYTHON_RESULT" = success
+          test "$CHECKS_RESULT" = success

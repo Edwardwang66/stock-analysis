@@ -1,6 +1,6 @@
 """加密横截面因子(Hyperliquid 永续)——纯链上/盘口可得,无未来函数。
 
-设计依据 research/quant-factor-deep-research.md §3:
+设计依据 docs/research/history/quant-factor-deep-research.md §3:
   - 加密只需"市场+规模+动量"三因子(Liu-Tsyvinski-Wu),股票因子不能直接搬。
   - 加密动量窗口比股票短(1-4 周最显著)。
   - funding/OI/basis 是股票没有的独家正交信息;高正 funding = 多头拥挤 -> 反转倾向。

@@ -1,0 +1,57 @@
+name: Dependabot merge
+
+# CI 在 Dependabot PR 上通过后,合并 CI 验证过的那个提交。
+# - npm/pip 的 major 版本已在 .github/dependabot.yml 中忽略,到达的只有 minor/patch;
+#   GitHub Actions 的 major 一并自动合并(沿用既有政策)。
+# - 只有当触发者与 PR 作者都是 dependabot[bot]、且 PR 当前 head 等于 CI 运行的 head_sha 时才合并;
+#   合并请求带上 sha,head 在此期间变动则 GitHub 拒绝合并。
+# - 本工作流不检出、不执行 PR 中的任何代码。
+on:
+  workflow_run: # zizmor: ignore[dangerous-triggers] 不检出 PR 代码,只读事件元数据并调用合并 API
+    workflows: ["CI"]
+    types: [completed]
+
+permissions: {}
+
+concurrency:
+  group: dependabot-merge
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.conclusion == 'success'
+      && github.event.workflow_run.event == 'pull_request'
+      && github.event.workflow_run.actor.login == 'dependabot[bot]'
+      && github.event.workflow_run.triggering_actor.login == 'dependabot[bot]'
+      && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - name: Merge the commit CI verified
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          set -euo pipefail
+          case "$HEAD_BRANCH" in
+            dependabot/*) ;;
+            *) echo "不是 Dependabot 分支,跳过"; exit 0 ;;
+          esac
+          pr="$(gh api "repos/$REPO/pulls?state=open&head=${REPO%%/*}:$HEAD_BRANCH" \
+            --jq '[.[] | select(.user.login == "dependabot[bot]" and .head.sha == env.HEAD_SHA)][0].number // empty')"
+          if [ -z "$pr" ]; then
+            echo "没有 head 为 $HEAD_SHA 的未关闭 Dependabot PR,跳过"
+            exit 0
+          fi
+          gh api -X PUT "repos/$REPO/pulls/$pr/merge" -f sha="$HEAD_SHA" -f merge_method=squash
+          # GITHUB_TOKEN 产生的推送不会触发 push 工作流;前端依赖更新后显式重新部署 Pages。
+          case "$HEAD_BRANCH" in
+            dependabot/npm_and_yarn/*)
+              gh api -X POST "repos/$REPO/actions/workflows/deploy-pages.yml/dispatches" -f ref=main ;;
+          esac

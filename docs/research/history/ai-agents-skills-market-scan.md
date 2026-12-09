@@ -198,4 +198,4 @@
 
 4. **可借鉴的产品形态**:对话式投研(Fiscal.ai/Perplexity Finance)、可解释评分(Danelfin/Kavout)、自然语言选股(同花顺问财)、研报自动生成(东方财富妙想/FinRobot)。
 
-> 详细架构落地见 [`../docs/architecture.md`](../docs/architecture.md),实施顺序见 [`../docs/roadmap.md`](../docs/roadmap.md)。
+> 详细架构落地见 `../docs/architecture.md`,实施顺序见 `../docs/roadmap.md`。
