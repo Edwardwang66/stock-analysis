@@ -11,7 +11,6 @@
     - 引擎报告: asof_data == engine.period.end == equity_curve 末点日期
     - screener latest/scores/rs-ranks 三者日期一致
     - stock-notes index 里的 symbol 文件必须存在,且 ≥70% 覆盖到最新日期
-    - 捆绑快照 public/feed/index.json 落后 feed/ 超 7 天 → info(部署时会刷新,仅提示)
 
 产出: feed/health.json(看板/watchdog 消费) + 控制台表格;有 critical 时退出码 1。
 用法: python scripts/audit_feed.py [--write]
@@ -148,16 +147,6 @@ def check_stock_notes():
                  f"stock-notes 最新日 {newest} 覆盖率 {cov*100:.0f}%(分布 {dict(sorted(by_date.items()))})")
 
 
-def check_bundled_snapshot():
-    pub = fl.load_json(os.path.join(ROOT, "frontend", "public", "feed", "index.json"))
-    cur = _j("index.json")
-    if pub and cur:
-        lag = _age_days(pub.get("updated_at"))
-        if lag and lag > 7:
-            flag("info", "bundle-drift",
-                 f"捆绑快照 public/feed 落后 {lag:.1f} 天(部署时 CI 会刷新;raw 远端为主源,仅提示)")
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true", help="写 feed/health.json")
@@ -167,7 +156,6 @@ def main():
     check_freshness()
     check_screener_coherence()
     check_stock_notes()
-    check_bundled_snapshot()
 
     n_crit = sum(1 for i in issues if i["level"] == "critical")
     n_warn = sum(1 for i in issues if i["level"] == "warn")

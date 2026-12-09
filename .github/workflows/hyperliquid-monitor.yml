@@ -32,6 +32,8 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
       - run: python -m pip install --require-hashes -r requirements.txt
+      - name: 读取 data 分支最新数据
+        run: python scripts/publish_data.py checkout
       - name: 运行监控
         env:
           FEED_HMAC_SECRET: ${{ secrets.FEED_HMAC_SECRET }}
@@ -39,19 +41,6 @@ jobs:
         run: python scripts/hyperliquid_monitor.py --publish
       - name: Pre-IPO/24-7 历史追加(幂等)
         run: python scripts/preipo_history.py
-      - name: Commit + push
+      - name: 发布到 data 分支
         run: |
-          git config user.name  "hl-monitor[bot]"
-          git config user.email "actions@github.com"
-          python scripts/feed_publication.py stage "$FEED_PUBLICATION_MANIFEST"
-          if git diff --cached --quiet; then
-            echo "无变化"
-          else
-            git commit -m "hl: 衍生品情报快照 ($(date -u +%Y-%m-%dT%H:%MZ))"
-            pushed=0
-            for i in 1 2 3 4; do
-              if git pull --rebase origin main && git push; then pushed=1; break; fi
-              if [ "$i" -lt 4 ]; then sleep $((2**i)); fi
-            done
-            if [ "$pushed" -ne 1 ]; then echo "push 重试耗尽。" >&2; exit 1; fi
-          fi
+          python scripts/publish_data.py publish --author "hl-monitor[bot]" -m "hl: 衍生品情报快照 ($(date -u +%Y-%m-%dT%H:%MZ))"

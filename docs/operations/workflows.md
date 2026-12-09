@@ -1,122 +1,84 @@
-# Workflow Operations
+# 工作流运维
 
 > **Status:** Current
-> **Scope:** GitHub Actions triggers, permissions, generated artifacts, writers, and recovery procedures.
+> **Scope:** GitHub Actions 清单、写入目标、权限、手动操作与故障排查。
 
-## Operating model
+## 运行模型
 
-GitHub Actions runs tests, builds Pages, produces repository-backed feed artifacts, operates intraday state on the `live` branch, and manages selected issues and Dependabot pull requests.
+GitHub Actions 负责 CI、Pages 部署、生成 feed 数据、维护 `live` 分支的盘中快照，以及管理机器人 Issue 和 Dependabot PR。
 
-Most feed workflows are independent writers. Their distinct concurrency groups prevent duplicate runs of the same workflow, but they do not serialize writes across workflows. A writer normally rebases or pulls before pushing; this is conflict handling, not a cross-writer transaction.
+- **feed 写入**：所有写入任务都按「`publish_data.py checkout` → 运行生产者 → `publish_data.py publish`」三步，只写 `data` 分支（详见 [feed README](../../feed/README.md#写入只经过-scriptspublish_datapy)）。各任务的并发组互相独立；跨任务冲突由发布脚本处理：以 `data` 最新提交为基础重新叠加，必要时重建索引，最多重试 5 次，仍失败则任务失败。
+- **`main` 写入**：只有 `feed-validate` 在并入外部 push 投递后，删除 `main` 上对应的 inbox 文件。
+- **`live` 写入**：`intraday-report` 和 watchdog 的备胎补跑，写 `feed/intraday/latest.json`。
 
-Five workflows use `FEED_PUBLICATION_MANIFEST`: alpha routine, Hyperliquid monitor, monthly studies, OpenClaw notes, and feed validation. In those jobs it is a runner-temporary ledger of successfully recorded feed writes and deletions and an allowlist for `git add`. It is not a reader-facing snapshot manifest. Other writers stage explicit paths.
+工作流策略测试会检查以上约束，见 `scripts/tests/test_workflow_policy.py`。
 
-## Workflow inventory
+## 清单
 
-| Basename | Purpose | Trigger | Command or entry point | Write or deploy target | Permissions | Concurrency group | Configuration |
-|---|---|---|---|---|---|---|---|
-| `alpha-routine.yml` | Produce regular alpha reports and end-of-day factor output | Cron `20 14-21 * * 1-5` and `30 22 * * 1-5`; dispatch input `fast=false` | `run_routine.py` with optional `--fast`; end-of-day `factor_factory.py --publish`; manifest stager | Manifest-recorded feed files in selected checkout and upstream, normally `main` | `contents: write` | `alpha-routine`; cancel false | `.python-version`, `requirements.txt`, `FEED_HMAC_SECRET`, composed `GITHUB_RUN_URL`, `FEED_PUBLICATION_MANIFEST` |
-| `chan-stats.yml` | Refresh scheduled Chan statistics | Cron `30 0 * * 6`; push to `main` for `scripts/chan_engine.py`; dispatch | `python scripts/chan_engine.py` | `main` `feed/signals/chan-stats.json` | `contents: write` | `chan-stats`; cancel false | `.python-version`, `requirements.txt` |
-| `daily-digest.yml` | Build daily digest history and issue | Cron `30 23 * * 1-5`; dispatch | `python scripts/daily_digest.py` | `main` `feed/screener/history.json`, `feed/stock-notes/stance-history.json`, and one `daily-digest` Issue; older open digest Issues are commented and closed after the new one exists | `contents: write`, `issues: write` | `daily-digest`; cancel false | `.python-version`, mapped `GITHUB_TOKEN` |
-| `daily-screener.yml` | Run scored market screener and update watch/strength data | Cron `30 22 * * 1-5`; push to `main` for `backend/app/analysis/signals.py` or `scripts/daily_screener.py`; dispatch input `threshold=80` | `daily_screener.py --threshold ... --concurrency 10` | `main` screener, watchlist, RS rank/history files, and one `daily-screener` Issue per day (same-day runs edit it; older open 每日选股 Issues are closed) | `contents: write`, `issues: write` | `daily-screener`; cancel false | `.python-version`, backend requirements, `GH_TOKEN` |
-| `dependabot-merge.yml` | Merge a Dependabot PR after CI passes | `workflow_run` of `CI` completed | Find the open Dependabot PR whose head equals the CI `head_sha`, merge it with that `sha` pinned, then dispatch Pages for npm updates | Squash merge to `main`; Pages dispatch | Top-level `permissions: {}`; job `contents: write`, `pull-requests: write`, `actions: write` | `dependabot-merge`; cancel false | Built-in `GITHUB_TOKEN`; requires CI success, actor and triggering actor `dependabot[bot]`, same-repository head |
-| `deploy-pages.yml` | Build, smoke-test, and deploy the static profile | Push to `main` for `frontend/**`, `feed/schema/**`, `.node-version`, `.github/workflows/deploy-pages.yml`; dispatch | `npm run build:static`, `npm run smoke:static`, upload Pages artifact, deploy Pages | `github-pages` environment from `frontend/out` | Top-level empty; build `contents: read`; deploy `pages: write`, `id-token: write` | `pages`; cancel true | `.node-version`, Node 24.14.0, npm 11.9.0, `API_BASE`, `EDGE_BASE`, computed base/feed paths, computed public site URL `https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/`, `STATIC_FEED_SOURCE`, `RUNNER_TEMP` |
-| `feed-validate.yml` | Validate inbox submissions and merge trusted push/dispatch ingress | Push to `main` for `feed/inbox/**`; pull-request-target opened, synchronize, reopened for same path; repository dispatch `openclaw-report`; dispatch has no job | Trusted validation, `validate_feed.py`, `feed_ingress.py`, merge, manifest stage | PR only validates; push and repository dispatch merge manifest-recorded feed paths to `main` | Top and PR `contents: read`; publisher `contents: write` | `feed-validate-${{ github.event_name }}`; cancel false | `.python-version`, `requirements.txt`, `FEED_HMAC_SECRET`, `PAYLOAD`, `RUNNER_TEMP`, `GITHUB_WORKSPACE`, `FEED_PUBLICATION_MANIFEST` |
-| `feed-watchdog.yml` | Audit feed freshness, attempt intraday fallback, and report staleness | Cron `0 9,21 * * *` and `25 0-20/1 * * 1-5`; dispatch | Weekday hours 00–20 UTC only: `intraday_report.py` fallback with forced `git add -f`; `audit_feed.py --write` with its own exit code captured; health commit; then issue open/close shell | `live` intraday latest, `main` `health.json`, and a `feed-stale` Issue that is opened on critical findings and closed automatically when a later audit is clean | `contents: write`, `issues: write` | `feed-watchdog`; cancel false | `.python-version`, `GH_TOKEN`, `GITHUB_OUTPUT`, `REPORT` |
-| `funds-13f.yml` | Refresh tracked fund holdings | Cron `0 10 * * 1,4`; dispatch | `python scripts/funds_13f.py` | `main` `feed/funds`, then an Issue only after the push succeeded (four rebase/push attempts, fail-closed) | `contents: write`, `issues: write` | `funds-13f`; cancel false | `.python-version`, `GH_TOKEN` |
-| `hyperliquid-monitor.yml` | Publish Hyperliquid and pre-IPO history intelligence | Cron `10 */2 * * *`; dispatch | `hyperliquid_monitor.py --publish`; `preipo_history.py`; manifest stager | Manifest-recorded crypto, report, index, and derived feed files on selected ref, normally `main` | `contents: write` | `hyperliquid-monitor`; cancel false | `.python-version`, `requirements.txt`, `FEED_HMAC_SECRET`, composed `GITHUB_RUN_URL`, manifest; timeout 10 minutes |
-| `intraday-report.yml` | Produce and chain the Actions intraday backup | Cron `*/15 0-20 * * 1-5`; push to `main` for `scripts/intraday_report.py`; dispatch | Checkout `main`; three-round `intraday_report.py`; self-dispatch | `live` `feed/intraday/latest.json`; no `main` feed commit | `contents: write`, `actions: write` | `intraday-report`; cancel false | `.python-version`, `API_BASE`, `GH_TOKEN`, `GITHUB_WORKSPACE`, `INTRADAY_OUT`, `INTRADAY_PRODUCER`; timeout 18 minutes (three rounds with two 310-second sleeps plus setup and health-curl slack) |
-| `market-snapshot.yml` | Append market history snapshots | Cron `30 7 * * 1-5` and `45 22 * * 1-5`; push to `main` for `scripts/market_snapshot.py` or `.github/workflows/market-snapshot.yml`; dispatch | `python scripts/market_snapshot.py` | `main` `feed/market/history.json` | `contents: write` | `market-snapshot`; cancel false | `.python-version` |
-| `monthly-studies.yml` | Run and publish monthly research studies | Cron `0 23 1 * *`; dispatch | `study_pbo.py --publish`; `study_downshift.py --publish`; manifest stager | Manifest feed files, `docs/study-*.md`, and `backtest/sp600_universe.json` on selected ref, normally `main` | `contents: write` | `monthly-studies`; cancel false | `.python-version`, automation requirements, `FEED_HMAC_SECRET`, manifest; timeout 45 minutes |
-| `openclaw-notes.yml` | Produce deterministic stock notes and analysis Markdown | Cron `0 1 * * 2-6`; dispatch input `throttle=1.0` | `openclaw_daily.py --mode local --stocks-only`; manifest stage | Manifest-recorded stock notes, index, and screener analysis Markdown on `main` | `contents: write` | `openclaw-notes`; cancel false | `.python-version`, fixed `OPENCLAW_MODEL` provenance label, `OPENCLAW_THROTTLE`, manifest; timeout 40 minutes |
-| `openclaw-watchdog.yml` | Check expected premarket and close analysis files and keep one rolling issue per kind | Cron `40 13 * * 1-5` and `45 19 * * 1-5`; dispatch | Shell file check; edit the existing open `openclaw-miss` Issue of that kind or create one; close it when the file exists | Issues only (at most one open Issue per kind) | `contents: read`, `issues: write` | `openclaw-watchdog`; cancel false | `GH_TOKEN` |
-| `premarket-pack.yml` | Build overnight market pack | Cron `40 12 * * 1-5`; push to `main` for `scripts/premarket_pack.py`; dispatch | Fetch live snapshot; `python scripts/premarket_pack.py` | `main` `feed/intraday/overnight.json` plus the daily `feed/intraday/latest.json` copy fetched from `live` | `contents: write` | `premarket-pack`; cancel false | `.python-version` |
-| `tests.yml` | Gate frontend and Python contracts | Push to `main` ignoring `feed/crypto/**`, `feed/factory/**`, `feed/funds/**`, `feed/health.json`, `feed/index.json`, `feed/intraday/**`, `feed/market/**`, `feed/reports/**`, `feed/screener/**`, `feed/signals/**`, `feed/stock-notes/**`, `feed/watchlist.json`; every pull request; dispatch | Frontend lint, typecheck, script tests, static/server builds and smokes; Python 3.11 lock install and tests; actionlint, zizmor, workflow policy test, Markdown link check; aggregate gate | CI checks only | `contents: read` | `ci-${{ github.ref }}`; cancel true | `.node-version`, `.python-version`, `requirements.txt`, `.github/actionlint.yaml`, `.github/zizmor.yml`; no secrets |
+| 工作流 | 作用 | 触发 | 写入 | 权限 |
+|---|---|---|---|---|
+| `tests.yml`（CI） | 前端检查与构建冒烟；Python 测试；actionlint、zizmor、工作流策略、Markdown 链接；总闸门 | PR；push `main`（忽略生成数据路径）；手动 | 无 | `contents: read` |
+| `deploy-pages.yml` | 构建并部署静态站，feed 快照取自 `data` 分支 | push `main` 的 `frontend/**`、`feed/schema/**`、`.node-version`、本文件；手动；npm 依赖合并后由 Dependabot 合并任务触发 | Pages | 构建 `contents: read`；部署 `pages: write`、`id-token: write` |
+| `dependabot-merge.yml` | CI 通过后按 CI 验证的 SHA 合并 Dependabot PR | `CI` 完成（`workflow_run`） | `main`（squash 合并） | 顶层 `{}`；任务 `contents/pull-requests/actions: write` |
+| `alpha-routine.yml` | 例行报告；收盘后跑公式因子工厂 | cron `20 14-21 * * 1-5`、`30 22 * * 1-5`；手动（`fast`） | `data`（清单记录的报告、信号、市场、索引） | `contents: write` |
+| `hyperliquid-monitor.yml` | Hyperliquid 衍生品快照与 Pre-IPO 历史 | cron `10 */2 * * *`；手动 | `data` | `contents: write` |
+| `daily-screener.yml` | 技术评分选股、RS 排名、当日 Issue | cron `30 22 * * 1-5`；相关脚本 push；手动（`threshold`） | `data`（`screener/`、`watchlist.json`、RS 文件）；Issue | `contents: write`、`issues: write` |
+| `daily-digest.yml` | 选股追踪入库、日报 Issue | cron `30 23 * * 1-5`；手动 | `data`（`screener/history.json`、`stock-notes/stance-history.json`）；Issue | `contents: write`、`issues: write` |
+| `openclaw-notes.yml` | 确定性个股解读（不调用 LLM） | cron `0 1 * * 2-6`；手动（`throttle`） | `data`（`stock-notes/`、分析 Markdown） | `contents: write` |
+| `market-snapshot.yml` | 指数、FNG、BTC 历史 | cron `30 7 * * 1-5`、`45 22 * * 1-5`；相关脚本 push；手动 | `data`（`market/history.json`） | `contents: write` |
+| `premarket-pack.yml` | 盘前要素包，并把 `live` 盘中快照存一份每日副本 | cron `40 12 * * 1-5`；相关脚本 push；手动 | `data`（`intraday/overnight.json`、`intraday/latest.json`） | `contents: write` |
+| `chan-stats.yml` | 缠论买卖点统计 | cron `30 0 * * 6`；相关脚本 push；手动 | `data`（`signals/chan-stats.json`） | `contents: write` |
+| `funds-13f.yml` | 13F 持仓；有新披露才开 Issue | cron `0 10 * * 1,4`；手动 | `data`（`funds/`）；Issue | `contents: write`、`issues: write` |
+| `monthly-studies.yml` | 月度 PBO 与下沉对照研究 | cron `0 23 1 * *`；手动 | `data`（研究报告、`studies/`） | `contents: write` |
+| `feed-validate.yml` | 校验签名投递并并入 | push `main` 的 `feed/inbox/**`；`pull_request_target`（只校验）；`repository_dispatch`（`openclaw-report`） | `data`（报告、索引）；`main`（删除已并入的 inbox 文件） | 校验 `contents: read`；发布 `contents: write` |
+| `feed-watchdog.yml` | 审计新鲜度与一致性；盘中流断流时补跑；critical 时开 Issue | cron `0 9,21 * * *`、`25 0-20/1 * * 1-5`；手动 | `data`（`health.json`）；`live`；Issue | `contents: write`、`issues: write` |
+| `intraday-report.yml` | Actions 盘中备胎（三轮，自续链） | cron `*/15 0-20 * * 1-5`；相关脚本 push；手动 | `live` | `contents: write`、`actions: write` |
+| `openclaw-watchdog.yml` | 检查盘前/收盘前报告是否送达，维护滚动 Issue | cron `40 13 * * 1-5`、`45 19 * * 1-5`；手动 | Issue | `contents: read`、`issues: write` |
+| `data-maintenance.yml` | 每月归档超期 feed 文件；切换期从 `main` 同步 | cron `17 3 1 * *`；手动（`archive` / `sync-from-main`） | `data`；Release `feed-archive-YYYY-MM` | `contents: write` |
 
-## Feed writers and ownership
+## Variables 与 Secrets
 
-- Report-family writers: alpha routine, Hyperliquid monitor, monthly studies, internal backtests, and validated external ingress.
-- Screening and market writers: daily screener, daily digest, Chan stats, market snapshot, premarket pack, funds 13F, and OpenClaw notes.
-- Intraday writers: Winter outside Actions plus intraday report and feed watchdog. `live/feed/intraday/latest.json` is separate from main-branch fallback/overnight files; premarket pack copies the `live` snapshot into the main-branch `feed/intraday/latest.json` once per weekday so the audit SLA, the Pages bundle, and `/desk` fallback read a bounded-age copy.
-- Health writer: feed watchdog runs `audit_feed.py --write` for `feed/health.json`.
+- Variable `EDGE_BASE`：可选的自定义 Edge 地址，注入 Pages 构建。
+- Secret `FEED_HMAC_SECRET`：外部报告接入必需；参与签名的内部报告生产者也会使用。
+- 内置 `GITHUB_TOKEN`：`actions/checkout` 为写入任务保留它用于推送；部分步骤显式映射为 `GH_TOKEN`，供 `gh` 和 REST 调用使用。
 
-No workflow owns the whole `feed/` tree. See [Feed Data Contracts](../data-contracts/feed.md) for family-level producers and consumers.
+完整归属见 [配置](../configuration.md)。重跑时不要打印 token、HMAC 或 DSN。
 
-## Branch and commit behavior
+## 手动操作
 
-Manual writer dispatches should normally run on `main`.
+- 写入任务从 `main` 手动触发；发布脚本总是写 `data`，与触发分支无关。
+- 重跑前先看上一次运行和 `data` 分支的最新提交。能重跑失败任务时，优先重跑失败任务。
+- `feed-validate.yml` 声明了 `workflow_dispatch`，但两个任务都不接受这个事件，手动触发是空跑。
+- 切换写入目标或修复数据时，可以手动运行 `data-maintenance.yml` 的 `sync-from-main`；只有 `main` 的 `index.json` 比 `data` 新时才会执行。
+- 修正数据：向 `data` 提交新的提交，不要强推。
 
-- Alpha routine, Hyperliquid monitor, and monthly studies use the selected checkout and an implicit push after rebase; dispatching another ref can push that ref.
-- Several legacy writers explicitly push a local `main` branch and can fail when dispatched from another selected ref.
-- Intraday report explicitly checks out `main` before producing the `live` branch artifact.
-- Pages can intentionally deploy a selected dispatch ref; its raw feed base also uses the selected ref name.
-- Feed validation uses distinct PR-validation and trusted publisher paths. Pull-request-target validation does not merge untrusted content.
+## 故障排查
 
-Every main-branch writer retries `git pull --rebase origin main` plus push four times with exponential backoff (2, 4, 8 seconds) and fails the job when the retries are exhausted; a green run therefore implies the commit reached the remote.
+- **watchdog**：直接捕获 `audit_feed.py` 的退出码；即使审计报告 critical，也照常发布 `health.json`。盘中补跑失败时这一步仍退出 0，绿色运行不代表 `live` 快照是新的。
+- **funds-13f**：发布失败时任务失败、不开 Issue；没有新数据时也不开 Issue。
+- **openclaw-notes**：单个标的失败会重试一次，最后打印失败清单；可能以退出码 0 发布部分覆盖。
+- **openclaw-watchdog**：Issue 的创建、编辑、关闭失败都被吞掉，以 Issue 列表为准。
+- **Hyperliquid 与研究发布**：`publish_report()` 失败只打印、不让任务失败（计划随工作流合并修复）。
+- **intraday-report 与 watchdog 的 `live` 推送**：尽力而为；以 `live` 上的 `at` 和 `producer` 字段为准。
 
-Writer commits are operational history. Recover with a reviewed forward corrective or revert commit, not a force push.
+对任何写入任务，都要核对运行的检出 SHA、`data` 分支上的结果提交和预期路径。脚本有意吞掉失败时，绿色运行不能作为证据。
 
-## Required Variables and Secrets
+## 变更清单
 
-- Repository Variable `EDGE_BASE`: optional custom Edge base.
-- Secret `FEED_HMAC_SECRET`: required for external report ingress and used by participating report producers when configured.
-- Built-in workflow token: `actions/checkout` persists it for ordinary Git pushes; selected steps explicitly map it as `GITHUB_TOKEN` or `GH_TOKEN` for REST, `gh`, issue, dispatch, and pull-request operations.
+- 工作流的文件名、触发、权限、并发、命令或写入目标变了，同步更新上面的清单。
+- 新的写入任务必须走 `publish_data.py`，并列出确切路径或子目录。
+- `scripts/tests/test_workflow_policy.py` 只加真正的安全不变量（权限、写入目标、不可信输入）；语法和常见陷阱交给 actionlint 和 zizmor。
+- 提交前运行：
 
-The exact ownership and defaults are in [Configuration](../configuration.md). Do not echo tokens, HMAC material, or DSNs during reruns.
+```bash
+actionlint
+zizmor --offline --min-severity medium --config .github/zizmor.yml .github/workflows
+python scripts/tests/test_workflow_policy.py
+```
 
-## Manual dispatch and rerun
+## 已知限制
 
-1. Confirm the intended branch, especially for a writer.
-2. Inspect the most recent run and any generated commit or deployment before rerunning.
-3. Prefer rerunning the failed job/run when inputs and checkout are still correct.
-4. Use `workflow_dispatch` only after reviewing its branch behavior and inputs.
-5. Reconcile remote history before a second writer push.
-
-`feed-validate.yml` declares `workflow_dispatch`, but neither job currently admits that event. A manual dispatch is therefore a green no-op. Use its implemented push, pull-request-target, or repository-dispatch path instead until the workflow is repaired.
-
-## Watchdogs and freshness checks
-
-Feed watchdog has two schedules: general audit runs and hourly weekday intraday recovery windows. It attempts the live-branch intraday fallback only during weekday hours 00–20 UTC (the hours its own hourly cron and the intraday cron cover), commits main-branch health before touching issues, then opens a deduplicated `feed-stale` issue when the audit reports critical findings and closes that issue when a later audit is clean. If `gh issue list` fails, the issue step logs a warning and skips issue maintenance for that run.
-
-OpenClaw watchdog checks for expected dated premarket and close Markdown. It diagnoses missing files, not their analytical correctness or completeness. It keeps at most one open `openclaw-miss` issue per kind, matching issues by the exact title prefix `⏰ OpenClaw <kind>报告缺投` (a plain substring match would merge the two kinds because `收盘前` contains `盘前`): a repeated miss updates that issue to the latest date, and an on-time file closes it. Bulk closes are paced at one issue per two seconds to stay under GitHub's secondary rate limit; the same pacing applies to the screener and digest cleanups.
-
-The intraday workflow's producer, push, health, and self-chain failures are best-effort. Scheduled and watchdog runs are part of recovery, but they do not establish a delivery guarantee.
-
-## Failure diagnosis
-
-- `feed-watchdog.yml` captures the exit code of `audit_feed.py` directly (no `tee` pipeline) and still commits `feed/health.json` when the audit reports critical findings; read the `feed-stale` issue and `feed/health.json` together. The live fallback step exits zero when `intraday_report.py` itself fails, so a green run does not prove a fresh live snapshot.
-- `funds-13f.yml` fails the job when its four push attempts are exhausted and does not open the Issue in that case; a green run with an Issue implies the holdings commit reached `main`.
-- `openclaw-notes.yml` catches per-symbol failures, retries once, prints final failures, and can publish partial or stale coverage with exit zero.
-- `openclaw-watchdog.yml` swallows issue create/edit/close failures. Inspect the issue list instead of treating the run result as proof.
-- Hyperliquid and several study publishers print a failed `publish_report()` result without exiting nonzero. Alpha `run_routine.py` is the participating writer that propagates failed report validation.
-- Daily screener treats watchlist update and some issue creation failures as nonblocking. Daily digest degrades individual data fetch failures but does not swallow every issue API failure.
-- Intraday and feed-watchdog live pushes are best-effort. Confirm the `live` branch artifact timestamp and producer field.
-
-For any writer, compare the run's checked-out SHA, resulting commit, remote branch tip, and expected paths. A green workflow is not sufficient when its script intentionally swallows a failure.
-
-## Security and rollback invariants
-
-- Keep workflow permissions scoped to the job's actual reads and writes.
-- Preserve pull-request-target isolation: untrusted PR code is data to validation, never shell to execute.
-- External report ingress remains fail-closed for missing/invalid HMAC and rejects invalid identifiers, paths, size/count limits, external `routine` kind, and duplicate IDs.
-- `FEED_PUBLICATION_MANIFEST` constrains staging only in participating workflows. Do not describe it as validation, atomic reader publication, or rollback.
-- Do not add broad `git add feed` behavior to a writer.
-- Roll back through a reviewed revert/corrective commit. Recheck any issue or deployment side effect separately.
-
-## Change checklist
-
-- Update the inventory row when a workflow basename, trigger, permissions, concurrency, command, target, or configuration changes.
-- Identify the exact feed families and branch a new writer can modify.
-- Decide whether the writer participates in the staging ledger or stages explicit paths.
-- Extend `scripts/tests/test_workflow_policy.py` only for genuine security invariants (permissions, staging, untrusted input); leave syntax and common pitfalls to actionlint and zizmor.
-- Verify branch selection, conflict handling, failure propagation, and rerun behavior.
-- Run `actionlint`, `zizmor --offline --min-severity medium --config .github/zizmor.yml .github/workflows`, and `python scripts/tests/test_workflow_policy.py`.
-
-## Current limitations
-
-- Different per-workflow concurrency groups do not serialize main-branch writers.
-- There is no reader-facing atomic feed snapshot or cross-writer rollback manifest.
-- Generated-feed commits excluded by test `paths-ignore` do not receive the general CI gate; Pages also does not rebuild for ordinary feed-only changes.
-- Several workflows intentionally or accidentally swallow producer, push, curl, self-dispatch, or issue failures.
-- Feed validation's manual dispatch is a no-op.
-- Legacy explicit-path writers do not receive the staging-ledger boundary.
+- 没有读取方可验证的跨文件快照清单，也没有回滚清单。
+- 生成数据只进 `data`，不会触发 CI；Pages 也不会因数据更新而重建。
+- 部分工作流有意或无意吞掉生产者、推送、自续链或 Issue 操作的失败。
+- 工作流尚未合并（目标约 7 个，见重构计划）。

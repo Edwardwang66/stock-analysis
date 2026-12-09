@@ -94,6 +94,8 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
       - run: python -m pip install --require-hashes -r requirements.txt
+      - name: 读取 data 分支最新数据
+        run: python scripts/publish_data.py checkout
       - name: Merge signed push submission
         if: github.event_name == 'push'
         env:
@@ -125,18 +127,24 @@ jobs:
             exit 1
           fi
           python scripts/validate_feed.py --merge --require-signature "${files[@]}"
-          git config user.name "feed-validate[bot]"
-          git config user.email "actions@github.com"
-          python scripts/feed_publication.py stage "$FEED_PUBLICATION_MANIFEST"
-          if ! git diff --cached --quiet; then
-            git commit -m "openclaw: 并入 push 投递 ($(date -u +%Y-%m-%dT%H:%MZ))"
-            pushed=0
-            for i in 1 2 3 4; do
-              if git pull --rebase origin main && git push; then pushed=1; break; fi
-              if [ "$i" -lt 4 ]; then sleep $((2**i)); fi
-            done
-            if [ "$pushed" -ne 1 ]; then echo "push 重试耗尽。" >&2; exit 1; fi
-          fi
+          # 报告与索引进 data 分支
+          python scripts/publish_data.py publish --author "feed-validate[bot]" -m "openclaw: 并入 push 投递 ($(date -u +%Y-%m-%dT%H:%MZ))"
+          # 已并入的 inbox 文件属于 main:在独立的 main worktree 里逐个删除并提交(工作区已被 data 覆盖,不能直接 rebase)
+          wt="$RUNNER_TEMP/main-wt"
+          git fetch --quiet origin +refs/heads/main:refs/remotes/origin/main
+          git worktree add --quiet --detach "$wt" refs/remotes/origin/main
+          pushed=0
+          for i in 1 2 3 4; do
+            git -C "$wt" rm --quiet --ignore-unmatch -- "${files[@]}"
+            if git -C "$wt" diff --cached --quiet; then pushed=1; break; fi
+            git -C "$wt" -c user.name="feed-validate[bot]" -c user.email="actions@github.com" \
+              commit --quiet -m "inbox: 清理已并入的投递 ($(date -u +%Y-%m-%dT%H:%MZ))"
+            if git -C "$wt" push --quiet origin HEAD:refs/heads/main; then pushed=1; break; fi
+            sleep $((2**i))
+            git fetch --quiet origin +refs/heads/main:refs/remotes/origin/main
+            git -C "$wt" reset --quiet --hard refs/remotes/origin/main
+          done
+          if [ "$pushed" -ne 1 ]; then echo "inbox 清理推送重试耗尽。" >&2; exit 1; fi
       - name: Receive and merge signed dispatch submission
         if: github.event_name == 'repository_dispatch'
         env:
@@ -147,15 +155,4 @@ jobs:
           python scripts/feed_ingress.py --path-output "$dispatch_path_file"
           dispatch_path="$(<"$dispatch_path_file")"
           python scripts/validate_feed.py --merge --require-signature "$dispatch_path"
-          git config user.name "feed-validate[bot]"
-          git config user.email "actions@github.com"
-          python scripts/feed_publication.py stage "$FEED_PUBLICATION_MANIFEST"
-          if ! git diff --cached --quiet; then
-            git commit -m "openclaw: 并入投递 ($(date -u +%Y-%m-%dT%H:%MZ))"
-            pushed=0
-            for i in 1 2 3 4; do
-              if git pull --rebase origin main && git push; then pushed=1; break; fi
-              if [ "$i" -lt 4 ]; then sleep $((2**i)); fi
-            done
-            if [ "$pushed" -ne 1 ]; then echo "push 重试耗尽。" >&2; exit 1; fi
-          fi
+          python scripts/publish_data.py publish --author "feed-validate[bot]" -m "openclaw: 并入投递 ($(date -u +%Y-%m-%dT%H:%MZ))"

@@ -103,7 +103,7 @@ export default function IntelDashboard() {
       <div className="section">
         <h2>② 获取了多少信息?</h2>
         <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(150px,1fr))" }}>
-          <Stat label="报告总数" value={String(idx?.stats.total_reports ?? "—")} />
+          <Stat label="报告总数" value={idx ? `${idx.stats.total_reports}${idx.stats.archived_reports ? `(另 ${idx.stats.archived_reports} 份已归档)` : ""}` : "—"} />
           <Stat label="近 24h" value={String(idx?.stats.last_24h ?? "—")} color={UP} />
           <Stat label="近 7 天" value={String(idx?.stats.last_7d ?? "—")} />
           <Stat label="来源数" value={String(Object.keys(idx?.stats.by_producer || {}).length || "—")} />

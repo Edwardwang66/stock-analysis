@@ -38,22 +38,14 @@ jobs:
         with:
           python-version-file: .python-version
 
+      - name: 读取 data 分支最新数据
+        run: python scripts/publish_data.py checkout
       - name: 全池个股解读(方法论六法,实时重算)
         env:
           OPENCLAW_MODEL: "OpenClaw notes (Actions)"
           OPENCLAW_THROTTLE: ${{ github.event.inputs.throttle || '1.0' }}
         run: python scripts/openclaw_daily.py --mode local --stocks-only
 
-      - name: 提交 notes + 汇总到 feed/
+      - name: 发布到 data 分支
         run: |
-          git config user.name "openclaw-notes[bot]"
-          git config user.email "openclaw-notes[bot]@users.noreply.github.com"
-          python scripts/feed_publication.py stage "$FEED_PUBLICATION_MANIFEST"
-          if git diff --cached --quiet; then echo "无变化"; exit 0; fi
-          git commit -m "openclaw: 每日个股 AI 解读 $(date -u +%F)(Actions 备胎)"
-          pushed=0
-          for i in 1 2 3 4; do
-            if git pull --rebase origin main && git push origin main; then pushed=1; break; fi
-            if [ "$i" -lt 4 ]; then sleep $((2**i)); fi
-          done
-          if [ "$pushed" -ne 1 ]; then echo "::error::push 重试耗尽(4 次)"; exit 1; fi
+          python scripts/publish_data.py publish --author "openclaw-notes[bot]" -m "openclaw: 每日个股解读 $(date -u +%F)(Actions 备胎)"

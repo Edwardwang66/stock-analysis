@@ -58,18 +58,30 @@
 
 ### 阶段 1：数据出库与归档
 
-- [ ] 新建 `data` 分支，所有 feed writer 改为推送到该分支。
-- [ ] 抽出唯一的发布脚本（校验 → 提交 → 退避重试推送），所有 writer 共用一个并发组。
-- [ ] 前端 feed 默认地址与 Pages 构建快照改为读 `data` 分支。
-- [ ] 保留策略：`hl-monitor` 14 天，`routine` 与 `factory-local` 30 天；其余家族按需设定。
-- [ ] 归档（D4）：每月把超期文件打包为 `feed-archive-YYYY-MM.tar.zst`，上传为 GitHub Release 附件，并在 `data` 分支维护归档索引；附件校验通过后才删除原文件。
-- [ ] 月度研究不再向 `main` 写 `docs/study-*.md` 与 `backtest/sp600_universe.json`。
-- [ ] 删除 `frontend/public/feed` 跟踪快照，换成少量开发 fixture。
-- [ ] 新旧路径并行一周后，从 `main` 删除 `feed/` 数据，只留 schema 与说明。
+- [x] 新建 `data` 孤儿分支（2026-12-08，初始内容为 `main` 的 `feed/` 快照）。
+- [x] 唯一的发布脚本 `scripts/publish_data.py`：`checkout` 叠加 `data` 最新数据；`publish` 只提交相对基准真正变化的文件，推送被拒时在新基础上重新叠加并重建索引，最多重试 5 次后失败；`sync` 供切换期使用，并有「`main` 必须比 `data` 新」的保护。各写入任务保留各自的并发组，不共用一个：共用的话，排队中的运行会被 GitHub 取消。冲突交给发布脚本处理。
+- [x] 12 个写入工作流全部改用发布脚本；除 inbox 清理外不再推送 `main`，由策略测试保证。
+- [x] 前端默认地址、Pages 构建快照、`openclaw_daily.py`、外部代理提示词改为读 `data` 分支。
+- [x] 保留策略：`hl-monitor` 14 天，`routine`、`factory-local` 30 天，screener 每日存档与分析 Markdown 90 天，按整月归档。
+- [x] 归档（D4）：`scripts/feed_archive.py` + `data-maintenance.yml`。按「月份 × 家族」打包为 `feed-YYYY-MM-<家族>.tar.gz`（改用 gzip，无需额外依赖），上传到 `feed-archive-YYYY-MM` Release，下载回来核对 SHA-256 与文件清单后才删除；`feed/archive/index.json` 记录归档清单，`index.json` 增加 `archived_reports`。
+- [x] 月度研究输出改到 `data` 分支 `feed/studies/`，S&P600 成分股缓存也存在那里，跨月复用。
+- [x] `frontend/public/feed` 跟踪快照（183 个文件、落后 175 天）缩减为 3 个开发兜底文件；审计去掉「捆绑快照落后」提示。
+- [x] `docs/data-contracts/feed.md` 并入 `feed/README.md`；工作流运维文档改写为中文。
+- [ ] 切换（见下方步骤），然后新旧路径并行一周。
+- [ ] 一周后从 `main` 删除 `feed/` 数据，只留 `schema/`、`inbox/` 与说明；同时删除不再使用的 `feed_publication.py stage` 子命令。
+- [ ] 工作流合并为约 7 个：切换稳定后单独做。
+
+切换步骤（阶段 0+2 的 #466 与本阶段 PR 都合并后执行）：
+
+1. 选交易时段以外合并本阶段 PR，例如周末。此后所有写入任务只写 `data`。
+2. 立即手动运行 `Data maintenance` → `sync-from-main`，把合并前最后一刻 `main` 上的数据补到 `data`。如果期间已有写入任务更新了 `data`，保护机制会拒绝执行；这时空档里丢失的只是少量报告，可以接受。
+3. 确认 `https://raw.githubusercontent.com/<owner>/<repo>/data/feed/index.json` 的 `updated_at` 在前进，并手动触发一次 `deploy-pages.yml`。
+4. 手动运行一次 `Data maintenance` → `archive`，把 6–10 月的超期文件归档。
+5. 观察一周：`main` 没有机器人提交，watchdog 无 critical。
 
 验收：`main` 连续 7 天零机器人提交，线上数据新鲜度不下降。
 
-### 阶段 2：治理瘦身与后端下线（因 `data` 分支待批准，先于阶段 1 执行）
+### 阶段 2：治理瘦身与后端下线（先于阶段 1 执行）
 
 - [x] 删除 12 个跳转占位页、已执行的阶段计划、`docs/rfcs/` 与 `docs/archive/`；8 份 backtest 历史研究 README、`research/` 与两份历史调研移入 `docs/research/history/`，`backtest/` 只留一份 README。
 - [ ] `routines/`、`state/` 随阶段 3 的 Agent 层重构处理（外部代理可能按路径读取，先不动）。
@@ -78,8 +90,8 @@
 - [x] 删除 `test_workflow_security.py`（工作流正文快照）；HMAC、路径穿越、ingress 行为测试原本就在 `test_feed_*` 中保留。新增 `test_workflow_policy.py`（权限显式、禁止宽泛暂存 feed、`pull_request_target` 只读数据、Dependabot 合并固定 SHA、只读任务不保留凭据），CI 加 actionlint 与 zizmor。顺带修复 3 处模板注入与 1 处只读任务保留凭据。
 - [x] 依赖：根目录 `requirements.in` + 带 pip-compile 文件头的哈希锁 `requirements.txt`，只保留 Python 3.11；删除 6 份旧锁、`check_lock_consistency` 与 3.12 矩阵。`pyproject.toml` 随阶段 3 的 `stock_core` 包引入。
 - [x] Dependabot：pip 指向根目录锁文件并分组；`dependabot_merge_gate.py` 与旧自动合并工作流替换为 `dependabot-merge.yml`（CI 成功后按 CI 验证的 SHA 合并）。
-- [ ] 工作流合并为约 7 个（ci、deploy、每日数据、盘中数据、周期数据、依赖），公共步骤抽为 composite action。改到阶段 1 与统一发布脚本一起做，避免 writer 改两遍。
-- [ ] 修复已知吞错点：`tee` 吞退出码与推送重试无最终失败已随 #305 修复；发布失败退出码为 0（Hyperliquid、研究发布脚本）随阶段 1 统一发布脚本处理。
+- [ ] 工作流合并为约 7 个（ci、deploy、每日数据、盘中数据、周期数据、依赖），公共步骤抽为 composite action。发布逻辑已统一到一行命令；合并本身等阶段 1 切换稳定后单独做，降低风险。
+- [ ] 修复已知吞错点：`tee` 吞退出码与推送重试无最终失败已随 #305 修复；推送失败现在由发布脚本统一以非零退出。剩余：Hyperliquid 与研究脚本的 `publish_report()` 失败仍以 0 退出，随工作流合并处理。
 - [x] 后端下线（D2）：删除 `render.yaml`、`keep-warm.yml`、Dockerfile/Procfile/runtime.txt，Pages 构建不再注入 `API_BASE`，盘中任务去掉 health curl。仓库 Variable `API_BASE` 需由你在 GitHub 设置里删除。
 
 ### 阶段 3：Python 单包、Agent 层重构与研究引擎

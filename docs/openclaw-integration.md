@@ -32,7 +32,7 @@ The accepted future agent/council design belongs to [the target architecture RFC
 
 ## 2. Report contract
 
-Reports use [`feed/schema/report.schema.json`](../feed/schema/report.schema.json), version `1.0`. Current required fields, identifier rules, optional sections, and validation caveats are documented in [Feed Data Contracts](data-contracts/feed.md).
+Reports use [`feed/schema/report.schema.json`](../feed/schema/report.schema.json), version `1.0`. Current required fields, identifier rules, optional sections, and validation caveats are documented in [Feed Data Contracts](../feed/README.md).
 
 External reports must use `kind=openclaw` or `kind=manual`. External `kind=routine` is rejected.
 
@@ -131,4 +131,4 @@ Do not infer complete coverage from exit code alone. Check expected files, dates
 - The workflow's `FEED_PUBLICATION_MANIFEST` constrains Git staging only.
 - A schema-valid report is not an investment decision, strategy approval, or proof of analytical correctness.
 
-See [Workflow Operations](operations/workflows.md) for trigger and failure semantics, [Configuration](configuration.md) for exact environment ownership, [Feed Data Contracts](data-contracts/feed.md) for artifact/publication boundaries, and [OpenClaw Stock Notes](openclaw-stock-notes.md) for the separate privileged note path.
+See [Workflow Operations](operations/workflows.md) for trigger and failure semantics, [Configuration](configuration.md) for exact environment ownership, [Feed Data Contracts](../feed/README.md) for artifact/publication boundaries, and [OpenClaw Stock Notes](openclaw-stock-notes.md) for the separate privileged note path.

@@ -58,6 +58,8 @@ jobs:
           ok = sum(1 for v in res.values() if v > 0)
           print(f"下载 {ok}/{len(set(tickers))} 成功")
           PY
+      - name: 读取 data 分支最新数据
+        run: python scripts/publish_data.py checkout
       - name: 运行 routine,产出报告写入 feed/
         env:
           FEED_HMAC_SECRET: ${{ secrets.FEED_HMAC_SECRET }}
@@ -72,19 +74,6 @@ jobs:
         env:
           FEED_HMAC_SECRET: ${{ secrets.FEED_HMAC_SECRET }}
         run: python backtest/factor_factory.py --publish
-      - name: Commit + push feed 更新
+      - name: 发布到 data 分支
         run: |
-          git config user.name  "alpha-routine[bot]"
-          git config user.email "actions@github.com"
-          python scripts/feed_publication.py stage "$FEED_PUBLICATION_MANIFEST"
-          if git diff --cached --quiet; then
-            echo "feed 无变化,跳过提交。"
-          else
-            git commit -m "routine: 更新情报馈送 feed/ ($(date -u +%Y-%m-%dT%H:%MZ))"
-            pushed=0
-            for i in 1 2 3 4; do
-              if git pull --rebase origin main && git push; then pushed=1; break; fi
-              if [ "$i" -lt 4 ]; then sleep $((2**i)); fi
-            done
-            if [ "$pushed" -ne 1 ]; then echo "push 重试耗尽。" >&2; exit 1; fi
-          fi
+          python scripts/publish_data.py publish --author "alpha-routine[bot]" -m "routine: 更新情报馈送 ($(date -u +%Y-%m-%dT%H:%MZ))"

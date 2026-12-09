@@ -41,6 +41,11 @@ jobs:
           res = d.fetch_universe(sa.DEMO_UNIVERSE + sa.SECTOR_ETFS + ["SPY"], range_="10y", workers=12)
           print("ok:", sum(1 for v in res.values() if v > 0))
           PY
+      - name: 读取 data 分支最新数据
+        run: python scripts/publish_data.py checkout
+      - name: 取回 data 分支上的成分股缓存(保证跨月使用同一份 S&P600 成分)
+        run: |
+          if [ -f feed/studies/sp600_universe.json ]; then cp feed/studies/sp600_universe.json backtest/sp600_universe.json; fi
       - name: PBO 参数网格研究
         env:
           FEED_HMAC_SECRET: ${{ secrets.FEED_HMAC_SECRET }}
@@ -49,20 +54,10 @@ jobs:
         env:
           FEED_HMAC_SECRET: ${{ secrets.FEED_HMAC_SECRET }}
         run: python backtest/study_downshift.py --publish
-      - name: Commit 研究产出
+      - name: 回写成分股缓存
         run: |
-          git config user.name  "monthly-studies[bot]"
-          git config user.email "actions@github.com"
-          python scripts/feed_publication.py stage "$FEED_PUBLICATION_MANIFEST"
-          git add -- docs/study-*.md backtest/sp600_universe.json
-          if git diff --cached --quiet; then
-            echo "无变化"
-          else
-            git commit -m "studies: 月度 PBO + 下沉对照 ($(date -u +%Y-%m))"
-            pushed=0
-            for i in 1 2 3 4; do
-              if git pull --rebase origin main && git push; then pushed=1; break; fi
-              if [ "$i" -lt 4 ]; then sleep $((2**i)); fi
-            done
-            if [ "$pushed" -ne 1 ]; then echo "push 重试耗尽。" >&2; exit 1; fi
-          fi
+          mkdir -p feed/studies
+          cp backtest/sp600_universe.json feed/studies/sp600_universe.json
+      - name: 发布到 data 分支
+        run: |
+          python scripts/publish_data.py publish --author "monthly-studies[bot]" -m "studies: 月度 PBO + 下沉对照 ($(date -u +%Y-%m))" feed/studies

@@ -16,11 +16,10 @@
 | [`configuration.md`](configuration.md) | 环境变量、Secrets 与默认值 |
 | [`deployment-matrix.md`](deployment-matrix.md) | 静态与服务端构建、Pages、Vercel 的部署与回滚 |
 | [`operations/workflows.md`](operations/workflows.md) | GitHub Actions 清单、权限、写入方与故障排查 |
-| [`data-contracts/feed.md`](data-contracts/feed.md) | feed 数据家族、生产者、消费者与校验边界 |
 | [`openclaw-integration.md`](openclaw-integration.md)、[`openclaw-stock-notes.md`](openclaw-stock-notes.md) | 外部报告接入与个股解读（阶段 3 重构） |
 | [`compliance.md`](compliance.md) | 数据许可与使用限制 |
 | [`../backend/README.md`](../backend/README.md) | 本地 FastAPI 服务 |
-| [`../feed/README.md`](../feed/README.md) | feed 目录约定 |
+| [`../feed/README.md`](../feed/README.md) | feed 数据契约：存放位置、家族、写入读取、外部接入 |
 | [`../backtest/README.md`](../backtest/README.md) | 研究与回测入口 |
 
 ## 研究

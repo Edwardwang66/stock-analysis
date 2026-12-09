@@ -69,7 +69,7 @@ python scripts/openclaw_client.py \
 
 The stock-note branch does not use report `repository_dispatch`, report HMAC validation, or `feed/inbox/`. A direct note update also does not rebuild `feed/stock-notes/index.json`.
 
-The scheduled `.github/workflows/openclaw-notes.yml` is separate. It runs deterministic OHLCV/SEC-based daily logic locally, records its note/index/analysis paths in the staging ledger, and pushes `main`. Its `OPENCLAW_MODEL` value is a provenance label, not evidence that an external model ran.
+The scheduled `.github/workflows/openclaw-notes.yml` is separate. It runs deterministic OHLCV/SEC-based daily logic locally, records its note/index/analysis paths in the publication manifest, and publishes them to the `data` branch through `scripts/publish_data.py`. Its `OPENCLAW_MODEL` value is a provenance label, not evidence that an external model ran.
 
 ## Authentication and trust
 
@@ -91,7 +91,7 @@ Use local and Contents modes only with trusted operators and trusted, reviewed i
 
 `stock-notes/index.json` and stance history are separate artifacts used by broader coverage/digest views. Updating an individual note through the standalone client does not update either one.
 
-The raw/bundled reader performs no schema or signature validation and can mix generations. See [Feed Data Contracts](data-contracts/feed.md).
+The raw/bundled reader performs no schema or signature validation and can mix generations. See [Feed Data Contracts](../feed/README.md).
 
 ## Failure behavior
 
@@ -106,7 +106,7 @@ Verify the note's exact path, content, date, producer, branch commit, and consum
 ## Authority links
 
 - [OpenClaw Report Integration](openclaw-integration.md) — signed report ingress and publication.
-- [Feed Data Contracts](data-contracts/feed.md) — feed transport, index, schema, and snapshot limitations.
+- [Feed Data Contracts](../feed/README.md) — feed transport, index, schema, and snapshot limitations.
 - [Configuration](configuration.md) — token, branch, model-label, and watchlist settings.
 - [Workflow Operations](operations/workflows.md) — scheduled note trigger, staging, and partial-failure behavior.
 - [Compliance](compliance.md) — labeling, source, secret, and use boundaries.

@@ -51,6 +51,8 @@ jobs:
           # -f:live 分支的 .gitignore 拦 feed/intraday/,裸 add 退出码 1 会让整个 job 失败(2026-09-11 起连续失败的根因)
           git add -f feed/intraday/latest.json
           git diff --cached --quiet || { git commit -m "intraday: $(date -u +%H:%M) (watchdog兜底)"; git push origin live || true; }
+      - name: 读取 data 分支最新数据
+        run: python scripts/publish_data.py checkout
       - name: 运行审计并写 health.json
         id: audit
         run: |
@@ -65,19 +67,9 @@ jobs:
             cat /tmp/audit.txt
             echo "AUDIT_EOF"
           } >> "$GITHUB_OUTPUT"
-      - name: 提交 health.json
+      - name: 发布到 data 分支
         run: |
-          git config user.name  "feed-watchdog[bot]"
-          git config user.email "actions@github.com"
-          git add feed/health.json
-          if git diff --cached --quiet; then echo "health 无变化"; exit 0; fi
-          git commit -m "watchdog: 更新 feed/health.json"
-          pushed=0
-          for i in 1 2 3 4; do
-            if git pull --rebase origin main && git push; then pushed=1; break; fi
-            if [ "$i" -lt 4 ]; then sleep $((2**i)); fi
-          done
-          if [ "$pushed" -ne 1 ]; then echo "::error::push 重试耗尽(4 次)"; exit 1; fi
+          python scripts/publish_data.py publish --author "feed-watchdog[bot]" -m "watchdog: 更新 health.json" feed/health.json
       - name: critical 时开 Issue(去重),恢复后自动关闭
         # health.json 已在上一步提交;只要审计跑出了退出码就维护 Issue,即使 push 失败也不跳过
         if: ${{ always() && steps.audit.outputs.exit_code != '' }}

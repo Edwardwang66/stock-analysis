@@ -110,6 +110,8 @@ jobs:
           python scripts/tests/test_feed_ingress.py
           python scripts/tests/test_validate_feed_cli.py
           python scripts/tests/test_feed_publication.py
+          python scripts/tests/test_publish_data.py
+          python scripts/tests/test_feed_archive.py
 
   checks:
     name: Workflows and docs

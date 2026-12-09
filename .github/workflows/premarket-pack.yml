@@ -28,6 +28,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version-file: .python-version
+      - name: 读取 data 分支最新数据
+        run: python scripts/publish_data.py checkout
       - name: 取 live 分支的盘中快照(main 上的 latest.json 是每日副本,真数据在 live)
         run: |
           git fetch origin live --depth 1 2>/dev/null \
@@ -35,17 +37,6 @@ jobs:
             || echo "live 分支不可用,回退 main 副本"
       - name: 生成要素包
         run: python scripts/premarket_pack.py
-      - name: 提交(rebase 防撞车)
+      - name: 发布到 data 分支
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          # overnight.json 是本工作流产物;latest.json 是刚从 live 取来的盘中快照,作为 main 的每日副本一并提交
-          git add feed/intraday/overnight.json feed/intraday/latest.json
-          if git diff --cached --quiet; then echo "无变化"; exit 0; fi
-          git commit -m "premarket: 盘前要素包 $(date -u +%F)"
-          pushed=0
-          for i in 1 2 3 4; do
-            if git pull --rebase origin main && git push origin main; then pushed=1; break; fi
-            if [ "$i" -lt 4 ]; then sleep $((2**i)); fi
-          done
-          if [ "$pushed" -ne 1 ]; then echo "::error::push 重试耗尽(4 次)"; exit 1; fi
+          python scripts/publish_data.py publish --author "premarket-pack[bot]" -m "premarket: 盘前要素包 $(date -u +%F)" feed/intraday/overnight.json feed/intraday/latest.json

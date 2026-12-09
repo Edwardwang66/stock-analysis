@@ -2,7 +2,7 @@
 > **Status:** Current
 > **Scope:** Implemented alpha-routine playbook plus explicitly labeled planned LLM extension.
 
-Current runtime and publication authorities: [Workflow Operations](../docs/operations/workflows.md) and [Feed Data Contracts](../docs/data-contracts/feed.md).
+Current runtime and publication authorities: [Workflow Operations](../docs/operations/workflows.md) and [Feed Data Contracts](../feed/README.md).
 
 > 这是一份**可执行的 routine 说明**:既可由 GitHub Actions 自动跑(`.github/workflows/alpha-routine.yml`),
 > 也可由 **Claude Code** 当作 playbook 手动/定时执行(`/loop` 技能可定时重复)。

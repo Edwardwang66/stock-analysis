@@ -1,61 +1,88 @@
-# Repository Feed
+# feed 数据
 
 > **Status:** Current
-> **Scope:** Entry point for repository-backed generated artifacts and their consumers.
-> **Last verified commit:** `5157635cf88c9d3cb42c98e5376faec790a4ef1e`
+> **Scope:** feed 数据契约：存放位置、数据家族与生产者/消费者、写入与读取方式、外部报告接入的安全边界。
 
-## Role
+## 存放位置
 
-`feed/` is a Git-backed publication surface for scheduled automation, research outputs, OpenClaw submissions, operational state, and frontend readers. It is not one transactional database or a single-writer source of truth. Different producers own different paths, schema coverage is uneven, and readers currently fetch artifacts independently.
+| 位置 | 内容 |
+|---|---|
+| `data` 分支 `feed/` | 自动化任务生成的全部数据，是读取方的主源 |
+| `main` 分支 `feed/schema/`、`feed/inbox/`、本说明 | 由代码维护：报告 schema、外部投递入口 |
+| `live` 分支 `feed/intraday/latest.json` | 盘中 5 分钟快照（Winter 循环与 Actions 备胎） |
+| GitHub Release `feed-archive-YYYY-MM` | 超出保留期、已打包归档的历史文件 |
 
-Most frontend reads try a configurable remote feed first and then the same relative path from the bundled `frontend/public/feed` snapshot. The remote defaults to raw GitHub `main/feed` but `NEXT_PUBLIC_FEED_BASE` can replace it; the bundle is a fallback, not an authoritative live mirror.
+`main` 上的其余 `feed/` 文件是切换前的旧副本，阶段 1 验收后会删除（见 `docs/refactor-plan.md`）。
 
-## Artifact families
+## 数据家族
 
-| Family | Current role | Validation boundary |
-|---|---|---|
-| `index.json` | Report summaries, latest pointers, statistics, contributions, and freshness | Rebuilt from reports; not a snapshot manifest. |
-| `health.json` | Watchdog audit result and selected source freshness | Warnings can coexist with `ok`; not completeness proof. |
-| `watchlist.json` | Repository watchlist tiers and symbols | Producer convention. |
-| `reports/` | Routine, OpenClaw, and manual report payloads | Only family covered by `schema/report.schema.json`. |
-| `signals/` | Report-derived book plus RS, Chan, and Winter outputs | Multiple family-specific shapes. |
-| `market/` | Current report-derived state and market history | Producer-specific structures. |
-| `factory/` | Submitted factor candidates and provenance | Copied report data; no six-gate semantic enforcement. |
-| `screener/` | Scores, histories, win rate, and JSON/Markdown analysis | Mixed producer and file conventions. |
-| `stock-notes/` | Per-symbol notes, index, stance history, and updates | Privileged direct-write contract, not report ingress. |
-| `intraday/` | Main snapshot, live-branch latest state, and overnight pack | Live latest has no bundled fallback. |
-| `crypto/` | Hyperliquid state and pre-IPO history | Producer-specific JSON. |
-| `funds/` | Tracked 13F holdings | Producer-specific JSON. |
+| 家族 | 作用 | 主要生产者 | 主要消费者与校验边界 |
+|---|---|---|---|
+| `index.json` | 报告摘要、最新指针、统计、贡献、新鲜度 | `feed_lib.rebuild_index()`（报告发布、接入合并、归档后） | 首页、desk、intel；不是快照清单 |
+| `health.json` | 审计结果与各数据源新鲜度 | feed watchdog 的 `audit_feed.py --write` | intel 与运维；`ok` 只表示没有 critical |
+| `watchlist.json` | 自选池分层 | 维护者；daily screener 轮换其中的 screener 层 | 界面、OpenClaw 解读、日报 |
+| `reports/` | 例行、OpenClaw、研究报告 | 例行任务、研究发布、Hyperliquid、外部接入 | 报告与 intel 页面；唯一有 schema 的家族（`schema/report.schema.json`） |
+| `signals/` | 报告派生的持仓簿、RS 排名与历史、缠论统计、Winter 输出 | 报告发布、daily screener、chan-stats、Winter | 信号与个股页；各自约定 |
+| `market/` | 报告派生的市场状态与市场历史 | 报告发布、market-snapshot | 首页、desk、intel |
+| `factory/` | 因子候选与来源 | 报告发布 | intel；不检查六门控语义 |
+| `screener/` | 评分、历史、胜率、每日分析 Markdown | daily screener、daily digest、OpenClaw 解读、Winter | screener、tracker、reports、watchdog |
+| `stock-notes/` | 个股解读、索引、立场历史 | OpenClaw 解读、日报、盘中更新 | 个股页与日常任务；受信直写，不经报告接入 |
+| `intraday/` | 盘前要素包与盘中快照的每日副本 | premarket-pack | 首页、desk |
+| `crypto/`、`funds/` | Hyperliquid 状态与 Pre-IPO 历史、13F 持仓 | hyperliquid-monitor、funds-13f | intel 与报告页 |
+| `studies/` | 月度研究 Markdown 与 S&P600 成分股缓存 | monthly-studies | 研究索引 |
+| `archive/index.json` | 已归档附件清单（月份、家族、Release 地址、SHA-256、文件数） | data-maintenance | 运维、intel 的归档计数 |
 
-`schema/` and `inbox/` support report validation and transport; they are not additional reader artifact families.
+## 写入：只经过 `scripts/publish_data.py`
 
-## Producers and consumers
+每个写入工作流都按同样的三步执行：
 
-On a successful report publication, the publisher writes `reports/`, conditionally updates `signals/latest.json`, `market/state.json`, and `factory/candidates.json` only when the corresponding payloads are non-empty/truthy, and rebuilds `index.json` after those writes complete. An empty derived payload does not clear its prior artifact; the prior file remains intact. Separate workflows and scripts write screener, market history, intraday, crypto, funds, notes, health, RS, Chan, and Winter artifacts. Writers are not consolidated, and workflow concurrency groups do not form one cross-writer transaction.
+1. `python scripts/publish_data.py checkout`：把 `data` 的 `feed/`（不含 `schema/`、`inbox/`、本说明）覆盖到工作区，并记下基准提交。
+2. 运行生产者脚本，照常读写 `feed/`。
+3. `python scripts/publish_data.py publish -m "..." --author "xxx[bot]" [路径或子目录...]`：
+   - 路径来源：命令行参数，加上 `FEED_PUBLICATION_MANIFEST` 暂存清单记录的写入。
+   - 只提交相对基准真正变化的文件，避免用旧副本覆盖别人的新数据。
+   - 推送被拒时，以 `data` 最新提交为基础重新叠加；若涉及 `index.json`，在新基础上重建索引。最多重试 5 次，仍失败则任务失败。
 
-Frontend consumers use handwritten TypeScript interfaces and parse/cast fetched JSON without running the Python report validator. Local routines, GitHub Actions, OpenClaw tools, and optional Winter tooling also read the tree. Winter PostgreSQL is an optional projection and analysis store; it is not the feed authority.
+规则：只允许 `feed/` 下的普通文件或子目录，不能发布整个 `feed/`，不能发布 `main` 维护的路径。工作流策略测试会检查：除 inbox 清理外，任何工作流都不推送 `main`。
 
-Five workflows currently participate in the Stage 1A publication ledger: `alpha-routine.yml`, `feed-validate.yml`, `hyperliquid-monitor.yml`, `monthly-studies.yml`, and `openclaw-notes.yml`. Other writers still stage explicit files or use separate branches and APIs.
+## 保留与归档
 
-## Report validation
+`.github/workflows/data-maintenance.yml` 每月 1 号运行 `scripts/feed_archive.py`：
 
-Only `reports/` uses Draft 7 `schema/report.schema.json` version `1.0`. With `jsonschema` installed, validation uses `Draft7Validator` without a `FormatChecker`, so declared `date` and `date-time` formats are descriptive. Without `jsonschema`, validation falls back to selected required-field, kind, producer, and ID checks. Schema validity does not validate analytical claims, candidate gate semantics, or every feed family.
+| 家族 | 至少保留 |
+|---|---|
+| `reports/hl-monitor-*` | 14 天 |
+| `reports/routine-*`、`reports/factory-local-*` | 30 天 |
+| `screener/<日期>.json`、`screener/analysis-*.md` | 90 天 |
 
-External report ingress is the protected path:
+处理流程：
+- 早于「（今天 − 保留天数）所在月 1 号」的文件，按「月份 × 家族」打包为 `feed-YYYY-MM-<家族>.tar.gz`。
+- 上传后重新下载，核对 SHA-256 和文件清单，全部一致才删除原文件。
+- 删除后更新 `archive/index.json`，重建 `index.json`；`stats.archived_reports` 记录已归档的报告数。
 
-- `openclaw` and `manual` submissions require HMAC-SHA256 under signature-enforcing workflows; a missing secret fails closed, while `signature.key_id` is stored but ignored for key selection;
-- an external submission cannot claim `kind=routine`;
-- report IDs must match `^[A-Za-z0-9._:-]{6,80}$`, and an existing ID is rejected as a conflict rather than accepted as an idempotent retry;
-- strict JSON rejects NaN and Infinity;
-- external ingress limits one report to 512 KiB, 400 positions, and 50 factor candidates;
-- repository-dispatch ingress resolves an approved inbox root and exclusively creates (`xb`) its inbox file after strict validation; path containment and regular-file checks also constrain later validation and report destinations;
-- the merge path checks for an existing report ID before using ordinary `save_json()` writes. That check and write are not one atomic create across workflows; publication-manifest staging separately rejects unrecorded, broad, traversal, symlink, and ambiguous-index paths.
+同一月份同一家族的附件名固定，重跑是幂等的。
 
-Those protections do not apply to every internal writer. In particular, standalone stock-note mode constructs `feed/stock-notes/<symbol>.json` and writes locally or through GitHub Contents API without equivalent schema, HMAC, or symbol-path containment, and it does not rebuild `stock-notes/index.json`. Treat stock-note direct writes as privileged operations for trusted operators and trusted symbol input.
+## 读取
 
-## Validate locally
+- 前端：`frontend/lib/feed.ts` 先读 `NEXT_PUBLIC_FEED_BASE`，默认是 raw GitHub 的 `data/feed`；失败时再读同源 `public/feed`。仓库里的 `public/feed` 只是 3 个开发兜底文件；Pages 部署时会整体替换成 `data` 分支快照。
+- 盘中快照：读 `live` 分支，没有兜底。
+- 各文件独立读取，一次页面加载可能混合不同时间生成的数据。
 
-Run these exact CI entry points from the repository root in the committed Python `3.11.15` environment:
+## 外部报告接入
+
+签名报告经 `feed/inbox/`（推送或 PR）或 `repository_dispatch`（`openclaw-report`）进入，由 `feed-validate.yml` 用可信代码校验后并入 `reports/`，再发布到 `data`；已并入的 inbox 文件在 `main` 上删除。
+
+接入规则：
+- `openclaw` 与 `manual` 报告需要 HMAC-SHA256 签名，缺少密钥时拒绝。
+- 外部报告不能声称 `kind=routine`。
+- ID 须匹配 `^[A-Za-z0-9._:-]{6,80}$`；已存在的 ID 视为冲突。
+- 严格 JSON，拒绝 NaN 与 Infinity。
+- 单份报告不超过 512 KiB、400 个持仓、50 个因子候选。
+- 写入路径必须留在批准的根目录内。
+
+个股解读的独立直写模式不经过这些校验，只能交给受信操作者。
+
+## 本地验证
 
 ```bash
 python scripts/tests/test_validate_feed.py
@@ -63,54 +90,13 @@ python scripts/tests/test_feed_validation_security.py
 python scripts/tests/test_feed_ingress.py
 python scripts/tests/test_validate_feed_cli.py
 python scripts/tests/test_feed_publication.py
+python scripts/tests/test_publish_data.py
+python scripts/tests/test_feed_archive.py
 python scripts/tests/test_workflow_policy.py
 ```
 
-These tests cover report schema behavior, strict parsing, HMAC and ingress boundaries, path containment, the publication ledger, and workflow policy. They do not validate the current contents or semantics of all 12 artifact families. The full Python test list is in the `python` job of `.github/workflows/tests.yml`.
+## 已知限制
 
-## Publication entry points
-
-Internal report producers call `feed_lib.publish_report()`: optionally sign, then validate and direct-write the report; when the corresponding payloads are non-empty/truthy, it conditionally writes `signals/latest.json`, `market/state.json`, and `factory/candidates.json`. On a successful publish, after the report and any derived writes complete, it rebuilds `index.json`. Empty derived payloads leave prior derived artifacts intact. These are ordinary direct writes, not atomic replacements or a cross-file transaction. Writing the index last in this one path does not make it a reader manifest and does not coordinate other writers.
-
-Signed external inbox files are validated and merged with:
-
-```bash
-FEED_HMAC_SECRET=... python scripts/validate_feed.py --require-signature --merge feed/inbox/example.json
-```
-
-Participating workflows set `FEED_PUBLICATION_MANIFEST` to a runner-local `/tmp` file. Successful feed writes/deletions record closed paths, and the workflow runs:
-
-```bash
-python scripts/feed_publication.py stage "$FEED_PUBLICATION_MANIFEST"
-```
-
-The current manifest is only a workflow-local path ledger and Git-staging allowlist. It checks the paths a participating workflow may stage; it does not schema-validate or semantically approve them, is not committed or fetched by readers, and does not enumerate one complete feed generation.
-
-The `feed-validate.yml` manual `workflow_dispatch` trigger currently selects neither validation job because both job conditions exclude that event; a manual run is therefore a no-op. Use the documented push, pull-request, or `openclaw-report` dispatch paths instead.
-
-## Freshness and fallback
-
-For most JSON, `frontend/lib/feed.ts` keeps a 30-second in-memory cache by relative path, requests `<REMOTE>/<path>`, and on non-success or exception requests the same relative path from the same-origin bundle. `REMOTE` defaults to raw GitHub `main/feed` and is replaced wholesale by `NEXT_PUBLIC_FEED_BASE` when configured. JSON is parsed and cast but not checked against a reader schema. Each path is independent, so a page can mix remote and bundled artifacts from different generations.
-
-`getIntradayLive()` has no bundled fallback. Its base is produced by replacing the exact `/main/feed` substring in `REMOTE` with `/live/feed`; if a custom base does not contain that substring, the custom base is left unchanged and receives `/intraday/latest.json`. The tracked `frontend/public/feed` tree is partial and can be stale. The Pages workflow builds a selected temporary bundle, but its push trigger covers `frontend/**`, `feed/schema/**`, `.node-version`, and the workflow file—not generated feed artifacts outside `feed/schema`. Its export checks prove declared paths and a few critical files exist, not schema validity, cross-file completeness, or common generation identity.
-
-`index.json` freshness is based on report timestamps, and `health.json` audits selected sources. Neither proves that all required families exist, are mutually consistent, or belong to one publication. The watchdog records the audit script's own exit status (no `tee` pipeline) and still commits `health.json` alongside a critical result, so `health.json` can describe a failing audit.
-
-## Current limitations
-
-- Report schema coverage does not extend to the other artifact families, and the validator does not enforce declared date formats.
-- Writers are not consolidated; direct writes, explicit staging, workflow-ledger staging, GitHub API writes, and a live branch coexist.
-- Report publication is not atomic, cross-writer serialization is absent, and readers can mix generations through per-path fallback.
-- External-report HMAC, size, ID, and path controls must not be inferred for stock notes or unrelated internal producers.
-- The bundled snapshot is partial/stale between Pages deployments, and generated artifact-only changes outside `feed/schema` do not refresh it automatically.
-- General CI ignores most generated feed artifact paths, but not `feed/schema`; focused producer workflows and local tests remain separate.
-- Freshness, health, directory existence, and an index written last are not completeness or rollback guarantees.
-
-The reader-facing complete-snapshot manifest is **Planned**: it must identify one immutable/versioned generation, enumerate artifacts and digests, validate required-family and cross-artifact completeness, retain the previous complete snapshot, and be written last as the reader publication point. Readers must verify it and fall back to the previous complete manifest when the newest generation is missing or invalid. None of that is current behavior, and the Stage 1A staging ledger must not be renamed or reused as if it already provided it.
-
-## Authoritative documentation
-
-- [Feed Data Contracts](../docs/data-contracts/feed.md) defines report fields, ingress limits, writer ownership, fallback, freshness, and current publication boundaries.
-- [Workflow Operations](../docs/operations/workflows.md) inventories triggers, permissions, generated paths, and recovery procedures.
-- [Configuration](../docs/configuration.md) owns `FEED_HMAC_SECRET`, feed base URLs, branch/options, and platform variables.
-- [Current Architecture](../docs/current-architecture.md) places the feed among frontend, FastAPI, research, automation, and trust boundaries.
+- 没有跨文件的原子快照清单；读取方无法证明多个文件属于同一次生成。
+- 除 `reports/` 外没有 schema，前端按手写 TypeScript 类型读取（阶段 4 补齐）。
+- Pages 不会因数据更新而重建；raw `data/feed` 是主源，捆绑快照只是兜底。

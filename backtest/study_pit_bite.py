@@ -108,7 +108,8 @@ def main():
         "- NDX100 成员资格未做 PIT(只有 S&P500 变更史);516 名单中纯 NDX 票不受过滤。",
     ]
     md = "\n".join(lines)
-    out = os.path.join(os.path.dirname(HERE), "docs", f"study-pit-bite-{date_s}.md")
+    out = os.path.join(os.path.dirname(HERE), "feed", "studies", f"study-pit-bite-{date_s}.md")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write(md + "\n")
     print("\n" + md)
 

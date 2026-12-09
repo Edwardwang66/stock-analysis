@@ -10,7 +10,7 @@
 
 产出:
   backtest/pit_sp500.json                  当前成分+变更事件缓存(可复现)
-  docs/study-pit-membership-<date>.md      逐年流失率/缺失率表 + 对现有结论的折扣建议
+  feed/studies/study-pit-membership-<date>.md      逐年流失率/缺失率表 + 对现有结论的折扣建议
   (--publish) feed 报告
 
 用法: python backtest/pit_membership.py [--publish] [--sample 30]
@@ -163,7 +163,8 @@ def main():
         f"_缓存:backtest/pit_sp500.json(fetched {db['fetched_at']});抽样 seed={SEED},n={len(pick)}_",
     ]
     md = "\n".join(lines)
-    out = os.path.join(os.path.dirname(HERE), "docs", f"study-pit-membership-{date_s}.md")
+    out = os.path.join(os.path.dirname(HERE), "feed", "studies", f"study-pit-membership-{date_s}.md")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write(md + "\n")
     print("\n" + md)
 
