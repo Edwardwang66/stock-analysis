@@ -32,8 +32,8 @@ def tracked_markdown(root: Path) -> list[Path]:
     return keep
 
 
-def prose_lines(text: str) -> list[str]:
-    """返回去掉代码块与行内代码后的行(保持行号)。"""
+def prose_lines(text: str, *, keep_inline_code: bool = False) -> list[str]:
+    """返回去掉代码块(以及默认去掉行内代码)后的行,保持行号。"""
     lines, fence = [], None
     for line in text.splitlines():
         m = FENCE_RE.match(line)
@@ -45,7 +45,7 @@ def prose_lines(text: str) -> list[str]:
                 fence = None
             lines.append("")
         else:
-            lines.append(INLINE_CODE_RE.sub("", line))
+            lines.append(line if keep_inline_code else INLINE_CODE_RE.sub("", line))
     return lines
 
 
@@ -59,7 +59,7 @@ def slug(heading: str) -> str:
 def anchors(path: Path) -> set[str]:
     seen: dict[str, int] = {}
     result = set()
-    for line in prose_lines(path.read_text(encoding="utf-8")):
+    for line in prose_lines(path.read_text(encoding="utf-8"), keep_inline_code=True):
         m = HEADING_RE.match(line)
         if not m:
             continue

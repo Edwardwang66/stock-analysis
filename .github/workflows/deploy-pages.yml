@@ -33,6 +33,12 @@ jobs:
         run: |
           test "$(node --version)" = "v24.14.0"
           test "$(npm --version)" = "11.9.0"
+      - name: Checkout data branch (feed 数据)
+        uses: actions/checkout@v7
+        with:
+          ref: data
+          path: data-branch
+          persist-credentials: false
       - name: Bundle latest feed snapshot
         working-directory: ${{ github.workspace }}
         run: |
@@ -40,20 +46,21 @@ jobs:
           snapshot="$RUNNER_TEMP/feed-snapshot"
           rm -rf "$snapshot"
           mkdir -p "$snapshot"
+          # 数据来自 data 分支;schema 由 main 维护
           sources=(
-            feed/index.json
-            feed/health.json
-            feed/watchlist.json
+            data-branch/feed/index.json
+            data-branch/feed/health.json
+            data-branch/feed/watchlist.json
             feed/schema
-            feed/reports
-            feed/signals
-            feed/market
-            feed/factory
-            feed/screener
-            feed/stock-notes
-            feed/crypto
-            feed/intraday
-            feed/funds
+            data-branch/feed/reports
+            data-branch/feed/signals
+            data-branch/feed/market
+            data-branch/feed/factory
+            data-branch/feed/screener
+            data-branch/feed/stock-notes
+            data-branch/feed/crypto
+            data-branch/feed/intraday
+            data-branch/feed/funds
           )
           for source in "${sources[@]}"; do
             test -e "$source"
@@ -66,7 +73,7 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
           NEXT_PUBLIC_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
           NEXT_PUBLIC_EDGE_BASE: ${{ vars.EDGE_BASE }}
-          NEXT_PUBLIC_FEED_BASE: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/feed
+          NEXT_PUBLIC_FEED_BASE: https://raw.githubusercontent.com/${{ github.repository }}/data/feed
         run: |
           npm run build:static
           npm run smoke:static

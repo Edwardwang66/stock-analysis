@@ -5,7 +5,7 @@
 > 每个 agent = 一个 Claude 实例 + 下面对应的 **system prompt**。Orchestrator 按 [OpenClaw 集成 §1.2](../docs/openclaw-integration.md#12-调度orchestrator)
 > 调度它们,产出**必须是合法的 `feed/schema/report.schema.json`**,签名后用 `scripts/openclaw_client.py` 投递。
 > 模型版本写进 `producer.model` 并锁定(R6);版本变更视为新策略重验。
-> 当前 CI 不执行六门控语义或 `decision` 一致性;验证边界见 [Feed Data Contracts](../docs/data-contracts/feed.md)。
+> 当前 CI 不执行六门控语义或 `decision` 一致性;验证边界见 [Feed Data Contracts](../feed/README.md)。
 
 ---
 
@@ -22,7 +22,7 @@
 - 拥挤先于人群(R7):拥挤是尾部风险信号,不是做空信号。
 
 开工前先读当前系统状态(raw GitHub,只读):
-  https://raw.githubusercontent.com/Edwardwang66/stock-analysis/main/feed/index.json
+  https://raw.githubusercontent.com/Edwardwang66/stock-analysis/data/feed/index.json
   .../feed/signals/latest.json   .../feed/market/state.json   .../feed/factory/candidates.json
 据此避免重复已提候选、对齐当前持仓簿与市场状态。
 

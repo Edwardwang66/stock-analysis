@@ -54,10 +54,9 @@ def _strokes(fs: list[dict], mk: list[dict]) -> list[dict]:
                 valid[-1] = f
         else:
             gap = abs(pos.get(f["idx"], 0) - pos.get(last["idx"], 0))
+            # 间隔不足时丢弃新分型,不能跨类型替换(否则产生「顶→顶」笔,破坏顶底交替);与 frontend/lib/chan.ts 一致
             if gap >= 2:
                 valid.append(f)
-            elif (f["type"] == "top" and f["price"] > last["price"]) or (f["type"] == "bottom" and f["price"] < last["price"]):
-                valid[-1] = f
     st: list[dict] = []
     for i in range(1, len(valid)):
         st.append({"from": valid[i - 1], "to": valid[i],

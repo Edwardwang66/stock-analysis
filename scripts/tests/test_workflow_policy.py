@@ -169,6 +169,21 @@ class WorkflowPolicyTests(unittest.TestCase):
         self.assertIn('-f sha="$HEAD_SHA"', script)
         self.assertIn('.head.sha == env.HEAD_SHA', script)
 
+    def test_feed_data_only_reaches_the_data_branch(self) -> None:
+        """feed 数据只能经 publish_data.py 进入 data 分支;main 只接受 inbox 清理,live 只接受盘中快照。"""
+        for name, wf in self.wfs.items():
+            for job_name, _, step, script in run_scripts(wf):
+                for tokens in shell_commands(script):
+                    if "push" not in tokens or "git" not in tokens:
+                        continue
+                    target = tokens[-1]
+                    with self.subTest(workflow=name, job=job_name, step=step.get("name"), cmd=" ".join(tokens)):
+                        if target in {"live"} or target.endswith(":live"):
+                            continue
+                        self.assertEqual(name, "feed-validate.yml", "只有 feed-validate 的 inbox 清理可以推送 main")
+                        self.assertEqual(target, "HEAD:refs/heads/main")
+                        self.assertIn('rm --quiet --ignore-unmatch -- "${files[@]}"', script)
+
     def test_read_only_checkouts_do_not_persist_credentials(self) -> None:
         for name, wf in self.wfs.items():
             for job_name, job in wf["jobs"].items():

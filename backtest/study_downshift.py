@@ -146,7 +146,8 @@ def main():
         "- 若毛增益为正而净增益被成本吃掉 → 正符合设计文档「容量地板决定净容量」的预期。",
     ]
     md = "\n".join(lines)
-    out = os.path.join(os.path.dirname(HERE), "docs", f"study-downshift-{date}.md")
+    out = os.path.join(os.path.dirname(HERE), "feed", "studies", f"study-downshift-{date}.md")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write(md + "\n")
     print("\n" + md)
     print(f"\n已写 {os.path.relpath(out)}")
@@ -164,7 +165,7 @@ def main():
             "alerts": [{"level": "info", "code": "downshift-study",
                         "message": f"D5 下沉实验:小盘毛SR {rows[1]['gross_sharpe']:+.2f} vs 大盘 {rows[0]['gross_sharpe']:+.2f}"
                                    f"(增益 {gross_gain:+.2f});净SR {rows[1]['net_sharpe']:+.2f} vs {rows[0]['net_sharpe']:+.2f}。"
-                                   f"详见 docs/study-downshift-{date}.md", "tickers": []}],
+                                   f"详见 data 分支 feed/studies/study-downshift-{date}.md", "tickers": []}],
             "contribution": {"type": "regime_update",
                              "summary": f"Universe 下沉实验:毛SR增益 {gross_gain:+.2f},净SR增益 {net_gain:+.2f};"
                                         f"容量地板将小盘实现杠杆压至 {rows[1]['realized_gross_lev']:.2f}。"},

@@ -1,0 +1,81 @@
+name: Data maintenance (data 分支归档与同步)
+
+# archive:每月 1 号把超出保留期的 feed 文件按「月份 × 家族」打包上传到 GitHub Release,
+#          重新下载核对 SHA-256 后才从 data 分支删除(重构决策 D4)。
+# sync-from-main:切换期把 main 上的 feed/ 镜像到 data 分支(只在切换写入目标时手动运行)。
+on:
+  schedule:
+    - cron: "17 3 1 * *"
+  workflow_dispatch:
+    inputs:
+      task:
+        description: archive 或 sync-from-main
+        type: choice
+        options: [archive, sync-from-main]
+        default: archive
+
+permissions: {}
+
+concurrency:
+  group: data-maintenance
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    if: github.event_name == 'schedule' || inputs.task == 'archive'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
+      - name: 读取 data 分支最新数据
+        run: python scripts/publish_data.py checkout
+      - name: 打包超期文件
+        run: python scripts/feed_archive.py pack --root . --out "$RUNNER_TEMP/archive"
+      - name: 上传到 Release 并下载回来核对
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/archive"
+          dl="$RUNNER_TEMP/archive-downloaded"
+          mkdir -p "$dl"
+          python - "$out/pack.json" > "$RUNNER_TEMP/assets.tsv" <<'PY'
+          import json, sys
+          for e in json.load(open(sys.argv[1]))["entries"]:
+              print(f"{e['release_tag']}\t{e['asset']}\t{e['month']}")
+          PY
+          while IFS=$'\t' read -r tag asset month; do
+            if ! gh release view "$tag" >/dev/null 2>&1; then
+              gh release create "$tag" --title "feed 归档 $month" --latest=false \
+                --notes "data 分支 feed/ 中超出保留期的文件,按家族打包。索引见 data 分支 feed/archive/index.json。"
+            fi
+            gh release upload "$tag" "$out/$asset" --clobber
+            gh release download "$tag" --pattern "$asset" --dir "$dl" --clobber
+          done < "$RUNNER_TEMP/assets.tsv"
+      - name: 核对通过后删除并更新索引
+        run: |
+          python scripts/feed_archive.py prune --root . --manifest "$RUNNER_TEMP/archive/pack.json" \
+            --downloaded "$RUNNER_TEMP/archive-downloaded" --touched "$RUNNER_TEMP/touched.txt"
+      - name: 发布到 data 分支
+        run: |
+          python scripts/publish_data.py publish --author "data-maintenance[bot]" -m "archive: 归档超期 feed 文件 ($(date -u +%Y-%m))" --paths-from "$RUNNER_TEMP/touched.txt"
+
+  sync:
+    if: github.event_name == 'workflow_dispatch' && inputs.task == 'sync-from-main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
+      - name: 把 main 的 feed/ 镜像到 data 分支
+        run: |
+          python scripts/publish_data.py sync --author "data-maintenance[bot]" -m "data: 从 main@${GITHUB_SHA::9} 同步 feed/"

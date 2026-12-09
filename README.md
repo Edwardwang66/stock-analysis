@@ -25,7 +25,7 @@
 | Quote/OHLCV adapters | Implemented | 前端、FastAPI 与公共 provider 的适配链已存在，但 quote 与 OHLCV 的顺序不同，也没有全市场语义一致性保证。见 [Deployment Matrix](docs/deployment-matrix.md#capability-and-degradation-matrix)。 |
 | 本地自选、价格提醒和模拟持仓 | Implemented | 数据保存在当前浏览器 `localStorage`，没有账户或跨设备同步；提醒也不是后台推送。见 [Current Architecture](docs/current-architecture.md#state-and-persistence)。 |
 | 规则式技术面板 | Implemented | TypeScript、FastAPI Python 与定时 Chan 代码存在重复实现，尚无统一分析权威或完整 parity gate。见 [Current Architecture](docs/current-architecture.md#known-duplication-and-semantic-drift)。 |
-| Git-backed feed consumption | Implemented | 前端默认先读 raw GitHub `main/feed`，`NEXT_PUBLIC_FEED_BASE` 可替换 remote base，失败后再读同源 bundled snapshot；多 writer 与跨文件代际一致性仍有限。见 [Feed Contract](docs/data-contracts/feed.md)。 |
+| Git-backed feed（`data` 分支） | Implemented | 自动化任务只经 `scripts/publish_data.py` 写 `data` 分支；前端默认先读 raw GitHub `data/feed`，失败后再读同源兜底文件；超期数据每月归档到 GitHub Release。跨文件代际一致性仍有限。见 [Feed README](feed/README.md)。 |
 | Research/backtest code | Implemented | 仓库包含可执行研究程序；忽略的缓存、变化中的 provider、回顾式切分与成本假设限制复现和解释。见 [Research Index](docs/research/index.md)。 |
 | Actions stock-note 的 deterministic fallback | Implemented | 该 workflow 的 fallback 用 OHLCV/SEC 规则生成，不调用 LLM；它设置的 `OPENCLAW_MODEL` 值只填 provenance metadata，不会选择或调用 model，也不能证明外部 agent 参与。见 [OpenClaw Stock Notes](docs/openclaw-stock-notes.md)。 |
 | 本地 deterministic/non-LLM formula-factor factory | Implemented | 当前只评估本地公式候选；breadth gate 未实现、PIT 缺失时可跳过过滤、切分是回顾式。见 [Research Index](docs/research/index.md#equity-factor-and-walk-forward-studies)。 |
@@ -43,7 +43,7 @@
 | Explicit DataGateway profiles | Planned | 页面目前直接调用 library modules；profile abstraction 尚未落地。见 [Current Architecture](docs/current-architecture.md#frontend-pages-and-responsibilities)。 |
 | Shared deterministic `analysis-core` | Planned | 前端指标/信号与 Python 分析仍是多个实现，尚无共享权威。见 [重构执行计划](docs/refactor-plan.md)。 |
 | Python `stock_core` package | Planned | 研究与自动化仍通过不稳定 import path 共享代码，稳定 package 尚未建立。见 [重构执行计划](docs/refactor-plan.md)。 |
-| Staged atomic reader-facing feed manifests | Planned | 当前 `FEED_PUBLICATION_MANIFEST` 只是 workflow-local Git staging allowlist，不是 reader snapshot 或回滚协议。见 [Feed Contract](docs/data-contracts/feed.md#current-publication-limitations)。 |
+| Staged atomic reader-facing feed manifests | Planned | 当前没有读取方可验证的跨文件快照清单或回滚协议。见 [Feed README](feed/README.md#已知限制)。 |
 | Full semantic parity CI | Planned | Static/Server 共享目标语义，但当前 source order、failure timing 与重复分析代码仍可能不同。见 [Deployment Matrix](docs/deployment-matrix.md#current-gaps-before-semantic-parity)。 |
 
 ## 选择运行模式
@@ -169,7 +169,7 @@ Quote 与 OHLCV 不是一条虚构的统一链。它们都受 market-aware fresh
 
 ## Feed 与自动化
 
-`feed/` 是多 writer 的 Git-backed publication surface 和 integration surface，不是全系统唯一真值。前端对多数 intelligence artifact 默认先尝试 raw GitHub `main/feed`；`NEXT_PUBLIC_FEED_BASE` 可替换这个 remote base，失败后再尝试 same-origin bundled `public/feed`。Live intraday quote snapshot 则来自独立 `live` branch，因此一次页面读取可能混合不同 generation。
+feed 数据存放在 `data` 分支，所有写入任务都经 `scripts/publish_data.py` 发布；`main` 只保留 schema 与外部投递入口。前端对多数 intelligence artifact 默认先尝试 raw GitHub `data/feed`；`NEXT_PUBLIC_FEED_BASE` 可替换这个 remote base，失败后再尝试 same-origin `public/feed` 兜底文件。Live intraday quote snapshot 则来自独立 `live` branch，因此一次页面读取可能混合不同 generation。
 
 GitHub Actions 的 tracked YAML 实现 triggers、job permissions、validation/publication commands 和 concurrency policy；实际 scheduler、runner、Secrets/Variables、platform enforcement 和执行状态则在仓库外。一个 workflow 成功不等于所有 market/provider 都成功，也不证明产物完整或 hosted 页面已经更新；普通 feed-only commit 通常不会触发 Pages bundle rebuild。
 
@@ -177,7 +177,7 @@ Actions stock-note fallback 是 deterministic OHLCV/SEC rule path，不调用 LL
 
 OpenClaw 有两条不同的 trust path：signed external report ingress 在相应配置下执行 HMAC/schema/path validation；standalone stock-note client 则可由受信 operator 直接写文件，不经过 report HMAC、report schema、`feed/inbox/` 或 approved-root containment，也不会自动重建 stock-note index。不要把两者描述成统一 validation pipeline；详见 [OpenClaw Stock Notes](docs/openclaw-stock-notes.md#authentication-and-trust)。
 
-当前 `FEED_PUBLICATION_MANIFEST` 只是部分 workflow 使用的 Git staging allowlist。它不是前端读取的 atomic snapshot manifest，也不保证跨文件 completeness 或 previous-complete rollback；reader-facing staged atomic manifests 仍是 Planned。权威边界见 [Feed README](feed/README.md)、[Feed Contract](docs/data-contracts/feed.md) 和 [Workflow Operations](docs/operations/workflows.md)。
+`FEED_PUBLICATION_MANIFEST` 只记录本任务写过哪些文件，供发布脚本挑选路径；它不是读取方可验证的快照清单，也不提供回滚。权威边界见 [Feed README](feed/README.md) 和 [Workflow Operations](docs/operations/workflows.md)。
 
 ## 研究与回测
 
@@ -219,7 +219,7 @@ Hyperliquid 与其他 live research inputs 属于 External。忽略的 cache、�
 - 选择运行与部署方式：[Deployment Matrix](docs/deployment-matrix.md)
 - 配置 public/internal 环境变量：[Configuration](docs/configuration.md)
 - 运行可选 FastAPI：[Backend Guide](backend/README.md)
-- 理解 feed 读写、schema 与 atomicity：[Feed README](feed/README.md) / [Feed Contract](docs/data-contracts/feed.md)
+- 理解 feed 读写、schema 与 atomicity：[Feed README](feed/README.md)
 - 审计 workflow trigger、权限、writer 与 failure mode：[Workflow Operations](docs/operations/workflows.md)
 - 理解 OpenClaw 边界：[OpenClaw Integration](docs/openclaw-integration.md) / [OpenClaw Stock Notes](docs/openclaw-stock-notes.md)
 - 运行和解释研究：[Backtest Guide](backtest/README.md) / [Research Index](docs/research/index.md)

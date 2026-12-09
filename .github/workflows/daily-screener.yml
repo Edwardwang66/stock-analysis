@@ -35,24 +35,16 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
       - run: python -m pip install --require-hashes -r requirements.txt
+      - name: 读取 data 分支最新数据
+        run: python scripts/publish_data.py checkout
       - name: 扫描并生成清单
         env:
           THRESH: ${{ github.event.inputs.threshold || '80' }}
         run: python scripts/daily_screener.py --threshold "$THRESH" --concurrency 10
 
-      - name: 提交清单到 feed/screener
+      - name: 发布到 data 分支
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add feed/screener feed/watchlist.json feed/signals/rs-ranks.json feed/signals/rs-history.json
-          if git diff --cached --quiet; then echo "无变化"; exit 0; fi
-          git commit -m "screener: 每日技术评分清单 $(date -u +%F)"
-          pushed=0
-          for i in 1 2 3 4; do
-            if git pull --rebase origin main && git push origin main; then pushed=1; break; fi
-            if [ "$i" -lt 4 ]; then sleep $((2**i)); fi
-          done
-          if [ "$pushed" -ne 1 ]; then echo "::error::push 重试耗尽(4 次)"; exit 1; fi
+          python scripts/publish_data.py publish --author "daily-screener[bot]" -m "screener: 每日技术评分清单 $(date -u +%F)" feed/screener feed/watchlist.json feed/signals/rs-ranks.json feed/signals/rs-history.json
 
       - name: 创建/更新当日 Issue(同日去重防刷屏,旧日自动关闭)
         env:

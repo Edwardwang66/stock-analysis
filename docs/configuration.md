@@ -23,7 +23,7 @@ The FastAPI client concatenates `NEXT_PUBLIC_API_BASE` literally with `/api/v1/.
 | `NEXT_PUBLIC_SITE_URL` | Frontend deployer | Required in CI, GitHub Actions, and Vercel builds; optional locally | `VERCEL_PROJECT_PRODUCTION_URL`, then `VERCEL_URL`, then local `http://localhost:3000` fallback | No | Absolute metadata, canonical URLs, and Open Graph share images |
 | `NEXT_PUBLIC_API_BASE` | Frontend deployer | Optional | Unset; FastAPI adapter disabled | No | `frontend/lib/datasource.ts`, `frontend/lib/search.ts` |
 | `NEXT_PUBLIC_EDGE_BASE` | Frontend deployer | Optional | Same origin on a browser `*.vercel.app` host; otherwise the hard-coded hosted deployment | No | `frontend/lib/datasource.ts` Edge quote and OHLCV stage |
-| `NEXT_PUBLIC_FEED_BASE` | Frontend deployer | Optional | Raw GitHub `main/feed` URL for this repository | No | `frontend/lib/feed.ts` |
+| `NEXT_PUBLIC_FEED_BASE` | Frontend deployer | Optional | Raw GitHub `data/feed` URL for this repository | No | `frontend/lib/feed.ts` |
 
 When nonempty, `NEXT_PUBLIC_BASE_PATH` must begin with `/` and must not end with `/`. `NEXT_PUBLIC_SITE_URL` is the complete public application root: it must be an absolute HTTP(S) URL whose pathname matches `NEXT_PUBLIC_BASE_PATH`, including the repository path and trailing slash when applicable. Explicit `NEXT_PUBLIC_SITE_URL` configuration wins, followed by `VERCEL_PROJECT_PRODUCTION_URL`, then `VERCEL_URL`, then the local fallback. CI, GitHub Actions, and Vercel builds fail without a non-local public root. `NEXT_PUBLIC_API_BASE` must omit a trailing slash. An unset value skips browser calls to FastAPI. `NEXT_PUBLIC_FEED_BASE` changes the raw-feed origin. Most artifact readers retry a failed raw request for the same relative path from the same-origin bundled feed; live intraday is remote-only and has no bundled fallback.
 
@@ -121,7 +121,7 @@ These names are internal execution contracts, not settings most users should exp
 
 - No `NEXT_PUBLIC_API_BASE`: FastAPI quote, OHLCV, search, and health calls are skipped.
 - No `NEXT_PUBLIC_EDGE_BASE`: same-origin Vercel is selected when applicable; otherwise the hard-coded external deployment remains the Edge attempt.
-- No `NEXT_PUBLIC_FEED_BASE`: feed artifacts are requested from raw GitHub `main/feed`, then most artifact readers retry the same relative path from the bundled snapshot.
+- No `NEXT_PUBLIC_FEED_BASE`: feed artifacts are requested from raw GitHub `data/feed`, then most artifact readers retry the same relative path from the bundled snapshot.
 - No `FEED_HMAC_SECRET`: local trusted routine producers can emit unsigned reports, but external report validation fails closed.
 - `WINTER_PG_DSN` is consumer-specific: an explicitly empty value makes OpenClaw daily skip its optional archive; direct Winter tools require a DSN from the environment or their supported local-file fallback and otherwise stop.
 - No usable cache database: FastAPI degrades to process memory; no usable bar-store database disables the bar store.

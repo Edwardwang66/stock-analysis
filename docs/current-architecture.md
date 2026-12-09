@@ -58,7 +58,7 @@ OHLCV requests use a different sequence:
 
 A successful fetch that returns an empty bar array is returned as empty; it does not trigger the stale-series exception fallback.
 
-Repository intelligence data has a separate two-source path in `frontend/lib/feed.ts`: raw GitHub `main/feed` is tried first, then the same-origin bundled `public/feed` snapshot. Intraday quotes use the `live` branch separately.
+Repository intelligence data has a separate two-source path in `frontend/lib/feed.ts`: raw GitHub `data/feed` is tried first, then the same-origin bundled `public/feed` snapshot. Intraday quotes use the `live` branch separately.
 
 ## Frontend pages and responsibilities
 
@@ -88,11 +88,11 @@ The optional FastAPI process has two local SQLite facilities. Its JSON cache use
 
 ## Git-backed feed and scheduled producers
 
-The repository `feed/` tree is both a publication artifact and an integration surface. Frontend readers consume JSON and Markdown from the repository, the Pages bundle, and the `live` branch. Scheduled workflows and local scripts produce reports, signals, screeners, market snapshots, fund data, intraday state, research outputs, notes, and health files.
+Generated feed artifacts live on the orphan `data` branch; `main` keeps only `feed/schema/`, the `feed/inbox/` ingress path, and the feed README. Frontend readers consume JSON and Markdown from raw `data/feed`, the Pages bundle (built from the `data` branch), and the `live` branch. Expired files are archived monthly to GitHub Releases by `scripts/feed_archive.py`. Scheduled workflows and local scripts produce reports, signals, screeners, market snapshots, fund data, intraday state, research outputs, notes, and health files.
 
 Feed artifacts have multiple writers and uneven schema coverage. `feed/schema/report.schema.json` is an implemented schema used by `feed_lib` and `validate_feed` for report payloads, while many other artifact families use handwritten TypeScript interfaces, producer conventions, or validation specific to a workflow.
 
-The current `FEED_PUBLICATION_MANIFEST` is only the Stage 1A workflow-local Git-staging allowlist. Producer helpers update that temporary manifest with an atomic file replacement, and `scripts/feed_publication.py stage` stages only its recorded paths. Several other workflows still stage explicit feed files directly. This manifest is not a reader-facing snapshot, does not describe artifact completeness or cross-artifact exposure, provides no previous-complete rollback contract, and is not fetched by the frontend.
+Every writer workflow publishes through `scripts/publish_data.py`: it overlays the `data` branch's `feed/` before the producer runs, then commits only files that changed relative to that base, retrying on a fresh `data` tip and rebuilding `index.json` when needed. `FEED_PUBLICATION_MANIFEST` only records which files a job wrote so the publisher can select them; it is not a reader-facing snapshot, does not describe completeness, and provides no rollback.
 
 The current `publish_report` path validates its report, writes the report and any derived files directly, then rebuilds and writes `index.json`. That ordering applies only to this publisher path; the individual file writes are not atomic replacements, and there is no cross-file transaction or complete multi-writer snapshot protocol.
 
@@ -118,7 +118,7 @@ The static browser crosses directly to public providers, CORS proxies, the exter
 
 FastAPI accepts cross-origin GET requests from any origin and calls provider endpoints with server-side networking. It has request validation, provider failure handling, and caches, but no user authentication or application rate-limiting boundary in the current route set. Provider licensing metadata is descriptive and is not enforced as a routing gate.
 
-External OpenClaw report ingress is constrained by schema, identifier/path validation, and HMAC verification when signature enforcement is enabled. GitHub Actions jobs that publish use scoped repository credentials; Stage 1A-enabled writers stage a recorded allowlist, while legacy explicit-file writers remain separate publication paths.
+External OpenClaw report ingress is constrained by schema, identifier/path validation, and HMAC verification when signature enforcement is enabled. GitHub Actions jobs that publish use scoped repository credentials and write feed data only to the `data` branch through `scripts/publish_data.py`, which accepts explicit files or subdirectories under `feed/` and refuses `main`-owned paths.
 
 ## Known duplication and semantic drift
 

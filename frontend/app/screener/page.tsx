@@ -128,7 +128,7 @@ export default function ScreenerPage() {
       {data?.date && (
         <div className="hint" style={{ background: "rgba(76,141,255,.08)", borderColor: "rgba(76,141,255,.35)" }}>
           🤖 当日 OpenClaw 汇总报告:
-          <a href={`https://github.com/Edwardwang66/stock-analysis/blob/main/feed/screener/analysis-${data.date}.md`}
+          <a href={`https://github.com/Edwardwang66/stock-analysis/blob/data/feed/screener/analysis-${data.date}.md`}
             target="_blank" rel="noreferrer" style={{ color: "var(--accent)", marginLeft: 6 }}>
             analysis-{data.date}.md →
           </a>

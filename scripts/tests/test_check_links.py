@@ -15,7 +15,9 @@ class CheckLinksTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name).resolve()
         (self.root / "docs").mkdir()
-        (self.root / "docs" / "a.md").write_text("# 标题 A\n\n## Two Words\n\n## Two Words\n", encoding="utf-8")
+        (self.root / "docs" / "a.md").write_text(
+            "# 标题 A\n\n## Two Words\n\n## Two Words\n\n## 写入：只经过 `scripts/x_y.py`\n", encoding="utf-8"
+        )
 
     def tearDown(self) -> None:
         self.tmp.cleanup()
@@ -28,7 +30,8 @@ class CheckLinksTests(unittest.TestCase):
     def test_valid_links_pass(self) -> None:
         body = (
             "[a](docs/a.md) [h](docs/a.md#two-words) [dup](docs/a.md#two-words-1) "
-            "[zh](docs/a.md#标题-a) [ext](https://example.com) [self](#top)\n# top\n"
+            "[zh](docs/a.md#标题-a) [code](docs/a.md#写入只经过-scriptsx_ypy) "
+            "[ext](https://example.com) [self](#top)\n# top\n"
         )
         self.assertEqual(self.check(body), [])
 

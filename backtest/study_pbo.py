@@ -7,7 +7,7 @@
   PBO  > 0.5 → IS 最优系统性地 OOS 反转 → 网格本身在过拟合
 
 同时输出每个配置 train/holdout 净 Sharpe,直接回答「vol-scaling/更宽半衰期等变体是否更好」。
-产出: docs/study-pbo-<date>.md + (可选 --publish) feed 报告(kind=manual)。
+产出: feed/studies/study-pbo-<date>.md(data 分支) + (可选 --publish) feed 报告(kind=manual)。
 
 用法: python backtest/study_pbo.py [--publish] [--fast]
 注意: 全量约 8-10 分钟(10 配置 × ~45s)。--fast 用 2024 起的短样本(~2 分钟,结论仅供冒烟)。
@@ -117,7 +117,8 @@ def main():
         f"_runtime: fast={args.fast}, 区间尾部对齐 {rows[0]['n_days']} 日_",
     ]
     md = "\n".join(lines)
-    out = os.path.join(os.path.dirname(HERE), "docs", f"study-pbo-{date}.md")
+    out = os.path.join(os.path.dirname(HERE), "feed", "studies", f"study-pbo-{date}.md")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         f.write(md + "\n")
     print(f"\n已写 {os.path.relpath(out)}\nPBO={pbo['pbo']:.2f}  avg_oos_rank={pbo['avg_oos_rank']:.2f}")
@@ -139,7 +140,7 @@ def main():
             "alerts": [{
                 "level": "info" if pbo["pbo"] < 0.5 else "warning", "code": "pbo-study",
                 "message": f"参数网格({len(GRID)}配置)CSCV PBO={pbo['pbo']:.2f};"
-                           f"全部配置净SR≤0={all(r['net_sharpe'] <= 0 for r in rows)};详见 docs/study-pbo-{date}.md",
+                           f"全部配置净SR≤0={all(r['net_sharpe'] <= 0 for r in rows)};详见 data 分支 feed/studies/study-pbo-{date}.md",
                 "tickers": [],
             }],
             "contribution": {

@@ -272,6 +272,12 @@ def _artifact_freshness() -> dict:
     return out
 
 
+def _archived_report_count() -> int:
+    archive = load_json(os.path.join(FEED, "archive", "index.json")) or {}
+    families = {"hl-monitor", "routine", "factory-local"}
+    return sum(int(a.get("count", 0)) for a in archive.get("archives", []) if a.get("family") in families)
+
+
 def rebuild_index() -> dict:
     """扫描 feed/reports/ 重建 index.json(CI 合并投递后调用,保证看板一致)。"""
     rdir = os.path.join(FEED, "reports")
@@ -340,6 +346,8 @@ def rebuild_index() -> dict:
         },
         "stats": {
             "total_reports": len(reports),
+            # 已按保留期打包到 GitHub Release 的报告数(见 feed/archive/index.json)
+            "archived_reports": _archived_report_count(),
             "by_kind": by_kind,
             "by_producer": by_producer,
             "last_24h": last_24h,

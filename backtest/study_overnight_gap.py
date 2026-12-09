@@ -174,7 +174,8 @@ def main():
         "- Q2 若不显著恰恰符合预期:开盘集合竞价会吸收隔夜公开信息(§3.8)。",
     ]
     md = "\n".join(lines)
-    out = os.path.join(os.path.dirname(HERE), "docs", f"study-overnight-gap-{date}.md")
+    out = os.path.join(os.path.dirname(HERE), "feed", "studies", f"study-overnight-gap-{date}.md")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write(md + "\n")
     print("\n" + "\n".join(lines[2:]))
     print(f"\n已写 {os.path.relpath(out)}")
@@ -194,7 +195,7 @@ def main():
             "alerts": [{"level": "info", "code": "overnight-gap-study",
                         "message": f"HIP-3 盘后代理质量 corr={avg_proxy:+.2f}(6 资产对);"
                                    f"盘后走势→开盘后盘中 corr={pooled_corr:+.3f}(t≈{t_stat:.1f},n={n_pool})。"
-                                   f"详见 docs/study-overnight-gap-{date}.md", "tickers": []}],
+                                   f"详见 data 分支 feed/studies/study-overnight-gap-{date}.md", "tickers": []}],
             "contribution": {"type": "regime_update",
                              "summary": f"隔夜缺口研究:代理质量 {avg_proxy:+.2f},信号价值 t≈{t_stat:.1f}。"},
             "notes": "信息质量测量,非策略回测;样本短,1 次试验已登记。",

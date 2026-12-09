@@ -31,11 +31,11 @@
 
 ## 3. 目标指标
 
-| 指标 | 基线（2026-12-03） | 当前（2026-12-08，本分支） | 目标 |
+| 指标 | 基线（2026-12-03） | 当前（2026-12-09） | 目标 |
 |---|---|---|---|
 | `main` 跟踪文件数 | 2922 | 2896 | ≤ 400 |
 | `main` 每月机器人提交 | ≈ 330 | ≈ 330 | 0 |
-| 未关闭 Issue | ≈ 400 | ≈ 400（待本分支合入后自动清理） | ≤ 10 |
+| 未关闭 Issue | ≈ 400 | 5（每类一张滚动 Issue） | ≤ 10 |
 | 工作流数量 | 19 | 17 | ≈ 7 |
 | Python 锁文件 | 7 | 1 | 1 |
 | 文档行数 | ≈ 15300 | 2960（维护文档 1430，其余为历史研究） | ≤ 2500 |
@@ -43,7 +43,27 @@
 | 修改 `sys.path` 的文件 | 26 | 23 | 0 |
 | 顶层目录 | 11 | 8 | 6 |
 
-## 4. 执行清单
+## 4. 当前进度与下一步（2026-12-09）
+
+阶段 0 已完成；陈旧分支清理按用户决定推迟。
+
+| PR / 分支 | 内容 | 状态 |
+|---|---|---|
+| [#466](https://github.com/edwardwang66/stock-analysis/pull/466) `claude/keen-hopper-gjt2w4` | 阶段 0 止血 + 阶段 2 治理瘦身与后端下线 | 2026-12-09 squash 合并（`e3db52de`） |
+| [#470](https://github.com/edwardwang66/stock-analysis/pull/470) `claude/stage-1-data-branch` | 阶段 1 数据出库与归档；`brave-bardeen` 审计修复；`CLAUDE.md` | 已改指 `main`，等用户在交易时段以外合并 |
+| `data` 分支 | feed 数据（孤儿分支，2026-12-08 建立） | 已建，写入任务在 #470 合并后切换 |
+
+需要用户处理：
+1. 交易时段以外合并 #470，然后按阶段 1 的切换步骤运行 `Data maintenance` 两次（先 `sync-from-main`，再 `archive`）。
+2. 在 GitHub 设置里删除 Variable `API_BASE`，停掉 Render 服务。
+3. 陈旧分支：用户 2026-12-09 决定暂不清理；需要时按阶段 0 的命令执行。
+
+代理可以接着做（不依赖上面几项的先做）：
+- 阶段 3 的 Agent 层选型对比（D3）：写出候选方案、成本与稳定性比较，交用户确认。
+- 阶段 3 的 `stock_core` 包骨架与 pytest 迁移：新开分支，基于 #470。
+- 切换稳定一周后：删除 `main` 上的旧 `feed/` 数据，合并工作流（阶段 1 剩余项）。
+
+## 5. 执行清单
 
 ### 阶段 0：止血与冻结
 
@@ -51,25 +71,57 @@
 - [x] 补登 2026-10 至 2026-12 研究快照的 Historical 头，文档门禁回绿。
 - [x] 写入本计划与语言规范。
 - [x] 关闭 #164（Vercel 草稿）、#177（D5）、#186/#187（Dependabot，阶段 2 重配后重新生成）。
-- [ ] 本分支合入 `main` 后关闭 #305，确认积压 Issue 被自动清理。
-- [ ] 逐个确认后删除陈旧分支（`claude/*`、`codex/stage-1-refactor`、`vercel/*`）。
-- [ ] 评审未合并分支 `claude/brave-bardeen-g1v4rl`（2026-09-22，自述含 4 项严重修复，如盘中价格冻结）：有效部分并入阶段 5，其余丢弃。
-- [ ] 冻结新功能直到阶段 3 完成。
+- [x] 关闭 #305：它的 4 个提交已原样并入 #466，2026-12-09 以「被 #466 取代」关闭。
+- [x] 清理积压 Issue：#466 于 2026-12-09 合入 `main`。同日把 405 张积压机器人 Issue 批量关闭，0 失败；每类只保留最新一张（日报、选股、盘前缺投、收盘前缺投、13F），之后由已合并的工作流按「每类一张滚动 Issue」维护。
+- [推迟] 删除陈旧分支：用户 2026-12-09 决定暂不清理。需要时由用户执行，因为本会话的 git 代理只允许推送指定分支，标签与其他分支的写入被策略拒绝（HTTP 403）。2026-12-09 核对结果如下：
+
+  | 分支 | 独有提交 | 备份 | 处理 |
+  |---|---|---|---|
+  | `claude/ecstatic-heisenberg-u1votq`、`claude/upbeat-albattani-taFAm`、`codex/stage-1-refactor` | 0 | 不需要 | 直接删除 |
+  | `claude/stock-platform-research-V6KoP` | 1 | 已关闭 PR #8 保存 | 直接删除 |
+  | `dependabot/pip/backend/uvicorn-0.52.0`、`vercel/install-and-configure-vercel-w-emckba` | 1 | 已关闭 PR #186、#164 保存 | 直接删除 |
+  | `claude/wizardly-lovelace-ui2osp` | 4 | 已并入 #466；PR #305 保存 | 直接删除 |
+  | `claude/bold-hawking-y8txah`、`claude/framework-refactor-prep-noh5g3`、`claude/investment-system-agents-x17liw` | 4、1、44 | 无 | 先打 `archive/*` 标签再删除 |
+  | `claude/brave-bardeen-g1v4rl` | 1 | 代码已并入 #470；审计报告只在该分支 | 先打 `archive/*` 标签再删除 |
+  | `claude/deep-research-automation-dxfu36` | 131 | 已关闭 PR #177 保存 | 保留，供阶段 3 参考 |
+
+  在本地仓库执行：
+
+  ```bash
+  git fetch origin
+  for b in claude/bold-hawking-y8txah claude/framework-refactor-prep-noh5g3 claude/investment-system-agents-x17liw claude/brave-bardeen-g1v4rl; do git tag -a "archive/${b//\//-}" "origin/$b" -m "归档陈旧分支 $b"; done
+  git push origin 'refs/tags/archive/*'
+  git push origin --delete claude/ecstatic-heisenberg-u1votq claude/upbeat-albattani-taFAm codex/stage-1-refactor claude/stock-platform-research-V6KoP dependabot/pip/backend/uvicorn-0.52.0 vercel/install-and-configure-vercel-w-emckba claude/wizardly-lovelace-ui2osp claude/bold-hawking-y8txah claude/framework-refactor-prep-noh5g3 claude/investment-system-agents-x17liw claude/brave-bardeen-g1v4rl
+  ```
+- [x] 评审未合并分支 `claude/brave-bardeen-g1v4rl`（2026-09-22）：12 项审计修复全部仍然有效，已原样拣选进 #470（含开盘时段股价冻结、跨币种夜盘、screener 日期口径等）；缠论笔缺陷在两份 Python 实现里同样存在，一并修复并加回归测试。审计报告留在原分支。
+- [x] 冻结新功能直到阶段 3 完成：已写入 `CLAUDE.md` 的「必须遵守」，后续会话只做计划内的工作和缺陷修复。
 
 ### 阶段 1：数据出库与归档
 
-- [ ] 新建 `data` 分支，所有 feed writer 改为推送到该分支。
-- [ ] 抽出唯一的发布脚本（校验 → 提交 → 退避重试推送），所有 writer 共用一个并发组。
-- [ ] 前端 feed 默认地址与 Pages 构建快照改为读 `data` 分支。
-- [ ] 保留策略：`hl-monitor` 14 天，`routine` 与 `factory-local` 30 天；其余家族按需设定。
-- [ ] 归档（D4）：每月把超期文件打包为 `feed-archive-YYYY-MM.tar.zst`，上传为 GitHub Release 附件，并在 `data` 分支维护归档索引；附件校验通过后才删除原文件。
-- [ ] 月度研究不再向 `main` 写 `docs/study-*.md` 与 `backtest/sp600_universe.json`。
-- [ ] 删除 `frontend/public/feed` 跟踪快照，换成少量开发 fixture。
-- [ ] 新旧路径并行一周后，从 `main` 删除 `feed/` 数据，只留 schema 与说明。
+- [x] 新建 `data` 孤儿分支（2026-12-08，初始内容为 `main` 的 `feed/` 快照）。
+- [x] 唯一的发布脚本 `scripts/publish_data.py`：`checkout` 叠加 `data` 最新数据；`publish` 只提交相对基准真正变化的文件，推送被拒时在新基础上重新叠加并重建索引，最多重试 5 次后失败；`sync` 供切换期使用，并有「`main` 必须比 `data` 新」的保护。各写入任务保留各自的并发组，不共用一个：共用的话，排队中的运行会被 GitHub 取消。冲突交给发布脚本处理。
+- [x] 12 个写入工作流全部改用发布脚本；除 inbox 清理外不再推送 `main`，由策略测试保证。
+- [x] 前端默认地址、Pages 构建快照、`openclaw_daily.py`、外部代理提示词改为读 `data` 分支。
+- [x] 保留策略：`hl-monitor` 14 天，`routine`、`factory-local` 30 天，screener 每日存档与分析 Markdown 90 天，按整月归档。
+- [x] 归档（D4）：`scripts/feed_archive.py` + `data-maintenance.yml`。按「月份 × 家族」打包为 `feed-YYYY-MM-<家族>.tar.gz`（改用 gzip，无需额外依赖），上传到 `feed-archive-YYYY-MM` Release，下载回来核对 SHA-256 与文件清单后才删除；`feed/archive/index.json` 记录归档清单，`index.json` 增加 `archived_reports`。
+- [x] 月度研究输出改到 `data` 分支 `feed/studies/`，S&P600 成分股缓存也存在那里，跨月复用。
+- [x] `frontend/public/feed` 跟踪快照（183 个文件、落后 175 天）缩减为 3 个开发兜底文件；审计去掉「捆绑快照落后」提示。
+- [x] `docs/data-contracts/feed.md` 并入 `feed/README.md`；工作流运维文档改写为中文。
+- [ ] 切换（见下方步骤），然后新旧路径并行一周。
+- [ ] 一周后从 `main` 删除 `feed/` 数据，只留 `schema/`、`inbox/` 与说明；同时删除不再使用的 `feed_publication.py stage` 子命令。
+- [ ] 工作流合并为约 7 个：切换稳定后单独做。
+
+切换步骤（阶段 0+2 的 #466 与本阶段 PR 都合并后执行）：
+
+1. 选交易时段以外合并本阶段 PR，例如周末。此后所有写入任务只写 `data`。
+2. 立即手动运行 `Data maintenance` → `sync-from-main`，把合并前最后一刻 `main` 上的数据补到 `data`。如果期间已有写入任务更新了 `data`，保护机制会拒绝执行；这时空档里丢失的只是少量报告，可以接受。
+3. 确认 `https://raw.githubusercontent.com/<owner>/<repo>/data/feed/index.json` 的 `updated_at` 在前进，并手动触发一次 `deploy-pages.yml`。
+4. 手动运行一次 `Data maintenance` → `archive`，把 6–10 月的超期文件归档。
+5. 观察一周：`main` 没有机器人提交，watchdog 无 critical。
 
 验收：`main` 连续 7 天零机器人提交，线上数据新鲜度不下降。
 
-### 阶段 2：治理瘦身与后端下线（因 `data` 分支待批准，先于阶段 1 执行）
+### 阶段 2：治理瘦身与后端下线（先于阶段 1 执行）
 
 - [x] 删除 12 个跳转占位页、已执行的阶段计划、`docs/rfcs/` 与 `docs/archive/`；8 份 backtest 历史研究 README、`research/` 与两份历史调研移入 `docs/research/history/`，`backtest/` 只留一份 README。
 - [ ] `routines/`、`state/` 随阶段 3 的 Agent 层重构处理（外部代理可能按路径读取，先不动）。
@@ -78,8 +130,8 @@
 - [x] 删除 `test_workflow_security.py`（工作流正文快照）；HMAC、路径穿越、ingress 行为测试原本就在 `test_feed_*` 中保留。新增 `test_workflow_policy.py`（权限显式、禁止宽泛暂存 feed、`pull_request_target` 只读数据、Dependabot 合并固定 SHA、只读任务不保留凭据），CI 加 actionlint 与 zizmor。顺带修复 3 处模板注入与 1 处只读任务保留凭据。
 - [x] 依赖：根目录 `requirements.in` + 带 pip-compile 文件头的哈希锁 `requirements.txt`，只保留 Python 3.11；删除 6 份旧锁、`check_lock_consistency` 与 3.12 矩阵。`pyproject.toml` 随阶段 3 的 `stock_core` 包引入。
 - [x] Dependabot：pip 指向根目录锁文件并分组；`dependabot_merge_gate.py` 与旧自动合并工作流替换为 `dependabot-merge.yml`（CI 成功后按 CI 验证的 SHA 合并）。
-- [ ] 工作流合并为约 7 个（ci、deploy、每日数据、盘中数据、周期数据、依赖），公共步骤抽为 composite action。改到阶段 1 与统一发布脚本一起做，避免 writer 改两遍。
-- [ ] 修复已知吞错点：`tee` 吞退出码与推送重试无最终失败已随 #305 修复；发布失败退出码为 0（Hyperliquid、研究发布脚本）随阶段 1 统一发布脚本处理。
+- [ ] 工作流合并为约 7 个（ci、deploy、每日数据、盘中数据、周期数据、依赖），公共步骤抽为 composite action。发布逻辑已统一到一行命令；合并本身等阶段 1 切换稳定后单独做，降低风险。
+- [ ] 修复已知吞错点：`tee` 吞退出码与推送重试无最终失败已随 #305 修复；推送失败现在由发布脚本统一以非零退出。剩余：Hyperliquid 与研究脚本的 `publish_report()` 失败仍以 0 退出，随工作流合并处理。
 - [x] 后端下线（D2）：删除 `render.yaml`、`keep-warm.yml`、Dockerfile/Procfile/runtime.txt，Pages 构建不再注入 `API_BASE`，盘中任务去掉 health curl。仓库 Variable `API_BASE` 需由你在 GitHub 设置里删除。
 
 ### 阶段 3：Python 单包、Agent 层重构与研究引擎
@@ -110,7 +162,7 @@
 - [ ] 顶层目录收敛到 6 个，更新工作流路径。
 - [ ] 对照第 3 节指标逐项验收，删除兼容代码。
 
-## 5. 语言规范（D1）
+## 6. 语言规范（D1）
 
 | 对象 | 语言 |
 |---|---|
@@ -121,9 +173,10 @@
 | 提交标题 | `类型: 中文说明`，类型用英文（如 `feed`、`docs`、`refactor`） |
 | 工作流 `name` | 英文 |
 
-## 6. 执行规则
+## 7. 执行规则
 
 - 每个阶段单独分支、单独合并；合并前 CI 全绿。
 - 删除旧实现前，新路径须跑满一个完整调度周期，且可回滚。
 - 安全修复不回退到 fail-open。
-- 每完成一项即勾选本清单并更新第 3 节指标。
+- 每完成一项即勾选本清单，更新第 3 节指标和第 4 节进度。
+- 新会话先读仓库根目录的 `CLAUDE.md`，再从第 4 节接着做。

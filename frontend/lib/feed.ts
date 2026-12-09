@@ -1,15 +1,15 @@
 // 情报馈送(feed/)客户端 —— 让静态网页「不断接受」例行任务 / OpenClaw 投递的报告。
 //
 // 取数策略(双源,前者新鲜、后者兜底):
-//   1) 远端 raw GitHub(默认 main 分支 feed/):新 commit 即时可见,无需重建 Pages —— 这就是
+//   1) 远端 raw GitHub(默认 data 分支 feed/,自动化任务只写该分支):新 commit 即时可见,无需重建 Pages —— 这就是
 //      「静态页不断接受」的关键(raw.githubusercontent 支持 CORS)。
-//   2) 同源捆绑快照(public/feed/,部署时由 CI 从仓库 feed/ 拷入):远端失败时兜底,保证首屏有内容。
+//   2) 同源捆绑快照(public/feed/,部署时由 CI 从 data 分支拷入):远端失败时兜底,保证首屏有内容。
 // 可用 NEXT_PUBLIC_FEED_BASE 覆盖远端地址。全部带时间戳 cache-bust。
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const REMOTE =
   process.env.NEXT_PUBLIC_FEED_BASE ||
-  "https://raw.githubusercontent.com/edwardwang66/stock-analysis/main/feed";
+  "https://raw.githubusercontent.com/edwardwang66/stock-analysis/data/feed";
 const LOCAL = `${BASE_PATH}/feed`;
 
 export interface FeedFreshness {
@@ -36,7 +36,7 @@ export interface FeedIndex {
   freshness: FeedFreshness;
   latest: { report: string | null; signals: string; market: string; factory: string;
             net_sharpe: number | null; verdict: string | null };
-  stats: { total_reports: number; by_kind: Record<string, number>;
+  stats: { total_reports: number; archived_reports?: number; by_kind: Record<string, number>;
            by_producer: Record<string, number>; last_24h: number; last_7d: number };
   timeline: Record<string, number>;
   reports: ReportSummary[];
@@ -162,7 +162,7 @@ export interface MarketSnapshot {
 export const getMarketHistory = () => fetchJson<MarketSnapshot[]>("market/history.json");
 
 // 盘中机器报告(live 分支,Winter 循环每5分钟推;Actions 备胎)
-const LIVE_REMOTE = REMOTE.replace("/main/feed", "/live/feed");
+const LIVE_REMOTE = REMOTE.replace("/data/feed", "/live/feed");
 export interface IntradayDoc {
   at: string; producer?: string; pool_size: number; quoted: number;
   summary: { up: number; down: number; median_pct: number | null;
@@ -226,10 +226,17 @@ export const getScreenerHistory = () => fetchJson<TrackedDay[]>("screener/histor
 
 // 周度胜率(Winter 本地 Postgres winrate.py,每周五收盘后投递)
 export interface WinratePick { symbol: string; date: string; score?: number; pick_price?: number; current_price?: number; ret?: number }
-export interface WinrateCell { n: number; win_rate: number | null; avg_ret: number | null; best?: WinratePick | null; worst?: WinratePick | null }
+export interface WinrateCell {
+  n: number; win_rate: number | null; avg_ret: number | null; best?: WinratePick | null; worst?: WinratePick | null;
+  /** 实际投递 schema(winter_pg/winrate.py):分数段嵌套在每个 window 内 */
+  by_score_band?: Record<string, WinrateCell>;
+}
 export interface WinrateDoc {
-  generated_at?: string; total_picks?: number;
+  generated_at?: string;
+  /** 实际键为 picks_total(winrate.py:172);total_picks 仅留作兼容 */
+  picks_total?: number; total_picks?: number;
   windows?: Record<string, WinrateCell>;
+  /** 顶层分数段:实际投递中不存在(嵌套于 windows.*),留作向前兼容 */
   by_score_band?: Record<string, WinrateCell>;
 }
 export const getWinrate = () => fetchJson<WinrateDoc>("screener/winrate.json");

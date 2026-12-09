@@ -33,7 +33,7 @@ sys.path.insert(0, HERE)
 import feed_lib as fl  # noqa: E402
 import openclaw_client as oc  # noqa: E402
 
-SCREENER_URL = "https://raw.githubusercontent.com/edwardwang66/stock-analysis/main/feed/screener/latest.json"
+SCREENER_URL = "https://raw.githubusercontent.com/edwardwang66/stock-analysis/data/feed/screener/latest.json"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; OpenClaw stock-analysis/1.0)"}
 SEC_UA = {"User-Agent": "OpenClaw stock-analysis edwardwang66/stock-analysis"}
 DEFAULT_DAILY_STOCK_NOTES = [
