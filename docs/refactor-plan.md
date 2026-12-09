@@ -110,6 +110,7 @@
   - 15:11 先在本地把 `main@94cdc502` 的 `feed/` 同步到 `data`，然后立即合并 #470。这样合并后最先运行的写入任务不会抢在同步之前更新 `data`、触发同步保护，导致缺数据。同步与合并之间 `main` 没有新写入。
   - 合并触发的 `daily-screener`、`chan-stats`、`market-snapshot` 在同一分钟内各自提交到 `data`，互不冲突；`main` 无机器人提交。
   - Pages 从 `data` 快照构建部署成功；raw `data/feed/index.json` 正常更新。
+  - 15:43 手动触发 alpha-routine（GitHub 定时调度对它延迟严重），报告、信号、市场状态与 `index.json` 经清单发布到 `data`；索引在归档后的基础上重建，归档计数保持不变。
   - 15:13 运行 `archive`：建立 `feed-archive-2026-06` 至 `-10` 共 5 个 Release、21 个附件，归档 1653 个文件（压缩后 2.5 MB）。`data` 上的报告从 1762 份降到 223 份，分支文件从 2480 个降到 831 个。
 - [ ] 观察一周（到 2026-12-16）：`main` 零机器人提交、watchdog 无 critical。
 - [ ] 一周后从 `main` 删除 `feed/` 数据，只留 `schema/`、`inbox/` 与说明；同时删除不再使用的 `feed_publication.py stage` 子命令。
