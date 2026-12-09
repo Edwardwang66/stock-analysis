@@ -1,22 +1,12 @@
 {
-  "updated_at": "2026-12-09T00:50:38Z",
-  "source_report": "routine-2026-12-09T0050Z",
+  "updated_at": "2026-12-09T06:57:47Z",
+  "source_report": "routine-2026-12-09T0657Z",
   "asof": "2026-12-08",
   "n_long": 29,
   "n_short": 31,
   "gross_leverage": 0.579,
   "net_exposure": 0.0128,
   "positions": [
-    {
-      "ticker": "DIS",
-      "side": "SHORT",
-      "weight": -0.0223,
-      "s_score": 0.727,
-      "halflife_days": 8.7,
-      "kappa": 20.04,
-      "hurst": 0.367,
-      "sector": "Communication Services"
-    },
     {
       "ticker": "O",
       "side": "SHORT",
@@ -26,6 +16,16 @@
       "kappa": 20.97,
       "hurst": 0.357,
       "sector": "Real Estate"
+    },
+    {
+      "ticker": "DIS",
+      "side": "SHORT",
+      "weight": -0.0223,
+      "s_score": 0.727,
+      "halflife_days": 8.7,
+      "kappa": 20.04,
+      "hurst": 0.367,
+      "sector": "Communication Services"
     },
     {
       "ticker": "GE",
@@ -208,16 +208,6 @@
       "sector": "Industrials"
     },
     {
-      "ticker": "VZ",
-      "side": "SHORT",
-      "weight": -0.004,
-      "s_score": 1.295,
-      "halflife_days": 4.6,
-      "kappa": 37.57,
-      "hurst": 0.388,
-      "sector": "Communication Services"
-    },
-    {
       "ticker": "TXN",
       "side": "SHORT",
       "weight": -0.004,
@@ -226,6 +216,16 @@
       "kappa": 17.37,
       "hurst": 0.571,
       "sector": "Information Technology"
+    },
+    {
+      "ticker": "VZ",
+      "side": "SHORT",
+      "weight": -0.004,
+      "s_score": 1.295,
+      "halflife_days": 4.6,
+      "kappa": 37.57,
+      "hurst": 0.388,
+      "sector": "Communication Services"
     },
     {
       "ticker": "AMAT",
@@ -338,16 +338,6 @@
       "sector": "Financials"
     },
     {
-      "ticker": "GILD",
-      "side": "LONG",
-      "weight": 0.0015,
-      "s_score": -0.05,
-      "halflife_days": 6.4,
-      "kappa": 27.43,
-      "hurst": 0.266,
-      "sector": "Health Care"
-    },
-    {
       "ticker": "FCX",
       "side": "LONG",
       "weight": 0.0015,
@@ -358,14 +348,14 @@
       "sector": "Materials"
     },
     {
-      "ticker": "DE",
+      "ticker": "GILD",
       "side": "LONG",
-      "weight": 0.0019,
-      "s_score": 0.335,
-      "halflife_days": 3.1,
-      "kappa": 55.55,
-      "hurst": 0.337,
-      "sector": "Industrials"
+      "weight": 0.0015,
+      "s_score": -0.05,
+      "halflife_days": 6.4,
+      "kappa": 27.43,
+      "hurst": 0.266,
+      "sector": "Health Care"
     },
     {
       "ticker": "MO",
@@ -376,6 +366,16 @@
       "kappa": 37.2,
       "hurst": 0.239,
       "sector": "Consumer Staples"
+    },
+    {
+      "ticker": "DE",
+      "side": "LONG",
+      "weight": 0.0019,
+      "s_score": 0.335,
+      "halflife_days": 3.1,
+      "kappa": 55.55,
+      "hurst": 0.337,
+      "sector": "Industrials"
     },
     {
       "ticker": "NKE",
@@ -448,16 +448,6 @@
       "sector": "Health Care"
     },
     {
-      "ticker": "AMT",
-      "side": "LONG",
-      "weight": 0.0041,
-      "s_score": -0.822,
-      "halflife_days": 7.2,
-      "kappa": 24.21,
-      "hurst": 0.56,
-      "sector": "Real Estate"
-    },
-    {
       "ticker": "PSX",
       "side": "LONG",
       "weight": 0.0041,
@@ -466,6 +456,16 @@
       "kappa": 36.67,
       "hurst": 0.317,
       "sector": "Energy"
+    },
+    {
+      "ticker": "AMT",
+      "side": "LONG",
+      "weight": 0.0041,
+      "s_score": -0.822,
+      "halflife_days": 7.2,
+      "kappa": 24.21,
+      "hurst": 0.56,
+      "sector": "Real Estate"
     },
     {
       "ticker": "ISRG",
@@ -508,16 +508,6 @@
       "sector": "Consumer Staples"
     },
     {
-      "ticker": "CRM",
-      "side": "LONG",
-      "weight": 0.0176,
-      "s_score": -0.395,
-      "halflife_days": 6.5,
-      "kappa": 26.98,
-      "hurst": 0.439,
-      "sector": "Information Technology"
-    },
-    {
       "ticker": "NOW",
       "side": "LONG",
       "weight": 0.0176,
@@ -525,6 +515,16 @@
       "halflife_days": 7.3,
       "kappa": 24.07,
       "hurst": 0.464,
+      "sector": "Information Technology"
+    },
+    {
+      "ticker": "CRM",
+      "side": "LONG",
+      "weight": 0.0176,
+      "s_score": -0.395,
+      "halflife_days": 6.5,
+      "kappa": 26.98,
+      "hurst": 0.439,
       "sector": "Information Technology"
     },
     {
@@ -568,16 +568,6 @@
       "sector": "Communication Services"
     },
     {
-      "ticker": "MSFT",
-      "side": "LONG",
-      "weight": 0.0223,
-      "s_score": -1.012,
-      "halflife_days": 6.1,
-      "kappa": 28.41,
-      "hurst": 0.404,
-      "sector": "Information Technology"
-    },
-    {
       "ticker": "ABBV",
       "side": "LONG",
       "weight": 0.0223,
@@ -596,6 +586,16 @@
       "kappa": 18.83,
       "hurst": 0.47,
       "sector": "Consumer Staples"
+    },
+    {
+      "ticker": "MSFT",
+      "side": "LONG",
+      "weight": 0.0223,
+      "s_score": -1.012,
+      "halflife_days": 6.1,
+      "kappa": 28.41,
+      "hurst": 0.404,
+      "sector": "Information Technology"
     },
     {
       "ticker": "XOM",
