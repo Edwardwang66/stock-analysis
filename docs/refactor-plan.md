@@ -33,10 +33,10 @@
 
 | 指标 | 基线（2026-12-03） | 当前（2026-12-09） | 目标 |
 |---|---|---|---|
-| `main` 跟踪文件数 | 2922 | 2896 | ≤ 400 |
-| `main` 每月机器人提交 | ≈ 330 | ≈ 330 | 0 |
+| `main` 跟踪文件数 | 2922 | 2737（旧 `feed/` 待观察期后删除；`data` 分支归档后 831 个文件） | ≤ 400 |
+| `main` 每月机器人提交 | ≈ 330 | 2026-12-09 15:11 UTC 切换后为 0（观察中） | 0 |
 | 未关闭 Issue | ≈ 400 | 5（每类一张滚动 Issue） | ≤ 10 |
-| 工作流数量 | 19 | 17 | ≈ 7 |
+| 工作流数量 | 19 | 18（新增 `data-maintenance`） | ≈ 7 |
 | Python 锁文件 | 7 | 1 | 1 |
 | 文档行数 | ≈ 15300 | 2960（维护文档 1430，其余为历史研究） | ≤ 2500 |
 | 治理代码行数 | ≈ 11600 | 438 | ≤ 1500 |
@@ -45,23 +45,22 @@
 
 ## 4. 当前进度与下一步（2026-12-09）
 
-阶段 0 已完成；陈旧分支清理按用户决定推迟。
+阶段 0 已完成；陈旧分支清理按用户决定推迟。阶段 1 已切换，观察期到 2026-12-16。
 
 | PR / 分支 | 内容 | 状态 |
 |---|---|---|
 | [#466](https://github.com/edwardwang66/stock-analysis/pull/466) `claude/keen-hopper-gjt2w4` | 阶段 0 止血 + 阶段 2 治理瘦身与后端下线 | 2026-12-09 squash 合并（`e3db52de`） |
-| [#470](https://github.com/edwardwang66/stock-analysis/pull/470) `claude/stage-1-data-branch` | 阶段 1 数据出库与归档；`brave-bardeen` 审计修复；`CLAUDE.md` | 已改指 `main`，等用户在交易时段以外合并 |
-| `data` 分支 | feed 数据（孤儿分支，2026-12-08 建立） | 已建，写入任务在 #470 合并后切换 |
+| [#470](https://github.com/edwardwang66/stock-analysis/pull/470) `claude/stage-1-data-branch` | 阶段 1 数据出库与归档；`brave-bardeen` 审计修复；`CLAUDE.md` | 2026-12-09 15:11 UTC squash 合并（`95646b78`），按用户决定在美股交易时段切换 |
+| `data` 分支 | feed 数据（孤儿分支，2026-12-08 建立） | 所有写入任务已切换到此；6–10 月已归档到 5 个 Release |
 
 需要用户处理：
-1. 交易时段以外合并 #470，然后按阶段 1 的切换步骤运行 `Data maintenance` 两次（先 `sync-from-main`，再 `archive`）。
-2. 在 GitHub 设置里删除 Variable `API_BASE`，停掉 Render 服务。
-3. 陈旧分支：用户 2026-12-09 决定暂不清理；需要时按阶段 0 的命令执行。
+1. 在 GitHub 设置里删除 Variable `API_BASE`，停掉 Render 服务。
+2. 陈旧分支：用户 2026-12-09 决定暂不清理；需要时按阶段 0 的命令执行。
 
 代理可以接着做（不依赖上面几项的先做）：
 - 阶段 3 的 Agent 层选型对比（D3）：写出候选方案、成本与稳定性比较，交用户确认。
-- 阶段 3 的 `stock_core` 包骨架与 pytest 迁移：新开分支，基于 #470。
-- 切换稳定一周后：删除 `main` 上的旧 `feed/` 数据，合并工作流（阶段 1 剩余项）。
+- 阶段 3 的 `stock_core` 包骨架与 pytest 迁移：新开分支，基于 `main`。
+- 2026-12-16 观察期结束后：删除 `main` 上的旧 `feed/` 数据，合并工作流（阶段 1 剩余项）。
 
 ## 5. 执行清单
 
@@ -107,7 +106,13 @@
 - [x] 月度研究输出改到 `data` 分支 `feed/studies/`，S&P600 成分股缓存也存在那里，跨月复用。
 - [x] `frontend/public/feed` 跟踪快照（183 个文件、落后 175 天）缩减为 3 个开发兜底文件；审计去掉「捆绑快照落后」提示。
 - [x] `docs/data-contracts/feed.md` 并入 `feed/README.md`；工作流运维文档改写为中文。
-- [ ] 切换（见下方步骤），然后新旧路径并行一周。
+- [x] 切换（2026-12-09）。用户选择在美股交易时段立即切换，实际顺序做了调整：
+  - 15:11 先在本地把 `main@94cdc502` 的 `feed/` 同步到 `data`，然后立即合并 #470。这样合并后最先运行的写入任务不会抢在同步之前更新 `data`、触发同步保护，导致缺数据。同步与合并之间 `main` 没有新写入。
+  - 合并触发的 `daily-screener`、`chan-stats`、`market-snapshot` 在同一分钟内各自提交到 `data`，互不冲突；`main` 无机器人提交。
+  - Pages 从 `data` 快照构建部署成功；raw `data/feed/index.json` 正常更新。
+  - 15:43 手动触发 alpha-routine（GitHub 定时调度对它延迟严重），报告、信号、市场状态与 `index.json` 经清单发布到 `data`；索引在归档后的基础上重建，归档计数保持不变。
+  - 15:13 运行 `archive`：建立 `feed-archive-2026-06` 至 `-10` 共 5 个 Release、21 个附件，归档 1653 个文件（压缩后 2.5 MB）。`data` 上的报告从 1762 份降到 223 份，分支文件从 2480 个降到 831 个。
+- [ ] 观察一周（到 2026-12-16）：`main` 零机器人提交、watchdog 无 critical。
 - [ ] 一周后从 `main` 删除 `feed/` 数据，只留 `schema/`、`inbox/` 与说明；同时删除不再使用的 `feed_publication.py stage` 子命令。
 - [ ] 工作流合并为约 7 个：切换稳定后单独做。
 
@@ -129,7 +134,7 @@
 - [x] 取消「Last verified commit」盖章与 `verification.json`，以 `scripts/check_links.py`（约 100 行，含测试）替换 `check_docs.py`；`docs.yml` 并入 CI。
 - [x] 删除 `test_workflow_security.py`（工作流正文快照）；HMAC、路径穿越、ingress 行为测试原本就在 `test_feed_*` 中保留。新增 `test_workflow_policy.py`（权限显式、禁止宽泛暂存 feed、`pull_request_target` 只读数据、Dependabot 合并固定 SHA、只读任务不保留凭据），CI 加 actionlint 与 zizmor。顺带修复 3 处模板注入与 1 处只读任务保留凭据。
 - [x] 依赖：根目录 `requirements.in` + 带 pip-compile 文件头的哈希锁 `requirements.txt`，只保留 Python 3.11；删除 6 份旧锁、`check_lock_consistency` 与 3.12 矩阵。`pyproject.toml` 随阶段 3 的 `stock_core` 包引入。
-- [x] Dependabot：pip 指向根目录锁文件并分组；`dependabot_merge_gate.py` 与旧自动合并工作流替换为 `dependabot-merge.yml`（CI 成功后按 CI 验证的 SHA 合并）。
+- [x] Dependabot：pip 指向根目录锁文件并分组；`dependabot_merge_gate.py` 与旧自动合并工作流替换为 `dependabot-merge.yml`（CI 成功后按 CI 验证的 SHA 合并）。2026-12-09 已端到端跑通：pip 分组更新 #471 重新编译锁文件，CI 通过后被自动合并。这是 8 月以来第一个成功的 pip 更新。
 - [ ] 工作流合并为约 7 个（ci、deploy、每日数据、盘中数据、周期数据、依赖），公共步骤抽为 composite action。发布逻辑已统一到一行命令；合并本身等阶段 1 切换稳定后单独做，降低风险。
 - [ ] 修复已知吞错点：`tee` 吞退出码与推送重试无最终失败已随 #305 修复；推送失败现在由发布脚本统一以非零退出。剩余：Hyperliquid 与研究脚本的 `publish_report()` 失败仍以 0 退出，随工作流合并处理。
 - [x] 后端下线（D2）：删除 `render.yaml`、`keep-warm.yml`、Dockerfile/Procfile/runtime.txt，Pages 构建不再注入 `API_BASE`，盘中任务去掉 health curl。仓库 Variable `API_BASE` 需由你在 GitHub 设置里删除。
