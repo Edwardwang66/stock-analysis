@@ -47,15 +47,14 @@
 
 | PR / 分支 | 内容 | 状态 |
 |---|---|---|
-| [#466](https://github.com/edwardwang66/stock-analysis/pull/466) `claude/keen-hopper-gjt2w4` | 阶段 0 止血 + 阶段 2 治理瘦身与后端下线 | CI 全绿，等用户合并 |
-| [#470](https://github.com/edwardwang66/stock-analysis/pull/470) `claude/stage-1-data-branch` | 阶段 1 数据出库与归档；`brave-bardeen` 审计修复；`CLAUDE.md` | 基于 #466，#466 合并后改指 `main` |
+| [#466](https://github.com/edwardwang66/stock-analysis/pull/466) `claude/keen-hopper-gjt2w4` | 阶段 0 止血 + 阶段 2 治理瘦身与后端下线 | 2026-12-09 squash 合并（`e3db52de`） |
+| [#470](https://github.com/edwardwang66/stock-analysis/pull/470) `claude/stage-1-data-branch` | 阶段 1 数据出库与归档；`brave-bardeen` 审计修复；`CLAUDE.md` | 已改指 `main`，等用户在交易时段以外合并 |
 | `data` 分支 | feed 数据（孤儿分支，2026-12-08 建立） | 已建，写入任务在 #470 合并后切换 |
 
 需要用户处理：
-1. 合并 #466；如分支保护要求旧的 `docs` 检查，改为 `Tests (单元测试闸门)`。
-2. 交易时段以外合并 #470，然后按阶段 1 的切换步骤运行 `Data maintenance` 两次（先 `sync-from-main`，再 `archive`）。
-3. 在 GitHub 设置里删除 Variable `API_BASE`，停掉 Render 服务。
-4. 按阶段 0 的清单删除陈旧分支（会话内无权限，命令已写好）。
+1. 交易时段以外合并 #470，然后按阶段 1 的切换步骤运行 `Data maintenance` 两次（先 `sync-from-main`，再 `archive`）。
+2. 在 GitHub 设置里删除 Variable `API_BASE`，停掉 Render 服务。
+3. 陈旧分支：用户 2026-12-09 决定暂不清理；需要时按阶段 0 的命令执行。
 
 代理可以接着做（不依赖上面几项的先做）：
 - 阶段 3 的 Agent 层选型对比（D3）：写出候选方案、成本与稳定性比较，交用户确认。
@@ -72,7 +71,7 @@
 - [x] 关闭 #164（Vercel 草稿）、#177（D5）、#186/#187（Dependabot，阶段 2 重配后重新生成）。
 - [x] 关闭 #305：它的 4 个提交已原样并入 #466，2026-12-09 以「被 #466 取代」关闭。
 - [ ] #466 合入 `main` 后，确认积压 Issue 被各工作流自动清理。
-- [ ] 删除陈旧分支：需要用户执行，因为本会话的 git 代理只允许推送指定分支，标签与其他分支的写入被策略拒绝（HTTP 403）。2026-12-09 核对结果如下：
+- [推迟] 删除陈旧分支：用户 2026-12-09 决定暂不清理。需要时由用户执行，因为本会话的 git 代理只允许推送指定分支，标签与其他分支的写入被策略拒绝（HTTP 403）。2026-12-09 核对结果如下：
 
   | 分支 | 独有提交 | 备份 | 处理 |
   |---|---|---|---|
