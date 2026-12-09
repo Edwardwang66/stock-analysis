@@ -55,7 +55,7 @@
 1. 合并 #466；如分支保护要求旧的 `docs` 检查，改为 `Tests (单元测试闸门)`。
 2. 交易时段以外合并 #470，然后按阶段 1 的切换步骤运行 `Data maintenance` 两次（先 `sync-from-main`，再 `archive`）。
 3. 在 GitHub 设置里删除 Variable `API_BASE`，停掉 Render 服务。
-4. 确认陈旧分支清单（阶段 0）。
+4. 按阶段 0 的清单删除陈旧分支（会话内无权限，命令已写好）。
 
 代理可以接着做（不依赖上面几项的先做）：
 - 阶段 3 的 Agent 层选型对比（D3）：写出候选方案、成本与稳定性比较，交用户确认。
@@ -70,10 +70,30 @@
 - [x] 补登 2026-10 至 2026-12 研究快照的 Historical 头，文档门禁回绿。
 - [x] 写入本计划与语言规范。
 - [x] 关闭 #164（Vercel 草稿）、#177（D5）、#186/#187（Dependabot，阶段 2 重配后重新生成）。
-- [ ] 本分支合入 `main` 后关闭 #305，确认积压 Issue 被自动清理。
-- [ ] 逐个确认后删除陈旧分支（`claude/*`、`codex/stage-1-refactor`、`vercel/*`）。
+- [x] 关闭 #305：它的 4 个提交已原样并入 #466，2026-12-09 以「被 #466 取代」关闭。
+- [ ] #466 合入 `main` 后，确认积压 Issue 被各工作流自动清理。
+- [ ] 删除陈旧分支：需要用户执行，因为本会话的 git 代理只允许推送指定分支，标签与其他分支的写入被策略拒绝（HTTP 403）。2026-12-09 核对结果如下：
+
+  | 分支 | 独有提交 | 备份 | 处理 |
+  |---|---|---|---|
+  | `claude/ecstatic-heisenberg-u1votq`、`claude/upbeat-albattani-taFAm`、`codex/stage-1-refactor` | 0 | 不需要 | 直接删除 |
+  | `claude/stock-platform-research-V6KoP` | 1 | 已关闭 PR #8 保存 | 直接删除 |
+  | `dependabot/pip/backend/uvicorn-0.52.0`、`vercel/install-and-configure-vercel-w-emckba` | 1 | 已关闭 PR #186、#164 保存 | 直接删除 |
+  | `claude/wizardly-lovelace-ui2osp` | 4 | 已并入 #466；PR #305 保存 | 直接删除 |
+  | `claude/bold-hawking-y8txah`、`claude/framework-refactor-prep-noh5g3`、`claude/investment-system-agents-x17liw` | 4、1、44 | 无 | 先打 `archive/*` 标签再删除 |
+  | `claude/brave-bardeen-g1v4rl` | 1 | 代码已并入 #470；审计报告只在该分支 | 先打 `archive/*` 标签再删除 |
+  | `claude/deep-research-automation-dxfu36` | 131 | 已关闭 PR #177 保存 | 保留，供阶段 3 参考 |
+
+  在本地仓库执行：
+
+  ```bash
+  git fetch origin
+  for b in claude/bold-hawking-y8txah claude/framework-refactor-prep-noh5g3 claude/investment-system-agents-x17liw claude/brave-bardeen-g1v4rl; do git tag -a "archive/${b//\//-}" "origin/$b" -m "归档陈旧分支 $b"; done
+  git push origin 'refs/tags/archive/*'
+  git push origin --delete claude/ecstatic-heisenberg-u1votq claude/upbeat-albattani-taFAm codex/stage-1-refactor claude/stock-platform-research-V6KoP dependabot/pip/backend/uvicorn-0.52.0 vercel/install-and-configure-vercel-w-emckba claude/wizardly-lovelace-ui2osp claude/bold-hawking-y8txah claude/framework-refactor-prep-noh5g3 claude/investment-system-agents-x17liw claude/brave-bardeen-g1v4rl
+  ```
 - [x] 评审未合并分支 `claude/brave-bardeen-g1v4rl`（2026-09-22）：12 项审计修复全部仍然有效，已原样拣选进 #470（含开盘时段股价冻结、跨币种夜盘、screener 日期口径等）；缠论笔缺陷在两份 Python 实现里同样存在，一并修复并加回归测试。审计报告留在原分支。
-- [ ] 冻结新功能直到阶段 3 完成。
+- [x] 冻结新功能直到阶段 3 完成：已写入 `CLAUDE.md` 的「必须遵守」，后续会话只做计划内的工作和缺陷修复。
 
 ### 阶段 1：数据出库与归档
 
