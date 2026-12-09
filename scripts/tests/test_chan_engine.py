@@ -75,6 +75,18 @@ st = build_strokes(fs3, mk3)
 ok("同型分型保留更极端者", st[0]["frm"]["price"] == 11)
 ok("成笔两段且方向正确", len(st) == 2 and st[0]["dir"] == "down" and st[1]["dir"] == "up")
 
+# 回归:间隔不足的反向分型必须丢弃,不能跨类型替换(否则出现「顶→顶」笔)
+fs4 = [
+    {"time": 0, "price": 5, "type": "bottom", "idx": 0},
+    {"time": 3, "price": 12, "type": "top", "idx": 3},
+    {"time": 4, "price": 4, "type": "bottom", "idx": 4},   # 距上一顶仅 1 根 → 丢弃
+    {"time": 6, "price": 13, "type": "top", "idx": 6},     # 同型更高 → 替换顶
+]
+st4 = build_strokes(fs4, mk3)
+types4 = [st4[0]["frm"]["type"]] + [x["to"]["type"] for x in st4]
+ok("间隔不足的反向分型被丢弃", len(st4) == 1 and st4[0]["to"]["price"] == 13)
+ok("笔序列顶底交替", all(types4[i] != types4[i + 1] for i in range(len(types4) - 1)))
+
 print("== 中枢(全历史) ==")
 
 
