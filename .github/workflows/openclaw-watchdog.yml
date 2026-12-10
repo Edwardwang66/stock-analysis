@@ -6,7 +6,7 @@ name: OpenClaw delivery watchdog (盘中节拍 SLA)
 # 缺投 → 同类只维护一张滚动 Issue(label: openclaw-miss):已有则把标题/正文更新到当日,
 # 不再每天新开;当天按时投递后自动关闭。收盘后全量覆盖率由 daily-digest 审计,这里不重复。
 on:
-  # 定时由心跳工作流按 .github/schedule.json 触发(scripts/clock.py);不要在这里加 schedule,否则会重复运行
+  # 定时由心跳工作流按 .github/schedule.json 触发(stock_core/jobs/clock.py);不要在这里加 schedule,否则会重复运行
   workflow_dispatch:
 
 permissions:

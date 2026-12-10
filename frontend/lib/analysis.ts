@@ -1,6 +1,6 @@
-// 规则化(非 LLM)技术分析,与 backend/app/analysis/signals.py 严格同口径(评分 v2)。
+// 规则化(非 LLM)技术分析,与 stock_core/analysis/signals.py 严格同口径(评分 v2)。
 // v1 缺陷:正分只有 趋势20+排列15+MACD15=50,RSI/布林加分与趋势互斥 → 看多股全卡 50。
-// v2:10 因子,强趋势+强动能+接近新高可拉开 50~90 区分度。口径见 routines/methodology.md。
+// v2:10 因子,强趋势+强动能+接近新高可拉开 50~90 区分度。口径见 docs/methodology.md。
 import { atr, bollinger, kdj, last, macd, pctReturn, rsi, sma, volumeRatio } from "./indicators";
 import type { Bar } from "./datasource";
 

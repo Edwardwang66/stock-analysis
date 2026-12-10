@@ -341,7 +341,7 @@ export default function IntelDashboard() {
               </div>
             ))}
           </div>
-        ) : <p className="src">暂无候选。LLM 工厂默认关闭,接入后产出可审计公式因子(须过六门控,见 routines/daily-alpha-routine.md)。</p>}
+        ) : <p className="src">暂无候选。LLM 工厂默认关闭,接入后产出可审计公式因子(须过六门控,见 docs/operations/alpha-routine.md)。</p>}
       </div>
 
       {/* 贡献日志:这些情报怎么帮助到你了 */}

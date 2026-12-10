@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stock-core"
+version = "0.1.0"
+description = "个人多市场研究工作台的 Python 包:feed 发布、分析、研究与定时任务"
+requires-python = ">=3.11"
+# 依赖统一由根目录的 requirements.in / requirements.txt 管理(见 CLAUDE.md)。
+
+[tool.setuptools.packages.find]
+include = ["stock_core*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

@@ -5,7 +5,7 @@
 
 ## 1. Client boundary
 
-`scripts/openclaw_client.py` is a standalone reference client for report JSON. It does not run an external agent service, select or call an LLM provider, schedule a committee, or verify analytical claims. Its built-in role builders produce example report content; real external analysis must be supplied with `--report-file`.
+`stock_core/jobs/openclaw_client.py` is a standalone reference client for report JSON. It does not run an external agent service, select or call an LLM provider, schedule a committee, or verify analytical claims. Its built-in role builders produce example report content; real external analysis must be supplied with `--report-file`.
 
 `OPENCLAW_MODEL` is provenance metadata only. Setting it does not select a model provider.
 
@@ -51,7 +51,7 @@ External ingress requires an `HMAC-SHA256` signature produced from canonical JSO
 ```bash
 FEED_HMAC_SECRET=... \
 GITHUB_TOKEN=... \
-python scripts/openclaw_client.py \
+python -m stock_core.jobs.openclaw_client \
   --mode dispatch \
   --role residual-analyst \
   --report-file report.json
@@ -88,7 +88,7 @@ Local mode writes an inbox file only. Validate it before committing:
 
 ```bash
 FEED_HMAC_SECRET=... \
-python scripts/validate_feed.py \
+python -m stock_core.feed.validate \
   --require-signature \
   feed/inbox/<id>.json
 ```
@@ -114,7 +114,7 @@ The fallback validator used by ad-hoc local environments without `jsonschema` is
 
 ## 6. Daily client distinctions
 
-`scripts/openclaw_daily.py` differs from the standalone client:
+`stock_core/jobs/openclaw_daily.py` differs from the standalone client:
 
 - stock notes use local writes or Contents API;
 - quant-role reports use local inbox writes or repository dispatch for either non-local mode name;
@@ -126,9 +126,9 @@ Do not infer complete coverage from exit code alone. Check expected files, dates
 ## 7. Security boundaries and current gaps
 
 - External report ingress has HMAC/schema/path boundaries; stock-note direct writes do not share them.
-- Edge and FastAPI quote/analysis routes have no application authentication or rate limiting.
+- Edge quote and OHLCV routes have no application authentication or rate limiting.
 - Report publication is a sequence of direct writes plus index rebuild, not an atomic reader snapshot.
 - The workflow's `FEED_PUBLICATION_MANIFEST` constrains Git staging only.
 - A schema-valid report is not an investment decision, strategy approval, or proof of analytical correctness.
 
-See [Workflow Operations](operations/workflows.md) for trigger and failure semantics, [Configuration](configuration.md) for exact environment ownership, [Feed Data Contracts](../feed/README.md) for artifact/publication boundaries, and [OpenClaw Stock Notes](openclaw-stock-notes.md) for the separate privileged note path.
+See [Workflow Operations](operations/workflows.md) for trigger and failure semantics, [Configuration](operations/deployment.md) for exact environment ownership, [Feed Data Contracts](../feed/README.md) for artifact/publication boundaries, and [OpenClaw Stock Notes](openclaw-stock-notes.md) for the separate privileged note path.

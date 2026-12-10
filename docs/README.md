@@ -13,15 +13,14 @@
 
 | 文档 | 内容 |
 |---|---|
-| [`current-architecture.md`](current-architecture.md) | 当前运行形态、数据路径、持久化、信任边界与重复实现 |
-| [`configuration.md`](configuration.md) | 环境变量、Secrets 与默认值 |
-| [`deployment-matrix.md`](deployment-matrix.md) | 静态与服务端构建、Pages、Vercel 的部署与回滚 |
+| [`architecture.md`](architecture.md) | 当前组成、数据路径、持久化、信任边界与重复实现 |
+| [`operations/deployment.md`](operations/deployment.md) | 两种构建、Pages 与 Vercel 部署、环境变量与 Secrets、回滚 |
 | [`operations/workflows.md`](operations/workflows.md) | GitHub Actions 清单、权限、写入方与故障排查 |
 | [`openclaw-integration.md`](openclaw-integration.md)、[`openclaw-stock-notes.md`](openclaw-stock-notes.md) | 外部报告接入与个股解读（阶段 3 重构） |
 | [`compliance.md`](compliance.md) | 数据许可与使用限制 |
-| [`../backend/README.md`](../backend/README.md) | 本地 FastAPI 服务 |
 | [`../feed/README.md`](../feed/README.md) | feed 数据契约：存放位置、家族、写入读取、外部接入 |
-| [`../backtest/README.md`](../backtest/README.md) | 研究与回测入口 |
+| [`../stock_core/research/README.md`](../stock_core/research/README.md) | 研究与回测入口 |
+| [`methodology.md`](methodology.md)、[`operations/alpha-routine.md`](operations/alpha-routine.md) | 技术评分与方法论口径；例行报告流程 |
 
 ## 研究
 
@@ -33,5 +32,5 @@
 
 1. 当前文档只写仓库里能找到依据的事实；目标与计划写进 `refactor-plan.md`，不写成现状。
 2. 历史研究页保留原样，带历史快照头。
-3. 修改文档后运行 `python scripts/check_links.py`，CI 也会检查相对链接。
+3. 修改文档后运行 `python -m stock_core.jobs.check_links`，CI 也会检查相对链接。
 4. 文档用中文书写（见重构计划第 6 节语言规范）；现有英文文档在阶段 6 统一改写。

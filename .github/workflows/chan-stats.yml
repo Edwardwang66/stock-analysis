@@ -2,9 +2,9 @@ name: Chan stats (缠论买卖点全宇宙统计)
 
 # 每周六 00:30 UTC(周五美股收盘后):全宇宙缠论买卖点胜率统计 + 进行中信号清单。
 on:
-  # 定时由心跳工作流按 .github/schedule.json 触发(scripts/clock.py);不要在这里加 schedule,否则会重复运行
+  # 定时由心跳工作流按 .github/schedule.json 触发(stock_core/jobs/clock.py);不要在这里加 schedule,否则会重复运行
   push:
-    paths: ["scripts/chan_engine.py"]
+    paths: ["stock_core/jobs/chan_engine.py"]
     branches: [main]
   workflow_dispatch:
 
@@ -27,9 +27,9 @@ jobs:
           cache-dependency-path: requirements.txt
       - run: python -m pip install --require-hashes -r requirements.txt
       - name: 读取 data 分支最新数据
-        run: python scripts/publish_data.py checkout
+        run: python -m stock_core.feed.publish checkout
       - name: 全宇宙统计
-        run: python scripts/chan_engine.py
+        run: python -m stock_core.jobs.chan_engine
       - name: 发布到 data 分支
         run: |
-          python scripts/publish_data.py publish --author "chan-stats[bot]" -m "signals: 缠论买卖点统计 $(date -u +%F)" feed/signals/chan-stats.json
+          python -m stock_core.feed.publish publish --author "chan-stats[bot]" -m "signals: 缠论买卖点统计 $(date -u +%F)" feed/signals/chan-stats.json

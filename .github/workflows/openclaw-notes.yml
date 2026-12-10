@@ -9,7 +9,7 @@ name: OpenClaw daily notes (个股 AI 解读)
 # 然后 push 到 main。Winter 本机循环活着时这只是备胎;断了由它兜底,保证每日覆盖不空窗。
 # 注:盘前/收盘前的"叙事报告"仍走 LLM 侧(本工作流不产出),这里只负责确定性的全池覆盖。
 on:
-  # 定时由心跳工作流按 .github/schedule.json 触发(scripts/clock.py);不要在这里加 schedule,否则会重复运行
+  # 定时由心跳工作流按 .github/schedule.json 触发(stock_core/jobs/clock.py);不要在这里加 schedule,否则会重复运行
   workflow_dispatch:
     inputs:
       throttle:
@@ -36,13 +36,13 @@ jobs:
           python-version-file: .python-version
 
       - name: 读取 data 分支最新数据
-        run: python scripts/publish_data.py checkout
+        run: python -m stock_core.feed.publish checkout
       - name: 全池个股解读(方法论六法,实时重算)
         env:
           OPENCLAW_MODEL: "OpenClaw notes (Actions)"
           OPENCLAW_THROTTLE: ${{ github.event.inputs.throttle || '1.0' }}
-        run: python scripts/openclaw_daily.py --mode local --stocks-only
+        run: python -m stock_core.jobs.openclaw_daily --mode local --stocks-only
 
       - name: 发布到 data 分支
         run: |
-          python scripts/publish_data.py publish --author "openclaw-notes[bot]" -m "openclaw: 每日个股解读 $(date -u +%F)(Actions 备胎)"
+          python -m stock_core.feed.publish publish --author "openclaw-notes[bot]" -m "openclaw: 每日个股解读 $(date -u +%F)(Actions 备胎)"

@@ -4,7 +4,7 @@ name: Data maintenance (data 分支归档与同步)
 #          重新下载核对 SHA-256 后才从 data 分支删除(重构决策 D4)。
 # sync-from-main:切换期把 main 上的 feed/ 镜像到 data 分支(只在切换写入目标时手动运行)。
 on:
-  # 定时由心跳工作流按 .github/schedule.json 触发(scripts/clock.py);不要在这里加 schedule,否则会重复运行
+  # 定时由心跳工作流按 .github/schedule.json 触发(stock_core/jobs/clock.py);不要在这里加 schedule,否则会重复运行
   workflow_dispatch:
     inputs:
       task:
@@ -32,9 +32,9 @@ jobs:
         with:
           python-version-file: .python-version
       - name: 读取 data 分支最新数据
-        run: python scripts/publish_data.py checkout
+        run: python -m stock_core.feed.publish checkout
       - name: 打包超期文件
-        run: python scripts/feed_archive.py pack --root . --out "$RUNNER_TEMP/archive"
+        run: python -m stock_core.feed.archive pack --root . --out "$RUNNER_TEMP/archive"
       - name: 上传到 Release 并下载回来核对
         env:
           GH_TOKEN: ${{ github.token }}
@@ -55,7 +55,7 @@ jobs:
               gh release download "$tag" --pattern "$asset" --dir "$existing" --clobber
             fi
           done < "$RUNNER_TEMP/assets.tsv"
-          python scripts/feed_archive.py merge --manifest "$out/pack.json" --out "$out" --existing "$existing"
+          python -m stock_core.feed.archive merge --manifest "$out/pack.json" --out "$out" --existing "$existing"
           while IFS=$'\t' read -r tag asset month; do
             if ! gh release view "$tag" >/dev/null 2>&1; then
               gh release create "$tag" --title "feed 归档 $month" --latest=false \
@@ -66,11 +66,11 @@ jobs:
           done < "$RUNNER_TEMP/assets.tsv"
       - name: 核对通过后删除并更新索引
         run: |
-          python scripts/feed_archive.py prune --root . --manifest "$RUNNER_TEMP/archive/pack.json" \
+          python -m stock_core.feed.archive prune --root . --manifest "$RUNNER_TEMP/archive/pack.json" \
             --downloaded "$RUNNER_TEMP/archive-downloaded" --touched "$RUNNER_TEMP/touched.txt"
       - name: 发布到 data 分支
         run: |
-          python scripts/publish_data.py publish --author "data-maintenance[bot]" -m "archive: 归档超期 feed 文件 ($(date -u +%Y-%m))" --paths-from "$RUNNER_TEMP/touched.txt"
+          python -m stock_core.feed.publish publish --author "data-maintenance[bot]" -m "archive: 归档超期 feed 文件 ($(date -u +%Y-%m))" --paths-from "$RUNNER_TEMP/touched.txt"
 
   sync:
     if: inputs.task == 'sync-from-main'
@@ -85,4 +85,4 @@ jobs:
           python-version-file: .python-version
       - name: 把 main 的 feed/ 镜像到 data 分支
         run: |
-          python scripts/publish_data.py sync --author "data-maintenance[bot]" -m "data: 从 main@${GITHUB_SHA::9} 同步 feed/"
+          python -m stock_core.feed.publish sync --author "data-maintenance[bot]" -m "data: 从 main@${GITHUB_SHA::9} 同步 feed/"

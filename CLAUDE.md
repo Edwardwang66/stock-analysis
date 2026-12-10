@@ -1,6 +1,6 @@
 # 仓库须知
 
-个人多市场研究工作台：Next.js 前端（`frontend/`）、本地可选 FastAPI（`backend/`）、Python 自动化与研究（`scripts/`、`backtest/`）、GitHub Actions 定时生成的 feed 数据（`data` 分支）。
+个人多市场研究工作台：Next.js 前端（`frontend/`）、Python 包 `stock_core/`（feed 发布、分析、研究、定时任务）、测试（`tests/`）、GitHub Actions 定时生成的 feed 数据（`data` 分支）。
 
 ## 重构进行中：先读计划
 
@@ -12,8 +12,8 @@
 
 ## 必须遵守
 
-- **feed 数据只进 `data` 分支**：写入任务一律 `python scripts/publish_data.py checkout` → 生产者 → `python scripts/publish_data.py publish -m "..." --author "xxx[bot]" <文件或子目录>`。不要在工作流里 `git add feed`，也不要往 `main` 推数据。`scripts/tests/test_workflow_policy.py` 会拦住。
-- **定时只写进 `.github/schedule.json`**：GitHub 自带的 `schedule` 对本仓库延迟数小时。定时任务的工作流只声明 `workflow_dispatch`，由心跳工作流里的 `scripts/clock.py` 准点触发；不要给它们加 `schedule`。
+- **feed 数据只进 `data` 分支**：写入任务一律 `python -m stock_core.feed.publish checkout` → 生产者 → `python -m stock_core.feed.publish publish -m "..." --author "xxx[bot]" <文件或子目录>`。不要在工作流里 `git add feed`，也不要往 `main` 推数据。`tests/test_workflow_policy.py` 会拦住。
+- **定时只写进 `.github/schedule.json`**：GitHub 自带的 `schedule` 对本仓库延迟数小时。定时任务的工作流只声明 `workflow_dispatch`，由心跳工作流里的 `stock_core/jobs/clock.py` 准点触发；不要给它们加 `schedule`。
 - **语言**：界面默认英文、中文作翻译（D1）；文档、提交说明、PR 描述用中文；代码标识符、文件名、schema 字段、环境变量用英文；提交标题写成 `类型: 中文说明`。
 - **依赖**：只改根目录 `requirements.in`，然后在仓库根目录运行 `pip-compile --generate-hashes --allow-unsafe --strip-extras requirements.in` 重新生成 `requirements.txt`。只支持 Python 3.11。前端用 Node 24（见 `.node-version`），依赖锁在 `frontend/package-lock.json`。
 - **功能冻结**：阶段 3 完成前不加新功能，只做计划内的重构和缺陷修复；用户明确要求的除外。
@@ -23,13 +23,14 @@
 
 ## 提交前检查
 
+Python（从仓库根目录运行；所有入口都是 `python -m stock_core.<子包>.<模块>`，不要改 `sys.path`）：
+
 ```bash
 python -m pip install --require-hashes -r requirements.txt
-(cd backend && python tests/test_backend.py && python tests/test_api.py)
-for t in scripts/tests/test_*.py; do python "$t" || exit 1; done
+python -m pytest
 actionlint
 zizmor --offline --min-severity medium --config .github/zizmor.yml .github/workflows
-python scripts/check_links.py
+python -m stock_core.jobs.check_links
 ```
 
 前端（在 `frontend/` 目录）：

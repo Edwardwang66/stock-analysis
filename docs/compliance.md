@@ -40,7 +40,7 @@ Operators are responsible for protecting tokens, HMAC material, and database cre
 - The root `.gitignore` does not provide a general `.env` exclusion. `frontend/.gitignore` covers only its local environment-file pattern. Check the exact path before creating any credential file.
 - Scope remote-write tokens to the selected repository and operation.
 
-The current Edge and FastAPI HTTP routes have no user authentication or application rate limiting. Feed-ingress HMAC does not protect those routes.
+The current Edge HTTP routes have no user authentication or application rate limiting. Feed-ingress HMAC does not protect those routes.
 
 ## Non-investment-advice statement
 

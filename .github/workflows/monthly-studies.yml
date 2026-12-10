@@ -6,7 +6,7 @@ name: Monthly studies (PBO + universe 下沉)
 # 产出 docs/study-*.md + feed 报告(kind=manual),commit 回仓。
 
 on:
-  # 定时由心跳工作流按 .github/schedule.json 触发(scripts/clock.py);不要在这里加 schedule,否则会重复运行
+  # 定时由心跳工作流按 .github/schedule.json 触发(stock_core/jobs/clock.py);不要在这里加 schedule,否则会重复运行
   workflow_dispatch:
 
 permissions:
@@ -31,32 +31,31 @@ jobs:
           cache-dependency-path: requirements.txt
       - run: python -m pip install --require-hashes -r requirements.txt
       - name: Smoke combined automation imports
-        run: PYTHONPATH=backtest:scripts python -c "import feed_lib, statarb, study_downshift, study_pbo"
+        run: python -c "import stock_core.feed.lib, stock_core.research.statarb, stock_core.research.study_downshift, stock_core.research.study_pbo"
       - name: 下载行情(大盘 + 行业ETF + SPY)
-        working-directory: backtest
         run: |
           python - <<'PY'
-          import data as d, statarb as sa
+          from stock_core.research import data as d, statarb as sa
           res = d.fetch_universe(sa.DEMO_UNIVERSE + sa.SECTOR_ETFS + ["SPY"], range_="10y", workers=12)
           print("ok:", sum(1 for v in res.values() if v > 0))
           PY
       - name: 读取 data 分支最新数据
-        run: python scripts/publish_data.py checkout
+        run: python -m stock_core.feed.publish checkout
       - name: 取回 data 分支上的成分股缓存(保证跨月使用同一份 S&P600 成分)
         run: |
-          if [ -f feed/studies/sp600_universe.json ]; then cp feed/studies/sp600_universe.json backtest/sp600_universe.json; fi
+          if [ -f feed/studies/sp600_universe.json ]; then cp feed/studies/sp600_universe.json stock_core/research/sp600_universe.json; fi
       - name: PBO 参数网格研究
         env:
           FEED_HMAC_SECRET: ${{ secrets.FEED_HMAC_SECRET }}
-        run: python backtest/study_pbo.py --publish
+        run: python -m stock_core.research.study_pbo --publish
       - name: Universe 下沉对照
         env:
           FEED_HMAC_SECRET: ${{ secrets.FEED_HMAC_SECRET }}
-        run: python backtest/study_downshift.py --publish
+        run: python -m stock_core.research.study_downshift --publish
       - name: 回写成分股缓存
         run: |
           mkdir -p feed/studies
-          cp backtest/sp600_universe.json feed/studies/sp600_universe.json
+          cp stock_core/research/sp600_universe.json feed/studies/sp600_universe.json
       - name: 发布到 data 分支
         run: |
-          python scripts/publish_data.py publish --author "monthly-studies[bot]" -m "studies: 月度 PBO + 下沉对照 ($(date -u +%Y-%m))" feed/studies
+          python -m stock_core.feed.publish publish --author "monthly-studies[bot]" -m "studies: 月度 PBO + 下沉对照 ($(date -u +%Y-%m))" feed/studies

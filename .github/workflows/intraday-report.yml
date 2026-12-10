@@ -1,7 +1,7 @@
 name: Heartbeat (intraday snapshot + job clock)
 
 # 仓库的心跳:一条靠 workflow_dispatch 自续的链,全天运行,每轮约 5 分钟,做两件事:
-#   1. 任务时钟(每轮):python scripts/clock.py tick 按 .github/schedule.json 触发到点的定时工作流。
+#   1. 任务时钟(每轮):python -m stock_core.jobs.clock tick 按 .github/schedule.json 触发到点的定时工作流。
 #      GitHub 自带的 schedule 对本仓库延迟数小时(2026-12 实测中位 4.5–7.8 小时),不能用来准点触发。
 #   2. 盘中快照(工作日 00:00–20:59 UTC):Winter 循环不在岗(live 数据超过 290 秒)时,
 #      运行 intraday_report.py 并把 feed/intraday/latest.json 提交到 live 分支。
@@ -12,7 +12,7 @@ on:
   schedule:
     - cron: "*/15 * * * *"
   push:
-    paths: ["scripts/intraday_report.py", "scripts/clock.py", ".github/schedule.json"]
+    paths: ["stock_core/jobs/intraday_report.py", "stock_core/jobs/clock.py", ".github/schedule.json"]
     branches: [main]
   workflow_dispatch:
 
@@ -47,7 +47,7 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3; do
             # 任务时钟:触发到点的定时工作流;出错只告警,不影响心跳
-            python scripts/clock.py tick || echo "::warning::clock tick 失败"
+            python -m stock_core.jobs.clock tick || echo "::warning::clock tick 失败"
             H=$(date -u +%-H); DOW=$(date -u +%u)
             if [ "$DOW" -gt 5 ] || [ "$H" -gt 20 ]; then
               echo "第 ${i} 轮:非盘中时段,只跑时钟"
@@ -60,7 +60,7 @@ jobs:
             echo "第 ${i} 轮:live 数据年龄 ${AGE}s"
             if [ "$AGE" -ge 290 ]; then
               mkdir -p /tmp/live/feed/intraday
-              INTRADAY_OUT=/tmp/live/feed/intraday/latest.json INTRADAY_PRODUCER=actions-backup python scripts/intraday_report.py || true
+              INTRADAY_OUT=/tmp/live/feed/intraday/latest.json INTRADAY_PRODUCER=actions-backup python -m stock_core.jobs.intraday_report || true
               cd /tmp/live
               # -f:live 分支基点的 .gitignore 拦 feed/intraday/,文件未跟踪时裸 add 退出码 1(首跑实测)
               git add -f feed/intraday/latest.json
