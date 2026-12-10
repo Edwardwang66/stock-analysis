@@ -4,7 +4,7 @@ name: Heartbeat (intraday snapshot + job clock)
 #   1. 任务时钟(每轮):python -m stock_core.jobs.clock tick 按 .github/schedule.json 触发到点的定时工作流。
 #      GitHub 自带的 schedule 对本仓库延迟数小时(2026-12 实测中位 4.5–7.8 小时),不能用来准点触发。
 #   2. 盘中快照(工作日 00:00–20:59 UTC):Winter 循环不在岗(live 数据超过 290 秒)时,
-#      运行 intraday_report.py 并把 feed/intraday/latest.json 提交到 live 分支。
+#      运行 intraday_report.py 并把 feed/intraday/(快照与近 7 天事件热度榜)提交到 live 分支。
 # 每次运行三轮(轮间 sleep 310 秒),结束时调起下一棒。下面的 schedule 只是链断掉后的重新点火,
 # 它本身可能迟到数小时;concurrency 保证同一时刻只有一条链(新的排队运行会顶掉旧的排队运行)。
 # public 仓库 Actions 分钟免费,sleep 不构成成本。
@@ -63,7 +63,7 @@ jobs:
               INTRADAY_OUT=/tmp/live/feed/intraday/latest.json INTRADAY_PRODUCER=actions-backup python -m stock_core.jobs.intraday_report || true
               cd /tmp/live
               # -f:live 分支基点的 .gitignore 拦 feed/intraday/,文件未跟踪时裸 add 退出码 1(首跑实测)
-              git add -f feed/intraday/latest.json
+              git add -f feed/intraday
               if ! git diff --cached --quiet; then
                 git commit -m "intraday: $(date -u +%H:%M)"
                 git push origin live || { git pull --rebase origin live && git push origin live; } || true

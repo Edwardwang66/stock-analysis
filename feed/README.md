@@ -9,7 +9,8 @@
 |---|---|
 | `data` 分支 `feed/` | 自动化任务生成的全部数据，是读取方的主源 |
 | `main` 分支 `feed/schema/`、`feed/inbox/`、本说明 | 由代码维护：报告 schema、外部投递入口 |
-| `live` 分支 `feed/intraday/latest.json` | 盘中 5 分钟快照（Winter 循环与 Actions 备胎） |
+| `live` 分支 `feed/intraday/latest.json` | 盘中 5 分钟快照（心跳工作流产出） |
+| `live` 分支 `feed/intraday/event-heat.json` | 近 7 天盘中事件热度榜，心跳每轮累计；`data` 上的 `signals/event-heat.json` 是 2026-06 的旧文件，不再更新 |
 | GitHub Release `feed-archive-YYYY-MM` | 超出保留期、已打包归档的历史文件 |
 
 `main` 上的其余 `feed/` 文件是切换前的旧副本，阶段 1 验收后会删除（见 `docs/refactor-plan.md`）。
