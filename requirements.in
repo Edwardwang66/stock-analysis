@@ -6,6 +6,9 @@
 httpx==0.28.1
 pydantic>=2,<3
 
+# 模型分析层(个股解读等;没有配置 API 密钥时不调用,走规则兜底)
+anthropic>=2,<3
+
 # 自动化与研究
 numpy>=1.26,<3
 scikit-learn>=1.4,<2

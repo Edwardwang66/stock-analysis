@@ -54,15 +54,17 @@
 | `data` 分支 | feed 数据（孤儿分支，2026-12-08 建立） | 所有写入任务已切换到此；6–10 月已归档到 5 个 Release |
 | [#476](https://github.com/edwardwang66/stock-analysis/pull/476) | 修复：`checkout` 让工作区与 `data` 完全一致（此前按目录发布会把已归档文件加回 `data`）；归档合并已有附件 | 2026-12-10 合并，重跑归档后 114 个文件已重新归档 |
 | [#477](https://github.com/edwardwang66/stock-analysis/pull/477) | 任务时钟：心跳链全天运行并准点触发各定时工作流 | 2026-12-10 合并；第一棒心跳即补跑了 4 个滞后任务 |
-| `claude/stock-core` | 阶段 3a：Python 收拢为 `stock_core` 包，测试迁到 pytest | 见本阶段 PR |
+| [#478](https://github.com/edwardwang66/stock-analysis/pull/478) | 阶段 3a：Python 收拢为 `stock_core` 包，测试迁到 pytest，删除后端 HTTP 层与 Winter 代码 | 2026-12-10 合并（`5ed287dd`）；合并后各写入任务在新结构上运行成功 |
+| `claude/model-layer` | 阶段 3b 第 2 步：个股解读的模型撰写层（`stock_core/model/`），默认只对前 10 只试跑 | 见本阶段 PR |
 
 需要用户处理：
 1. 在 GitHub 设置里删除 Variable `API_BASE`，停掉 Render 服务。
-2. 陈旧分支：用户 2026-12-09 决定暂不清理；需要时按阶段 0 的命令执行。
+2. 模型试跑：在仓库 Settings → Secrets and variables → Actions 里新增 Secret `ANTHROPIC_API_KEY`（不要发到对话或写进仓库）。没有这个 Secret 时个股解读保持规则版，其他任务不受影响。试跑一晚后按 `feed/stock-notes/model-usage.json` 的实际用量确认模型档位（Variable `STOCK_MODEL`），再把 Variable `NOTES_MODEL_LIMIT` 设为 `0` 放到全池。
+3. 陈旧分支：用户 2026-12-09 决定暂不清理；需要时按阶段 0 的命令执行。
 
 代理可以接着做（不依赖上面几项的先做）：
-- 阶段 3 的模型分析层（方案 A）：时钟上线后，先做个股解读的 10 只试跑并用实际用量校准成本，再放到全池。需要用户在仓库 Secret 里提供模型 API 密钥并确认模型档位。
-- 阶段 3 的 `stock_core` 包骨架与 pytest 迁移：新开分支，基于 `main`。
+- 阶段 3 的其余项：周度胜率与事件热度榜改在 Actions 里计算；盘前、收盘前与角色报告接入模型层；深度研究引擎。
+- 阶段 4（对拍 fixture、缠论实现合并、feed schema）与阶段 5（前端拆分、英文默认的 i18n）不依赖模型密钥，可以并行推进。
 - 2026-12-16 观察期结束后：删除 `main` 上的旧 `feed/` 数据，合并工作流（阶段 1 剩余项）。
 
 ## 5. 执行清单
@@ -157,8 +159,9 @@
 - [x] 文档随之重写为中文：README（约 115 行）、`docs/architecture.md`（取代 `current-architecture.md`）、`docs/operations/deployment.md`（合并 `configuration.md` 与 `deployment-matrix.md`）；`routines/methodology.md` 与 `daily-alpha-routine.md` 移到 `docs/`。
 - [ ] 合并 `stock_core/jobs/chan_engine.py` 与 `stock_core/analysis/chan.py`：放到阶段 4，和对拍 fixture 一起做，有测试兜底。
 - [x] 模型分析层选型（D3，2026-12-10）。现状：外部代理 6 月中旬起已停摆。438 份个股解读全部来自规则兜底，没有一份由模型生成；5 角色报告停在 6 月 9 日；盘前、收盘前报告停在 6 月中旬；胜率与事件热度榜停在 6 月 10 日；`live` 快照全由 Actions 备胎产出。对比了四个方案：A 仓库内工作流直接调用模型 API；B Anthropic 托管代理加定时部署；C Claude Code 云端定时会话；D 自己机器上的代理。**选 A**：任务都是「取数 → 分析 → 校验 → 发布」的固定流程，不需要代理自行决定步骤；环节最少，调用次数固定、成本有上限，失败时保留规则兜底，仓库写权限不出仓库。
-- [ ] 任务时钟（方案 A 第 1 步，与模型无关）：GitHub 自带 `schedule` 对本仓库中位延迟 4.5–7.8 小时，盘前要素包通常在开盘后才生成。改为由心跳链每轮调用 `stock_core/jobs/clock.py tick`，按 `.github/schedule.json` 准点触发；13 个工作流去掉各自的 `schedule`。
-- [ ] 个股解读与当日汇总（第 2 步）：复用 `openclaw_daily.py` 的确定性取数，每只调用一次模型，结构化输出按 schema 校验，经 `publish_data.py` 发布；先 10 只试跑校准成本。收盘后的全量解读可走批量接口（五折，24 小时内返回，无时效保证）。估算每月：Opus 5.5 约 140–255 美元，Sonnet 5.5 约 70–130 美元，Haiku 5.5 约 4–7 美元（按文件大小估算，误差可能一倍；价格为 2026-11-03 的官方价目）。模型档位由用户确定，默认 Opus 5.5。
+- [x] 任务时钟（方案 A 第 1 步，与模型无关，#477）：GitHub 自带 `schedule` 对本仓库中位延迟 4.5–7.8 小时，盘前要素包通常在开盘后才生成。改为由心跳链每轮调用 `stock_core/jobs/clock.py tick`，按 `.github/schedule.json` 准点触发；13 个工作流去掉各自的 `schedule`。
+- [x] 个股解读（第 2 步）的代码：`stock_core/model/client.py` 封装 Messages API（结构化输出、系统提示缓存、服务端模型回退、用量与估算费用统计），`stock_core/model/notes.py` 定义提示词、输出 schema 与校验。`openclaw_daily.py` 拆成取数（`gather_facts`）与规则版（`rule_note`）：数字、方法论字段、来源链接始终由代码给出，模型只写叙述字段；输出含交易指令用词、字段为空、被截断或拒答时整份作废，该只保留规则版。没有 `ANTHROPIC_API_KEY` 时行为与之前完全一致。
+- [ ] 个股解读试跑与放量：默认只对自选池前 10 只调用模型（`NOTES_MODEL_LIMIT`），用量写到 `feed/stock-notes/model-usage.json` 与运行摘要；等用户加上密钥后试跑，按实际用量确认档位再放到全池。收盘后的全量解读可走批量接口（五折，24 小时内返回，无时效保证）。估算每月：Opus 5.5 约 140–255 美元，Sonnet 5.5 约 70–130 美元，Haiku 5.5 约 4–7 美元（按文件大小估算，误差可能一倍；价格为 2026-11-03 的官方价目）。模型档位由用户确定，默认 Opus 5.5。
 - [ ] 盘前与收盘前报告（第 3 步，同步调用），然后量化 5 角色报告；盘中一句话解读放最后或不做。
 - [ ] 周度胜率与事件热度榜：改为在 Actions 里从 `data` 分支的历史数据计算，不再依赖本地数据库。
 - [ ] 模型层上线后删除 `openclaw-watchdog.yml`、外部投递客户端（`openclaw_client.py`、`openclaw_intraday_update.py`）与 `routines/` 下的外部代理说明。

@@ -1,13 +1,13 @@
 name: OpenClaw daily notes (个股 AI 解读)
 
-# Winter/OpenClaw 每日个股 AI 解读的"备胎/常驻"实现:
-# 在美股收盘 + 当日 screener 跑完之后,对 feed/watchlist.json 全池逐只重算方法论六法
-# (TD9/52周/SuperTrend/缠论/RS,纯 OHLCV + SEC companyfacts,无需 LLM key),产出:
-#   - feed/stock-notes/<MARKET>-<CODE>.json(个股页「🤖 AI 解读」卡)
+# 每日个股解读:美股收盘、当日 screener 跑完之后,对 feed/watchlist.json 全池逐只取数
+# (TD9/52周/SuperTrend/缠论/RS,OHLCV + SEC companyfacts),产出:
+#   - feed/stock-notes/<MARKET>-<CODE>.json(个股页「AI 解读」卡)
 #   - feed/stock-notes/index.json(浏览索引)
+#   - feed/stock-notes/model-usage.json(模型用量与估算费用,仅在调用模型时写)
 #   - feed/screener/analysis-<date>.md(当日全量汇总,日报 Issue 嵌入)
-# 然后 push 到 main。Winter 本机循环活着时这只是备胎;断了由它兜底,保证每日覆盖不空窗。
-# 注:盘前/收盘前的"叙事报告"仍走 LLM 侧(本工作流不产出),这里只负责确定性的全池覆盖。
+# 叙事字段由模型根据代码算好的事实包撰写(stock_core/model/);没配 ANTHROPIC_API_KEY、
+# 超出试跑范围或单只调用失败时,该只保留规则版,保证每日覆盖不空窗。
 on:
   # 定时由心跳工作流按 .github/schedule.json 触发(stock_core/jobs/clock.py);不要在这里加 schedule,否则会重复运行
   workflow_dispatch:
@@ -15,6 +15,9 @@ on:
       throttle:
         description: "每只标的间节流秒数(数据中心 IP 限流时调大)"
         default: "1.0"
+      model_limit:
+        description: "用模型撰写的只数上限(按自选池顺序取前 N 只;0 = 全池)。留空用仓库变量 NOTES_MODEL_LIMIT,再没有就是 10"
+        default: ""
 
 permissions:
   contents: write
@@ -26,7 +29,7 @@ concurrency:
 jobs:
   notes:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     env:
       FEED_PUBLICATION_MANIFEST: /tmp/feed-publication-${{ github.run_id }}.json
     steps:
@@ -34,15 +37,22 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version-file: .python-version
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install --require-hashes -r requirements.txt
 
       - name: 读取 data 分支最新数据
         run: python -m stock_core.feed.publish checkout
-      - name: 全池个股解读(方法论六法,实时重算)
+      - name: 全池个股解读(代码取数,模型撰写,规则兜底)
         env:
           OPENCLAW_MODEL: "OpenClaw notes (Actions)"
           OPENCLAW_THROTTLE: ${{ github.event.inputs.throttle || '1.0' }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          STOCK_MODEL: ${{ vars.STOCK_MODEL }}
+          STOCK_MODEL_EFFORT: ${{ vars.STOCK_MODEL_EFFORT }}
+          NOTES_MODEL_LIMIT: ${{ github.event.inputs.model_limit || vars.NOTES_MODEL_LIMIT || '10' }}
         run: python -m stock_core.jobs.openclaw_daily --mode local --stocks-only
 
       - name: 发布到 data 分支
         run: |
-          python -m stock_core.feed.publish publish --author "openclaw-notes[bot]" -m "openclaw: 每日个股解读 $(date -u +%F)(Actions 备胎)"
+          python -m stock_core.feed.publish publish --author "openclaw-notes[bot]" -m "openclaw: 每日个股解读 $(date -u +%F)"
