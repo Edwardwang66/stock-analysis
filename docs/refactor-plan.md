@@ -56,7 +56,8 @@
 | [#477](https://github.com/edwardwang66/stock-analysis/pull/477) | 任务时钟：心跳链全天运行并准点触发各定时工作流 | 2026-12-10 合并；第一棒心跳即补跑了 4 个滞后任务 |
 | [#478](https://github.com/edwardwang66/stock-analysis/pull/478) | 阶段 3a：Python 收拢为 `stock_core` 包，测试迁到 pytest，删除后端 HTTP 层与 Winter 代码 | 2026-12-10 合并（`5ed287dd`）；合并后各写入任务在新结构上运行成功 |
 | [#479](https://github.com/edwardwang66/stock-analysis/pull/479) | 阶段 3b 第 2 步：个股解读的模型撰写层（`stock_core/model/`），默认只对前 10 只试跑 | 2026-12-10 合并（`1129954e`）；真实模型调用要等用户配好密钥 |
-| `claude/winrate-heat` | 阶段 3b：选股前瞻胜率与事件热度榜改在 Actions 里计算 | 见本阶段 PR |
+| [#480](https://github.com/edwardwang66/stock-analysis/pull/480) | 阶段 3b：选股前瞻胜率与事件热度榜改在 Actions 里计算 | 2026-12-10 合并（`d7293c5a`） |
+| `claude/stage-4-parity` | 阶段 4：TS 与 Python 对拍基准、缠论实现合并、删除没有调用方的 Python 分析模块 | 见本阶段 PR |
 
 需要用户处理：
 1. 在 GitHub 设置里删除 Variable `API_BASE`，停掉 Render 服务。
@@ -158,7 +159,7 @@
 - [x] 删除已停摆的 Winter 代码：`winter_intraday_loop.py`、`winter_pg/`、`state/`、`routines/winter-inbox.md`、个股解读里的 PostgreSQL 归档调用与 `psycopg2` 依赖。
 - [x] 测试迁到根目录 `tests/`，统一用 pytest；新增入口测试：工作流里调用的每个 `python -m stock_core...` 都必须存在、可导入、带入口。
 - [x] 文档随之重写为中文：README（约 115 行）、`docs/architecture.md`（取代 `current-architecture.md`）、`docs/operations/deployment.md`（合并 `configuration.md` 与 `deployment-matrix.md`）；`routines/methodology.md` 与 `daily-alpha-routine.md` 移到 `docs/`。
-- [ ] 合并 `stock_core/jobs/chan_engine.py` 与 `stock_core/analysis/chan.py`：放到阶段 4，和对拍 fixture 一起做，有测试兜底。
+- [x] 合并 `stock_core/jobs/chan_engine.py` 与 `stock_core/analysis/chan.py`（阶段 4 完成）：算法统一放在 `stock_core/analysis/chan.py`，统计任务改名为 `stock_core/jobs/chan_stats.py`，只负责取数与汇总。
 - [x] 模型分析层选型（D3，2026-12-10）。现状：外部代理 6 月中旬起已停摆。438 份个股解读全部来自规则兜底，没有一份由模型生成；5 角色报告停在 6 月 9 日；盘前、收盘前报告停在 6 月中旬；胜率与事件热度榜停在 6 月 10 日；`live` 快照全由 Actions 备胎产出。对比了四个方案：A 仓库内工作流直接调用模型 API；B Anthropic 托管代理加定时部署；C Claude Code 云端定时会话；D 自己机器上的代理。**选 A**：任务都是「取数 → 分析 → 校验 → 发布」的固定流程，不需要代理自行决定步骤；环节最少，调用次数固定、成本有上限，失败时保留规则兜底，仓库写权限不出仓库。
 - [x] 任务时钟（方案 A 第 1 步，与模型无关，#477）：GitHub 自带 `schedule` 对本仓库中位延迟 4.5–7.8 小时，盘前要素包通常在开盘后才生成。改为由心跳链每轮调用 `stock_core/jobs/clock.py tick`，按 `.github/schedule.json` 准点触发；13 个工作流去掉各自的 `schedule`。
 - [x] 个股解读（第 2 步）的代码：`stock_core/model/client.py` 封装 Messages API（结构化输出、系统提示缓存、服务端模型回退、用量与估算费用统计），`stock_core/model/notes.py` 定义提示词、输出 schema 与校验。`openclaw_daily.py` 拆成取数（`gather_facts`）与规则版（`rule_note`）：数字、方法论字段、来源链接始终由代码给出，模型只写叙述字段；输出含交易指令用词、字段为空、被截断或拒答时整份作废，该只保留规则版。没有 `ANTHROPIC_API_KEY` 时行为与之前完全一致。
@@ -170,8 +171,9 @@
 
 ### 阶段 4：跨语言去重
 
-- [ ] 分工：界面交互计算只在 TypeScript；批处理与研究只在 Python。
-- [ ] 同一份 OHLCV fixture 驱动 TS 与 Python 的指标、信号、缠论对拍测试，容差显式。
+- [x] 分工：界面交互计算只在 TypeScript；批处理与研究只在 Python。删除没有调用方的 Python 筹码分布、资金流实现和旧的缠论移植版，`models.py` 只保留选股任务用到的两个模型。
+- [x] 同一份 OHLCV fixture 驱动 TS 与 Python 的指标、信号、缠论对拍测试，容差显式：`tests/fixtures/parity/`（4 条序列），基准由 TypeScript 生成，`npm run test:lib`（容差 1e-12）与 `tests/test_parity.py`（容差 1e-9）都和它比较。前端 `lib` 的测试直接用 Node 自带的测试运行器和类型擦除，没有新增依赖。对拍发现并修掉一处差异：Python 的 ATR 用的是最近 14 根的简单平均，前端是 Wilder 平滑，已统一为后者（ATR 不参与评分）。
+- [ ] 缠论买卖点统计去掉未来信息：`chan_stats.py` 现在用整段数据一次识别买卖点，笔的端点要等后面的 K 线才能确认，统计出的 5 日胜率约 90%，是事后结果。改为逐日滚动识别，以买卖点首次可确认的那根 K 线为信号时点和入场价。在此之前，输出的 `note` 里已写明这一点。
 - [ ] 为每个 feed 家族补 JSON Schema（目前只有 report），前端类型由 schema 生成。
 
 ### 阶段 5：前端整理与国际化

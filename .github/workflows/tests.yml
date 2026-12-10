@@ -71,6 +71,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run test:scripts
+      - run: npm run test:lib
       - if: matrix.profile == 'static'
         run: npm run build:static
       - if: matrix.profile == 'static'
