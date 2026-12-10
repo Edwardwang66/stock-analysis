@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Signals",
+  "description": "统计套利模型的最新多空账本。",
+  "type": "object",
+  "required": [
+    "updated_at",
+    "source_report",
+    "asof",
+    "n_long",
+    "n_short",
+    "gross_leverage",
+    "net_exposure",
+    "positions"
+  ],
+  "properties": {
+    "updated_at": {"type": "string"},
+    "source_report": {"type": "string"},
+    "asof": {"type": "string"},
+    "n_long": {"type": "number"},
+    "n_short": {"type": "number"},
+    "gross_leverage": {"type": "number"},
+    "net_exposure": {"type": "number"},
+    "positions": {"type": "array", "items": {"$ref": "#/$defs/Position"}}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "Position": {
+      "type": "object",
+      "required": ["ticker", "side", "weight"],
+      "properties": {
+        "ticker": {"type": "string"},
+        "side": {"type": "string", "enum": ["LONG", "SHORT"]},
+        "weight": {"type": "number"},
+        "s_score": {"type": "number"},
+        "halflife_days": {"type": "number"},
+        "kappa": {"type": "number"},
+        "hurst": {"type": "number"},
+        "sector": {"type": "string"}
+      },
+      "additionalProperties": true
+    }
+  }
+}

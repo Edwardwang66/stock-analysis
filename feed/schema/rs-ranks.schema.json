@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RsTable",
+  "description": "相对强度排名(1–99 百分位)与 52 周位置。",
+  "type": "object",
+  "required": ["date", "generated_at", "universe", "ranks"],
+  "properties": {
+    "date": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "universe": {"type": "number"},
+    "ranks": {"type": "object", "additionalProperties": {"$ref": "#/$defs/RsEntry"}},
+    "note": {"type": "string"}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "RsEntry": {
+      "type": "object",
+      "required": ["rs", "r63", "r252"],
+      "properties": {
+        "rs": {"type": ["number", "null"]},
+        "r63": {"type": ["number", "null"]},
+        "r252": {"type": ["number", "null"]},
+        "r126": {"type": ["number", "null"]},
+        "w52dd": {"type": ["number", "null"]},
+        "w52pos": {"type": ["number", "null"]}
+      },
+      "additionalProperties": true
+    }
+  }
+}

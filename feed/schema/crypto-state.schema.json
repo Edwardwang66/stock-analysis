@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CryptoState",
+  "description": "Hyperliquid 衍生品情报(hyperliquid_monitor.py)。",
+  "type": "object",
+  "required": ["updated_at", "source"],
+  "properties": {
+    "updated_at": {"type": "string"},
+    "source": {"type": "string"},
+    "crypto": {
+      "type": ["object", "null"],
+      "required": [
+        "n_perps",
+        "n_liquid",
+        "pct_positive_funding",
+        "total_oi_usd",
+        "funding_extremes",
+        "crowding_flag"
+      ],
+      "properties": {
+        "n_perps": {"type": "number"},
+        "n_liquid": {"type": "number"},
+        "pct_positive_funding": {"type": "number"},
+        "total_oi_usd": {"type": "number"},
+        "funding_extremes": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/HlCoinBrief"}
+        },
+        "crowding_flag": {"type": "boolean"},
+        "btc": {"$ref": "#/$defs/HlCoinBrief"},
+        "eth": {"$ref": "#/$defs/HlCoinBrief"},
+        "oi_change_since_last": {"type": ["number", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "venues": {
+      "type": ["object", "null"],
+      "required": ["n_compared", "n_dislocated", "threshold_apr", "top"],
+      "properties": {
+        "n_compared": {"type": "number"},
+        "n_dislocated": {"type": "number"},
+        "threshold_apr": {"type": "number"},
+        "top": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "coin",
+              "hl_apr",
+              "binance_apr",
+              "spread_apr"
+            ],
+            "properties": {
+              "coin": {"type": "string"},
+              "hl_apr": {"type": "number"},
+              "binance_apr": {"type": "number"},
+              "spread_apr": {"type": "number"}
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "equity_perps": {
+      "type": ["object", "null"],
+      "required": [
+        "dexes_alive",
+        "n_assets",
+        "indices",
+        "stocks",
+        "commodities",
+        "private",
+        "note"
+      ],
+      "properties": {
+        "dexes_alive": {"type": "array", "items": {"type": "string"}},
+        "n_assets": {"type": "number"},
+        "indices": {"type": "array", "items": {"$ref": "#/$defs/HlAsset"}},
+        "stocks": {"type": "array", "items": {"$ref": "#/$defs/HlAsset"}},
+        "commodities": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/HlAsset"}
+        },
+        "private": {"type": "array", "items": {"$ref": "#/$defs/HlAsset"}},
+        "note": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "errors": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "HlAsset": {
+      "type": "object",
+      "required": ["symbol", "mark", "vol24h_usd"],
+      "properties": {
+        "symbol": {"type": "string"},
+        "mark": {"type": "number"},
+        "vol24h_usd": {"type": "number"},
+        "dex": {"type": "string"},
+        "kind": {"type": "string"},
+        "chg24h": {"type": ["number", "null"]},
+        "funding_apr": {"type": "number"}
+      },
+      "additionalProperties": true
+    },
+    "HlCoinBrief": {
+      "type": "object",
+      "required": ["coin", "funding_apr", "oi_usd", "premium", "vol24h_usd"],
+      "properties": {
+        "coin": {"type": "string"},
+        "funding_apr": {"type": "number"},
+        "oi_usd": {"type": "number"},
+        "premium": {"type": "number"},
+        "vol24h_usd": {"type": "number"},
+        "chg24h": {"type": ["number", "null"]}
+      },
+      "additionalProperties": true
+    }
+  }
+}

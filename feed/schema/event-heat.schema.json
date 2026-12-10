@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EventHeatDoc",
+  "description": "近 7 天盘中事件热度榜,心跳每轮累计,只在 live 分支。",
+  "type": "object",
+  "properties": {
+    "generated_at": {"type": "string"},
+    "window_days": {"type": "number"},
+    "source": {"type": "string"},
+    "items": {"type": "array", "items": {"$ref": "#/$defs/EventHeatItem"}},
+    "days": {
+      "description": "日期 → 代码 → 当日计数;榜单由它汇总",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "required": ["moves", "highs", "lows"],
+          "properties": {
+            "moves": {
+              "type": "number"
+            },
+            "highs": {
+              "type": "number"
+            },
+            "lows": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": true
+        }
+      }
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "EventHeatItem": {
+      "type": "object",
+      "required": ["symbol", "moves", "highs", "lows", "total"],
+      "properties": {
+        "symbol": {"type": "string"},
+        "moves": {"type": "number"},
+        "highs": {"type": "number"},
+        "lows": {"type": "number"},
+        "total": {"type": "number"}
+      },
+      "additionalProperties": true
+    }
+  }
+}

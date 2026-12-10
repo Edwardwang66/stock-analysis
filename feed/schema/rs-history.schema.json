@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RsHistory",
+  "description": "近 40 天的 RS 排名历史。",
+  "type": "array",
+  "items": {"$ref": "#/$defs/RsHistoryDay"},
+  "$defs": {
+    "RsHistoryDay": {
+      "type": "object",
+      "required": ["date", "rs"],
+      "properties": {
+        "date": {"type": "string"},
+        "rs": {"type": "object", "additionalProperties": {"type": "number"}}
+      },
+      "additionalProperties": true
+    }
+  }
+}

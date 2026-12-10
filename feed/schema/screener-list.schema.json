@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ScreenerList",
+  "description": "每日 ≥阈值 的看多清单(stock_core/jobs/daily_screener.py);按日期命名的文件是同一结构的历史副本。",
+  "type": "object",
+  "required": ["date", "generated_at", "threshold", "universe_size", "scanned", "count", "items", "note"],
+  "properties": {
+    "date": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "threshold": {"type": "number"},
+    "universe_size": {"type": "number"},
+    "scanned": {"type": "number"},
+    "count": {"type": "number"},
+    "items": {"type": "array", "items": {"$ref": "#/$defs/ScreenerItem"}},
+    "note": {"type": "string"}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "ScreenerItem": {
+      "type": "object",
+      "required": [
+        "symbol",
+        "name",
+        "indices",
+        "score",
+        "verdict",
+        "price",
+        "change_pct",
+        "rsi14",
+        "bullish_signals"
+      ],
+      "properties": {
+        "symbol": {"type": "string"},
+        "name": {"type": "string"},
+        "indices": {"type": "array", "items": {"type": "string"}},
+        "score": {"type": "number"},
+        "verdict": {"type": "string"},
+        "price": {"type": "number"},
+        "change_pct": {"type": "number"},
+        "rsi14": {"type": "number"},
+        "bullish_signals": {"type": "number"}
+      },
+      "additionalProperties": true
+    }
+  }
+}

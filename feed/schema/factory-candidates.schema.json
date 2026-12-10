@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FactoryStore",
+  "description": "因子工厂候选池。",
+  "type": "object",
+  "required": ["updated_at", "candidates"],
+  "properties": {
+    "updated_at": {"type": ["string", "null"]},
+    "candidates": {"type": "array", "items": {"$ref": "#/$defs/Candidate"}}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "Candidate": {
+      "type": "object",
+      "required": ["expr", "hypothesis"],
+      "properties": {
+        "expr": {"type": "string"},
+        "hypothesis": {"type": "string"},
+        "incremental_ic": {"type": "number"},
+        "post_cutoff": {"type": "boolean"},
+        "pbo": {"type": "number"},
+        "t_stat": {"type": "number"},
+        "passed_gates": {"type": "boolean"},
+        "decision": {"type": "string"},
+        "note": {"type": "string"},
+        "_source": {"type": "string"},
+        "_at": {"type": "string"}
+      },
+      "additionalProperties": true
+    }
+  }
+}

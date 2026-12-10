@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StanceHistory",
+  "description": "近 30 天的立场历史(daily_digest.py)。",
+  "type": "array",
+  "items": {"$ref": "#/$defs/StanceDay"},
+  "$defs": {
+    "StanceDay": {
+      "type": "object",
+      "required": ["date", "stances"],
+      "properties": {
+        "date": {"type": "string"},
+        "stances": {
+          "description": "代码 → 看多/看空/中性",
+          "type": "object",
+          "additionalProperties": {"type": "string"}
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

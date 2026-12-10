@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ModelUsage",
+  "description": "最近一次个股解读任务的模型用量与按标价估算的费用。",
+  "type": "object",
+  "required": [
+    "model",
+    "calls",
+    "failures",
+    "input_tokens",
+    "output_tokens",
+    "cache_read_input_tokens",
+    "cache_creation_input_tokens",
+    "served_by",
+    "estimated_cost_usd",
+    "date",
+    "effort"
+  ],
+  "properties": {
+    "model": {"type": "string"},
+    "calls": {"type": "number"},
+    "failures": {"type": "number"},
+    "input_tokens": {"type": "number"},
+    "output_tokens": {"type": "number"},
+    "cache_read_input_tokens": {"type": "number"},
+    "cache_creation_input_tokens": {"type": "number"},
+    "served_by": {
+      "description": "实际应答的模型 → 次数",
+      "type": "object",
+      "additionalProperties": {"type": "number"}
+    },
+    "estimated_cost_usd": {"type": ["number", "null"]},
+    "date": {"type": "string"},
+    "effort": {"type": "string"}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FeedIndex",
+  "description": "feed 的目录页:最新报告、新鲜度、统计。发布脚本每次发布后重建。",
+  "type": "object",
+  "required": ["schema_version", "updated_at", "freshness", "latest", "stats", "timeline", "reports", "contributions"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "updated_at": {"type": "string"},
+    "freshness": {"$ref": "#/$defs/FeedFreshness"},
+    "latest": {
+      "type": "object",
+      "required": ["report", "signals", "market", "factory", "net_sharpe", "verdict"],
+      "properties": {
+        "report": {"type": ["string", "null"]},
+        "signals": {"type": "string"},
+        "market": {"type": "string"},
+        "factory": {"type": "string"},
+        "net_sharpe": {"type": ["number", "null"]},
+        "verdict": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "stats": {
+      "type": "object",
+      "required": ["total_reports", "by_kind", "by_producer", "last_24h", "last_7d"],
+      "properties": {
+        "total_reports": {"type": "number"},
+        "by_kind": {"type": "object", "additionalProperties": {"type": "number"}},
+        "by_producer": {
+          "type": "object",
+          "additionalProperties": {"type": "number"}
+        },
+        "last_24h": {"type": "number"},
+        "last_7d": {"type": "number"},
+        "archived_reports": {
+          "description": "已归档到 GitHub Release、不在分支上的报告数",
+          "type": "number"
+        }
+      },
+      "additionalProperties": true
+    },
+    "timeline": {
+      "description": "日期 → 当日报告数",
+      "type": "object",
+      "additionalProperties": {"type": "number"}
+    },
+    "reports": {"type": "array", "items": {"$ref": "#/$defs/ReportSummary"}},
+    "contributions": {"type": "array", "items": {"$ref": "#/$defs/Contribution"}}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "SourceFreshness": {
+      "type": "object",
+      "required": ["exists"],
+      "properties": {
+        "exists": {"type": "boolean"},
+        "asof": {"type": ["string", "null"]},
+        "age_days": {"type": ["number", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "FeedFreshness": {
+      "type": "object",
+      "required": [
+        "last_report_at",
+        "market_data_asof",
+        "report_age_hours",
+        "data_age_days",
+        "stale"
+      ],
+      "properties": {
+        "last_report_at": {"type": ["string", "null"]},
+        "market_data_asof": {"type": ["string", "null"]},
+        "report_age_hours": {"type": ["number", "null"]},
+        "data_age_days": {"type": ["number", "null"]},
+        "stale": {"type": "boolean"},
+        "sources": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/SourceFreshness"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "ReportSummary": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "produced_at",
+        "asof_data",
+        "producer",
+        "agent_role",
+        "net_sharpe",
+        "verdict",
+        "n_alerts",
+        "n_candidates",
+        "contribution_type",
+        "contribution_summary",
+        "path"
+      ],
+      "properties": {
+        "id": {"type": "string"},
+        "kind": {"type": "string"},
+        "produced_at": {"type": "string"},
+        "asof_data": {"type": ["string", "null"]},
+        "producer": {"type": ["string", "null"]},
+        "agent_role": {"type": ["string", "null"]},
+        "net_sharpe": {"type": ["number", "null"]},
+        "verdict": {"type": ["string", "null"]},
+        "n_alerts": {"type": "number"},
+        "n_candidates": {"type": "number"},
+        "contribution_type": {"type": ["string", "null"]},
+        "contribution_summary": {"type": ["string", "null"]},
+        "path": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "Contribution": {
+      "type": "object",
+      "required": ["at", "producer", "id", "type"],
+      "properties": {
+        "at": {"type": "string"},
+        "producer": {"type": ["string", "null"]},
+        "id": {"type": "string"},
+        "type": {"type": "string"},
+        "summary": {"type": "string"},
+        "candidates_proposed": {"type": "number"},
+        "candidates_accepted": {"type": "number"},
+        "net_sharpe_delta": {"type": ["number", "null"]}
+      },
+      "additionalProperties": true
+    }
+  }
+}

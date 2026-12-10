@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MarketState",
+  "description": "最新一份例行报告里的市场状态。",
+  "type": "object",
+  "required": ["updated_at"],
+  "properties": {
+    "updated_at": {"type": "string"},
+    "asof_data": {"type": "string"},
+    "source_report": {"type": "string"},
+    "regime": {"type": "string"},
+    "spy_above_200dma": {"type": ["boolean", "null"]},
+    "spy_vol_20d_annual": {"type": ["number", "null"]},
+    "breadth_pct_above_50dma": {"type": ["number", "null"]},
+    "crowding_proxy": {"type": ["number", "null"]},
+    "crowding_alert": {"type": "boolean"},
+    "residual_dispersion": {"type": ["number", "null"]}
+  },
+  "additionalProperties": true
+}

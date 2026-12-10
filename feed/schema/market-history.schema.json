@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MarketHistory",
+  "description": "每日市场快照:指数、恐惧贪婪、BTC(market_snapshot.py),保留 400 天。",
+  "type": "array",
+  "items": {"$ref": "#/$defs/MarketSnapshot"},
+  "$defs": {
+    "MarketSnapshot": {
+      "type": "object",
+      "required": ["date", "at", "indices", "fng", "btc"],
+      "properties": {
+        "date": {"type": "string"},
+        "at": {"type": "string"},
+        "indices": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "close",
+              "change_pct"
+            ],
+            "properties": {
+              "close": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "change_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "fng": {
+          "type": "object",
+          "required": ["value", "label"],
+          "properties": {
+            "value": {"type": ["number", "null"]},
+            "label": {"type": ["string", "null"]}
+          },
+          "additionalProperties": true
+        },
+        "btc": {
+          "type": "object",
+          "required": ["price", "change_pct_24h"],
+          "properties": {
+            "price": {"type": ["number", "null"]},
+            "change_pct_24h": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

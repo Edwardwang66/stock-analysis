@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TrackedDays",
+  "description": "选股追踪:每个交易日的入选记录,保留 60 个交易日(daily_digest.py)。date 是入库任务运行的日期。",
+  "type": "array",
+  "items": {"$ref": "#/$defs/TrackedDay"},
+  "$defs": {
+    "TrackedPick": {
+      "type": "object",
+      "required": ["symbol"],
+      "properties": {
+        "symbol": {"type": "string"},
+        "name": {"type": "string"},
+        "score": {"type": "number"},
+        "pick_price": {"type": "number"}
+      },
+      "additionalProperties": true
+    },
+    "TrackedDay": {
+      "type": "object",
+      "required": ["date", "items"],
+      "properties": {
+        "date": {"type": "string"},
+        "items": {"type": "array", "items": {"$ref": "#/$defs/TrackedPick"}},
+        "generated_at": {"type": "string"},
+        "threshold": {"type": "number"}
+      },
+      "additionalProperties": true
+    }
+  }
+}
