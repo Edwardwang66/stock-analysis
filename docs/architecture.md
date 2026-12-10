@@ -32,24 +32,22 @@
 
 ## 行情数据路径
 
-数据源选择集中在 `frontend/lib/datasource.ts`。报价与 K 线的顺序不同。
+数据源选择集中在 `frontend/lib/datasource/`（`http`、`cache`、`providers`、`quotes`、`bars` 五个模块）。报价与 K 线的顺序不同，`frontend/scripts/tests/lib/datasource-*.test.mjs` 用假的 `fetch` 固定了这两个顺序。
 
 报价：
 1. 内存或浏览器 `localStorage` 中仍在新鲜期内的报价。
-2. 若设置了 `NEXT_PUBLIC_API_BASE`：批量请求该后端（遗留适配，仓库已不提供后端，阶段 5 移除）。
-3. Edge 报价路由（非加密标的）。
-4. 仍有 3 个以上非加密标的未解决时，读 `live` 分支的盘中快照。
-5. 加密标的直连 Binance；其余经公共 CORS 代理访问 Yahoo。
-6. 单个标的请求抛错时，才使用不超过 10 分钟的旧报价。
+2. Edge 报价路由（非加密标的；没有配置 Edge 时跳过）。
+3. 仍有 3 个以上非加密标的未解决时，读 `live` 分支的盘中快照。
+4. 加密标的直连 Binance；其余经公共 CORS 代理访问 Yahoo。
+5. 单个标的请求抛错时，才使用不超过 10 分钟的旧报价。
 
 K 线：
 1. `localStorage` 中新鲜的序列。
-2. Edge K 线路由（所有市场）。
-3. 若设置了 `NEXT_PUBLIC_API_BASE`：遗留后端适配。
-4. 直连 Binance，或经公共 CORS 代理访问 Yahoo。
-5. 请求抛错时，才使用不超过 24 小时的旧序列；成功但为空的结果保持为空。
+2. Edge K 线路由（所有市场；没有配置 Edge 时跳过）。
+3. 直连 Binance，或经公共 CORS 代理访问 Yahoo。
+4. 请求抛错时，才使用不超过 24 小时的旧序列；成功但为空的结果保持为空。
 
-未设置 `NEXT_PUBLIC_EDGE_BASE` 且页面不在 `*.vercel.app` 上时，进入 Edge 阶段的请求会访问写死的 `https://stock-analysis-ten-phi.vercel.app`，目前无法关闭（阶段 5 处理）。
+Edge 的地址来自构建时的 `NEXT_PUBLIC_EDGE_BASE`；页面在 `*.vercel.app` 上时用同源；两者都没有就不用 Edge。库代码里不再写死部署地址，GitHub Pages 用的地址写在 `deploy-pages.yml` 里。
 
 情报数据（`frontend/lib/feed.ts`）：先读 raw GitHub 的 `data/feed`（可用 `NEXT_PUBLIC_FEED_BASE` 替换），失败再读同源 `public/feed`。盘中快照读 `live` 分支。各文件独立读取，一次页面加载可能混合不同时间生成的数据。
 

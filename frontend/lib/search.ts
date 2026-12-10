@@ -17,8 +17,6 @@ const SEARCHABLE: SymInfo[] = (() => {
   return out;
 })();
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "";
-
 function mapYahoo(sym: string): string | null {
   if (sym.endsWith(".HK")) return `HK:${sym.slice(0, -3)}`;
   if (sym.endsWith(".SS") || sym.endsWith(".SZ")) return `CN:${sym.slice(0, -3)}`;
@@ -29,13 +27,6 @@ function mapYahoo(sym: string): string | null {
 export async function searchSymbols(q: string): Promise<SymInfo[]> {
   const ql = q.trim().toLowerCase();
   if (!ql) return [];
-
-  if (API_BASE) {
-    try {
-      const r = await fetch(`${API_BASE}/api/v1/search?q=${encodeURIComponent(q)}`);
-      if (r.ok) return await r.json();
-    } catch { /* 回退本地 */ }
-  }
 
   // 双语库 + 本地常用表(代码/中文/英文三路;前缀命中排前)
   const local = SEARCHABLE
