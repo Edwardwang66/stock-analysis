@@ -29,6 +29,17 @@ export function sample(values) {
   return picked;
 }
 
+/** 每隔 7 根截断一次重算缠论,记录当时显示的买卖点:覆盖一买、二买、三买等各种收尾状态。 */
+export function chanHistory(bars) {
+  const rows = [];
+  for (let t = 60; t <= bars.length; t += 7) {
+    const view = bars.slice(0, t);
+    const index = new Map(view.map((b, i) => [b.time, i]));
+    for (const p of computeChan(view).points) rows.push([t, index.get(p.time), p.kind, p.price]);
+  }
+  return rows;
+}
+
 export function snapshot(bars) {
   const closes = bars.map((b) => b.close);
   const highs = bars.map((b) => b.high);
@@ -62,6 +73,7 @@ export function snapshot(bars) {
       strokes: c.strokes.map((s) => [s.from.idx, s.to.idx, s.dir, s.area]),
       pivots: c.pivots.map((p) => [p.zg, p.zd, index.get(p.startTime), index.get(p.endTime)]),
       points: c.points.map((p) => [index.get(p.time), p.kind, p.price]),
+      history: chanHistory(bars),
     },
   };
 }

@@ -42,3 +42,8 @@ test("基准不是空壳:长序列有评分信号、笔与中枢", () => {
   }
   assert.equal(expected.short.analysis.indicators.sma50, null);
 });
+
+test("基准覆盖全部六类买卖点", () => {
+  const kinds = new Set(Object.values(expected).flatMap((s) => s.chan.history.map((row) => row[2])));
+  assert.deepEqual([...kinds].sort(), ["1B", "1S", "2B", "2S", "3B", "3S"]);
+});

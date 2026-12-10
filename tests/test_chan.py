@@ -69,52 +69,101 @@ def test_strokes_drop_opposite_fractal_that_is_too_close():
     assert all(a != b for a, b in zip(types, types[1:]))
 
 
-def test_pivots():
+def test_pivots_keep_the_last_two_overlaps():
     st = [stroke(0, 10, 1, 20), stroke(1, 20, 2, 12), stroke(2, 12, 3, 18)]
-    ps = chan.find_pivots_hist(st)
+    ps = chan.find_pivots(st)
     assert len(ps) == 1 and (ps[0]["zg"], ps[0]["zd"]) == (18, 12)
-    assert chan.find_pivots_hist([stroke(0, 10, 1, 20), stroke(1, 20, 2, 1), stroke(2, 1, 3, 2)]) == []
+    assert chan.find_pivots([stroke(0, 10, 1, 20), stroke(1, 20, 2, 1), stroke(2, 1, 3, 2)]) == []
 
 
-def test_first_and_second_buy_points():
+def test_first_buy_point_on_last_down_stroke():
     st = [stroke(0, 20, 1, 10, area=-8),
           stroke(1, 10, 2, 16, area=+3),
-          stroke(2, 16, 3, 8, area=-2),       # 新低且面积收缩 → 1B@8
+          stroke(2, 16, 3, 8, area=-2)]       # 新低且面积收缩 → 1B@8
+    assert chan.buy_sell_points(st, []) == [{"time": 3, "price": 8, "kind": "1B"}]
+
+
+def test_second_buy_point_when_next_bottom_holds_above_first():
+    """回归:一买之后的底不破前低就是二买。旧实现只在最后一笔上找一买,二买永远出不来。"""
+    st = [stroke(0, 20, 1, 10, area=-8),
+          stroke(1, 10, 2, 16, area=+3),
+          stroke(2, 16, 3, 8, area=-2),       # 1B@8
           stroke(3, 8, 4, 14, area=+2),
-          stroke(4, 14, 5, 9, area=-1)]       # 不破前低 → 2B@9
-    pts = chan.buy_sell_points_hist(st, [])
-    by_kind = {p["kind"]: p["price"] for p in pts}
-    assert by_kind["1B"] == 8 and by_kind["2B"] == 9
-    assert [p["time"] for p in pts] == sorted(p["time"] for p in pts)
+          stroke(4, 14, 5, 9, area=-1)]       # 不破 8 → 2B@9
+    pts = chan.buy_sell_points(st, [])
+    assert [(p["kind"], p["price"]) for p in pts] == [("1B", 8), ("2B", 9)]
+
+
+def test_failed_first_buy_point_is_not_reported():
+    st = [stroke(0, 20, 1, 10, area=-8),
+          stroke(1, 10, 2, 16, area=+3),
+          stroke(2, 16, 3, 8, area=-2),       # 当时的 1B
+          stroke(3, 8, 4, 14, area=+2),
+          stroke(4, 14, 5, 6, area=-5)]       # 跌破 8 且面积放大:一买失败,也不构成新的背驰
+    assert chan.buy_sell_points(st, []) == []
+
+
+def test_second_sell_point_mirrors_second_buy():
+    st = [stroke(0, 10, 1, 20, area=8),
+          stroke(1, 20, 2, 14, area=-3),
+          stroke(2, 14, 3, 22, area=2),       # 新高且面积收缩 → 1S@22
+          stroke(3, 22, 4, 16, area=-2),
+          stroke(4, 16, 5, 21, area=1)]       # 不过 22 → 2S@21
+    pts = chan.buy_sell_points(st, [])
+    assert [(p["kind"], p["price"]) for p in pts] == [("1S", 22), ("2S", 21)]
 
 
 def test_growing_area_is_not_divergence():
     st = [stroke(0, 20, 1, 10, area=-2), stroke(1, 10, 2, 16, area=3), stroke(2, 16, 3, 8, area=-9)]
-    assert all(p["kind"] != "1B" for p in chan.buy_sell_points_hist(st, []))
+    assert chan.buy_sell_points(st, []) == []
 
 
 def test_third_buy_point_after_pivot():
     st = [stroke(0, 10, 1, 20), stroke(1, 20, 2, 12), stroke(2, 12, 3, 18),
           stroke(3, 18, 4, 30), stroke(4, 30, 5, 19, typ="bottom")]
-    pts = chan.buy_sell_points_hist(st, chan.find_pivots_hist(st))
+    pts = chan.buy_sell_points(st, chan.find_pivots(st)[:1])
     assert any(p["kind"] == "3B" and p["price"] == 19 for p in pts)
 
 
-def sine_bars(n=120):
-    return [bar(i * 86400, c + 1, c - 1, c) for i in range(n) for c in [100 + 10 * math.sin(i / 5) + i * 0.05]]
+def sine_bars(n=320):
+    closes = [100 + 10 * math.sin(i / 5) + 4 * math.sin(i / 1.7) + i * 0.05 for i in range(n)]
+    return [bar(i * 86400, c + 1, c - 1, c) for i, c in enumerate(closes)]
 
 
-def test_historical_points_returns_and_recent_flag():
-    assert chan.historical_points([bar(i, 10, 9) for i in range(59)]) == []
+def test_rolling_points_use_only_data_up_to_the_signal_bar():
     bars = sine_bars()
-    res = chan.historical_points(bars)
-    assert res and all(p["kind"] in KINDS for p in res)
+    signals = chan.rolling_points(bars)
+    assert signals and all(p["kind"] in KINDS for p in signals)
     index = {b.time: i for i, b in enumerate(bars)}
-    for p in res:
-        i = index[p["time"]]
-        if p["r5"] is not None:
-            assert p["r5"] == pytest.approx((bars[i + 5].close / p["price"] - 1) * 100)
-        assert p["recent"] == (i >= len(bars) - 3)
+    for p in signals:
+        t = index[p["signal_time"]]
+        # 把信号日之后的数据全部砍掉,这个买卖点必须已经能识别出来
+        view = bars[max(0, t + 1 - chan.ROLLING_WINDOW): t + 1]
+        shown = {(q["time"], q["kind"]) for q in chan.structure(view)["points"]}
+        assert (p["time"], p["kind"]) in shown
+        assert 0 <= p["lag"] <= chan.MAX_LAG and p["lag"] == t - index[p["time"]]
+        assert p["entry"] == bars[t].close
+        if t + 5 < len(bars):
+            assert p["r5"] == pytest.approx((bars[t + 5].close / p["entry"] - 1) * 100)
+        else:
+            assert p["r5"] is None
+        assert p["recent"] == (t >= len(bars) - 3)
+
+
+def test_rolling_points_do_not_change_when_future_bars_are_appended():
+    bars = sine_bars()
+    early = chan.rolling_points(bars[:200])
+    full = chan.rolling_points(bars)
+    key = lambda p: (p["time"], p["kind"], p["signal_time"], p["entry"])  # noqa: E731
+    assert [key(p) for p in early] == [key(p) for p in full if p["signal_time"] <= bars[199].time]
+
+
+def test_rolling_points_need_warmup_and_skip_points_already_present():
+    assert chan.rolling_points([bar(i, 10, 9) for i in range(60)]) == []
+    bars = sine_bars()
+    first_day = {(p["time"], p["kind"]) for p in chan.structure(bars[:60])["points"]}
+    assert first_day                                   # 第一个评估日已经有买卖点
+    assert not first_day & {(p["time"], p["kind"]) for p in chan.rolling_points(bars)}
 
 
 def test_structure_is_empty_below_eight_bars_and_alternates_otherwise():

@@ -31,6 +31,16 @@ def sample(values):
     return [[i, v] for i, v in enumerate(values) if i % 5 == 0 or i >= len(values) - 5]
 
 
+def chan_history(rows: list[dict]) -> list[list]:
+    out = []
+    for t in range(60, len(rows) + 1, 7):
+        view = rows[:t]
+        index = {r["time"]: i for i, r in enumerate(view)}
+        for p in chan.structure([SimpleNamespace(**r) for r in view])["points"]:
+            out.append([t, index[p["time"]], p["kind"], p["price"]])
+    return out
+
+
 def snapshot(rows: list[dict]) -> dict:
     closes = [r["close"] for r in rows]
     highs = [r["high"] for r in rows]
@@ -65,6 +75,7 @@ def snapshot(rows: list[dict]) -> dict:
             "strokes": [[s["frm"]["idx"], s["to"]["idx"], s["dir"], s["area"]] for s in structure["strokes"]],
             "pivots": [[p["zg"], p["zd"], index[p["startTime"]], index[p["endTime"]]] for p in structure["pivots"]],
             "points": [[index[p["time"]], p["kind"], p["price"]] for p in structure["points"]],
+            "history": chan_history(rows),
         },
     }
 

@@ -57,7 +57,8 @@
 | [#478](https://github.com/edwardwang66/stock-analysis/pull/478) | 阶段 3a：Python 收拢为 `stock_core` 包，测试迁到 pytest，删除后端 HTTP 层与 Winter 代码 | 2026-12-10 合并（`5ed287dd`）；合并后各写入任务在新结构上运行成功 |
 | [#479](https://github.com/edwardwang66/stock-analysis/pull/479) | 阶段 3b 第 2 步：个股解读的模型撰写层（`stock_core/model/`），默认只对前 10 只试跑 | 2026-12-10 合并（`1129954e`）；真实模型调用要等用户配好密钥 |
 | [#480](https://github.com/edwardwang66/stock-analysis/pull/480) | 阶段 3b：选股前瞻胜率与事件热度榜改在 Actions 里计算 | 2026-12-10 合并（`d7293c5a`） |
-| `claude/stage-4-parity` | 阶段 4：TS 与 Python 对拍基准、缠论实现合并、删除没有调用方的 Python 分析模块 | 见本阶段 PR |
+| [#481](https://github.com/edwardwang66/stock-analysis/pull/481) | 阶段 4：TS 与 Python 对拍基准、缠论实现合并、删除没有调用方的 Python 分析模块 | 2026-12-10 合并（`e7f093a2`） |
+| `claude/chan-point-in-time` | 阶段 4：缠论统计改为逐日滚动识别；修复二买、二卖不出现 | 见本阶段 PR |
 
 需要用户处理：
 1. 在 GitHub 设置里删除 Variable `API_BASE`，停掉 Render 服务。
@@ -173,7 +174,8 @@
 
 - [x] 分工：界面交互计算只在 TypeScript；批处理与研究只在 Python。删除没有调用方的 Python 筹码分布、资金流实现和旧的缠论移植版，`models.py` 只保留选股任务用到的两个模型。
 - [x] 同一份 OHLCV fixture 驱动 TS 与 Python 的指标、信号、缠论对拍测试，容差显式：`tests/fixtures/parity/`（4 条序列），基准由 TypeScript 生成，`npm run test:lib`（容差 1e-12）与 `tests/test_parity.py`（容差 1e-9）都和它比较。前端 `lib` 的测试直接用 Node 自带的测试运行器和类型擦除，没有新增依赖。对拍发现并修掉一处差异：Python 的 ATR 用的是最近 14 根的简单平均，前端是 Wilder 平滑，已统一为后者（ATR 不参与评分）。
-- [ ] 缠论买卖点统计去掉未来信息：`chan_stats.py` 现在用整段数据一次识别买卖点，笔的端点要等后面的 K 线才能确认，统计出的 5 日胜率约 90%，是事后结果。改为逐日滚动识别，以买卖点首次可确认的那根 K 线为信号时点和入场价。在此之前，输出的 `note` 里已写明这一点。
+- [x] 缠论买卖点统计去掉未来信息：原先用整段数据一次识别买卖点，笔的端点要等后面的 K 线才能确认，5 日胜率约 90%，是事后结果。改为逐日滚动识别（`chan.rolling_points`）：每天只用截至当天的最近 250 根，买卖点第一次出现的那天记为信号，以当天收盘价入场；之后消失的买卖点仍然计入。40 只样本上各类买卖点的 5 日胜率回到 45%–53%。输出增加 `method: "rolling"`，页面据此标注口径。
+- [x] 修复二买、二卖永远不出现：界面和 Python 的买卖点逻辑都只在最后一笔上找一买，再去找它之后的同向笔，这样的笔不存在。改为：最后两笔同向笔不背驰时再看前一对，前一对背驰且最后一笔没有破位，就是一买加二买。对拍基准增加了按 7 根步长截断重算的买卖点序列，六类买卖点两边都覆盖到。
 - [ ] 为每个 feed 家族补 JSON Schema（目前只有 report），前端类型由 schema 生成。
 
 ### 阶段 5：前端整理与国际化
