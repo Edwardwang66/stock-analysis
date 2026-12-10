@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FeedHealth",
+  "description": "feed 审计结果(stock_core/feed/audit.py)。",
+  "type": "object",
+  "required": ["checked_at", "ok", "critical", "warn", "issues", "sources"],
+  "properties": {
+    "checked_at": {"type": "string"},
+    "ok": {"type": "boolean"},
+    "critical": {"type": "number"},
+    "warn": {"type": "number"},
+    "issues": {"type": "array", "items": {"$ref": "#/$defs/HealthIssue"}},
+    "sources": {"type": "object", "additionalProperties": {"$ref": "#/$defs/SourceFreshness"}}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "HealthIssue": {
+      "type": "object",
+      "required": ["level", "code", "message"],
+      "properties": {
+        "level": {"type": "string"},
+        "code": {"type": "string"},
+        "message": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "SourceFreshness": {
+      "type": "object",
+      "required": ["exists"],
+      "properties": {
+        "exists": {"type": "boolean"},
+        "asof": {"type": ["string", "null"]},
+        "age_days": {"type": ["number", "null"]}
+      },
+      "additionalProperties": true
+    }
+  }
+}

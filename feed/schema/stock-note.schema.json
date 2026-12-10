@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StockNote",
+  "description": "单只股票的每日解读。数字、方法论字段与来源由代码给出,叙述字段由模型或规则撰写。",
+  "type": "object",
+  "required": ["symbol", "date", "stance", "thesis", "view"],
+  "properties": {
+    "symbol": {"type": "string"},
+    "date": {"type": "string"},
+    "stance": {"type": "string"},
+    "thesis": {"type": "string"},
+    "view": {"type": "string"},
+    "model": {"type": "string"},
+    "producer": {"type": "string"},
+    "earnings": {"type": "string"},
+    "news": {"type": "string"},
+    "risks": {"type": "string"},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "url"],
+        "properties": {"title": {"type": "string"}, "url": {"type": "string"}},
+        "additionalProperties": true
+      }
+    },
+    "methodology": {
+      "type": "object",
+      "properties": {
+        "td9": {"type": "string"},
+        "week52": {"type": "string"},
+        "supertrend": {"type": "string"},
+        "chan": {"type": "string"},
+        "rs": {"type": ["number", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "intraday_update": {
+      "type": "object",
+      "required": ["at", "note"],
+      "properties": {"at": {"type": "string"}, "note": {"type": "string"}},
+      "additionalProperties": true
+    },
+    "fundamentals": {
+      "type": "object",
+      "properties": {
+        "valuation": {"type": "string"},
+        "quality": {"type": "string"},
+        "catalysts": {"type": "string"},
+        "peers": {"type": "string"},
+        "verdict": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "_placeholder": {"type": "boolean"}
+  },
+  "additionalProperties": true
+}

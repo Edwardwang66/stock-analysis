@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PreipoHistory",
+  "description": "Pre-IPO 与 24/7 永续标的的价格历史。",
+  "type": "array",
+  "items": {"$ref": "#/$defs/PreipoPoint"},
+  "$defs": {
+    "PreipoPoint": {
+      "type": "object",
+      "required": ["at", "marks"],
+      "properties": {
+        "at": {"type": "string"},
+        "marks": {"type": "object", "additionalProperties": {"type": "number"}}
+      },
+      "additionalProperties": true
+    }
+  }
+}

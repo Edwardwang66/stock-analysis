@@ -1,0 +1,144 @@
+{
+  "families": [
+    {"schema": "index.schema.json", "type": "FeedIndex", "files": ["index.json"], "branch": "data"},
+    {"schema": "health.schema.json", "type": "FeedHealth", "files": ["health.json"], "branch": "data"},
+    {
+      "schema": "watchlist.schema.json",
+      "type": "RepoWatchlist",
+      "files": ["watchlist.json"],
+      "branch": "data"
+    },
+    {
+      "schema": "archive-index.schema.json",
+      "type": "ArchiveIndex",
+      "files": ["archive/index.json"],
+      "branch": "data"
+    },
+    {
+      "schema": "screener-list.schema.json",
+      "type": "ScreenerList",
+      "files": ["screener/latest.json", "screener/20??-??-??.json"],
+      "branch": "data"
+    },
+    {
+      "schema": "screener-scores.schema.json",
+      "type": "ScoreTable",
+      "files": ["screener/scores.json"],
+      "branch": "data"
+    },
+    {
+      "schema": "screener-history.schema.json",
+      "type": "TrackedDays",
+      "files": ["screener/history.json"],
+      "branch": "data"
+    },
+    {
+      "schema": "screener-winrate.schema.json",
+      "type": "WinrateDoc",
+      "files": ["screener/winrate.json"],
+      "branch": "data"
+    },
+    {
+      "schema": "stock-note.schema.json",
+      "type": "StockNote",
+      "files": ["stock-notes/[A-Z]*-*.json"],
+      "branch": "data"
+    },
+    {
+      "schema": "stock-notes-index.schema.json",
+      "type": "NotesIndex",
+      "files": ["stock-notes/index.json"],
+      "branch": "data"
+    },
+    {
+      "schema": "stance-history.schema.json",
+      "type": "StanceHistory",
+      "files": ["stock-notes/stance-history.json"],
+      "branch": "data"
+    },
+    {
+      "schema": "model-usage.schema.json",
+      "type": "ModelUsage",
+      "files": ["stock-notes/model-usage.json"],
+      "branch": "data"
+    },
+    {
+      "schema": "market-history.schema.json",
+      "type": "MarketHistory",
+      "files": ["market/history.json"],
+      "branch": "data"
+    },
+    {
+      "schema": "market-state.schema.json",
+      "type": "MarketState",
+      "files": ["market/state.json"],
+      "branch": "data"
+    },
+    {
+      "schema": "signals-book.schema.json",
+      "type": "Signals",
+      "files": ["signals/latest.json"],
+      "branch": "data"
+    },
+    {
+      "schema": "chan-stats.schema.json",
+      "type": "ChanStatsDoc",
+      "files": ["signals/chan-stats.json"],
+      "branch": "data"
+    },
+    {
+      "schema": "rs-ranks.schema.json",
+      "type": "RsTable",
+      "files": ["signals/rs-ranks.json"],
+      "branch": "data"
+    },
+    {
+      "schema": "rs-history.schema.json",
+      "type": "RsHistory",
+      "files": ["signals/rs-history.json"],
+      "branch": "data"
+    },
+    {
+      "schema": "intraday-live.schema.json",
+      "type": "IntradayDoc",
+      "files": ["intraday/latest.json"],
+      "branch": "data"
+    },
+    {
+      "schema": "overnight.schema.json",
+      "type": "OvernightDoc",
+      "files": ["intraday/overnight.json"],
+      "branch": "data"
+    },
+    {
+      "schema": "event-heat.schema.json",
+      "type": "EventHeatDoc",
+      "files": ["intraday/event-heat.json"],
+      "branch": "live"
+    },
+    {
+      "schema": "crypto-state.schema.json",
+      "type": "CryptoState",
+      "files": ["crypto/state.json"],
+      "branch": "data"
+    },
+    {
+      "schema": "preipo-history.schema.json",
+      "type": "PreipoHistory",
+      "files": ["crypto/preipo-history.json"],
+      "branch": "data"
+    },
+    {
+      "schema": "fund-holdings.schema.json",
+      "type": "FundHoldings",
+      "files": ["funds/*.json"],
+      "branch": "data"
+    },
+    {
+      "schema": "factory-candidates.schema.json",
+      "type": "FactoryStore",
+      "files": ["factory/candidates.json"],
+      "branch": "data"
+    }
+  ]
+}

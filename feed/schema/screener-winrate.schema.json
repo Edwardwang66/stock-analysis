@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WinrateDoc",
+  "description": "选股前瞻胜率(stock_core/jobs/winrate.py)。",
+  "type": "object",
+  "properties": {
+    "generated_at": {"type": "string"},
+    "holding": {"description": "trading_days = 固定持有期口径;缺失表示 2026-06 的旧口径(选中价→现价)", "type": "string"},
+    "picks_total": {"type": "number"},
+    "total_picks": {"type": "number"},
+    "priced": {"type": "number"},
+    "source": {"type": "string"},
+    "method": {"type": "string"},
+    "windows": {
+      "description": "d1 / d5 / d20",
+      "type": "object",
+      "additionalProperties": {"$ref": "#/$defs/WinrateCell"}
+    },
+    "by_score_band": {"type": "object", "additionalProperties": {"$ref": "#/$defs/WinrateCell"}}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "WinratePick": {
+      "type": "object",
+      "required": ["symbol", "date"],
+      "properties": {
+        "symbol": {"type": "string"},
+        "date": {"type": "string"},
+        "score": {"type": ["number", "null"]},
+        "pick_price": {"type": "number"},
+        "current_price": {"type": "number"},
+        "ret": {"type": "number"}
+      },
+      "additionalProperties": true
+    },
+    "WinrateCell": {
+      "type": "object",
+      "required": ["n", "win_rate", "avg_ret"],
+      "properties": {
+        "n": {"type": "number"},
+        "win_rate": {"type": ["number", "null"]},
+        "avg_ret": {"type": ["number", "null"]},
+        "best": {"anyOf": [{"$ref": "#/$defs/WinratePick"}, {"type": "null"}]},
+        "worst": {"anyOf": [{"$ref": "#/$defs/WinratePick"}, {"type": "null"}]},
+        "by_score_band": {
+          "description": "分数段(80-84 / 85-89 / 90+)",
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/WinrateCell"
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

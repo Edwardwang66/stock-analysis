@@ -77,7 +77,7 @@ K 线：
 
 - 指标、信号评分、缠论在前端 TypeScript（`frontend/lib/`）与 Python（`stock_core/analysis/`）各有一份：界面交互用前者，批处理用后者。两边用同一份 OHLCV（`tests/fixtures/parity/ohlcv.json`）对拍：`expected.json` 是 TypeScript 的输出，前端测试（`npm run test:lib`）和 `tests/test_parity.py` 都与它比较，数值容差分别是 1e-12 与 1e-9。改算法时两边一起改，并用 `frontend/scripts/tests/lib/parity.mjs --write` 重新生成基准。
 - 各定时任务各自实现了行情抓取。
-- 除报告外，feed 各家族没有 schema，前端按手写类型读取。
+- feed 各家族的结构由 `feed/schema/` 里的 JSON Schema 约束，审计按它校验，前端类型由它生成；schema 不检查数值是否合理。
 
 ## 已知限制
 

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RepoWatchlist",
+  "description": "云端自选池。",
+  "type": "object",
+  "required": ["version", "updated_at", "symbols"],
+  "properties": {
+    "version": {"type": "number"},
+    "updated_at": {"type": "string"},
+    "symbols": {"description": "MARKET:CODE,每日必须覆盖的完整自选池", "type": "array", "items": {"type": "string"}},
+    "note": {"type": "string"},
+    "tiers": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string"}}}
+  },
+  "additionalProperties": true
+}

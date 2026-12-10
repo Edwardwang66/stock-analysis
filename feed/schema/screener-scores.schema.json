@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ScoreTable",
+  "description": "全宇宙评分表。",
+  "type": "object",
+  "required": ["date", "generated_at", "scores"],
+  "properties": {
+    "date": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "scores": {"description": "代码 → 技术评分", "type": "object", "additionalProperties": {"type": "number"}},
+    "sectors": {
+      "description": "代码 → GICS 行业",
+      "type": "object",
+      "additionalProperties": {"type": "string"}
+    }
+  },
+  "additionalProperties": true
+}

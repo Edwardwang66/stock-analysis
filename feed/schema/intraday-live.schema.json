@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IntradayDoc",
+  "description": "盘中 5 分钟快照。实时版本在 live 分支;data 分支上是盘前任务存的每日副本。",
+  "type": "object",
+  "required": ["at", "pool_size", "quoted", "summary", "events", "snapshot"],
+  "properties": {
+    "at": {"type": "string"},
+    "pool_size": {"type": "number"},
+    "quoted": {"type": "number"},
+    "summary": {
+      "type": "object",
+      "required": ["up", "down", "median_pct", "top", "bottom"],
+      "properties": {
+        "up": {"type": "number"},
+        "down": {"type": "number"},
+        "median_pct": {"type": ["number", "null"]},
+        "top": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["symbol", "pct"],
+            "properties": {
+              "symbol": {"type": "string"},
+              "pct": {"type": "number"}
+            },
+            "additionalProperties": true
+          }
+        },
+        "bottom": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["symbol", "pct"],
+            "properties": {
+              "symbol": {"type": "string"},
+              "pct": {"type": "number"}
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["symbol", "type", "detail", "price"],
+        "properties": {
+          "symbol": {"type": "string"},
+          "type": {"type": "string"},
+          "detail": {"type": "string"},
+          "price": {"type": "number"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["price", "pct", "high", "low"],
+        "properties": {
+          "price": {"type": "number"},
+          "pct": {"type": ["number", "null"]},
+          "high": {"type": ["number", "null"]},
+          "low": {"type": ["number", "null"]}
+        },
+        "additionalProperties": true
+      }
+    },
+    "producer": {"type": "string"}
+  },
+  "additionalProperties": true
+}

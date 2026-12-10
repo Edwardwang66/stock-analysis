@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NotesIndex",
+  "description": "个股解读索引。",
+  "type": "object",
+  "required": ["updated_at", "symbols"],
+  "properties": {
+    "updated_at": {"type": "string"},
+    "symbols": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["symbol", "date", "stance", "view"],
+        "properties": {
+          "symbol": {"type": "string"},
+          "date": {"type": "string"},
+          "stance": {"type": "string"},
+          "view": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "note": {"type": "string"}
+  },
+  "additionalProperties": true
+}

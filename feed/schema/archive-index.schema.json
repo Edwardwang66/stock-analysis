@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ArchiveIndex",
+  "description": "已归档月份与对应的 Release 附件(stock_core/feed/archive.py)。",
+  "type": "object",
+  "required": ["schema_version", "updated_at", "archives"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "updated_at": {"type": "string"},
+    "archives": {"type": "array", "items": {"$ref": "#/$defs/ArchiveEntry"}}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "ArchiveEntry": {
+      "type": "object",
+      "required": [
+        "month",
+        "family",
+        "release_tag",
+        "asset",
+        "url",
+        "sha256",
+        "count",
+        "bytes",
+        "archived_at"
+      ],
+      "properties": {
+        "month": {"type": "string"},
+        "family": {"type": "string"},
+        "release_tag": {"type": "string"},
+        "asset": {"type": "string"},
+        "url": {"type": "string"},
+        "sha256": {"type": "string"},
+        "count": {"type": "number"},
+        "bytes": {"type": "number"},
+        "archived_at": {"type": "string"}
+      },
+      "additionalProperties": true
+    }
+  }
+}

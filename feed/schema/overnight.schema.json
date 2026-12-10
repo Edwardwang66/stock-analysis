@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OvernightDoc",
+  "description": "盘前隔夜要素包(premarket_pack.py)。",
+  "type": "object",
+  "properties": {
+    "date": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "futures": {"type": "object", "additionalProperties": {"$ref": "#/$defs/OvernightBlock"}},
+    "asia": {"type": "object", "additionalProperties": {"$ref": "#/$defs/OvernightBlock"}},
+    "europe": {"type": "object", "additionalProperties": {"$ref": "#/$defs/OvernightBlock"}},
+    "crypto": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["price", "pct"],
+        "properties": {
+          "price": {"type": "number"},
+          "pct": {"type": "number"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "yesterday_movers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["symbol", "pct"],
+        "properties": {
+          "symbol": {"type": "string"},
+          "pct": {"type": "number"},
+          "price": {"type": "number"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "perp_movers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["symbol", "chg24h"],
+        "properties": {
+          "symbol": {"type": "string"},
+          "chg24h": {"type": "number"},
+          "kind": {"type": "string"},
+          "mark": {"type": "number"},
+          "funding_apr": {"type": ["number", "null"]}
+        },
+        "additionalProperties": true
+      }
+    },
+    "note": {"type": "string"}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "OvernightBlock": {
+      "type": "object",
+      "required": ["name", "price", "pct"],
+      "properties": {
+        "name": {"type": "string"},
+        "price": {"type": "number"},
+        "pct": {"type": "number"}
+      },
+      "additionalProperties": true
+    }
+  }
+}

@@ -8,7 +8,7 @@
 | 位置 | 内容 |
 |---|---|
 | `data` 分支 `feed/` | 自动化任务生成的全部数据，是读取方的主源 |
-| `main` 分支 `feed/schema/`、`feed/inbox/`、本说明 | 由代码维护：报告 schema、外部投递入口 |
+| `main` 分支 `feed/schema/`、`feed/inbox/`、本说明 | 由代码维护：各家族的 schema、外部投递入口 |
 | `live` 分支 `feed/intraday/latest.json` | 盘中 5 分钟快照（心跳工作流产出） |
 | `live` 分支 `feed/intraday/event-heat.json` | 近 7 天盘中事件热度榜，心跳每轮累计；`data` 上的 `signals/event-heat.json` 是 2026-06 的旧文件，不再更新 |
 | GitHub Release `feed-archive-YYYY-MM` | 超出保留期、已打包归档的历史文件 |
@@ -22,7 +22,7 @@
 | `index.json` | 报告摘要、最新指针、统计、贡献、新鲜度 | `feed_lib.rebuild_index()`（报告发布、接入合并、归档后） | 首页、desk、intel；不是快照清单 |
 | `health.json` | 审计结果与各数据源新鲜度 | feed watchdog 的 `audit_feed.py --write` | intel 与运维；`ok` 只表示没有 critical |
 | `watchlist.json` | 自选池分层 | 维护者；daily screener 轮换其中的 screener 层 | 界面、OpenClaw 解读、日报 |
-| `reports/` | 例行、OpenClaw、研究报告 | 例行任务、研究发布、Hyperliquid、外部接入 | 报告与 intel 页面；唯一有 schema 的家族（`schema/report.schema.json`） |
+| `reports/` | 例行、OpenClaw、研究报告 | 例行任务、研究发布、Hyperliquid、外部接入 | 报告与 intel 页面；`schema/report.schema.json` 加上 `validate.py` 的语义校验 |
 | `signals/` | 报告派生的持仓簿、RS 排名与历史、缠论统计、Winter 输出 | 报告发布、daily screener、chan-stats、Winter | 信号与个股页；各自约定 |
 | `market/` | 报告派生的市场状态与市场历史 | 报告发布、market-snapshot | 首页、desk、intel |
 | `factory/` | 因子候选与来源 | 报告发布 | intel；不检查六门控语义 |
@@ -99,5 +99,5 @@ python -m pytest tests/test_workflow_policy.py
 ## 已知限制
 
 - 没有跨文件的原子快照清单；读取方无法证明多个文件属于同一次生成。
-- 除 `reports/` 外没有 schema，前端按手写 TypeScript 类型读取（阶段 4 补齐）。
+- 各家族的结构写在 `schema/<家族>.schema.json`，`schema/families.json` 列出每份 schema 对应哪些文件、在哪个分支。feed 审计按它校验（`python -m stock_core.feed.contracts`），不符合时在 `health.json` 里记 warn；前端类型 `frontend/lib/feed-types.ts` 由同一批 schema 生成。加字段或改字段：先改 schema，再在 `frontend/` 运行 `npm run gen:feed-types`。schema 只约束结构，允许多出字段，不检查数值是否合理。
 - Pages 不会因数据更新而重建；raw `data/feed` 是主源，捆绑快照只是兜底。

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ChanStatsDoc",
+  "description": "全宇宙缠论买卖点统计(chan_stats.py)。",
+  "type": "object",
+  "properties": {
+    "generated_at": {"type": "string"},
+    "universe": {"type": "number"},
+    "method": {"description": "rolling = 逐日滚动识别;缺失表示旧的整段事后识别,胜率含未来信息", "type": "string"},
+    "stats": {
+      "description": "1B / 2B / 3B / 1S / 2S / 3S",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["d5", "d20"],
+        "properties": {
+          "d5": {"$ref": "#/$defs/ChanStatCell"},
+          "d20": {"$ref": "#/$defs/ChanStatCell"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "active": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["symbol", "kind", "price"],
+        "properties": {
+          "symbol": {"type": "string"},
+          "kind": {"type": "string"},
+          "price": {"type": "number"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "note": {"type": "string"}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "ChanStatCell": {
+      "type": "object",
+      "required": ["n", "win_rate", "avg_ret"],
+      "properties": {
+        "n": {"type": "number"},
+        "win_rate": {"type": ["number", "null"]},
+        "avg_ret": {"type": ["number", "null"]}
+      },
+      "additionalProperties": true
+    }
+  }
+}

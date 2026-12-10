@@ -11,6 +11,8 @@
     - 引擎报告: asof_data == engine.period.end == equity_curve 末点日期
     - screener latest/scores/rs-ranks 三者日期一致
     - stock-notes index 里的 symbol 文件必须存在,且 ≥70% 覆盖到最新日期
+  结构契约:
+    - 各家族文件必须符合 feed/schema/<家族>.schema.json(stock_core/feed/contracts.py)→ warn
 
 产出: feed/health.json(看板/watchdog 消费) + 控制台表格;有 critical 时退出码 1。
 用法: python -m stock_core.feed.audit [--write]
@@ -18,11 +20,11 @@
 from __future__ import annotations
 
 import argparse
-import json
 import os
 import sys
 from datetime import datetime, timezone
 
+from . import contracts
 from . import lib as fl  # noqa: E402
 
 ROOT = fl.REPO_ROOT
@@ -145,6 +147,17 @@ def check_stock_notes():
                  f"stock-notes 最新日 {newest} 覆盖率 {cov*100:.0f}%(分布 {dict(sorted(by_date.items()))})")
 
 
+def check_contracts():
+    """各家族文件是否符合 feed/schema 里的结构契约。前端按同一批 schema 生成类型,不符合就可能显示出错。"""
+    for result in contracts.check_feed():
+        failed = result["failed"]
+        if failed:
+            first = failed[0]
+            flag("warn", f"schema-{result['family']}",
+                 f"{len(failed)}/{result['checked']} 个文件不符合 {result['family']}.schema.json,"
+                 f"例如 {first['file']}: {first['errors'][0]}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true", help="写 feed/health.json")
@@ -154,6 +167,7 @@ def main():
     check_freshness()
     check_screener_coherence()
     check_stock_notes()
+    check_contracts()
 
     n_crit = sum(1 for i in issues if i["level"] == "critical")
     n_warn = sum(1 for i in issues if i["level"] == "warn")
