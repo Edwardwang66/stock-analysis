@@ -6,9 +6,7 @@ name: Feed watchdog (实效性+连贯性审计)
 # 审计恢复正常后自动关闭该 Issue。
 # 交易时段每小时另跑三级备胎:live 盘中流 >30 分钟陈旧则就地补跑一轮盘中报告。
 on:
-  schedule:
-    - cron: "0 9,21 * * *"        # 完整审计(原节奏)
-    - cron: "25 0-20/1 * * 1-5"   # 交易时段每小时:三级备胎检查(live>30min 则补跑一轮盘中报告)
+  # 定时由心跳工作流按 .github/schedule.json 触发(scripts/clock.py);不要在这里加 schedule,否则会重复运行
   workflow_dispatch:
 
 permissions:

@@ -6,8 +6,7 @@ name: Monthly studies (PBO + universe 下沉)
 # 产出 docs/study-*.md + feed 报告(kind=manual),commit 回仓。
 
 on:
-  schedule:
-    - cron: "0 23 1 * *"
+  # 定时由心跳工作流按 .github/schedule.json 触发(scripts/clock.py);不要在这里加 schedule,否则会重复运行
   workflow_dispatch:
 
 permissions:

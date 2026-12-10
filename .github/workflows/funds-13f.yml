@@ -3,8 +3,7 @@ name: Funds 13F tracker (Situational Awareness LP)
 # 每周一/四检查跟踪基金是否有新 13F 披露(季度+≤45天延迟是 SEC 节奏,周检足够),
 # 有新披露则更新 feed/funds/ 并提醒(开 Issue)。
 on:
-  schedule:
-    - cron: "0 10 * * 1,4"
+  # 定时由心跳工作流按 .github/schedule.json 触发(scripts/clock.py);不要在这里加 schedule,否则会重复运行
   workflow_dispatch:
 
 permissions:

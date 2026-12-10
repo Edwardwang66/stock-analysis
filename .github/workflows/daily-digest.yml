@@ -4,8 +4,7 @@ name: Daily digest (日报 Issue + 选股入库)
 #   选股入库 feed/screener/history.json(/tracker 看板数据源)
 #   + 昨日选股表现 + 自选池异动 + 市场快照 → 开 Issue 指派 owner(邮件推送)
 on:
-  schedule:
-    - cron: "30 23 * * 1-5"
+  # 定时由心跳工作流按 .github/schedule.json 触发(scripts/clock.py);不要在这里加 schedule,否则会重复运行
   workflow_dispatch:
 
 permissions:
