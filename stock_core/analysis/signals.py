@@ -4,8 +4,6 @@
 """
 from __future__ import annotations
 
-from datetime import datetime
-from typing import Optional
 
 from ..models import AnalysisResult, Bar
 from . import indicators as ind

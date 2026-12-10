@@ -4,7 +4,7 @@ name: Chan stats (缠论买卖点全宇宙统计)
 on:
   # 定时由心跳工作流按 .github/schedule.json 触发(stock_core/jobs/clock.py);不要在这里加 schedule,否则会重复运行
   push:
-    paths: ["stock_core/jobs/chan_engine.py"]
+    paths: ["stock_core/jobs/chan_stats.py", "stock_core/analysis/chan.py"]
     branches: [main]
   workflow_dispatch:
 
@@ -29,7 +29,7 @@ jobs:
       - name: 读取 data 分支最新数据
         run: python -m stock_core.feed.publish checkout
       - name: 全宇宙统计
-        run: python -m stock_core.jobs.chan_engine
+        run: python -m stock_core.jobs.chan_stats
       - name: 发布到 data 分支
         run: |
           python -m stock_core.feed.publish publish --author "chan-stats[bot]" -m "signals: 缠论买卖点统计 $(date -u +%F)" feed/signals/chan-stats.json

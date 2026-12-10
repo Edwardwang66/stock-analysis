@@ -109,8 +109,11 @@ def atr(highs: list[float], lows: list[float], closes: list[float], period: int 
             abs(lows[i] - closes[i - 1]),
         )
         trs.append(tr)
-    # 简单平均(Wilder 平滑亦可,这里取近 period TR 均值)
-    return sum(trs[-period:]) / period
+    # Wilder 平滑,与 frontend/lib/indicators.ts 一致(此前这里取最近 period 根的简单平均,两边数值不同)
+    value = sum(trs[:period]) / period
+    for tr in trs[period:]:
+        value = (value * (period - 1) + tr) / period
+    return value
 
 
 def pct_return(values: list[float], lookback: int) -> Optional[float]:
