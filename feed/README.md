@@ -26,7 +26,7 @@
 | `market/` | 报告派生的市场状态与市场历史 | 报告发布、market-snapshot | 首页、desk、intel |
 | `factory/` | 因子候选与来源 | 报告发布 | intel；不检查六门控语义 |
 | `screener/` | 评分、历史、胜率、每日分析 Markdown | daily screener、daily digest、OpenClaw 解读、Winter | screener、tracker、reports、watchdog |
-| `stock-notes/` | 个股解读、索引、立场历史 | OpenClaw 解读、日报、盘中更新 | 个股页与日常任务；受信直写，不经报告接入 |
+| `stock-notes/` | 个股解读、索引、立场历史、模型用量（`model-usage.json`） | 个股解读任务、日报、盘中更新 | 个股页与日常任务；受信直写，不经报告接入 |
 | `intraday/` | 盘前要素包与盘中快照的每日副本 | premarket-pack | 首页、desk |
 | `crypto/`、`funds/` | Hyperliquid 状态与 Pre-IPO 历史、13F 持仓 | hyperliquid-monitor、funds-13f | intel 与报告页 |
 | `studies/` | 月度研究 Markdown 与 S&P600 成分股缓存 | monthly-studies | 研究索引 |

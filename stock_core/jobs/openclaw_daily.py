@@ -23,12 +23,15 @@ import statistics
 import sys
 import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from stock_core.feed import lib as fl  # noqa: E402
+from stock_core.model import client as model_client
+from stock_core.model import notes as model_notes
 from . import openclaw_client as oc  # noqa: E402
 
 SCREENER_URL = "https://raw.githubusercontent.com/edwardwang66/stock-analysis/data/feed/screener/latest.json"
@@ -355,17 +358,33 @@ def _methodology_summary(fields: dict) -> str:
     )
 
 
-def analyze_stock(symbol: str, name: str, screener_item: dict | None) -> dict:
-    """基于公开行情、SEC companyfacts(美股)与 Yahoo 新闻生成每日个股解读。"""
+def gather_facts(symbol: str, name: str, screener_item: dict | None) -> dict:
+    """确定性取数:行情指标、方法论字段、SEC companyfacts(美股)与近端新闻标题。"""
     market = symbol.split(":", 1)[0].upper()
     code = _market_data_symbol(symbol)
     metrics = _stock_metrics(code)
-    methodology = _methodology_fields(metrics, _rs_for_symbol(symbol))
-    method = _methodology_summary(methodology)
     search = _yahoo_search(code)
-    quote = (search.get("quotes") or [{}])[0]
-    sec = _latest_sec_fact(code) if market == "US" else None
-    news = (search.get("news") or [])[:3] or _rss_news(code)[:3]
+    return {
+        "symbol": symbol, "name": name, "market": market, "code": code,
+        "screener_item": screener_item, "metrics": metrics,
+        "methodology": _methodology_fields(metrics, _rs_for_symbol(symbol)),
+        "quote": (search.get("quotes") or [{}])[0],
+        "sec": _latest_sec_fact(code) if market == "US" else None,
+        "news": (search.get("news") or [])[:3] or _rss_news(code)[:3],
+    }
+
+
+def analyze_stock(symbol: str, name: str, screener_item: dict | None) -> dict:
+    """基于公开行情、SEC companyfacts(美股)与 Yahoo 新闻生成每日个股解读(规则版)。"""
+    return rule_note(gather_facts(symbol, name, screener_item))
+
+
+def rule_note(facts: dict) -> dict:
+    """由取数结果按固定规则写出解读;也是模型版失败时的兜底。"""
+    symbol, name, market, code = facts["symbol"], facts["name"], facts["market"], facts["code"]
+    screener_item, metrics, methodology = facts["screener_item"], facts["metrics"], facts["methodology"]
+    quote, sec, news = facts["quote"], facts["sec"], facts["news"]
+    method = _methodology_summary(methodology)
 
     note = oc.stock_note_template(symbol)
     note["methodology"] = methodology
@@ -755,7 +774,7 @@ def rebuild_stock_note_index() -> None:
     root = os.path.join(fl.FEED, "stock-notes")
     symbols = []
     for fn in sorted(os.listdir(root)) if os.path.isdir(root) else []:
-        if not fn.endswith(".json") or fn in ("index.json", "stance-history.json"):
+        if not fn.endswith(".json") or fn in ("index.json", "stance-history.json", "model-usage.json"):
             continue
         note = fl.load_json(os.path.join(root, fn), {})
         if isinstance(note, dict) and note.get("symbol"):
@@ -781,6 +800,26 @@ def dispatch_role(report: dict, mode: str, repo: str, token: str | None, secret:
         oc.post_dispatch(report, repo, token)
 
 
+def report_model_usage(client, local: bool) -> None:
+    """打印并保存本轮模型用量,用实际数字校准成本估算。"""
+    summary = client.usage.summary(client.model)
+    summary["date"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    summary["effort"] = client.effort
+    print(f"[daily] 模型用量: {json.dumps(summary, ensure_ascii=False)}")
+    if local:
+        fl.save_json(os.path.join(fl.FEED, "stock-notes", "model-usage.json"), summary)
+    step_summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if step_summary:
+        cost = summary["estimated_cost_usd"]
+        with open(step_summary, "a", encoding="utf-8") as fh:
+            fh.write(
+                f"### 模型解读用量\n\n"
+                f"- 模型: `{summary['model']}`(effort `{summary['effort']}`),调用 {summary['calls']} 次,不可用 {summary['failures']} 次\n"
+                f"- 输入 {summary['input_tokens']} / 输出 {summary['output_tokens']} / 缓存读取 {summary['cache_read_input_tokens']} token\n"
+                f"- 按标价估算: {'$' + format(cost, '.4f') if cost is not None else '无法估算'}\n"
+            )
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["local", "github-api", "dispatch"], default="local")
@@ -790,6 +829,9 @@ def main():
     ap.add_argument("--repo", default=os.environ.get("OPENCLAW_REPO", oc.DEFAULT_REPO))
     ap.add_argument("--stocks-only", action="store_true")
     ap.add_argument("--roles-only", action="store_true")
+    ap.add_argument("--model-limit", type=int, default=int(os.environ.get("NOTES_MODEL_LIMIT", "0") or "0"),
+                    help="只对前 N 只使用模型解读(0=全部);用于小范围试跑校准成本")
+    ap.add_argument("--no-model", action="store_true", help="即使配置了模型凭据也只用规则版")
     args = ap.parse_args()
 
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("OPENCLAW_TOKEN")
@@ -805,17 +847,49 @@ def main():
         throttle = float(os.environ.get("OPENCLAW_THROTTLE", "0") or "0")
         print(f"[daily] 个股解读 {len(uni)} 只(mode={args.mode}, throttle={throttle}s)")
 
+        client = None
+        if not args.no_model and model_client.configured():
+            client = model_client.ModelClient()
+            scope = "全部" if args.model_limit <= 0 else f"前 {args.model_limit} 只"
+            print(f"[daily] 模型解读已启用: {client.model}(effort={client.effort}),范围 {scope};失败时保留规则版")
+        else:
+            print("[daily] 未配置模型凭据或已关闭,全部使用规则版解读")
+        budget = {"left": args.model_limit if args.model_limit > 0 else len(uni)}
+
+        def _with_model(note: dict, facts: dict) -> dict:
+            try:
+                return model_notes.model_note(note, facts, client)
+            except model_client.ModelError as e:
+                print(f"[daily] {facts['symbol']} 模型解读不可用,保留规则版: {e}")
+                return note
+
         def _run(items: list[tuple[str, str, dict | None]]) -> list[tuple[str, str, dict | None]]:
             failed: list[tuple[str, str, dict | None]] = []
-            for sym, name, item in items:
+            ready: list[tuple[tuple[str, str, dict | None], dict, dict]] = []
+            for entry in items:
+                sym, name, item = entry
                 try:
-                    note = analyze_stock(sym, name, item)
-                    dispatch_stock(note, args.mode, args.repo, token)
+                    facts = gather_facts(sym, name, item)
+                    ready.append((entry, rule_note(facts), facts))
                 except Exception as e:  # noqa: BLE001
-                    failed.append((sym, name, item))
+                    failed.append(entry)
                     print(f"[daily] {sym} 失败: {e}")
                 if throttle:
                     time.sleep(throttle)
+            notes = [note for _, note, _ in ready]
+            if client is not None and budget["left"] > 0:
+                chosen = list(range(min(budget["left"], len(ready))))
+                budget["left"] -= len(chosen)
+                # 取数已完成,模型调用互不依赖,并发执行;SDK 自己处理限流重试
+                with ThreadPoolExecutor(max_workers=4) as pool:
+                    for i, note in zip(chosen, pool.map(lambda k: _with_model(ready[k][1], ready[k][2]), chosen)):
+                        notes[i] = note
+            for (entry, _, _), note in zip(ready, notes):
+                try:
+                    dispatch_stock(note, args.mode, args.repo, token)
+                except Exception as e:  # noqa: BLE001
+                    failed.append(entry)
+                    print(f"[daily] {entry[0]} 失败: {e}")
             return failed
 
         failed = _run(uni)
@@ -825,6 +899,8 @@ def main():
             failed = _run(failed)
             if failed:
                 print(f"[daily] 最终失败 {len(failed)} 只: {[s for s, _, _ in failed]}")
+        if client is not None:
+            report_model_usage(client, local=args.mode == "local")
         if args.mode == "local":
             rebuild_stock_note_index()
             scr = fl.load_json(args.screener_file) if args.screener_file else fl.load_json(os.path.join(fl.FEED, "screener", "latest.json"), {})

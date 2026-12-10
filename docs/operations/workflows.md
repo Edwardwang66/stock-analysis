@@ -35,7 +35,7 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 | `hyperliquid-monitor.yml` | Hyperliquid 衍生品快照与 Pre-IPO 历史 | 时钟 `10 */2 * * *`；手动 | `data` | `contents: write` |
 | `daily-screener.yml` | 技术评分选股、RS 排名、当日 Issue | 时钟 `30 22 * * 1-5`；相关脚本 push；手动（`threshold`） | `data`（`screener/`、`watchlist.json`、RS 文件）；Issue | `contents: write`、`issues: write` |
 | `daily-digest.yml` | 选股追踪入库、日报 Issue | 时钟 `30 23 * * 1-5`；手动 | `data`（`screener/history.json`、`stock-notes/stance-history.json`）；Issue | `contents: write`、`issues: write` |
-| `openclaw-notes.yml` | 确定性个股解读（不调用 LLM） | 时钟 `0 1 * * 2-6`；手动（`throttle`） | `data`（`stock-notes/`、分析 Markdown） | `contents: write` |
+| `openclaw-notes.yml` | 个股解读：代码取数，模型撰写叙述字段，规则版兜底 | 时钟 `0 1 * * 2-6`；手动（`throttle`、`model_limit`） | `data`（`stock-notes/`、分析 Markdown） | `contents: write`；Secret `ANTHROPIC_API_KEY`（可缺） |
 | `market-snapshot.yml` | 指数、FNG、BTC 历史 | 时钟 `30 7 * * 1-5`、`45 22 * * 1-5`；相关脚本 push；手动 | `data`（`market/history.json`） | `contents: write` |
 | `premarket-pack.yml` | 盘前要素包，并把 `live` 盘中快照存一份每日副本 | 时钟 `40 12 * * 1-5`；相关脚本 push；手动 | `data`（`intraday/overnight.json`、`intraday/latest.json`） | `contents: write` |
 | `chan-stats.yml` | 缠论买卖点统计 | 时钟 `30 0 * * 6`；相关脚本 push；手动 | `data`（`signals/chan-stats.json`） | `contents: write` |
@@ -67,7 +67,7 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 
 - **watchdog**：直接捕获 `audit_feed.py` 的退出码；即使审计报告 critical，也照常发布 `health.json`。盘中补跑失败时这一步仍退出 0，绿色运行不代表 `live` 快照是新的。
 - **funds-13f**：发布失败时任务失败、不开 Issue；没有新数据时也不开 Issue。
-- **openclaw-notes**：单个标的失败会重试一次，最后打印失败清单；可能以退出码 0 发布部分覆盖。
+- **openclaw-notes**：单个标的失败会重试一次，最后打印失败清单；可能以退出码 0 发布部分覆盖。模型调用失败、拒答、被截断或输出没通过校验时，该只保留规则版并在日志里说明原因；每次运行的调用次数、失败次数、token 与估算费用写在运行摘要和 `stock-notes/model-usage.json`。
 - **openclaw-watchdog**：Issue 的创建、编辑、关闭失败都被吞掉，以 Issue 列表为准。
 - **Hyperliquid 与研究发布**：`publish_report()` 失败只打印、不让任务失败（计划随工作流合并修复）。
 - **心跳与 watchdog 的 `live` 推送**：尽力而为；以 `live` 上的 `at` 和 `producer` 字段为准。

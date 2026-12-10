@@ -62,6 +62,9 @@ Python 任务：
 | `GH_TOKEN`、`GITHUB_REPOSITORY` | 任务时钟、Issue 维护与工作流内的 `gh` 调用 |
 | `GITHUB_RUN_URL` | 写进报告的来源链接，由工作流拼出 |
 | `INTRADAY_OUT`、`INTRADAY_PRODUCER` | 盘中快照的输出路径与来源标记 |
+| `ANTHROPIC_API_KEY`（Secret） | 模型分析层的凭据，目前只有 `openclaw-notes.yml` 使用；没有时个股解读保持规则版 |
+| `STOCK_MODEL`、`STOCK_MODEL_EFFORT`（Variable，可选） | 模型 ID 与 effort，默认 `claude-opus-5-5`、`medium` |
+| `NOTES_MODEL_LIMIT`（Variable，可选） | 每晚用模型撰写的个股只数上限，按自选池顺序取前 N 只；工作流默认 10（试跑），`0` 为全池 |
 | `OPENCLAW_MODEL`、`OPENCLAW_THROTTLE`、`OPENCLAW_REPO`、`OPENCLAW_BRANCH`、`OPENCLAW_TOKEN`、`OPENCLAW_RUN_URL`、`OPENCLAW_WATCHLIST` | 个股解读与外部投递客户端的来源标记、限速与投递目标；`OPENCLAW_MODEL` 只是标签，不选择模型 |
 
 不要把令牌、HMAC 密钥或任何凭据写进 feed、日志、公开环境变量或 Git 历史。
