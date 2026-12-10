@@ -59,7 +59,8 @@
 | [#480](https://github.com/edwardwang66/stock-analysis/pull/480) | 阶段 3b：选股前瞻胜率与事件热度榜改在 Actions 里计算 | 2026-12-10 合并（`d7293c5a`） |
 | [#481](https://github.com/edwardwang66/stock-analysis/pull/481) | 阶段 4：TS 与 Python 对拍基准、缠论实现合并、删除没有调用方的 Python 分析模块 | 2026-12-10 合并（`e7f093a2`） |
 | [#482](https://github.com/edwardwang66/stock-analysis/pull/482) | 阶段 4：缠论统计改为逐日滚动识别；修复二买、二卖不出现 | 2026-12-10 合并（`0a5c9aa7`） |
-| `claude/feed-schemas` | 阶段 4：各 feed 家族的 JSON Schema、审计校验与前端类型生成 | 见本阶段 PR |
+| [#483](https://github.com/edwardwang66/stock-analysis/pull/483) | 阶段 4：各 feed 家族的 JSON Schema、审计校验与前端类型生成 | 2026-12-10 合并（`9c865b28`） |
+| `claude/stage-5-frontend` | 阶段 5a：数据源拆分、删除后端适配、`lib` 单元测试 | 见本阶段 PR |
 
 需要用户处理：
 1. 在 GitHub 设置里删除 Variable `API_BASE`，停掉 Render 服务。
@@ -182,9 +183,9 @@
 ### 阶段 5：前端整理与国际化
 
 - [ ] 拆分大页面：`desk`、首页、`intel`、`symbol`，抽出 hooks 与展示组件。
-- [ ] 拆分 `frontend/lib/datasource.ts`（报价、K 线、缓存、数据源）；移除硬编码 Vercel 默认地址与 FastAPI 适配路径（D2）。
+- [x] 拆分 `frontend/lib/datasource.ts`：改成 `lib/datasource/` 下的 `types`、`http`、`cache`、`providers`、`quotes`、`bars` 六个模块，对外导出不变。删除 FastAPI 适配路径（`NEXT_PUBLIC_API_BASE`、健康检查、来源页的后端状态面板、搜索的后端分支）。库里不再写死 Vercel 地址：没有 `NEXT_PUBLIC_EDGE_BASE`、也不在 `*.vercel.app` 上时不用 Edge；GitHub Pages 的地址改在 `deploy-pages.yml` 里配置，可用仓库变量 `EDGE_BASE` 覆盖或设为 `off`。
 - [ ] 国际化（D1）：全部界面文案进入 `en`/`zh` 词典，默认 `en`，清除页面内 `lang === "en" ? … : …` 三元表达式；名称语言切换并入同一机制。
-- [ ] 为 `frontend/lib` 增加单元测试（指标、数据源回退顺序）。
+- [x] 为 `frontend/lib` 增加单元测试：数据源回退顺序 10 个用例（用假的 `fetch` 记录请求顺序：Edge → 盘中快照 → 公共代理的固定次序、加密直连、缓存命中不发请求、全部失败时抛错），指标手算用例 6 个；与对拍、类型生成检查一起由 `npm run test:lib` 运行。
 
 ### 阶段 6：收尾
 

@@ -72,7 +72,8 @@ jobs:
           STATIC_FEED_SOURCE: ${{ runner.temp }}/feed-snapshot
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
           NEXT_PUBLIC_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-          NEXT_PUBLIC_EDGE_BASE: ${{ vars.EDGE_BASE }}
+          # 自有 Edge 代理(Vercel 部署)的地址。改地址设仓库变量 EDGE_BASE;设为 off 则不用 Edge,只走盘中快照与公共代理
+          NEXT_PUBLIC_EDGE_BASE: ${{ vars.EDGE_BASE || 'https://stock-analysis-ten-phi.vercel.app' }}
           NEXT_PUBLIC_FEED_BASE: https://raw.githubusercontent.com/${{ github.repository }}/data/feed
         run: |
           npm run build:static

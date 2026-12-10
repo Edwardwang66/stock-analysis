@@ -7,7 +7,7 @@ import Heatmap from "@/components/Heatmap";
 import SearchBox from "@/components/SearchBox";
 import { checkAlerts, clearTriggered, notify, type PriceAlert } from "@/lib/alerts";
 import { getAlerts } from "@/lib/alerts";
-import { getCachedQuotesSync, getQuotes, HAS_BACKEND, type Quote } from "@/lib/datasource";
+import { getCachedQuotesSync, getQuotes, type Quote } from "@/lib/datasource";
 import { getIndex, getIntradayLive, getRepoWatchlist, type IntradayDoc } from "@/lib/feed";
 import { GROUP_ORDER, INDEX_SYMBOLS, MARKETS, MARKET_LABEL, marketOf, nameOf, symbolsForTab } from "@/lib/markets";
 import { marketLabel, useLang } from "@/lib/names";
@@ -378,10 +378,10 @@ export default function Home() {
         </div>
       )}
 
-      {!HAS_BACKEND && tab !== "CRYPTO" && (
+      {tab !== "CRYPTO" && (
         <div className="hint">
-          ⚠️ 美股 / 港股 / A股 当前经<strong>公共代理</strong>获取,代理不稳时可能较慢或失败(已渐进加载:先到先显示)。
-          加密为直连,秒开。部署后端并设 <code>API_BASE</code> 后,股票也将免代理秒开。
+          ⚠️ 美股 / 港股 / A股 的行情来自免费公开源(Edge 代理、盘中快照或公共代理),不稳定时可能较慢或失败(已渐进加载:先到先显示)。
+          加密为直连,秒开。
         </div>
       )}
 

@@ -31,7 +31,7 @@
 
 服务端构建保留的两个 Edge 路由允许任意来源访问，没有认证与限流。`frontend/vercel.json` 让 Vercel 只在 `frontend/` 有变动时构建。
 
-静态站点调用 Edge 路由的地址按以下顺序确定：`NEXT_PUBLIC_EDGE_BASE`；页面在 `*.vercel.app` 上时用同源；否则用写死的 `https://stock-analysis-ten-phi.vercel.app`。最后一种目前无法关闭，该部署的版本与可用性也不由本仓库保证（阶段 5 处理）。
+静态站点调用 Edge 路由的地址按以下顺序确定：构建时的 `NEXT_PUBLIC_EDGE_BASE`（填 `off` 表示不用 Edge）；页面在 `*.vercel.app` 上时用同源；都没有就不用 Edge，只走盘中快照与公共代理。GitHub Pages 的构建在 `deploy-pages.yml` 里把它设为仓库变量 `EDGE_BASE`，没设时用 `https://stock-analysis-ten-phi.vercel.app`；那个部署的版本与可用性不由本仓库保证，Edge 不可用时页面会自动回退。
 
 ## 环境变量
 
@@ -41,9 +41,8 @@
 |---|---|---|
 | `NEXT_PUBLIC_BASE_PATH` | 空 | 部署在子路径时的前缀；以 `/` 开头、不以 `/` 结尾 |
 | `NEXT_PUBLIC_SITE_URL` | Vercel 提供的域名，或本地 `http://localhost:3000` | 站点完整地址，用于规范链接与分享卡片；CI、Actions、Vercel 构建必须能解析出它 |
-| `NEXT_PUBLIC_EDGE_BASE` | 见上节 | 自定义 Edge 端点 |
+| `NEXT_PUBLIC_EDGE_BASE` | 见上节 | Edge 端点；`off` 关闭 |
 | `NEXT_PUBLIC_FEED_BASE` | 本仓库 raw GitHub 的 `data/feed` | feed 数据地址 |
-| `NEXT_PUBLIC_API_BASE` | 未设置 | 遗留：指向一个兼容旧 FastAPI 接口的后端。仓库已不提供后端，阶段 5 移除 |
 
 仓库 Variables 与 Secrets：
 

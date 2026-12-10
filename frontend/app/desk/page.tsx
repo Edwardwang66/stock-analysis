@@ -3,7 +3,7 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { getQuotes, HAS_BACKEND, type Quote } from "@/lib/datasource";
+import { getQuotes, type Quote } from "@/lib/datasource";
 import {
   getAnalysisMd, getChanStats, getCryptoState, getEventHeat, getFundHoldings, getOvernight, getPreipoHistory, getIndex, getIntradayLive, getMarketHistory, getNotesIndex, getRepoWatchlist, getRsHistory, getRsRanks, getScores, getScreener, getScreenerHistory,
   type CryptoState, type EventHeatDoc, type FeedIndex, type OvernightDoc, type FundHoldings, type IntradayDoc, type MarketSnapshot, type NotesIndex, type RsTable, type ScoreTable, type ScreenerList,
@@ -869,7 +869,7 @@ export default function DeskPage() {
             </summary>
             <table style={{ marginTop: 10 }}>
               <tbody>
-                <tr><td>🔴 实时</td><td className="src">加密 WebSocket ~1s · 股票 {HAS_BACKEND ? "后端缓存" : "代理"} 5-10s 轮询 · 盘前盘后 30s · 指数/FNG 60s/10min</td></tr>
+                <tr><td>🔴 实时</td><td className="src">加密 WebSocket ~1s · 股票 Edge 代理/公共代理 5-10s 轮询 · 盘前盘后 30s · 指数/FNG 60s/10min</td></tr>
                 <tr><td>🔁 Routine</td><td className="src">盘中5分钟机器报告(Winter 循环,Actions 备胎)· screener 22:30 UTC · AI 解读 {ago(notes?.updated_at)} · 快照×2/日 · 13F 周检 · 日报 23:30 UTC</td></tr>
               </tbody>
             </table>
