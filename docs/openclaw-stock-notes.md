@@ -56,7 +56,7 @@ This prompt is operator input, not repository-enforced validation. Review its ou
 Stock-note mode is selected with `--stock-note`:
 
 ```bash
-python scripts/openclaw_client.py \
+python -m stock_core.jobs.openclaw_client \
   --mode local \
   --stock-note US:AAPL \
   --report-file note.json
@@ -69,7 +69,7 @@ python scripts/openclaw_client.py \
 
 The stock-note branch does not use report `repository_dispatch`, report HMAC validation, or `feed/inbox/`. A direct note update also does not rebuild `feed/stock-notes/index.json`.
 
-The scheduled `.github/workflows/openclaw-notes.yml` is separate. It runs deterministic OHLCV/SEC-based daily logic locally, records its note/index/analysis paths in the publication manifest, and publishes them to the `data` branch through `scripts/publish_data.py`. Its `OPENCLAW_MODEL` value is a provenance label, not evidence that an external model ran.
+The scheduled `.github/workflows/openclaw-notes.yml` is separate. It runs deterministic OHLCV/SEC-based daily logic locally, records its note/index/analysis paths in the publication manifest, and publishes them to the `data` branch through `stock_core/feed/publish.py`. Its `OPENCLAW_MODEL` value is a provenance label, not evidence that an external model ran.
 
 ## Authentication and trust
 
@@ -107,6 +107,6 @@ Verify the note's exact path, content, date, producer, branch commit, and consum
 
 - [OpenClaw Report Integration](openclaw-integration.md) — signed report ingress and publication.
 - [Feed Data Contracts](../feed/README.md) — feed transport, index, schema, and snapshot limitations.
-- [Configuration](configuration.md) — token, branch, model-label, and watchlist settings.
+- [Configuration](operations/deployment.md) — token, branch, model-label, and watchlist settings.
 - [Workflow Operations](operations/workflows.md) — scheduled note trigger, staging, and partial-failure behavior.
 - [Compliance](compliance.md) — labeling, source, secret, and use boundaries.

@@ -14,7 +14,7 @@
 
 ## 0️⃣ 每次运行的第一步:读信箱(必做,2026-06-09 起)
 
-- [ ] **先读 [`routines/winter-inbox.md`](winter-inbox.md)**:这是看板侧 Claude 给你的协调消息
+- [ ] **先读 `routines/winter-inbox.md`（已随 Winter 代码删除）**:这是看板侧 Claude 给你的协调消息
   (口径变更/覆盖范围调整/新数据源)。把状态为 🆕 的条目执行掉,改成 ✅ 随当日投递一起 push。
 - [ ] 投递前 `git pull --rebase origin main`,避免与看板侧/Actions 的 push 撞车。
 
@@ -28,7 +28,7 @@
 - [ ] ~~维护本地 `watchlist.txt`~~ **已废弃(2026-06-09)**:自选清单以仓库
   [`feed/watchlist.json`](../feed/watchlist.json) 为唯一真相源(Edward/Claude 维护,你只读)。
 
-> **评分口径 v2(2026-06-09 起)**:综合评分已重构为十因子(见 [`methodology.md`](methodology.md) 第 7 节),
+> **评分口径 v2(2026-06-09 起)**:综合评分已重构为十因子(见 [`methodology.md`](../docs/methodology.md) 第 7 节),
 > 强趋势股 50-90 分、弱多 30-45 分,不再全是 50。note 引用分数时用 v2 实际数字。
 > 模型无关:你的 OpenClaw 用 **GPT-5.5** 即可(设 `OPENCLAW_MODEL=gpt-5.5`)。
 
@@ -43,7 +43,7 @@
       ① 三池总览(自选池/看多/SA LP 各自的多空倾向统计) ② 看多清单按主题分组点评
       ③ 最值得关注的 3-5 只(理由+风险) ④ 与昨日清单的进出变化 ⑤ 数据来源列表
 - [ ] note 的 thesis/view 须含方法论结论:TD9 当前计数、52 周位置、SuperTrend(10,3) 方向、
-      缠论笔方向与背驰迹象(口径见 [`methodology.md`](methodology.md))
+      缠论笔方向与背驰迹象(口径见 [`methodology.md`](../docs/methodology.md))
 - [ ] (量化用)拉市场快照:`feed/market/state.json`、`feed/signals/latest.json`、`feed/market/history.json`
 - [ ] **每周五收盘后**:运行 `python scripts/winter_pg/winrate.py` 产出
       `feed/screener/winrate.json`(≥80 picks 的 d1/d5/d20 胜率、平均收益、最佳/最差、80-84/85-89/90+ 分段)。
@@ -62,7 +62,7 @@
 - [ ] 校验:`stance ∈ {看多,看空,中性}`;`sources` 非空(数值有出处);无"买入/卖出/目标价"
 - [ ] 存成 `note.json`,投递:
   ```bash
-  python scripts/openclaw_client.py --mode github-api --stock-note <US:XXXX> --report-file note.json
+  python -m stock_core.jobs.openclaw_client --mode github-api --stock-note <US:XXXX> --report-file note.json
   ```
 - [ ] 此通道是 privileged direct write,不经 stock-note schema/HMAC/path containment;只使用可信、已审阅输入,并按
       [stock-note authority](../docs/openclaw-stock-notes.md) 核对实际分支与索引。
@@ -83,7 +83,7 @@
 每份:
 - [ ] 写成 `report.json`(公共信封 + 该角色字段),投递:
   ```bash
-  python scripts/openclaw_client.py --mode dispatch --role <role> --report-file report.json
+  python -m stock_core.jobs.openclaw_client --mode dispatch --role <role> --report-file report.json
   ```
   (设了 `FEED_HMAC_SECRET` 会自动签名;经 `feed-validate.yml` 校验并入)
 - [ ] 验收:`https://edwardwang66.github.io/stock-analysis/intel/` 的「②信息量」来源里 openclaw 计数 +1
@@ -110,7 +110,7 @@
 - 把本清单设为 OpenClaw 的每日 routine;失败重试 + 把 run_url 填进报告 `producer.run_url` 便于溯源
 - 报告相同 id 重投会被拒绝;先核对 GitHub event、workflow 和 commit 状态,再为独立新投递生成新 id
 
-> 可执行骨架见 [`../scripts/openclaw_daily.py`](../scripts/openclaw_daily.py):已实现确定性的清单、OHLCV/SEC 分析、
+> 可执行骨架见 [`../stock_core/jobs/openclaw_daily.py`](../stock_core/jobs/openclaw_daily.py):已实现确定性的清单、OHLCV/SEC 分析、
 > 遍历与投递路径。只有在明确接入外部分析服务时才替换该分析边界;当前脚本会捕获部分失败并可能正常退出。
 
 ---
@@ -127,7 +127,7 @@
       夜盘异动 |24h|≥4%**——存储链等池内重仓的隔夜预警优先点名),不用自己抓。
 - [ ] **盘中事件驱动(每5分钟轮询,只写增量)**:轮询 live 分支 `feed/intraday/latest.json` 的
       `events[]`(本机直接看 `INTRADAY_EVENTS.flag` 更快);对触发标的生成一句话解读后用
-      **一条命令落两处**:`python scripts/openclaw_intraday_update.py --symbol <SYM> --note "<一句话>" --push`
+      **一条命令落两处**:`python -m stock_core.jobs.openclaw_intraday_update --symbol <SYM> --note "<一句话>" --push`
       (自动 merge note.intraday_update + 滚动追加 analysis-intraday-<date>.md,rebase 安全);
       处理完 `--clear-flag`。缺投盘前/收盘前报告会被 openclaw-watchdog 自动开 Issue 点名。
 - [ ] **收盘前 report(硬性)**:美东 15:30(19:30 UTC)投递 `feed/screener/analysis-close-<date>.md`:

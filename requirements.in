@@ -2,19 +2,14 @@
 #   pip-compile --generate-hashes --allow-unsafe --strip-extras requirements.in
 # 运行时与 CI 都只安装 requirements.txt(pip install --require-hashes -r requirements.txt)。
 
-# 行情与分析服务代码(backend/app;托管已下线,阶段 3 并入 stock_core)
-fastapi==0.165.2
-uvicorn==0.55.0
-httpx==0.29.0
+# 分析模型与选股任务
+httpx==0.28.1
 pydantic>=2,<3
 
 # 自动化与研究
 numpy>=1.26,<3
 scikit-learn>=1.4,<2
 jsonschema>=4,<5
-
-# Winter PostgreSQL 投影(阶段 3 随外部代理重构移除)
-psycopg2-binary>=2.9,<3
 
 # 测试与工作流检查
 pytest>=8,<10

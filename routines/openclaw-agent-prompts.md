@@ -3,7 +3,7 @@
 > **Scope:** External-agent prompt playbook; schema validity and candidate fields do not constitute analytical approval.
 
 > 每个 agent = 一个 Claude 实例 + 下面对应的 **system prompt**。Orchestrator 按 [OpenClaw 集成 §1.2](../docs/openclaw-integration.md#12-调度orchestrator)
-> 调度它们,产出**必须是合法的 `feed/schema/report.schema.json`**,签名后用 `scripts/openclaw_client.py` 投递。
+> 调度它们,产出**必须是合法的 `feed/schema/report.schema.json`**,签名后用 `stock_core/jobs/openclaw_client.py` 投递。
 > 模型版本写进 `producer.model` 并锁定(R6);版本变更视为新策略重验。
 > 当前 CI 不执行六门控语义或 `decision` 一致性;验证边界见 [Feed Data Contracts](../feed/README.md)。
 
@@ -150,5 +150,5 @@ EOD 流程(设计文档 §2):
 kill-switch:连续若干周期无候选过门控 -> 自动停用 factor-factory(R6:证不出增量 IC 就删)。
 ```
 
-> 投递命令:`python scripts/openclaw_client.py --mode dispatch --role <role>`(需 `FEED_HMAC_SECRET` + `GITHUB_TOKEN`)。
+> 投递命令:`python -m stock_core.jobs.openclaw_client --mode dispatch --role <role>`(需 `FEED_HMAC_SECRET` + `GITHUB_TOKEN`)。
 > 真实接入时把每个 agent 的输出 JSON 存成文件,用 `--report-file <path>` 投递,而非内置示例。

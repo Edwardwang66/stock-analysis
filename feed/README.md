@@ -32,13 +32,13 @@
 | `studies/` | 月度研究 Markdown 与 S&P600 成分股缓存 | monthly-studies | 研究索引 |
 | `archive/index.json` | 已归档附件清单（月份、家族、Release 地址、SHA-256、文件数） | data-maintenance | 运维、intel 的归档计数 |
 
-## 写入：只经过 `scripts/publish_data.py`
+## 写入：只经过 `stock_core/feed/publish.py`
 
 每个写入工作流都按同样的三步执行：
 
-1. `python scripts/publish_data.py checkout`：把 `data` 的 `feed/`（不含 `schema/`、`inbox/`、本说明）覆盖到工作区，并记下基准提交。
+1. `python -m stock_core.feed.publish checkout`：把 `data` 的 `feed/`（不含 `schema/`、`inbox/`、本说明）覆盖到工作区，并记下基准提交。
 2. 运行生产者脚本，照常读写 `feed/`。
-3. `python scripts/publish_data.py publish -m "..." --author "xxx[bot]" [路径或子目录...]`：
+3. `python -m stock_core.feed.publish publish -m "..." --author "xxx[bot]" [路径或子目录...]`：
    - 路径来源：命令行参数，加上 `FEED_PUBLICATION_MANIFEST` 暂存清单记录的写入。
    - 只提交相对基准真正变化的文件，避免用旧副本覆盖别人的新数据。
    - 推送被拒时，以 `data` 最新提交为基础重新叠加；若涉及 `index.json`，在新基础上重建索引。最多重试 5 次，仍失败则任务失败。
@@ -47,7 +47,7 @@
 
 ## 保留与归档
 
-`.github/workflows/data-maintenance.yml` 每月 1 号运行 `scripts/feed_archive.py`：
+`.github/workflows/data-maintenance.yml` 每月 1 号运行 `stock_core/feed/archive.py`：
 
 | 家族 | 至少保留 |
 |---|---|
@@ -85,14 +85,14 @@
 ## 本地验证
 
 ```bash
-python scripts/tests/test_validate_feed.py
-python scripts/tests/test_feed_validation_security.py
-python scripts/tests/test_feed_ingress.py
-python scripts/tests/test_validate_feed_cli.py
-python scripts/tests/test_feed_publication.py
-python scripts/tests/test_publish_data.py
-python scripts/tests/test_feed_archive.py
-python scripts/tests/test_workflow_policy.py
+python -m pytest tests/test_validate_feed.py
+python -m pytest tests/test_feed_validation_security.py
+python -m pytest tests/test_feed_ingress.py
+python -m pytest tests/test_validate_feed_cli.py
+python -m pytest tests/test_feed_publication.py
+python -m pytest tests/test_publish_data.py
+python -m pytest tests/test_feed_archive.py
+python -m pytest tests/test_workflow_policy.py
 ```
 
 ## 已知限制

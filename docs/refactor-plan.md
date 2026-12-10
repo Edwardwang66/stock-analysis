@@ -13,7 +13,7 @@
 - 治理代码（文档门禁、工作流快照测试、锁校验、Dependabot 闸门）约 1.16 万行，超过后端 2151 行与前端 8471 行。
 - `docs/` 约 1.53 万行，其中 1.11 万行是已执行完的阶段计划；另有 12 个只剩跳转的占位页。
 - 机器人推送不触发 CI，`main` 的 tests/docs 门禁自 2026-07-26 起未运行，文档门禁实际已红。
-- 指标、信号、缠论有前端 TS、`backend/app/analysis`、`scripts/chan_engine.py` 三套实现；26 个 Python 文件靠修改 `sys.path` 互相导入。
+- 指标、信号、缠论有前端 TS、`backend/app/analysis`、`stock_core/jobs/chan_engine.py` 三套实现；26 个 Python 文件靠修改 `sys.path` 互相导入。
 - 7 份哈希锁文件、两套 Python 版本矩阵；Dependabot 的 pip PR 无法通过锁复现。
 
 结论：先做减法（数据、治理、文档），再动结构。
@@ -40,8 +40,8 @@
 | Python 锁文件 | 7 | 1 | 1 |
 | 文档行数 | ≈ 15300 | 2960（维护文档 1430，其余为历史研究） | ≤ 2500 |
 | 治理代码行数 | ≈ 11600 | 438 | ≤ 1500 |
-| 修改 `sys.path` 的文件 | 26 | 23 | 0 |
-| 顶层目录 | 11 | 8 | 6 |
+| 修改 `sys.path` 的文件 | 26 | 0 | 0 |
+| 顶层目录 | 11 | 6（`docs`、`feed`、`frontend`、`routines`、`stock_core`、`tests`） | 6 |
 
 ## 4. 当前进度与下一步（2026-12-10）
 
@@ -53,7 +53,8 @@
 | [#470](https://github.com/edwardwang66/stock-analysis/pull/470) `claude/stage-1-data-branch` | 阶段 1 数据出库与归档；`brave-bardeen` 审计修复；`CLAUDE.md` | 2026-12-09 15:11 UTC squash 合并（`95646b78`），按用户决定在美股交易时段切换 |
 | `data` 分支 | feed 数据（孤儿分支，2026-12-08 建立） | 所有写入任务已切换到此；6–10 月已归档到 5 个 Release |
 | [#476](https://github.com/edwardwang66/stock-analysis/pull/476) | 修复：`checkout` 让工作区与 `data` 完全一致（此前按目录发布会把已归档文件加回 `data`）；归档合并已有附件 | 2026-12-10 合并，重跑归档后 114 个文件已重新归档 |
-| `claude/job-clock` | 任务时钟：心跳链全天运行并准点触发各定时工作流 | 见本阶段 PR |
+| [#477](https://github.com/edwardwang66/stock-analysis/pull/477) | 任务时钟：心跳链全天运行并准点触发各定时工作流 | 2026-12-10 合并；第一棒心跳即补跑了 4 个滞后任务 |
+| `claude/stock-core` | 阶段 3a：Python 收拢为 `stock_core` 包，测试迁到 pytest | 见本阶段 PR |
 
 需要用户处理：
 1. 在 GitHub 设置里删除 Variable `API_BASE`，停掉 Render 服务。
@@ -100,11 +101,11 @@
 ### 阶段 1：数据出库与归档
 
 - [x] 新建 `data` 孤儿分支（2026-12-08，初始内容为 `main` 的 `feed/` 快照）。
-- [x] 唯一的发布脚本 `scripts/publish_data.py`：`checkout` 叠加 `data` 最新数据；`publish` 只提交相对基准真正变化的文件，推送被拒时在新基础上重新叠加并重建索引，最多重试 5 次后失败；`sync` 供切换期使用，并有「`main` 必须比 `data` 新」的保护。各写入任务保留各自的并发组，不共用一个：共用的话，排队中的运行会被 GitHub 取消。冲突交给发布脚本处理。
+- [x] 唯一的发布脚本 `stock_core/feed/publish.py`：`checkout` 叠加 `data` 最新数据；`publish` 只提交相对基准真正变化的文件，推送被拒时在新基础上重新叠加并重建索引，最多重试 5 次后失败；`sync` 供切换期使用，并有「`main` 必须比 `data` 新」的保护。各写入任务保留各自的并发组，不共用一个：共用的话，排队中的运行会被 GitHub 取消。冲突交给发布脚本处理。
 - [x] 12 个写入工作流全部改用发布脚本；除 inbox 清理外不再推送 `main`，由策略测试保证。
 - [x] 前端默认地址、Pages 构建快照、`openclaw_daily.py`、外部代理提示词改为读 `data` 分支。
 - [x] 保留策略：`hl-monitor` 14 天，`routine`、`factory-local` 30 天，screener 每日存档与分析 Markdown 90 天，按整月归档。
-- [x] 归档（D4）：`scripts/feed_archive.py` + `data-maintenance.yml`。按「月份 × 家族」打包为 `feed-YYYY-MM-<家族>.tar.gz`（改用 gzip，无需额外依赖），上传到 `feed-archive-YYYY-MM` Release，下载回来核对 SHA-256 与文件清单后才删除；`feed/archive/index.json` 记录归档清单，`index.json` 增加 `archived_reports`。
+- [x] 归档（D4）：`stock_core/feed/archive.py` + `data-maintenance.yml`。按「月份 × 家族」打包为 `feed-YYYY-MM-<家族>.tar.gz`（改用 gzip，无需额外依赖），上传到 `feed-archive-YYYY-MM` Release，下载回来核对 SHA-256 与文件清单后才删除；`feed/archive/index.json` 记录归档清单，`index.json` 增加 `archived_reports`。
 - [x] 月度研究输出改到 `data` 分支 `feed/studies/`，S&P600 成分股缓存也存在那里，跨月复用。
 - [x] `frontend/public/feed` 跟踪快照（183 个文件、落后 175 天）缩减为 3 个开发兜底文件；审计去掉「捆绑快照落后」提示。
 - [x] `docs/data-contracts/feed.md` 并入 `feed/README.md`；工作流运维文档改写为中文。
@@ -133,7 +134,7 @@
 - [x] 删除 12 个跳转占位页、已执行的阶段计划、`docs/rfcs/` 与 `docs/archive/`；8 份 backtest 历史研究 README、`research/` 与两份历史调研移入 `docs/research/history/`，`backtest/` 只留一份 README。
 - [ ] `routines/`、`state/` 随阶段 3 的 Agent 层重构处理（外部代理可能按路径读取，先不动）。
 - [ ] 文档最终只保留：README、架构、运维、feed 数据契约、研究索引、合规、贡献规范（含语言规范）。目前 `configuration.md`、`deployment-matrix.md`、`operations/workflows.md` 仍分立，阶段 6 合并为运维文档。
-- [x] 取消「Last verified commit」盖章与 `verification.json`，以 `scripts/check_links.py`（约 100 行，含测试）替换 `check_docs.py`；`docs.yml` 并入 CI。
+- [x] 取消「Last verified commit」盖章与 `verification.json`，以 `stock_core/jobs/check_links.py`（约 100 行，含测试）替换 `check_docs.py`；`docs.yml` 并入 CI。
 - [x] 删除 `test_workflow_security.py`（工作流正文快照）；HMAC、路径穿越、ingress 行为测试原本就在 `test_feed_*` 中保留。新增 `test_workflow_policy.py`（权限显式、禁止宽泛暂存 feed、`pull_request_target` 只读数据、Dependabot 合并固定 SHA、只读任务不保留凭据），CI 加 actionlint 与 zizmor。顺带修复 3 处模板注入与 1 处只读任务保留凭据。
 - [x] 依赖：根目录 `requirements.in` + 带 pip-compile 文件头的哈希锁 `requirements.txt`，只保留 Python 3.11；删除 6 份旧锁、`check_lock_consistency` 与 3.12 矩阵。`pyproject.toml` 随阶段 3 的 `stock_core` 包引入。
 - [x] Dependabot：pip 指向根目录锁文件并分组；`dependabot_merge_gate.py` 与旧自动合并工作流替换为 `dependabot-merge.yml`（CI 成功后按 CI 验证的 SHA 合并）。2026-12-09 已端到端跑通：pip 分组更新 #471 重新编译锁文件，CI 通过后被自动合并。这是 8 月以来第一个成功的 pip 更新。
@@ -143,16 +144,24 @@
 
 ### 阶段 3：Python 单包、Agent 层重构与研究引擎
 
-- [ ] 建立 `stock_core` 包：`providers`、`analysis`、`feed`、`research`，来源为 `backend/app` 与 `scripts/`、`backtest/` 的公共库。
-- [ ] 合并 `scripts/chan_engine.py` 与 `backend/app/analysis/chan.py`。
-- [ ] 定时任务改为薄 CLI；回测实验单独目录；删除全部 `sys.path` 修改。
-- [ ] 测试统一迁移到 pytest（pytest 已进锁文件，现有 unittest 测试可直接被收集）。
+- [x] 建立 `stock_core` 包（仓库根目录，从根目录以 `python -m stock_core.<子包>.<模块>` 运行，不需要安装）：
+  - `feed`：原 `scripts/feed_*`、`publish_data`、`validate_feed`、`audit_feed`，模块名去掉重复前缀（`lib`、`publication`、`publish`、`validate`、`ingress`、`audit`、`archive`）。
+  - `analysis` 与 `models.py`：原 `backend/app/analysis` 与 `backend/app/models.py`。
+  - `research`：原 `backtest/` 的全部模块与数据文件。库与实验没有拆成两个目录：它们按文件位置读取同目录下的数据文件，拆开只增加改动，没有收益。
+  - `jobs`：原 `scripts/` 下的定时任务与工具。
+  - `paths.py`：统一的仓库根目录，取代各文件按自身位置推算。
+- [x] 删除全部 `sys.path` 修改（26 个文件降到 0）。
+- [x] 删除行情后端的其余部分（决策 D2）：FastAPI 入口、数据源、缓存与 K 线存储及其测试。它们在托管下线后没有任何调用方；`fastapi`、`uvicorn` 依赖一并移除。前端里遗留的 `NEXT_PUBLIC_API_BASE` 适配代码在阶段 5 移除。
+- [x] 删除已停摆的 Winter 代码：`winter_intraday_loop.py`、`winter_pg/`、`state/`、`routines/winter-inbox.md`、个股解读里的 PostgreSQL 归档调用与 `psycopg2` 依赖。
+- [x] 测试迁到根目录 `tests/`，统一用 pytest；新增入口测试：工作流里调用的每个 `python -m stock_core...` 都必须存在、可导入、带入口。
+- [x] 文档随之重写为中文：README（约 115 行）、`docs/architecture.md`（取代 `current-architecture.md`）、`docs/operations/deployment.md`（合并 `configuration.md` 与 `deployment-matrix.md`）；`routines/methodology.md` 与 `daily-alpha-routine.md` 移到 `docs/`。
+- [ ] 合并 `stock_core/jobs/chan_engine.py` 与 `stock_core/analysis/chan.py`：放到阶段 4，和对拍 fixture 一起做，有测试兜底。
 - [x] 模型分析层选型（D3，2026-12-10）。现状：外部代理 6 月中旬起已停摆。438 份个股解读全部来自规则兜底，没有一份由模型生成；5 角色报告停在 6 月 9 日；盘前、收盘前报告停在 6 月中旬；胜率与事件热度榜停在 6 月 10 日；`live` 快照全由 Actions 备胎产出。对比了四个方案：A 仓库内工作流直接调用模型 API；B Anthropic 托管代理加定时部署；C Claude Code 云端定时会话；D 自己机器上的代理。**选 A**：任务都是「取数 → 分析 → 校验 → 发布」的固定流程，不需要代理自行决定步骤；环节最少，调用次数固定、成本有上限，失败时保留规则兜底，仓库写权限不出仓库。
-- [ ] 任务时钟（方案 A 第 1 步，与模型无关）：GitHub 自带 `schedule` 对本仓库中位延迟 4.5–7.8 小时，盘前要素包通常在开盘后才生成。改为由心跳链每轮调用 `scripts/clock.py tick`，按 `.github/schedule.json` 准点触发；13 个工作流去掉各自的 `schedule`。
+- [ ] 任务时钟（方案 A 第 1 步，与模型无关）：GitHub 自带 `schedule` 对本仓库中位延迟 4.5–7.8 小时，盘前要素包通常在开盘后才生成。改为由心跳链每轮调用 `stock_core/jobs/clock.py tick`，按 `.github/schedule.json` 准点触发；13 个工作流去掉各自的 `schedule`。
 - [ ] 个股解读与当日汇总（第 2 步）：复用 `openclaw_daily.py` 的确定性取数，每只调用一次模型，结构化输出按 schema 校验，经 `publish_data.py` 发布；先 10 只试跑校准成本。收盘后的全量解读可走批量接口（五折，24 小时内返回，无时效保证）。估算每月：Opus 5.5 约 140–255 美元，Sonnet 5.5 约 70–130 美元，Haiku 5.5 约 4–7 美元（按文件大小估算，误差可能一倍；价格为 2026-11-03 的官方价目）。模型档位由用户确定，默认 Opus 5.5。
 - [ ] 盘前与收盘前报告（第 3 步，同步调用），然后量化 5 角色报告；盘中一句话解读放最后或不做。
 - [ ] 周度胜率与事件热度榜：改为在 Actions 里从 `data` 分支的历史数据计算，不再依赖本地数据库。
-- [ ] 模型层上线后删除 `openclaw-watchdog.yml`、`scripts/winter_*`、`state/` 与 `routines/winter-inbox.md`。
+- [ ] 模型层上线后删除 `openclaw-watchdog.yml`、外部投递客户端（`openclaw_client.py`、`openclaw_intraday_update.py`）与 `routines/` 下的外部代理说明。
 - [ ] 深度研究引擎（D5）：参考已关闭的 #177，在 `stock_core.research` 上重做，规模控制在原方案的一部分。
 
 ### 阶段 4：跨语言去重

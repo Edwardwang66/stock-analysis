@@ -1,4 +1,4 @@
-// 纯 TS 技术指标(与 backend/app/analysis/indicators.py 逻辑一致)。
+// 纯 TS 技术指标(与 stock_core/analysis/indicators.py 逻辑一致)。
 export type Maybe = number | null;
 
 export function sma(v: number[], p: number): Maybe[] {
@@ -126,7 +126,7 @@ export function volumeRatio(volumes: number[], p = 20): Maybe {
   return base > 0 ? recent / base : null;
 }
 
-// ---- TD9 神奇九转(仅 Setup 段,东方财富口径;见 routines/methodology.md)----
+// ---- TD9 神奇九转(仅 Setup 段,东方财富口径;见 docs/methodology.md)----
 export interface TdMark {
   idx: number;                 // bar 下标
   count: number;               // 1..9

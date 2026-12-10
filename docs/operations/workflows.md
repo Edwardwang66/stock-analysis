@@ -7,21 +7,21 @@
 
 GitHub Actions 负责 CI、Pages 部署、生成 feed 数据、维护 `live` 分支的盘中快照，以及管理机器人 Issue 和 Dependabot PR。
 
-- **feed 写入**：所有写入任务都按「`publish_data.py checkout` → 运行生产者 → `publish_data.py publish`」三步，只写 `data` 分支（详见 [feed README](../../feed/README.md#写入只经过-scriptspublish_datapy)）。各任务的并发组互相独立；跨任务冲突由发布脚本处理：以 `data` 最新提交为基础重新叠加，必要时重建索引，最多重试 5 次，仍失败则任务失败。
+- **feed 写入**：所有写入任务都按「`publish_data.py checkout` → 运行生产者 → `publish_data.py publish`」三步，只写 `data` 分支（详见 [feed README](../../feed/README.md#写入只经过-stock_corefeedpublishpy)）。各任务的并发组互相独立；跨任务冲突由发布脚本处理：以 `data` 最新提交为基础重新叠加，必要时重建索引，最多重试 5 次，仍失败则任务失败。
 - **`main` 写入**：只有 `feed-validate` 在并入外部 push 投递后，删除 `main` 上对应的 inbox 文件。
 - **`live` 写入**：`intraday-report` 和 watchdog 的备胎补跑，写 `feed/intraday/latest.json`。
 
-工作流策略测试会检查以上约束，见 `scripts/tests/test_workflow_policy.py`。
+工作流策略测试会检查以上约束，见 `tests/test_workflow_policy.py`。
 
 ## 定时：任务时钟
 
 GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5 个工作流各 40 次：中位延迟 4.5–7.8 小时，200 次里只有 1 次在 30 分钟内启动），所以定时不靠它：
 
 - 时间表在 `.github/schedule.json`（UTC），每项是工作流、cron 表达式、宽限分钟数和可选的输入。
-- 心跳工作流 `intraday-report.yml` 是一条靠 `workflow_dispatch` 自续的链，全天运行，每轮约 5 分钟调用一次 `python scripts/clock.py tick`。
+- 心跳工作流 `intraday-report.yml` 是一条靠 `workflow_dispatch` 自续的链，全天运行，每轮约 5 分钟调用一次 `python -m stock_core.jobs.clock tick`。
 - `tick` 对每个工作流取最近一次已到点、且在宽限期内的计划时刻，查它最近一次运行的创建时间；运行早于计划时刻才用 `workflow_dispatch` 触发。所以任务最多晚约 6 分钟；心跳中断后恢复时，宽限期内错过的任务会补跑；重复执行不会重复触发。
-- 时间表里的工作流不能保留自己的 `schedule`，否则 GitHub 迟到的触发会让它多跑一次。`scripts/tests/test_clock.py` 会检查这一点，也会检查只有心跳工作流使用 GitHub `schedule`。
-- 改时间：只改 `.github/schedule.json`，合并后下一棒心跳生效。查看时间表：`python scripts/clock.py list`；演练：`python scripts/clock.py tick --dry-run`（需要 `GH_TOKEN` 和 `GITHUB_REPOSITORY`）。
+- 时间表里的工作流不能保留自己的 `schedule`，否则 GitHub 迟到的触发会让它多跑一次。`tests/test_clock.py` 会检查这一点，也会检查只有心跳工作流使用 GitHub `schedule`。
+- 改时间：只改 `.github/schedule.json`，合并后下一棒心跳生效。查看时间表：`python -m stock_core.jobs.clock list`；演练：`python -m stock_core.jobs.clock tick --dry-run`（需要 `GH_TOKEN` 和 `GITHUB_REPOSITORY`）。
 - 心跳断了怎么办：GitHub cron `*/15 * * * *` 会重新点火，但可能迟到数小时；也可以手动运行一次心跳工作流。
 
 ## 清单
@@ -53,7 +53,7 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 - Secret `FEED_HMAC_SECRET`：外部报告接入必需；参与签名的内部报告生产者也会使用。
 - 内置 `GITHUB_TOKEN`：`actions/checkout` 为写入任务保留它用于推送；部分步骤显式映射为 `GH_TOKEN`，供 `gh` 和 REST 调用使用。
 
-完整归属见 [配置](../configuration.md)。重跑时不要打印 token、HMAC 或 DSN。
+完整归属见 [配置](deployment.md)。重跑时不要打印 token、HMAC 或 DSN。
 
 ## 手动操作
 
@@ -80,13 +80,13 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 - 工作流的文件名、触发、权限、并发、命令或写入目标变了，同步更新上面的清单。
 - 新的定时任务：工作流只声明 `workflow_dispatch`，时间写进 `.github/schedule.json`。
 - 新的写入任务必须走 `publish_data.py`，并列出确切路径或子目录。
-- `scripts/tests/test_workflow_policy.py` 只加真正的安全不变量（权限、写入目标、不可信输入）；语法和常见陷阱交给 actionlint 和 zizmor。
+- `tests/test_workflow_policy.py` 只加真正的安全不变量（权限、写入目标、不可信输入）；语法和常见陷阱交给 actionlint 和 zizmor。
 - 提交前运行：
 
 ```bash
 actionlint
 zizmor --offline --min-severity medium --config .github/zizmor.yml .github/workflows
-python scripts/tests/test_workflow_policy.py
+python -m pytest tests/test_workflow_policy.py
 ```
 
 ## 已知限制

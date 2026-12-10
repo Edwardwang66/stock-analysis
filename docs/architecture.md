@@ -1,0 +1,86 @@
+# 当前架构
+
+> **Status:** Current
+> **Scope:** 仓库当前实现的组成、数据路径、持久化、信任边界与已知限制。目标与计划见 [重构计划](refactor-plan.md)。
+
+## 组成
+
+| 部分 | 位置 | 说明 |
+|---|---|---|
+| 前端 | `frontend/` | Next.js 14 + React 18，11 个页面；可导出为静态站点，也可作为带 Edge 路由的服务端构建 |
+| Python 包 | `stock_core/` | feed 发布与校验、分析、研究与回测、定时任务，全部以 `python -m stock_core.<子包>.<模块>` 运行 |
+| feed 数据 | `data` 分支 `feed/` | 定时任务生成的 JSON 与 Markdown；`main` 只保留 schema、外部投递入口与说明 |
+| 自动化 | `.github/workflows/` | CI、Pages 部署、数据生成、盘中心跳与任务时钟 |
+| 测试 | `tests/` | pytest；前端脚本测试在 `frontend/scripts/tests/` |
+
+`stock_core` 的子包：
+
+- `feed`：`lib`（读写、签名、报告校验、索引重建）、`publish`（唯一的发布入口，写 `data` 分支）、`validate` 与 `ingress`（外部报告接入）、`audit`（新鲜度与一致性审计）、`archive`（保留期与归档）、`publication`（任务写入清单）。
+- `analysis`：指标、信号评分、缠论、筹码、资金流的 Python 实现，供选股任务使用；数据模型在 `stock_core/models.py`。
+- `research`：因子、统计套利、加密因子、时点成分等研究与回测程序及其数据文件，见 [研究说明](../stock_core/research/README.md)。
+- `jobs`：定时任务与工具：选股、日报、行情快照、盘前要素包、盘中快照、Hyperliquid 监控、13F、例行报告、个股解读（规则版）、缠论统计、任务时钟、链接检查。
+
+仓库不再包含行情后端服务：原 FastAPI 服务及其数据源、缓存代码已随托管下线删除（重构决策 D2）。
+
+## 前端运行形态
+
+- **静态构建**（`npm run build:static`）：在临时目录里去掉 `app/api` 后导出到 `frontend/out`，由 GitHub Pages 发布。
+- **服务端构建**（`npm run build:server`）：保留两个 Edge 路由 `GET /api/quote` 与 `GET /api/ohlcv`，可部署到 Vercel 或自托管。
+
+两种构建共用同一套界面与数据适配代码，尚无测试证明两者语义完全一致。
+
+## 行情数据路径
+
+数据源选择集中在 `frontend/lib/datasource.ts`。报价与 K 线的顺序不同。
+
+报价：
+1. 内存或浏览器 `localStorage` 中仍在新鲜期内的报价。
+2. 若设置了 `NEXT_PUBLIC_API_BASE`：批量请求该后端（遗留适配，仓库已不提供后端，阶段 5 移除）。
+3. Edge 报价路由（非加密标的）。
+4. 仍有 3 个以上非加密标的未解决时，读 `live` 分支的盘中快照。
+5. 加密标的直连 Binance；其余经公共 CORS 代理访问 Yahoo。
+6. 单个标的请求抛错时，才使用不超过 10 分钟的旧报价。
+
+K 线：
+1. `localStorage` 中新鲜的序列。
+2. Edge K 线路由（所有市场）。
+3. 若设置了 `NEXT_PUBLIC_API_BASE`：遗留后端适配。
+4. 直连 Binance，或经公共 CORS 代理访问 Yahoo。
+5. 请求抛错时，才使用不超过 24 小时的旧序列；成功但为空的结果保持为空。
+
+未设置 `NEXT_PUBLIC_EDGE_BASE` 且页面不在 `*.vercel.app` 上时，进入 Edge 阶段的请求会访问写死的 `https://stock-analysis-ten-phi.vercel.app`，目前无法关闭（阶段 5 处理）。
+
+情报数据（`frontend/lib/feed.ts`）：先读 raw GitHub 的 `data/feed`（可用 `NEXT_PUBLIC_FEED_BASE` 替换），失败再读同源 `public/feed`。盘中快照读 `live` 分支。各文件独立读取，一次页面加载可能混合不同时间生成的数据。
+
+## 数据生成与发布
+
+- 所有写入任务按「`publish checkout` → 生产者 → `publish publish`」执行，只写 `data` 分支，见 [feed 说明](../feed/README.md)。
+- 定时不依赖 GitHub 的 `schedule`：心跳工作流全天自续，每轮调用任务时钟，按 `.github/schedule.json` 触发到点的工作流，见 [工作流运维](operations/workflows.md)。
+- 盘中快照写 `live` 分支；超出保留期的数据每月归档到 GitHub Release。
+- 外部签名报告经 `feed/inbox/` 或 `repository_dispatch` 进入，校验后并入。
+
+## 状态与持久化
+
+- 浏览器 `localStorage`：报价与 K 线缓存、自选、价格提醒、模拟持仓、语言与时区。不跨设备同步；提醒只在首页或提醒页打开且可见时轮询。
+- Git：`data` 分支保存 feed 数据与历史，`live` 分支保存盘中快照，Release 保存归档。
+- 研究缓存：`stock_core/research/` 下被忽略的行情缓存目录，可重新下载。
+
+## 信任边界
+
+- 静态页面从浏览器直接访问公共数据源、CORS 代理、Edge 端点与 raw GitHub；读取的 feed 没有签名或快照清单校验。
+- 两个 Edge 路由允许任意来源访问，没有认证与限流。
+- 外部报告接入要求 HMAC 签名，并校验 schema、ID、路径与大小；个股解读的独立直写模式不经这些校验，只能交给受信操作者。
+- 写入任务使用工作流自带的仓库令牌，只能经发布脚本写 `data`；工作流策略测试约束权限、写入目标与不可信输入。
+
+## 重复实现
+
+- 指标、信号、缠论在前端 TypeScript（`frontend/lib/`）与 Python（`stock_core/analysis/`）各有一份；`stock_core/jobs/chan_engine.py` 另有一份用于统计的缠论实现。目前没有对拍测试（阶段 4 处理）。
+- 各定时任务各自实现了行情抓取。
+- 除报告外，feed 各家族没有 schema，前端按手写类型读取。
+
+## 已知限制
+
+- 公共数据源、CORS 代理、raw GitHub 与托管平台都可能失败、限流或改变返回语义；市场目录不代表各市场能力等深。
+- 股票的资金流与筹码分布是由 K 线推算的估计；SEC 基本面只覆盖有 XBRL 的美国申报主体。
+- Pages 不会因数据更新而重建，捆绑的 `public/feed` 只是兜底。
+- 研究依赖可变的数据源与本地缓存，历史结果不可逐字节复现，也不代表未来表现。

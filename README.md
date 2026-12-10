@@ -1,250 +1,113 @@
-# Stock Analysis — 个人多市场研究工作台
+# Stock Analysis：个人多市场研究工作台
 
 > **Status:** Current
-> **Scope:** Repository entry point, runtime selection, verified quick start, and product limitations.
+> **Scope:** 仓库入口：定位、能力、运行方式、结构与已知限制。
 
 面向个人研究与自托管的多市场行情、技术分析和自动化情报工作台。
 
-## 它是什么 / 不是什么
+它不是券商交易系统：不连接下单，没有多用户认证或账户隔离，也没有后台推送。公共数据源、代理与定时任务不保证实时、完整或持续可用。所有界面、规则、报告和研究结果都不是投资建议。
 
-这个仓库把 Next.js 研究界面、可选 FastAPI 行情服务、Git-backed feed，以及 Python 研究与自动化代码放在一个个人工作台里。它适合本地运行或由使用者自行托管，并允许在不同市场与数据源之间降级。
+仓库正在分阶段重构，进度与约定见 [重构计划](docs/refactor-plan.md)。
 
-它不是券商交易执行系统，也没有多用户认证、账户隔离或后台推送服务。公开数据源、代理、缓存与定时任务不能保证实时性、完整性或持续可用；所有界面、规则、报告和研究结果都不是投资建议。
+## 能力
 
-当前实现和目标架构必须分开阅读：[Current Architecture](docs/current-architecture.md) 记录本 checkout 的真实边界，[重构执行计划](docs/refactor-plan.md) 只描述已确认但尚未完成的迁移目标。
+| 能力 | 说明 |
+|---|---|
+| 行情与技术面 | 11 个页面：多市场报价、K 线、规则指标与信号评分、缠论、筹码与资金流估计、比较、CSV 导出 |
+| 市场 | `US`、`CN`、`HK`、`CRYPTO`、`JP`、`KR`、`DE`、`GB` 与指数 `IDX`；各市场的搜索、历史深度与数据源并不等深 |
+| 本地自选、提醒、模拟持仓 | 保存在浏览器 `localStorage`，不跨设备同步；提醒只在首页或提醒页打开且可见时轮询 |
+| 情报看板 | 读取定时任务生成的 feed：选股清单与追踪、例行报告、市场状态、个股解读、13F 持仓、Hyperliquid 衍生品快照 |
+| 研究与回测 | 因子、统计套利、加密因子、时点成分等可执行研究程序 |
+| 自动化 | GitHub Actions 定时生成数据并发布到 `data` 分支，超期数据每月归档到 GitHub Release |
 
-## 当前能力
+个股解读目前由规则生成，不调用模型；模型分析层在重构计划的阶段 3。
 
-下表只使用四种状态：`Implemented` 表示代码在仓库内，`Optional` 表示可选集成，`External` 表示运行或控制权在仓库外，`Planned` 表示尚未实现。
+## 页面
 
-| 能力 | 状态 | 当前边界 / 权威 |
-|---|---|---|
-| Next.js UI 的 11 个页面路由 | Implemented | 页面代码在 `frontend/app/`；职责见 [Current Architecture](docs/current-architecture.md#frontend-pages-and-responsibilities)。 |
-| 仓库内 Next quote/OHLCV route implementation | Implemented | `GET /api/quote` 与 `GET /api/ohlcv` 的 Edge route code 已实现；静态导出只在临时构建副本中移除 `app/api`，Server build 保留它们。见 [Deployment Matrix](docs/deployment-matrix.md#vercel-edge-assisted-variant)。 |
-| 八个普通市场组与独立指数目录 | Implemented | US、CN、HK、CRYPTO、JP、KR、DE、GB，加 IDX；目录存在不代表搜索、报价、K 线、基本面或盘前盘后能力等深。见 [Current Architecture](docs/current-architecture.md#system-boundary)。 |
-| Quote/OHLCV adapters | Implemented | 前端、FastAPI 与公共 provider 的适配链已存在，但 quote 与 OHLCV 的顺序不同，也没有全市场语义一致性保证。见 [Deployment Matrix](docs/deployment-matrix.md#capability-and-degradation-matrix)。 |
-| 本地自选、价格提醒和模拟持仓 | Implemented | 数据保存在当前浏览器 `localStorage`，没有账户或跨设备同步；提醒也不是后台推送。见 [Current Architecture](docs/current-architecture.md#state-and-persistence)。 |
-| 规则式技术面板 | Implemented | TypeScript、FastAPI Python 与定时 Chan 代码存在重复实现，尚无统一分析权威或完整 parity gate。见 [Current Architecture](docs/current-architecture.md#known-duplication-and-semantic-drift)。 |
-| Git-backed feed（`data` 分支） | Implemented | 自动化任务只经 `scripts/publish_data.py` 写 `data` 分支；前端默认先读 raw GitHub `data/feed`，失败后再读同源兜底文件；超期数据每月归档到 GitHub Release。跨文件代际一致性仍有限。见 [Feed README](feed/README.md)。 |
-| Research/backtest code | Implemented | 仓库包含可执行研究程序；忽略的缓存、变化中的 provider、回顾式切分与成本假设限制复现和解释。见 [Research Index](docs/research/index.md)。 |
-| Actions stock-note 的 deterministic fallback | Implemented | 该 workflow 的 fallback 用 OHLCV/SEC 规则生成，不调用 LLM；它设置的 `OPENCLAW_MODEL` 值只填 provenance metadata，不会选择或调用 model，也不能证明外部 agent 参与。见 [OpenClaw Stock Notes](docs/openclaw-stock-notes.md)。 |
-| 本地 deterministic/non-LLM formula-factor factory | Implemented | 当前只评估本地公式候选；breadth gate 未实现、PIT 缺失时可跳过过滤、切分是回顾式。见 [Research Index](docs/research/index.md#equity-factor-and-walk-forward-studies)。 |
-| FastAPI 数据与兼容分析服务 | Optional | 两种 frontend build profile 都可不启用；无应用认证或 rate limit，且与前端分析代码可能漂移。见 [Backend Guide](backend/README.md)。 |
-| 自定义 `NEXT_PUBLIC_EDGE_BASE` 或自有 Next Edge 部署 | Optional | 可替代默认外部别名；当前没有受支持的配置能完全禁用 hard-coded hosted attempt。见 [Configuration](docs/configuration.md)。 |
-| Winter/PostgreSQL projection | Optional | `scripts/winter_pg/` 是独立投影/本地分析仓库，不是 FastAPI persistence，也不是基础 profile 依赖。见 [Current Architecture](docs/current-architecture.md#state-and-persistence)。 |
-| `https://stock-analysis-ten-phi.vercel.app` 默认别名 | External | checkout 不拥有其在线 revision 或可用性；未配置 custom Edge 且不在 same-origin Vercel 时会尝试它，当前没有受支持的完全禁用开关。见 [Deployment Matrix](docs/deployment-matrix.md#vercel-edge-assisted-variant)。 |
-| Public market providers 与 CORS proxies | External | Yahoo、Tencent、Stooq、Binance、OKX、SEC 等的可用性、许可、深度、延迟和返回语义不由仓库保证。见 [Compliance](docs/compliance.md)。 |
-| 外部提交的 OpenClaw narrative/agent artifacts | External | Signed external report path 在启用 signature enforcement 时有 HMAC/schema/path 边界；stock-note 是不共享这些边界的独立 privileged direct-write path。Provenance 字段也不是执行证明。见 [OpenClaw Integration](docs/openclaw-integration.md)。 |
-| Hyperliquid 数据与服务 | External | 研究和夜盘/衍生品视图依赖外部 API；可达性、内容与历史复现不受 checkout 控制。见 [Research Index](docs/research/index.md#crypto-and-hyperliquid-studies)。 |
-| GitHub Actions scheduling/control plane | External | YAML 中的 triggers、job permissions、commands 和 concurrency 是仓库实现；实际 scheduler、runner、Secrets/Variables、platform enforcement 和执行状态属于 GitHub 外部状态，成功 run 也可能只覆盖部分数据。见 [Workflow Operations](docs/operations/workflows.md)。 |
-| Hosting platforms | External | GitHub Pages、Vercel 等托管面的 revision、runtime、路由和回滚状态必须在平台侧验证。见 [Deployment Matrix](docs/deployment-matrix.md)。 |
-| Factor-factory LLM proposer | Planned | 当前 tracked entry matrix 只有 deterministic formula-candidate factory，没有 LLM proposer implementation。见 [Backtest Guide](backtest/README.md#entry-point-matrix)。 |
-| Generated cross-language contracts | Planned | TypeScript/Python models 仍手写且会漂移；尚无生成管线。见 [重构执行计划](docs/refactor-plan.md)。 |
-| Explicit DataGateway profiles | Planned | 页面目前直接调用 library modules；profile abstraction 尚未落地。见 [Current Architecture](docs/current-architecture.md#frontend-pages-and-responsibilities)。 |
-| Shared deterministic `analysis-core` | Planned | 前端指标/信号与 Python 分析仍是多个实现，尚无共享权威。见 [重构执行计划](docs/refactor-plan.md)。 |
-| Python `stock_core` package | Planned | 研究与自动化仍通过不稳定 import path 共享代码，稳定 package 尚未建立。见 [重构执行计划](docs/refactor-plan.md)。 |
-| Staged atomic reader-facing feed manifests | Planned | 当前没有读取方可验证的跨文件快照清单或回滚协议。见 [Feed README](feed/README.md#已知限制)。 |
-| Full semantic parity CI | Planned | Static/Server 共享目标语义，但当前 source order、failure timing 与重复分析代码仍可能不同。见 [Deployment Matrix](docs/deployment-matrix.md#current-gaps-before-semantic-parity)。 |
-
-## 选择运行模式
-
-Static 与 Server 是两个同等支持的 frontend build profile。它们共享 UI，也都可以选择 FastAPI；profile 只决定 Next.js 输出形式，不选择唯一 data plane。共享语义是接受的目标，不是当前已证明的事实。
-
-| 维度 | Static profile | Server profile |
-|---|---|---|
-| Prerequisites | Node `24.14.0`、npm `11.9.0`。 | Node `24.14.0`、npm `11.9.0`；只有启用可选本地 FastAPI 时才需要 Python `3.11`。 |
-| Primary data path | `frontend/out` 中的 UI、bundled/raw Git feed、browser-safe providers，以及当前 Edge selector/fallback 链。 | 同一 frontend，加上保留的 Next quote/OHLCV handlers；仍使用相同 browser/feed fallbacks。 |
-| Optional adapters | FastAPI (`NEXT_PUBLIC_API_BASE`)；custom `NEXT_PUBLIC_EDGE_BASE` 或 self-owned Edge deployment。 | FastAPI (`NEXT_PUBLIC_API_BASE`)；custom/same-origin Next Edge deployment。 |
-| Persistence | 当前 browser profile 的 `localStorage`；repository/bundled feed snapshot。 | 同样的 browser/feed state；FastAPI 可选 SQLite JSON cache 和 OHLCV bar store，默认 `/tmp` 在 hosted restart 后可能丢失。 |
-| Deployment variants | GitHub Pages 或本地静态 build；导出物在 `frontend/out`。 | 自托管 Next 或 Vercel；FastAPI 可另行本地/托管，但不是 Server build 的必选项。 |
-| Build command | `npm run build:static` | `npm run build:server` |
-| Smoke command | `npm run smoke:static` | `npm run smoke:server`；只测 Next UI/routes，不验证 FastAPI。 |
-| Current limitations | 导出物没有本地 Next handlers，依赖 browser-reachable external sources；未证明与 Server 等义。 | 保留 handlers 也不强制 FastAPI；source order、analysis duplication 与外部部署状态仍可能造成差异。 |
-
-如果既没有 `NEXT_PUBLIC_EDGE_BASE`，页面也不在 same-origin `*.vercel.app`，进入 Edge stage 的请求会尝试 hard-coded `https://stock-analysis-ten-phi.vercel.app`。当前没有受支持的配置能把这次尝试完全关闭。
+| 路由 | 内容 |
+|---|---|
+| `/` | 多市场报价、指数、自选、数据新鲜度 |
+| `/symbol` | 单个标的：报价、K 线、指标与信号、缠论、筹码、资金流、比较、提醒设置 |
+| `/desk` | 市场、隔夜、自选、事件、报告汇总的工作区 |
+| `/screener`、`/tracker` | 每日选股清单；选股追踪与胜率 |
+| `/intel`、`/reports` | 市场状态、信号、研究候选、持仓面板；Markdown 报告 |
+| `/portfolio`、`/alerts` | 模拟持仓；价格提醒 |
+| `/sources`、`/help` | 数据源登记与可用性；功能说明 |
 
 ## 快速开始
 
-### Static profile
-
-以下是长时间运行的 Next development preview；它不是 `frontend/out` 的静态文件服务器：
-
-```bash
-cd frontend
-npm run dev
-```
-
-静态交付物使用 profile table 中的 build/smoke 命令生成和验证；完整部署边界见 [Deployment Matrix](docs/deployment-matrix.md#static-profile)。
-
-### Server profile
-
-Next development preview 与上面相同。启用可选 FastAPI 时，在已经按受控 Python lock 准备好的环境中另起这个长时间运行的进程：
-
-```bash
-cd backend
-python -m uvicorn app.main:app --reload --port 8000
-```
-
-前端的 `NEXT_PUBLIC_API_BASE` 必须指向可达 FastAPI base，且不能带 trailing slash。Server build 本身不会自动启动或强制使用 FastAPI；安装、托管与 health 边界见 [Backend Guide](backend/README.md)。
-
-### 验证安装
-
-前端公开验证命令要求 exact Node `24.14.0` / npm `11.9.0`（与 `.node-version`、`frontend/package.json` 的 `packageManager` 和 CI 的精确版本断言一致）：
+前端（Node 24，见 `.node-version`）：
 
 ```bash
 cd frontend
 npm ci
-npm run lint
-npm run typecheck
-npm run test:scripts
-npm run build:static
-npm run smoke:static
-npm run build:server
-npm run smoke:server
-cd ..
+npm run dev
 ```
 
-Python 依赖统一在根目录的 `requirements.txt`（Python 3.11）。下面是本地冒烟子集，完整测试列表见 `.github/workflows/tests.yml`：
+完整检查（lint、类型、脚本测试、两种构建与冒烟）：
+
+```bash
+cd frontend
+npm run verify
+```
+
+Python（3.11；依赖锁在根目录 `requirements.txt`）：
 
 ```bash
 python3.11 -m venv .venv && . .venv/bin/activate
 python -m pip install --require-hashes -r requirements.txt
-cd backend
-python tests/test_backend.py
-python tests/test_api.py
-cd ..
-python scripts/tests/test_chan_engine.py
-python scripts/tests/test_validate_feed.py
+python -m pytest
 ```
 
-## 页面与能力地图
+所有 Python 入口都从仓库根目录以模块方式运行，例如：
 
-| 路由 | 当前职责 |
-|---|---|
-| `/` | 多市场报价、指数、自选、feed freshness，以及当前页面可见时的提醒检查。 |
-| `/symbol` | Quote/OHLCV、规则指标与信号、Chan/筹码/资金流、比较、提醒配置和 CSV 导出；本页不轮询提醒。 |
-| `/desk` | 市场、隔夜、自选、事件、报告与 feed 状态工作区。 |
-| `/screener` | 消费定时生成的筛选结果。 |
-| `/tracker` | 选股追踪与历史 win-rate 视图。 |
-| `/intel` | Feed-backed 市场状态、信号、研究候选、报告、持仓与 freshness 面板。 |
-| `/reports` | 展示 Markdown 分析报告。 |
-| `/portfolio` | 当前浏览器中的模拟持仓与行情估值。 |
-| `/alerts` | 当前浏览器中的价格提醒管理；页面可见时轮询和通知。 |
-| `/sources` | 数据源登记、可用性演示与可选后端状态。 |
-| `/help` | 当前产品功能地图与使用说明。 |
+```bash
+python -m stock_core.jobs.clock list
+python -m stock_core.jobs.check_links
+```
 
-## 市场与数据能力
-
-市场目录包含八个普通组 `US`、`CN`、`HK`、`CRYPTO`、`JP`、`KR`、`DE`、`GB`，以及独立的 `IDX`。直接使用 `MARKET:CODE` 的 route coverage 比搜索发现范围更广；FastAPI search 主要发现 CRYPTO 与部分 US/HK/CN，不能据此推断 IDX/JP/KR/DE/GB 不可直查，也不能把目录存在解释为各市场能力等深。
-
-FastAPI 的大致 provider chains 是 US 的 Yahoo → Tencent → Stooq、HK/CN 的 Tencent → Yahoo、CRYPTO 的 Binance mirror → OKX，以及 IDX/JP/KR/DE/GB 的 Yahoo。具体 history cap、interval、freshness、license 和 fallback 会随 provider/market 改变，详见 [Backend Guide](backend/README.md#数据源)。
-
-Watchlist、`alerts:v1` 和 `portfolio:v1` 保存在这个 browser profile 的 `localStorage`，没有账号、服务端同步或跨设备一致性。`/symbol` 只配置提醒；只有首页或 `/alerts` 保持打开且可见时才会轮询并触发浏览器通知，没有后台 push service。
-
-只有 Binance CRYPTO 路径读取真实 `aggTrades` 与 order-book `depth`。股票 money-flow 和 chip distribution 是由 K 线价格/成交量推导的估算，不是交易所逐笔、账户持仓或“主力”真值。SEC EDGAR fundamentals 只覆盖可用 XBRL 的美国申报主体，并非全球基本面服务。
-
-## 数据来源、时效与估算口径
-
-Quote 与 OHLCV 不是一条虚构的统一链。它们都受 market-aware freshness、browser persistence、外部 provider、CORS 与 runtime profile 影响。
-
-**Quote 当前顺序：**
-
-1. market-aware freshness window 内的新鲜 memory quote 或 browser-persisted quote；
-2. optional FastAPI batch，限 non-IDX symbols；
-3. unresolved non-crypto symbols 的 Edge quote route；
-4. 至少三个 non-crypto symbols 仍 unresolved 时读取 fresh `live`-branch snapshot；该 unresolved set 可以包含 IDX；
-5. unresolved non-IDX symbols 的 per-symbol FastAPI fallback；
-6. crypto 直连 Binance；其他 unresolved symbols 通过 ordered public CORS proxies 访问 Yahoo；
-7. 只有 per-symbol fetch 抛错时，才使用不超过 10 分钟的 persisted quote。
-
-**OHLCV 当前顺序：**
-
-1. 新鲜 `localStorage` bar series；
-2. 每个市场都先尝试 Edge OHLCV route，包括 CRYPTO 与 IDX；
-3. optional FastAPI，限 non-IDX symbols；
-4. 直连 Binance，或通过 ordered public CORS proxies 访问 Yahoo；
-5. 只有 fetch 抛错时，才使用不超过 24 小时的 persisted bars。
-
-一次成功但返回空数组的 OHLCV fetch 会保持为空，不会触发 stale-series exception fallback。配置了 FastAPI 也不代表每个请求都会经过它；provider freshness、proxy/CORS、snapshot age 和 stale behavior 会按市场与 profile 不同。完整链路权威是 [Current Architecture](docs/current-architecture.md#current-interactive-data-paths)。
-
-## Feed 与自动化
-
-feed 数据存放在 `data` 分支，所有写入任务都经 `scripts/publish_data.py` 发布；`main` 只保留 schema 与外部投递入口。前端对多数 intelligence artifact 默认先尝试 raw GitHub `data/feed`；`NEXT_PUBLIC_FEED_BASE` 可替换这个 remote base，失败后再尝试 same-origin `public/feed` 兜底文件。Live intraday quote snapshot 则来自独立 `live` branch，因此一次页面读取可能混合不同 generation。
-
-GitHub Actions 的 tracked YAML 实现 triggers、job permissions、validation/publication commands 和 concurrency policy；实际 scheduler、runner、Secrets/Variables、platform enforcement 和执行状态则在仓库外。一个 workflow 成功不等于所有 market/provider 都成功，也不证明产物完整或 hosted 页面已经更新；普通 feed-only commit 通常不会触发 Pages bundle rebuild。
-
-Actions stock-note fallback 是 deterministic OHLCV/SEC rule path，不调用 LLM。只有外部提交的 OpenClaw narrative/agent artifacts 属于外部 agent 输出；该 workflow 的 `OPENCLAW_MODEL` 值只填 provenance metadata，不会选择或调用 model，也不能单独证明执行来源。
-
-OpenClaw 有两条不同的 trust path：signed external report ingress 在相应配置下执行 HMAC/schema/path validation；standalone stock-note client 则可由受信 operator 直接写文件，不经过 report HMAC、report schema、`feed/inbox/` 或 approved-root containment，也不会自动重建 stock-note index。不要把两者描述成统一 validation pipeline；详见 [OpenClaw Stock Notes](docs/openclaw-stock-notes.md#authentication-and-trust)。
-
-`FEED_PUBLICATION_MANIFEST` 只记录本任务写过哪些文件，供发布脚本挑选路径；它不是读取方可验证的快照清单，也不提供回滚。权威边界见 [Feed README](feed/README.md) 和 [Workflow Operations](docs/operations/workflows.md)。
-
-## 研究与回测
-
-`backtest/` 与 `scripts/` 包含当前可执行的 equity、stat-arb、crypto、PIT、screening 和 operational research code。历史页面保留当时的方法与结果，不是当前产品保证；不能把旧指标、回测标签或报告日期解释为实时 alpha、可交易性或可复现性。
-
-本地 factor factory 当前是 deterministic/non-LLM formula-candidate evaluator。它没有实现 breadth gate，PIT 文件缺失或无效时会 warning 后跳过过滤，split 是 retrospective；LLM proposer 仍是 Planned。更多复现、survivorship、cache、cost、borrow/locate 和 execution-timing 限制见 [Research Index](docs/research/index.md) 与 [Backtest Guide](backtest/README.md)。
-
-Hyperliquid 与其他 live research inputs 属于 External。忽略的 cache、变化中的 universe/provider 和未冻结的 raw inputs 会让相同代码产生不同覆盖或结果。
-
-## 部署
-
-- Static profile 可发布 `frontend/out` 到 GitHub Pages，也可保留为本地静态 build。Pages workflow 使用临时、fail-closed feed snapshot；普通 feed-only 更新通常不会重建 bundle。
-- Server profile 可部署保留 Next route handlers 的 server output。FastAPI 是独立可选进程，托管已下线，只在本地运行。
-- Hard-coded Vercel alias、GitHub Pages 与其他 hosting platform 的在线 revision、runtime、配置、路由和回滚都属于外部状态；可达不等于与当前 checkout 一致。
-- Production start、health、base path、rollback 和 host-specific caveat 统一以 [Deployment Matrix](docs/deployment-matrix.md) 为准；环境变量所有权见 [Configuration](docs/configuration.md)。
-
-不要从一次 smoke test 推断外部 provider、FastAPI 或 hosted deployment 健康。`smoke:server` 验证的是 Next UI/routes，不是 FastAPI。
+部署（GitHub Pages、Vercel）与环境变量见 [部署与配置](docs/operations/deployment.md)。
 
 ## 仓库结构
 
 ```text
 .
-├── .github/      # GitHub Actions definitions and repository automation
-├── backend/      # Optional FastAPI market-data/cache/analysis service
-├── backtest/     # Executable research and backtest programs
-├── docs/         # Current authorities, refactor plan, research index and history
-├── feed/         # Git-backed generated JSON/Markdown publication surface
-├── frontend/     # Next.js UI, data adapters, routes, and static/server builds
-├── routines/     # Operational playbooks and agent task definitions
-├── scripts/      # Producers, validators, monitors, and operations tooling
-└── state/        # Current Winter polling cursor/state
+├── .github/      工作流、任务时间表 schedule.json、依赖更新配置
+├── docs/         架构、运维、研究索引、合规、重构计划
+├── feed/         报告 schema、外部投递入口与 feed 说明（数据在 data 分支）
+├── frontend/     Next.js 界面、数据适配、构建脚本
+├── routines/     外部代理的任务说明（阶段 3 随模型分析层替换）
+├── stock_core/   Python 包：feed 发布、分析、研究、定时任务
+└── tests/        Python 测试
 ```
 
-根目录的 `requirements.in` / `requirements.txt` 是唯一的 Python 依赖来源与哈希锁。
+分支：`main` 是代码；`data` 是定时任务生成的 feed 数据；`live` 是盘中快照。
 
-## 文档导航
+## 数据与自动化
 
-- 先理解当前系统：[Current Architecture](docs/current-architecture.md)
-- 选择运行与部署方式：[Deployment Matrix](docs/deployment-matrix.md)
-- 配置 public/internal 环境变量：[Configuration](docs/configuration.md)
-- 运行可选 FastAPI：[Backend Guide](backend/README.md)
-- 理解 feed 读写、schema 与 atomicity：[Feed README](feed/README.md)
-- 审计 workflow trigger、权限、writer 与 failure mode：[Workflow Operations](docs/operations/workflows.md)
-- 理解 OpenClaw 边界：[OpenClaw Integration](docs/openclaw-integration.md) / [OpenClaw Stock Notes](docs/openclaw-stock-notes.md)
-- 运行和解释研究：[Backtest Guide](backtest/README.md) / [Research Index](docs/research/index.md)
-- 区分目标与现状：[重构执行计划](docs/refactor-plan.md)
-- 检查许可、隐私与使用限制：[Compliance](docs/compliance.md)
+- 报价与 K 线由浏览器经 Edge 路由、公共数据源和 CORS 代理获取，顺序与回退规则见 [当前架构](docs/architecture.md#行情数据路径)。
+- feed 数据只经 `python -m stock_core.feed.publish` 写入 `data` 分支，见 [feed 说明](feed/README.md)。
+- 定时由心跳工作流里的任务时钟按 `.github/schedule.json` 触发，见 [工作流运维](docs/operations/workflows.md)。
+
+## 文档
+
+- [当前架构](docs/architecture.md)
+- [部署与配置](docs/operations/deployment.md)、[工作流运维](docs/operations/workflows.md)
+- [feed 说明](feed/README.md)
+- [研究说明](stock_core/research/README.md)、[研究索引](docs/research/index.md)、[方法论口径](docs/methodology.md)
+- [合规与使用限制](docs/compliance.md)
+- [重构计划](docs/refactor-plan.md)、[仓库须知](CLAUDE.md)
 
 ## 已知限制
 
-- Static 与 Server 尚无 full semantic parity；source ordering、failure timing、handwritten contracts 和重复分析实现都可能漂移。
-- 未配置 custom Edge 且不在 same-origin Vercel 时会尝试 hard-coded external alias，当前没有受支持的完全关闭方式。
-- Public providers、CORS proxies、raw GitHub、hosting 与 schedules 可失败、限流、改变语义或返回不等深数据；market catalog 不是 coverage guarantee。
-- FastAPI Binance adapter 没有正确映射 `30m`：请求可能实际取得 daily bars，却仍以 `30m` 标记、存储和返回；修复前不要把该路径当作 30-minute data。
-- FastAPI 默认 SQLite cache/bar store 位于 `/tmp`，hosted restart/instance change 后可能是冷的或丢失；bar-store high-water mark 也不证明 provider history 完整。
-- Feed reader 没有 atomic cross-file generation contract，raw/bundled/live-branch reads 可以混合代际；workflow success 也可以与 partial coverage 或 producer failure 共存。
-- OpenClaw stock-note direct write 没有 external report ingress 的 HMAC/schema/path containment，且不会自动重建 note index；只能交给受信 operator 与受限 token。
-- Pages 的普通 feed-only 更新通常不触发 bundle rebuild，因此 repository feed 比已部署 bundle 新并不反常。
-- Browser state 不同步；提醒只在首页或 `/alerts` 打开且可见时工作，没有 service worker/backend push。
-- Stock money-flow/chips 是 K-line estimates，SEC fundamentals 仅限可用 XBRL 的 US filers，search discovery 也窄于 direct route support。
-- 研究依赖 mutable providers、ignored caches 和不完整的 PIT/cost/execution assumptions；历史结果和标签不是未来表现、实时状态或交易保证。
-- Next Edge 与 FastAPI routes 没有应用级 authentication/rate limiting；不要把公开部署当作私有或 multi-tenant boundary。
+- 公共数据源、CORS 代理、raw GitHub 与托管平台都可能失败、限流或改变返回语义。
+- 未配置自定义 Edge 端点且页面不在 Vercel 上时，会访问一个写死的外部端点，目前无法关闭。
+- 指标、信号、缠论在 TypeScript 与 Python 各有实现，尚无对拍测试保证一致。
+- 股票的资金流与筹码是由 K 线推算的估计；SEC 基本面只覆盖有 XBRL 的美国申报主体。
+- feed 没有跨文件的快照清单，一次页面加载可能混合不同时间生成的数据；Pages 不会因数据更新而重建。
+- Edge 路由没有认证与限流，不要把公开部署当作私有或多租户边界。
+- 研究依赖可变的数据源与本地缓存，历史结果不代表未来表现。
 
-## 安全、合规与非投资建议
+## 合规
 
-本项目面向个人研究和 self-hosting。不要向 feed、browser storage、Git history、logs 或 public environment variables 写入 broker credential、个人身份信息、交易账户资料或其他 secret。任何外部 ingress、workflow permission、host variable 和 deployment revision 都应独立审计。
-
-免费或非官方 market endpoints 不等于可重分发授权；commercial/public use 必须重新核对 provider terms、地域规则、数据许可、SEC/交易所要求与适用法律。详见 [Compliance](docs/compliance.md)。
-
-本项目不连接券商下单，不提供受托管理、个性化投资建议或收益保证。行情、估算、信号、自动化产物、OpenClaw 内容和回测都仅供信息与研究；做任何资金决策前应自行核验原始数据、风险、成本和合规条件。
+本项目面向个人研究与自托管。免费或非官方的行情接口不等于可再分发的授权；公开或商业使用前须自行核对数据源条款与适用法律，详见 [合规与使用限制](docs/compliance.md)。不要把券商凭据、个人身份信息或任何密钥写进 feed、浏览器存储、Git 历史、日志或公开环境变量。

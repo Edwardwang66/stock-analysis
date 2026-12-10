@@ -6,9 +6,9 @@ name: Premarket pack (盘前隔夜要素包)
 # 顺带把 live 分支的盘中快照 latest.json 作为每日副本提交到 main
 # (审计 SLA、Pages 捆绑快照与 /desk 兜底都读 main 副本;盘中 5 分钟真值仍只进 live 分支)。
 on:
-  # 定时由心跳工作流按 .github/schedule.json 触发(scripts/clock.py);不要在这里加 schedule,否则会重复运行
+  # 定时由心跳工作流按 .github/schedule.json 触发(stock_core/jobs/clock.py);不要在这里加 schedule,否则会重复运行
   push:
-    paths: ["scripts/premarket_pack.py"]
+    paths: ["stock_core/jobs/premarket_pack.py"]
     branches: [main]
   workflow_dispatch:
 
@@ -28,14 +28,14 @@ jobs:
         with:
           python-version-file: .python-version
       - name: 读取 data 分支最新数据
-        run: python scripts/publish_data.py checkout
+        run: python -m stock_core.feed.publish checkout
       - name: 取 live 分支的盘中快照(main 上的 latest.json 是每日副本,真数据在 live)
         run: |
           git fetch origin live --depth 1 2>/dev/null \
             && git checkout origin/live -- feed/intraday/latest.json 2>/dev/null \
             || echo "live 分支不可用,回退 main 副本"
       - name: 生成要素包
-        run: python scripts/premarket_pack.py
+        run: python -m stock_core.jobs.premarket_pack
       - name: 发布到 data 分支
         run: |
-          python scripts/publish_data.py publish --author "premarket-pack[bot]" -m "premarket: 盘前要素包 $(date -u +%F)" feed/intraday/overnight.json feed/intraday/latest.json
+          python -m stock_core.feed.publish publish --author "premarket-pack[bot]" -m "premarket: 盘前要素包 $(date -u +%F)" feed/intraday/overnight.json feed/intraday/latest.json

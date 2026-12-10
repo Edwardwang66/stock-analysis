@@ -1,5 +1,5 @@
 "use client";
-// ❓ 功能地图:全站能力一页说明(给 Edward 和新用户的导览;口径细节见 routines/methodology.md)。
+// ❓ 功能地图:全站能力一页说明(给 Edward 和新用户的导览;口径细节见 docs/methodology.md)。
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import LangSelect from "@/components/LangSelect";
@@ -80,7 +80,7 @@ export default function HelpPage() {
     <div className="container">
       <div className="header">
         <h1>❓ 功能地图</h1>
-        <span className="tag">全站能力一页速查 · 口径细节见 routines/methodology.md</span>
+        <span className="tag">全站能力一页速查 · 口径细节见 docs/methodology.md</span>
         <span style={{ marginLeft: "auto" }} />
         <LangSelect />
       </div>

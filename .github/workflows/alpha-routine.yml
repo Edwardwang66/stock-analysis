@@ -8,7 +8,7 @@ name: Alpha routine (做多做空模型每日/每小时优化)
 # 注:GitHub 定时任务只在默认分支(main)上触发 —— 合并到 main 后自动生效。
 
 on:
-  # 定时由心跳工作流按 .github/schedule.json 触发(scripts/clock.py);不要在这里加 schedule,否则会重复运行
+  # 定时由心跳工作流按 .github/schedule.json 触发(stock_core/jobs/clock.py);不要在这里加 schedule,否则会重复运行
   workflow_dispatch:
     inputs:
       fast:
@@ -42,26 +42,25 @@ jobs:
       - name: Cache 行情缓存(按天)
         uses: actions/cache@v6
         with:
-          path: backtest/data_cache
+          path: stock_core/research/data_cache
           key: data-cache-${{ github.run_id }}
           restore-keys: |
             data-cache-
       - name: 安装依赖
         run: python -m pip install --require-hashes -r requirements.txt
       - name: Smoke combined automation imports
-        run: PYTHONPATH=backtest:scripts python -c "import factor_factory, feed_lib, run_routine, statarb"
+        run: python -c "import stock_core.research.factor_factory, stock_core.feed.lib, stock_core.jobs.run_routine, stock_core.research.statarb"
       - name: 下载演示 universe 行情(SPY + 行业 ETF + 流动大盘)
-        working-directory: backtest
         run: |
           python - <<'PY'
-          import data as d, statarb as sa
+          from stock_core.research import data as d, statarb as sa
           tickers = sa.DEMO_UNIVERSE + sa.SECTOR_ETFS + ["SPY"]
           res = d.fetch_universe(tickers, range_="10y", workers=12)
           ok = sum(1 for v in res.values() if v > 0)
           print(f"下载 {ok}/{len(set(tickers))} 成功")
           PY
       - name: 读取 data 分支最新数据
-        run: python scripts/publish_data.py checkout
+        run: python -m stock_core.feed.publish checkout
       - name: 运行 routine,产出报告写入 feed/
         env:
           FEED_HMAC_SECRET: ${{ secrets.FEED_HMAC_SECRET }}
@@ -70,12 +69,12 @@ jobs:
         run: |
           ARGS=""
           if [ "$FAST" = "true" ]; then ARGS="--fast"; fi
-          python scripts/run_routine.py $ARGS
+          python -m stock_core.jobs.run_routine $ARGS
       - name: EOD 公式因子工厂(预算化搜索 + 六门控,仅收盘后那班跑)
         if: github.event.inputs.eod == 'true'
         env:
           FEED_HMAC_SECRET: ${{ secrets.FEED_HMAC_SECRET }}
-        run: python backtest/factor_factory.py --publish
+        run: python -m stock_core.research.factor_factory --publish
       - name: 发布到 data 分支
         run: |
-          python scripts/publish_data.py publish --author "alpha-routine[bot]" -m "routine: 更新情报馈送 ($(date -u +%Y-%m-%dT%H:%MZ))"
+          python -m stock_core.feed.publish publish --author "alpha-routine[bot]" -m "routine: 更新情报馈送 ($(date -u +%Y-%m-%dT%H:%MZ))"

@@ -281,7 +281,7 @@ export const getMarket = () => fetchJson<MarketState>("market/state.json");
 export const getFactory = () => fetchJson<FactoryStore>("factory/candidates.json");
 export const getReport = (path: string) => fetchJson<FullReport>(path);
 
-// feed 健康审计(scripts/audit_feed.py 产出;watchdog 每日两次刷新)
+// feed 健康审计(stock_core/feed/audit.py 产出;watchdog 每日两次刷新)
 export interface HealthIssue { level: string; code: string; message: string }
 export interface SourceFreshness { exists: boolean; asof?: string | null; age_days?: number | null }
 export interface FeedHealth {
@@ -290,7 +290,7 @@ export interface FeedHealth {
 }
 export const getHealth = () => fetchJson<FeedHealth>("health.json");
 
-// Hyperliquid 衍生品情报(scripts/hyperliquid_monitor.py,2h 定时)
+// Hyperliquid 衍生品情报(stock_core/jobs/hyperliquid_monitor.py,2h 定时)
 export interface HlAsset {
   symbol: string; dex?: string; kind?: string; mark: number;
   chg24h?: number | null; vol24h_usd: number; funding_apr?: number;

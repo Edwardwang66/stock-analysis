@@ -97,22 +97,8 @@ jobs:
           cache-dependency-path: requirements.txt
       - run: python -m pip install --require-hashes -r requirements.txt
       - run: python -m pip check
-      - name: Backend HTTP and data-layer tests
-        working-directory: backend
-        run: |
-          python tests/test_backend.py
-          python tests/test_api.py
-      - name: Automation and feed-validation tests
-        run: |
-          python scripts/tests/test_chan_engine.py
-          python scripts/tests/test_validate_feed.py
-          python scripts/tests/test_feed_validation_security.py
-          python scripts/tests/test_feed_ingress.py
-          python scripts/tests/test_validate_feed_cli.py
-          python scripts/tests/test_feed_publication.py
-          python scripts/tests/test_publish_data.py
-          python scripts/tests/test_feed_archive.py
-          python scripts/tests/test_clock.py
+      - name: Python tests
+        run: python -m pytest
 
   checks:
     name: Workflows and docs
@@ -133,12 +119,8 @@ jobs:
         run: actionlint
       - name: zizmor
         run: zizmor --offline --min-severity medium --config .github/zizmor.yml .github/workflows
-      - name: Workflow security policy
-        run: python scripts/tests/test_workflow_policy.py
       - name: Markdown links
-        run: |
-          python scripts/tests/test_check_links.py
-          python scripts/check_links.py
+        run: python -m stock_core.jobs.check_links
 
   gate:
     name: Tests (单元测试闸门)

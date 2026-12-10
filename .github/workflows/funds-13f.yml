@@ -3,7 +3,7 @@ name: Funds 13F tracker (Situational Awareness LP)
 # 每周一/四检查跟踪基金是否有新 13F 披露(季度+≤45天延迟是 SEC 节奏,周检足够),
 # 有新披露则更新 feed/funds/ 并提醒(开 Issue)。
 on:
-  # 定时由心跳工作流按 .github/schedule.json 触发(scripts/clock.py);不要在这里加 schedule,否则会重复运行
+  # 定时由心跳工作流按 .github/schedule.json 触发(stock_core/jobs/clock.py);不要在这里加 schedule,否则会重复运行
   workflow_dispatch:
 
 permissions:
@@ -23,13 +23,13 @@ jobs:
         with:
           python-version-file: .python-version
       - name: 读取 data 分支最新数据
-        run: python scripts/publish_data.py checkout
+        run: python -m stock_core.feed.publish checkout
       - name: 检查/解析 13F
-        run: python scripts/funds_13f.py
+        run: python -m stock_core.jobs.funds_13f
       - name: 发布到 data 分支
         id: publish
         run: |
-          python scripts/publish_data.py publish --author "funds-13f[bot]" -m "funds: 13F 持仓更新 $(date -u +%F)" feed/funds
+          python -m stock_core.feed.publish publish --author "funds-13f[bot]" -m "funds: 13F 持仓更新 $(date -u +%F)" feed/funds
       - name: 新披露开 Issue
         if: steps.publish.outputs.published == 'true'
         env:

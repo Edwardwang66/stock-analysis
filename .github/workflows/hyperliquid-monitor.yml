@@ -7,7 +7,7 @@ name: Hyperliquid monitor (衍生品情报 2h)
 # 写 feed/crypto/state.json + 发布 feed 报告,commit 回仓。加密 24/7,周末照跑。
 
 on:
-  # 定时由心跳工作流按 .github/schedule.json 触发(scripts/clock.py);不要在这里加 schedule,否则会重复运行
+  # 定时由心跳工作流按 .github/schedule.json 触发(stock_core/jobs/clock.py);不要在这里加 schedule,否则会重复运行
   workflow_dispatch:
 
 permissions:
@@ -32,14 +32,14 @@ jobs:
           cache-dependency-path: requirements.txt
       - run: python -m pip install --require-hashes -r requirements.txt
       - name: 读取 data 分支最新数据
-        run: python scripts/publish_data.py checkout
+        run: python -m stock_core.feed.publish checkout
       - name: 运行监控
         env:
           FEED_HMAC_SECRET: ${{ secrets.FEED_HMAC_SECRET }}
           GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: python scripts/hyperliquid_monitor.py --publish
+        run: python -m stock_core.jobs.hyperliquid_monitor --publish
       - name: Pre-IPO/24-7 历史追加(幂等)
-        run: python scripts/preipo_history.py
+        run: python -m stock_core.jobs.preipo_history
       - name: 发布到 data 分支
         run: |
-          python scripts/publish_data.py publish --author "hl-monitor[bot]" -m "hl: 衍生品情报快照 ($(date -u +%Y-%m-%dT%H:%MZ))"
+          python -m stock_core.feed.publish publish --author "hl-monitor[bot]" -m "hl: 衍生品情报快照 ($(date -u +%Y-%m-%dT%H:%MZ))"

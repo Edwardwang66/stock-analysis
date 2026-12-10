@@ -1,12 +1,12 @@
 name: Feed watchdog (实效性+连贯性审计)
 
-# 每日两次跑完整审计(scripts/audit_feed.py):实效性 SLA + 跨文件连贯性
+# 每日两次跑完整审计(stock_core/feed/audit.py):实效性 SLA + 跨文件连贯性
 # (持仓簿滞后/悬空引用/未来 asof/screener 系日期不一致/notes 覆盖率等)。
 # 把 feed/health.json 写回仓库(看板①区消费);有 critical 问题时开 Issue 告警(去重),
 # 审计恢复正常后自动关闭该 Issue。
 # 交易时段每小时另跑三级备胎:live 盘中流 >30 分钟陈旧则就地补跑一轮盘中报告。
 on:
-  # 定时由心跳工作流按 .github/schedule.json 触发(scripts/clock.py);不要在这里加 schedule,否则会重复运行
+  # 定时由心跳工作流按 .github/schedule.json 触发(stock_core/jobs/clock.py);不要在这里加 schedule,否则会重复运行
   workflow_dispatch:
 
 permissions:
@@ -42,7 +42,7 @@ jobs:
           git worktree add /tmp/live live 2>/dev/null || true
           mkdir -p /tmp/live/feed/intraday
           cp /tmp/live_latest.json /tmp/live/feed/intraday/latest.json 2>/dev/null || true
-          INTRADAY_OUT=/tmp/live/feed/intraday/latest.json INTRADAY_PRODUCER=watchdog python scripts/intraday_report.py || exit 0
+          INTRADAY_OUT=/tmp/live/feed/intraday/latest.json INTRADAY_PRODUCER=watchdog python -m stock_core.jobs.intraday_report || exit 0
           cd /tmp/live
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -50,13 +50,13 @@ jobs:
           git add -f feed/intraday/latest.json
           git diff --cached --quiet || { git commit -m "intraday: $(date -u +%H:%M) (watchdog兜底)"; git push origin live || true; }
       - name: 读取 data 分支最新数据
-        run: python scripts/publish_data.py checkout
+        run: python -m stock_core.feed.publish checkout
       - name: 运行审计并写 health.json
         id: audit
         run: |
           # 不经 tee 管道:exit_code 必须是 audit_feed.py 自己的退出码,而不是 tee 的
           set +e
-          python scripts/audit_feed.py --write > /tmp/audit.txt 2>&1
+          python -m stock_core.feed.audit --write > /tmp/audit.txt 2>&1
           code=$?
           cat /tmp/audit.txt
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"
@@ -67,7 +67,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
       - name: 发布到 data 分支
         run: |
-          python scripts/publish_data.py publish --author "feed-watchdog[bot]" -m "watchdog: 更新 health.json" feed/health.json
+          python -m stock_core.feed.publish publish --author "feed-watchdog[bot]" -m "watchdog: 更新 health.json" feed/health.json
       - name: critical 时开 Issue(去重),恢复后自动关闭
         # health.json 已在上一步提交;只要审计跑出了退出码就维护 Issue,即使 push 失败也不跳过
         if: ${{ always() && steps.audit.outputs.exit_code != '' }}
