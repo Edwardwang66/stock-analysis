@@ -2,8 +2,8 @@
 """feed 数据的唯一发布入口:把写入任务的输出提交到 data 分支。
 
 子命令
-  checkout  任务开始前,把 data 分支的 feed/ 覆盖到工作区(不含 schema、inbox、README),
-            保证生产者读到最新数据。
+  checkout  任务开始前,让工作区的 feed/ 与 data 分支完全一致(不含 schema、inbox、README):
+            覆盖 data 上的文件,并删除 data 上不存在的文件,保证生产者读到的就是 data 的现状。
   publish   把本任务写过的 feed 文件提交到 data 分支。文件来自 --manifest(暂存清单)
             和/或位置参数(文件或 feed/ 下的子目录);工作区里不存在的路径表示删除。
             若先运行过 checkout,只提交相对当时 data 基准真正变化的文件,避免用旧副本覆盖
@@ -170,8 +170,20 @@ def cmd_checkout(root: Path) -> int:
     git(root, "checkout", tip, "--", "feed", *excludes)
     # 覆盖后不要把数据文件留在 main 的暂存区里
     git(root, "reset", "--quiet", "--", "feed")
+    # 工作区的 feed/ 必须与 data 完全一致:删掉 data 上已不存在的文件(例如已归档、
+    # 但 main 的旧副本里还在的文件),否则按目录发布时会把它们当成新文件加回 data。
+    on_data = set(filter(None, git(root, "ls-tree", "-r", "-z", "--name-only", tip, "--", "feed", capture=True).stdout.split("\0")))
+    removed = 0
+    feed = root / "feed"
+    for path in sorted(feed.rglob("*")) if feed.is_dir() else []:
+        if not path.is_file() and not path.is_symlink():
+            continue
+        rel = path.relative_to(root).as_posix()
+        if rel not in on_data and not is_code_owned(rel):
+            path.unlink()
+            removed += 1
     base_file(root).write_text(tip + "\n")
-    print(f"已把 {DATA_BRANCH}@{tip[:9]} 的 feed/ 覆盖到工作区")
+    print(f"已把 {DATA_BRANCH}@{tip[:9]} 的 feed/ 覆盖到工作区(清除 {removed} 个 data 上不存在的文件)")
     return 0
 
 

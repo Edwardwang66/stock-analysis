@@ -88,6 +88,32 @@ class FeedArchiveTests(unittest.TestCase):
         self.assertIn("feed/index.json", touched)
         self.assertIn(hl["files"][0], touched)
 
+    def test_merge_keeps_members_of_an_existing_asset(self) -> None:
+        first = self.pack()
+        hl = next(e for e in first["entries"] if e["family"] == "hl-monitor")
+        existing = Path(self.tmp.name) / "existing"
+        existing.mkdir()
+        shutil.copy(self.out / hl["asset"], existing / hl["asset"])
+        # 第一次归档后原文件被删;之后同一月份又出现一份迟到的报告
+        (self.root / hl["files"][0]).unlink()
+        late = "feed/reports/hl-monitor-2026-10-31T2310Z.json"
+        (self.root / late).write_text(json.dumps(report("late", "2026-10-31T23:10:00Z")))
+        second = self.pack()
+        entry = next(e for e in second["entries"] if e["family"] == "hl-monitor")
+        self.assertEqual(entry["files"], [late])
+        rc = feed_archive.main(["merge", "--manifest", str(self.out / "pack.json"), "--out", str(self.out), "--existing", str(existing)])
+        self.assertEqual(rc, 0)
+        merged = next(e for e in json.loads((self.out / "pack.json").read_text())["entries"] if e["family"] == "hl-monitor")
+        self.assertEqual(merged["files"], sorted([hl["files"][0], late]))
+        self.assertEqual(merged["count"], 2)
+        with tarfile.open(self.out / merged["asset"]) as tar:
+            self.assertEqual(tar.getnames(), merged["files"])
+        self.assertEqual(feed_archive.sha256(self.out / merged["asset"]), merged["sha256"])
+        downloaded = Path(self.tmp.name) / "dl2"
+        shutil.copytree(self.out, downloaded)
+        self.assertEqual(self.prune(downloaded), 0)
+        self.assertFalse((self.root / late).exists())
+
     def test_checksum_mismatch_deletes_nothing(self) -> None:
         manifest = self.pack()
         downloaded = Path(self.tmp.name) / "dl"
