@@ -104,14 +104,16 @@ export default function TrackerPage() {
 
       {!wr?.windows && !loading && (
         <p className="src" style={{ margin: "0 2px 8px" }}>
-          🏆 周度胜率报告每周五美股收盘后由数据仓自动重算(d1/d5/d20 窗口 + 分数段),首份出炉后在此显示。
+          🏆 选股胜率每个交易日收盘后重算(持有 1/5/20 个交易日 + 分数段),首份出炉后在此显示。
         </p>
       )}
       {wr?.windows && (
         <div className="section">
-          <h2>🏆 周度胜率报告
+          <h2>🏆 选股胜率
             <span className="src" style={{ marginLeft: 10 }}>
-              Winter·Postgres 全历史 ≥80 picks · {String(wr.generated_at ?? "").slice(0, 10)} 投递 · 按入库账龄/分数段(收益=选中价→现价,非固定持有期)
+              {wr.holding === "trading_days"
+                ? `近 60 个交易日 ≥80 入选记录 ${wr.picks_total ?? ""} 条 · ${String(wr.generated_at ?? "").slice(0, 10)} 计算 · 收益=入选价→持有 N 个交易日后的收盘价;同一只连续入选按多条计`
+                : `${String(wr.generated_at ?? "").slice(0, 10)} 的旧口径数据(收益=选中价→现价,非固定持有期),等待下一次重算`}
             </span>
           </h2>
           <div style={{ overflowX: "auto" }}>
@@ -119,10 +121,10 @@ export default function TrackerPage() {
               <thead><tr><th>口径</th><th>样本</th><th>胜率</th><th>平均收益</th><th>最佳</th><th>最差</th></tr></thead>
               <tbody>
                 {([
-                  // d1/d5/d20 = 入库满 N 个自然日的 picks(cohort 相互包含),非「持有 N 日」收益
-                  ...(["d1", "d5", "d20"] as const).map((k) => ["入库≥" + k.slice(1) + "天", wr.windows?.[k]] as const),
-                  // 分数段实际嵌套在 windows.d1 内(winrate.py 投递 schema);顶层键留作兼容
-                  ...Object.entries(wr.by_score_band ?? wr.windows?.d1?.by_score_band ?? {}).map(([k, v]) => ["评分 " + k, v] as const),
+                  ...(["d1", "d5", "d20"] as const).map((k) => [(wr.holding === "trading_days" ? `持有 ${k.slice(1)} 个交易日` : `入库≥${k.slice(1)}天`), wr.windows?.[k]] as const),
+                  // 分数段嵌套在各窗口内;这里展示持有 5 个交易日的分段(旧口径数据没有 holding 字段,退回 d1)
+                  ...Object.entries(wr.by_score_band ?? wr.windows?.[wr.holding === "trading_days" ? "d5" : "d1"]?.by_score_band ?? {})
+                    .map(([k, v]) => [`评分 ${k}${wr.holding === "trading_days" ? "(持有 5 日)" : ""}`, v] as const),
                 ]).filter((x): x is readonly [string, WinrateCell] => !!x[1] && x[1].n > 0).map(([label, c]) => (
                   <tr key={label}>
                     <td>{label}</td>

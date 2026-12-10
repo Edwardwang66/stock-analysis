@@ -9,7 +9,7 @@ GitHub Actions 负责 CI、Pages 部署、生成 feed 数据、维护 `live` 分
 
 - **feed 写入**：所有写入任务都按「`publish_data.py checkout` → 运行生产者 → `publish_data.py publish`」三步，只写 `data` 分支（详见 [feed README](../../feed/README.md#写入只经过-stock_corefeedpublishpy)）。各任务的并发组互相独立；跨任务冲突由发布脚本处理：以 `data` 最新提交为基础重新叠加，必要时重建索引，最多重试 5 次，仍失败则任务失败。
 - **`main` 写入**：只有 `feed-validate` 在并入外部 push 投递后，删除 `main` 上对应的 inbox 文件。
-- **`live` 写入**：`intraday-report` 和 watchdog 的备胎补跑，写 `feed/intraday/latest.json`。
+- **`live` 写入**：`intraday-report` 和 watchdog 的备胎补跑，写 `feed/intraday/latest.json`；心跳另外把每轮事件累计进 `feed/intraday/event-heat.json`（近 7 天事件热度榜）。
 
 工作流策略测试会检查以上约束，见 `tests/test_workflow_policy.py`。
 
@@ -34,7 +34,7 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 | `alpha-routine.yml` | 例行报告；收盘后跑公式因子工厂 | 时钟 `20 14-21 * * 1-5`、`30 22 * * 1-5`；手动（`fast`） | `data`（清单记录的报告、信号、市场、索引） | `contents: write` |
 | `hyperliquid-monitor.yml` | Hyperliquid 衍生品快照与 Pre-IPO 历史 | 时钟 `10 */2 * * *`；手动 | `data` | `contents: write` |
 | `daily-screener.yml` | 技术评分选股、RS 排名、当日 Issue | 时钟 `30 22 * * 1-5`；相关脚本 push；手动（`threshold`） | `data`（`screener/`、`watchlist.json`、RS 文件）；Issue | `contents: write`、`issues: write` |
-| `daily-digest.yml` | 选股追踪入库、日报 Issue | 时钟 `30 23 * * 1-5`；手动 | `data`（`screener/history.json`、`stock-notes/stance-history.json`）；Issue | `contents: write`、`issues: write` |
+| `daily-digest.yml` | 重算选股前瞻胜率（持有 1/5/20 个交易日）、选股追踪入库、日报 Issue | 时钟 `30 23 * * 1-5`；手动 | `data`（`screener/history.json`、`screener/winrate.json`、`stock-notes/stance-history.json`）；Issue | `contents: write`、`issues: write` |
 | `openclaw-notes.yml` | 个股解读：代码取数，模型撰写叙述字段，规则版兜底 | 时钟 `0 1 * * 2-6`；手动（`throttle`、`model_limit`） | `data`（`stock-notes/`、分析 Markdown） | `contents: write`；Secret `ANTHROPIC_API_KEY`（可缺） |
 | `market-snapshot.yml` | 指数、FNG、BTC 历史 | 时钟 `30 7 * * 1-5`、`45 22 * * 1-5`；相关脚本 push；手动 | `data`（`market/history.json`） | `contents: write` |
 | `premarket-pack.yml` | 盘前要素包，并把 `live` 盘中快照存一份每日副本 | 时钟 `40 12 * * 1-5`；相关脚本 push；手动 | `data`（`intraday/overnight.json`、`intraday/latest.json`） | `contents: write` |
@@ -43,7 +43,7 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 | `monthly-studies.yml` | 月度 PBO 与下沉对照研究 | 时钟 `0 23 1 * *`；手动 | `data`（研究报告、`studies/`） | `contents: write` |
 | `feed-validate.yml` | 校验签名投递并并入 | push `main` 的 `feed/inbox/**`；`pull_request_target`（只校验）；`repository_dispatch`（`openclaw-report`） | `data`（报告、索引）；`main`（删除已并入的 inbox 文件） | 校验 `contents: read`；发布 `contents: write` |
 | `feed-watchdog.yml` | 审计新鲜度与一致性；盘中流断流时补跑；critical 时开 Issue | 时钟 `0 9,21 * * *`、`25 0-20/1 * * 1-5`；手动 | `data`（`health.json`）；`live`；Issue | `contents: write`、`issues: write` |
-| `intraday-report.yml`（心跳） | 全天自续的链，每轮约 5 分钟：运行任务时钟；工作日 00:00–20:59 UTC 另做盘中快照备胎 | 自续（`workflow_dispatch`）；GitHub cron `*/15 * * * *` 仅用于链断后重新点火；相关脚本 push；手动 | `live`；触发其他工作流 | `contents: write`、`actions: write` |
+| `intraday-report.yml`（心跳） | 全天自续的链，每轮约 5 分钟：运行任务时钟；工作日 00:00–20:59 UTC 另做盘中快照备胎并累计事件热度榜 | 自续（`workflow_dispatch`）；GitHub cron `*/15 * * * *` 仅用于链断后重新点火；相关脚本 push；手动 | `live`；触发其他工作流 | `contents: write`、`actions: write` |
 | `openclaw-watchdog.yml` | 检查盘前/收盘前报告是否送达，维护滚动 Issue | 时钟 `40 13 * * 1-5`、`45 19 * * 1-5`；手动 | Issue | `contents: read`、`issues: write` |
 | `data-maintenance.yml` | 每月归档超期 feed 文件；切换期从 `main` 同步 | 时钟 `17 3 1 * *`；手动（`archive` / `sync-from-main`） | `data`；Release `feed-archive-YYYY-MM` | `contents: write` |
 

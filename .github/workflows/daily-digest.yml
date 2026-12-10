@@ -1,7 +1,8 @@
 name: Daily digest (日报 Issue + 选股入库)
 
 # 每个交易日美股收盘后(在 daily-screener 22:30 之后):
-#   选股入库 feed/screener/history.json(/tracker 看板数据源)
+#   重算选股前瞻胜率 feed/screener/winrate.json
+#   + 选股入库 feed/screener/history.json(/tracker 看板数据源)
 #   + 昨日选股表现 + 自选池异动 + 市场快照 → 开 Issue 指派 owner(邮件推送)
 on:
   # 定时由心跳工作流按 .github/schedule.json 触发(stock_core/jobs/clock.py);不要在这里加 schedule,否则会重复运行
@@ -25,10 +26,13 @@ jobs:
           python-version-file: .python-version
       - name: 读取 data 分支最新数据
         run: python -m stock_core.feed.publish checkout
+      - name: 重算选股前瞻胜率(持有 1/5/20 个交易日)
+        # 取价失败不影响日报:保留上一份 winrate.json
+        run: python -m stock_core.jobs.winrate || echo "::warning::胜率重算失败,沿用上一份"
       - name: 生成日报 + 开 Issue
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python -m stock_core.jobs.daily_digest
       - name: 发布到 data 分支
         run: |
-          python -m stock_core.feed.publish publish --author "daily-digest[bot]" -m "screener: 选股追踪入库 $(date -u +%F)" feed/screener/history.json feed/stock-notes/stance-history.json
+          python -m stock_core.feed.publish publish --author "daily-digest[bot]" -m "screener: 选股追踪入库 $(date -u +%F)" feed/screener/history.json feed/screener/winrate.json feed/stock-notes/stance-history.json

@@ -686,12 +686,12 @@ export default function DeskPage() {
             );
           })()}
 
-          {/* 事件热度榜(Winter PG 近7天聚合;未投递时隐藏) */}
+          {/* 事件热度榜(live 分支近 7 天累计;没有数据时隐藏) */}
           {!!heat?.items?.length && (
             <div className="section" style={{ marginTop: 4 }}>
               <h2>🔥 {lang === "en" ? "Most Volatile" : "高波动榜"}
                 <span className="src" style={{ marginLeft: 10 }}>
-                  近 {heat.window_days ?? 7} 天盘中事件(异动≥0.8%/新高/新低)次数 · Winter·Postgres
+                  近 {heat.window_days ?? 7} 天盘中事件(异动≥0.8%/新高/新低)次数
                 </span>
               </h2>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>

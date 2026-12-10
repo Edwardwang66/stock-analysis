@@ -215,7 +215,7 @@ def main() -> int:
                 lines.append(f"- {emo} **{s}**:{a} → {b}")
             lines.append("")
 
-    # 3.7) 盘中节拍投递状态 + 周度胜率(Winter·PG)
+    # 3.7) 盘中节拍投递状态 + 选股前瞻胜率(stock_core/jobs/winrate.py)
     sd = ROOT / "feed" / "screener"
     def _st(k):
         return "✅" if (sd / f"analysis-{k}-{today}.md").exists() else "❌"
@@ -228,7 +228,8 @@ def main() -> int:
                 return f"{k} 样本不足"
             return (f"{k}:n={d['n']} 胜率 {round((d.get('win_rate') or 0)*100)}% "
                     f"平均 {round((d.get('avg_ret') or 0)*100, 2)}%")
-        lines.append(f"## 🏆 ≥80 选股胜率(Winter·PG,{str(wr.get('generated_at', ''))[:10]})\n")
+        basis = "持有 N 个交易日" if wr.get("holding") == "trading_days" else "旧口径:选中价→现价"
+        lines.append(f"## 🏆 ≥80 选股胜率({basis},{str(wr.get('generated_at', ''))[:10]})\n")
         lines.append(" · ".join(_wv(k) for k in ("d1", "d5", "d20")) + "\n")
 
     # 3.8) 缠论进行中信号(chan-stats.json,每周六全历史重算)

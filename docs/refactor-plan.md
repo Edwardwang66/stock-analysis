@@ -55,7 +55,8 @@
 | [#476](https://github.com/edwardwang66/stock-analysis/pull/476) | 修复：`checkout` 让工作区与 `data` 完全一致（此前按目录发布会把已归档文件加回 `data`）；归档合并已有附件 | 2026-12-10 合并，重跑归档后 114 个文件已重新归档 |
 | [#477](https://github.com/edwardwang66/stock-analysis/pull/477) | 任务时钟：心跳链全天运行并准点触发各定时工作流 | 2026-12-10 合并；第一棒心跳即补跑了 4 个滞后任务 |
 | [#478](https://github.com/edwardwang66/stock-analysis/pull/478) | 阶段 3a：Python 收拢为 `stock_core` 包，测试迁到 pytest，删除后端 HTTP 层与 Winter 代码 | 2026-12-10 合并（`5ed287dd`）；合并后各写入任务在新结构上运行成功 |
-| `claude/model-layer` | 阶段 3b 第 2 步：个股解读的模型撰写层（`stock_core/model/`），默认只对前 10 只试跑 | 见本阶段 PR |
+| [#479](https://github.com/edwardwang66/stock-analysis/pull/479) | 阶段 3b 第 2 步：个股解读的模型撰写层（`stock_core/model/`），默认只对前 10 只试跑 | 2026-12-10 合并（`1129954e`）；真实模型调用要等用户配好密钥 |
+| `claude/winrate-heat` | 阶段 3b：选股前瞻胜率与事件热度榜改在 Actions 里计算 | 见本阶段 PR |
 
 需要用户处理：
 1. 在 GitHub 设置里删除 Variable `API_BASE`，停掉 Render 服务。
@@ -63,7 +64,7 @@
 3. 陈旧分支：用户 2026-12-09 决定暂不清理；需要时按阶段 0 的命令执行。
 
 代理可以接着做（不依赖上面几项的先做）：
-- 阶段 3 的其余项：周度胜率与事件热度榜改在 Actions 里计算；盘前、收盘前与角色报告接入模型层；深度研究引擎。
+- 阶段 3 的其余项：盘前、收盘前与角色报告接入模型层；深度研究引擎。
 - 阶段 4（对拍 fixture、缠论实现合并、feed schema）与阶段 5（前端拆分、英文默认的 i18n）不依赖模型密钥，可以并行推进。
 - 2026-12-16 观察期结束后：删除 `main` 上的旧 `feed/` 数据，合并工作流（阶段 1 剩余项）。
 
@@ -163,7 +164,7 @@
 - [x] 个股解读（第 2 步）的代码：`stock_core/model/client.py` 封装 Messages API（结构化输出、系统提示缓存、服务端模型回退、用量与估算费用统计），`stock_core/model/notes.py` 定义提示词、输出 schema 与校验。`openclaw_daily.py` 拆成取数（`gather_facts`）与规则版（`rule_note`）：数字、方法论字段、来源链接始终由代码给出，模型只写叙述字段；输出含交易指令用词、字段为空、被截断或拒答时整份作废，该只保留规则版。没有 `ANTHROPIC_API_KEY` 时行为与之前完全一致。
 - [ ] 个股解读试跑与放量：默认只对自选池前 10 只调用模型（`NOTES_MODEL_LIMIT`），用量写到 `feed/stock-notes/model-usage.json` 与运行摘要；等用户加上密钥后试跑，按实际用量确认档位再放到全池。收盘后的全量解读可走批量接口（五折，24 小时内返回，无时效保证）。估算每月：Opus 5.5 约 140–255 美元，Sonnet 5.5 约 70–130 美元，Haiku 5.5 约 4–7 美元（按文件大小估算，误差可能一倍；价格为 2026-11-03 的官方价目）。模型档位由用户确定，默认 Opus 5.5。
 - [ ] 盘前与收盘前报告（第 3 步，同步调用），然后量化 5 角色报告；盘中一句话解读放最后或不做。
-- [ ] 周度胜率与事件热度榜：改为在 Actions 里从 `data` 分支的历史数据计算，不再依赖本地数据库。
+- [x] 选股胜率与事件热度榜不再依赖本地数据库。胜率：`stock_core/jobs/winrate.py` 由 `daily-digest` 工作流每个交易日重算，口径从「选中价→现价」改为固定持有 1/5/20 个交易日；`history.json` 里 2026-12 之前的日期大多比入选价所在交易日晚 1–4 天（当时任务迟到），所以按入选价匹配日线来定位入选日。热度榜：心跳每轮把盘中事件累计进 `live` 分支的 `feed/intraday/event-heat.json`；同时修掉一个旧缺陷，上一轮快照超过 15 分钟（隔夜、断档）时不再把差值记成「5 分钟异动」。`data` 上的旧 `signals/event-heat.json` 留到阶段 1 收尾时删除。
 - [ ] 模型层上线后删除 `openclaw-watchdog.yml`、外部投递客户端（`openclaw_client.py`、`openclaw_intraday_update.py`）与 `routines/` 下的外部代理说明。
 - [ ] 深度研究引擎（D5）：参考已关闭的 #177，在 `stock_core.research` 上重做，规模控制在原方案的一部分。
 

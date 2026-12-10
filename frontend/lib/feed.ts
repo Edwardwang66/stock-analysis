@@ -224,16 +224,18 @@ export interface TrackedPick { symbol: string; name?: string; score?: number; pi
 export interface TrackedDay { date: string; generated_at?: string; threshold?: number; items: TrackedPick[] }
 export const getScreenerHistory = () => fetchJson<TrackedDay[]>("screener/history.json");
 
-// 周度胜率(Winter 本地 Postgres winrate.py,每周五收盘后投递)
+// 选股前瞻胜率(stock_core/jobs/winrate.py,daily-digest 工作流每个交易日重算)
 export interface WinratePick { symbol: string; date: string; score?: number; pick_price?: number; current_price?: number; ret?: number }
 export interface WinrateCell {
   n: number; win_rate: number | null; avg_ret: number | null; best?: WinratePick | null; worst?: WinratePick | null;
-  /** 实际投递 schema(winter_pg/winrate.py):分数段嵌套在每个 window 内 */
+  /** 分数段嵌套在每个 window 内 */
   by_score_band?: Record<string, WinrateCell>;
 }
 export interface WinrateDoc {
   generated_at?: string;
-  /** 实际键为 picks_total(winrate.py:172);total_picks 仅留作兼容 */
+  /** "trading_days" = 固定持有期口径(2026-12 起);缺失表示旧的「选中价→现价」口径 */
+  holding?: string;
+  /** 实际键为 picks_total;total_picks 仅留作兼容 */
   picks_total?: number; total_picks?: number;
   windows?: Record<string, WinrateCell>;
   /** 顶层分数段:实际投递中不存在(嵌套于 windows.*),留作向前兼容 */
@@ -253,10 +255,16 @@ export interface OvernightDoc {
 }
 export const getOvernight = () => fetchJson<OvernightDoc>("intraday/overnight.json");
 
-// 事件热度榜(Winter PG intraday_events 近7天聚合,每日收盘后投递)
+// 事件热度榜(心跳工作流把盘中快照的事件按日累计,近 7 天,存在 live 分支)
 export interface EventHeatItem { symbol: string; moves: number; highs: number; lows: number; total: number }
 export interface EventHeatDoc { generated_at?: string; window_days?: number; items?: EventHeatItem[] }
-export const getEventHeat = () => fetchJson<EventHeatDoc>("signals/event-heat.json");
+export async function getEventHeat(): Promise<EventHeatDoc | null> {
+  try {
+    const r = await fetch(`${LIVE_REMOTE}/intraday/event-heat.json?t=${Date.now()}`, { cache: "no-store" });
+    if (r.ok) return (await r.json()) as EventHeatDoc;
+  } catch { /* 文件由心跳首次运行后才出现 */ }
+  return null;
+}
 
 // Pre-IPO/24-7 历史(hyperliquid-monitor 每 2h 追加 preipo_history.py)
 export interface PreipoPoint { at: string; marks: Record<string, number> }

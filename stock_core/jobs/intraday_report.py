@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""盘中机器报告(5 分钟节拍,确定性计算,非 LLM;2026-06-10 备胎改三轮循环)。  # rev8-thu-ignite
+"""盘中机器报告(5 分钟节拍,确定性计算,不调用模型)。
 
 覆盖池 = 云端自选池(含 SA LP)∪ 当日 screener ≥80 全名单。
 每轮:批量拉实时报价 → 与上一轮快照对比 → 产出:
   - snapshot: 每只 {price, pct, high, low}
-  - events:   5 分钟异动(|Δ|≥0.8%)、当日新高/新低、放量提示
+  - events:   5 分钟异动(|Δ|≥0.8%)、当日新高/新低
   - summary:  池内涨跌家数/中位涨跌/最强最弱
-写入 feed/intraday/latest.json。由 intraday-report.yml 提交到 live 分支
-(main 历史不被 78 次/日的心跳 commit 污染)。LLM 深读由 OpenClaw 按 events 触发。
+写入 feed/intraday/latest.json,并把本轮事件累计进同目录的 event-heat.json(近 7 天事件热度榜)。
+两个文件都由心跳工作流 intraday-report.yml 提交到 live 分支,不进 main 与 data。
 """
 from __future__ import annotations
 
@@ -18,12 +18,16 @@ import sys
 import time
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = REPO_ROOT
 OUT = Path(os.environ.get("INTRADAY_OUT", ROOT / "feed" / "intraday" / "latest.json"))
+HEAT_OUT = OUT.with_name("event-heat.json")
 MOVE_THRESHOLD = 0.8   # 两轮之间 |Δ%| ≥ 0.8 记为异动事件
+MAX_PREV_AGE = 900     # 上一轮快照超过 15 分钟就不比较:隔夜或断档后的差值不是「5 分钟异动」,高低点也已换日
+HEAT_DAYS = 7
+HEAT_KINDS = {"异动": "moves", "新高": "highs", "新低": "lows"}
 UA = {"User-Agent": "Mozilla/5.0 (compatible; stock-dashboard-intraday/0.1)"}
 
 
@@ -80,14 +84,49 @@ def quote(symbol: str):
         return None
 
 
+def prev_is_fresh(prev_doc: dict, now: datetime) -> bool:
+    try:
+        age = (now - datetime.fromisoformat(prev_doc.get("at", ""))).total_seconds()
+    except (TypeError, ValueError):
+        return False
+    return 0 <= age <= MAX_PREV_AGE
+
+
+def update_heat(prev: dict, events: list[dict], now: datetime) -> dict:
+    """把本轮事件计入当日计数,丢掉窗口之外的日期,重算近 HEAT_DAYS 天的榜单。"""
+    first = (now.date() - timedelta(days=HEAT_DAYS - 1)).isoformat()
+    days = {d: v for d, v in (prev.get("days") or {}).items() if d >= first}
+    today = days.setdefault(now.date().isoformat(), {})
+    for e in events:
+        kind = HEAT_KINDS.get(e.get("type"))
+        if kind:
+            today.setdefault(e["symbol"], {"moves": 0, "highs": 0, "lows": 0})[kind] += 1
+    totals: dict[str, dict] = {}
+    for counts in days.values():
+        for sym, c in counts.items():
+            t = totals.setdefault(sym, {"moves": 0, "highs": 0, "lows": 0})
+            for k in t:
+                t[k] += int(c.get(k, 0))
+    items = [{"symbol": s, **t, "total": sum(t.values())} for s, t in totals.items()]
+    items.sort(key=lambda x: (-x["total"], x["symbol"]))
+    return {
+        "generated_at": now.isoformat(timespec="seconds"),
+        "source": "盘中快照事件按日累计(live 分支)",
+        "window_days": HEAT_DAYS,
+        "items": items[:50],
+        "days": dict(sorted(days.items())),
+    }
+
+
 def main() -> int:
     wl = jload(ROOT / "feed" / "watchlist.json", {})
     pool = list(dict.fromkeys(
         (wl.get("symbols") or [])
         + [f"US:{x['symbol']}" for x in (jload(ROOT / "feed" / "screener" / "latest.json", {}) or {}).get("items", [])]
     ))
+    now = datetime.now(timezone.utc)
     prev_doc = jload(OUT, {})
-    prev_snap = prev_doc.get("snapshot", {})
+    prev_snap = prev_doc.get("snapshot", {}) if prev_is_fresh(prev_doc, now) else {}
 
     snap, events = {}, []
     for s in pool:
@@ -110,7 +149,7 @@ def main() -> int:
     rows.sort(key=lambda x: x[1], reverse=True)
     ups = sum(1 for _, p in rows if p > 0)
     doc = {
-        "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "at": now.isoformat(timespec="seconds"),
         "producer": os.environ.get("INTRADAY_PRODUCER", "winter-loop"),
         "pool_size": len(pool), "quoted": len(snap),
         "summary": {
@@ -124,6 +163,9 @@ def main() -> int:
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n")
+    if snap:
+        heat = update_heat(jload(HEAT_OUT, {}), events, now)
+        HEAT_OUT.write_text(json.dumps(heat, ensure_ascii=False, separators=(",", ":")) + "\n")
     print(f"intraday: {len(snap)}/{len(pool)} 报价 · {len(events)} 事件")
     return 0 if snap else 1
 
