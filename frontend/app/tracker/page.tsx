@@ -150,7 +150,7 @@ export default function TrackerPage() {
         <div className="section">
           <h2>☯ 缠论买卖点统计
             <span className="src" style={{ marginLeft: 10 }}>
-              全宇宙 {cs.universe ?? "—"} 只 · {String(cs.generated_at ?? "").slice(0, 10)} · 每周六重算 · 买点胜=后涨,卖点胜=后跌
+              全宇宙 {cs.universe ?? "—"} 只 · {String(cs.generated_at ?? "").slice(0, 10)} · 每周六重算 · 买点胜=后涨,卖点胜=后跌 · {cs.method === "rolling" ? "逐日滚动识别,信号当日收盘入场" : "旧口径:整段事后识别,胜率含未来信息"}
             </span>
           </h2>
           <div style={{ overflowX: "auto" }}>

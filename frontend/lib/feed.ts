@@ -270,10 +270,12 @@ export async function getEventHeat(): Promise<EventHeatDoc | null> {
 export interface PreipoPoint { at: string; marks: Record<string, number> }
 export const getPreipoHistory = () => fetchJson<PreipoPoint[]>("crypto/preipo-history.json");
 
-// 缠论买卖点全宇宙统计(chan-stats.yml 每周六;chan_engine.py 与前端 chan.ts 同口径)
+// 缠论买卖点全宇宙统计(chan-stats.yml 每周六;stock_core/analysis/chan.py 与前端 chan.ts 同口径)
 export interface ChanStatCell { n: number; win_rate: number | null; avg_ret: number | null }
 export interface ChanStatsDoc {
   generated_at?: string; universe?: number;
+  /** "rolling" = 逐日滚动识别(2026-12 起);缺失表示旧的整段事后识别,胜率含未来信息 */
+  method?: string;
   stats?: Record<string, { d5: ChanStatCell; d20: ChanStatCell }>;
   active?: { symbol: string; kind: string; price: number }[];
 }

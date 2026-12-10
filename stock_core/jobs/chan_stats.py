@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """全宇宙缠论买卖点胜率统计 → feed/signals/chan-stats.json。
 
-对标普 500 ∪ 纳指 100 的每只股票识别全历史买卖点(`stock_core/analysis/chan.py`),统计每类
+对标普 500 ∪ 纳指 100 的每只股票逐日滚动识别买卖点(`stock_core/analysis/chan.rolling_points`):
+每天只用截至当天的数据,买卖点第一次出现的那天记为信号,以当天收盘价入场。统计每类
 (1B/2B/3B/1S/2S/3S)在 +5/+20 根后的胜率与平均收益(买点算涨为胜,卖点算跌为胜),
-并列出最近 3 根内出现买卖点的标的。
+并列出最近 3 根内出现信号的标的。
 
-注意:买卖点是用整段数据一次识别的,笔的端点事后才能确认,所以统计出的胜率含未来信息
-(12 只样本的 5 日胜率约 90%),只能说明形态定义本身,不能当作可交易的回测结果。
+2026-12 之前的版本用整段数据一次识别买卖点,笔的端点事后才能确认,胜率含未来信息(5 日约 90%)。
 
 用法:
   python -m stock_core.jobs.chan_stats            # 全宇宙
@@ -48,7 +48,7 @@ async def run(limit: int) -> int:
                     # 选股任务的 Bar 用 ts(datetime);缠论实现统一用 time(epoch 秒)
                     bars = [SimpleNamespace(time=int(b.ts.timestamp()), high=b.high, low=b.low, close=b.close)
                             for b in raw]
-                    return tk, chan.historical_points(bars)
+                    return tk, chan.rolling_points(bars)
                 except Exception as e:  # noqa: BLE001
                     print(f"  ! {tk}: {e}", file=sys.stderr)
                     return tk, []
@@ -88,9 +88,10 @@ async def run(limit: int) -> int:
         "universe": len(results),
         "stats": table,
         "active": sorted(active, key=lambda x: x["kind"])[:40],
-        "note": "全宇宙缠论买卖点统计(简化口径=chan.ts 同源);买点胜=之后上涨,卖点胜=之后下跌;active=最近3根内出现的买卖点。"
-                "买卖点是用整段数据一次识别的,笔的端点要等后面的 K 线走出来才能确认,所以这里的胜率含未来信息,"
-                "明显高于实盘能做到的水平,不能当作回测结果。非投资建议。",
+        "method": "rolling",
+        "note": "全宇宙缠论买卖点统计(简化口径,与界面标注同源)。逐日滚动识别:每天只用截至当天的数据,"
+                "买卖点第一次出现的那天记为信号,以当天收盘价入场,统计其后 5/20 根的收益;买点胜=之后上涨,卖点胜=之后下跌。"
+                "之后因结构变化而消失的买卖点仍然计入。active=最近 3 根内出现的信号。未计交易成本,非投资建议。",
     }
     # 空结果保护:数据源整体故障时不要用空统计覆盖旧数据(保留旧文件并以失败退出,让 CI 暴露问题)
     if not table and OUT.exists():

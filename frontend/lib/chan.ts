@@ -87,16 +87,28 @@ function buySellPoints(bars: Bar[], st: Stroke[], pivots: Pivot[]): BSPoint[] {
   const pts: BSPoint[] = [];
   if (st.length < 3) return pts;
 
-  // 背驰 -> 第一类买卖点:同向相邻两笔,价格创新高/低但能量(面积)减弱
+  // 第一类买卖点(背驰):同向相邻两笔,价格创新低/新高但 MACD 能量(面积)减弱。
+  // 第二类买卖点:一买之后的下一个底没有跌破它(二卖对称)。
+  // 所以先看最后两笔同向笔;不背驰时再看前一对:前一对背驰、且最后一笔没有破位,
+  // 就是「一买 + 二买」。原先的写法只在最后一笔上找一买,再找它之后的同向笔,二买永远找不到。
+  const diverges = (c: Stroke | undefined, a: Stroke | undefined): boolean =>
+    !!c && !!a && Math.abs(c.area) < Math.abs(a.area) &&
+    (c.dir === "down" ? c.to.price < a.to.price : c.to.price > a.to.price);
   const downs = st.filter((s) => s.dir === "down");
   const ups = st.filter((s) => s.dir === "up");
-  const lastDown = downs[downs.length - 1], prevDown = downs[downs.length - 2];
-  if (lastDown && prevDown && lastDown.to.price < prevDown.to.price && Math.abs(lastDown.area) < Math.abs(prevDown.area)) {
-    pts.push({ time: lastDown.to.time, price: lastDown.to.price, kind: "1B", detail: "底背驰:创新低但 MACD 能量减弱" });
+  const [d1, d2, d3] = [downs[downs.length - 1], downs[downs.length - 2], downs[downs.length - 3]];
+  if (diverges(d1, d2)) {
+    pts.push({ time: d1.to.time, price: d1.to.price, kind: "1B", detail: "底背驰:创新低但 MACD 能量减弱" });
+  } else if (diverges(d2, d3) && d1.to.price > d2.to.price) {
+    pts.push({ time: d2.to.time, price: d2.to.price, kind: "1B", detail: "底背驰:创新低但 MACD 能量减弱" });
+    pts.push({ time: d1.to.time, price: d1.to.price, kind: "2B", detail: "1B 后回调不破前低" });
   }
-  const lastUp = ups[ups.length - 1], prevUp = ups[ups.length - 2];
-  if (lastUp && prevUp && lastUp.to.price > prevUp.to.price && Math.abs(lastUp.area) < Math.abs(prevUp.area)) {
-    pts.push({ time: lastUp.to.time, price: lastUp.to.price, kind: "1S", detail: "顶背驰:创新高但 MACD 能量减弱" });
+  const [u1, u2, u3] = [ups[ups.length - 1], ups[ups.length - 2], ups[ups.length - 3]];
+  if (diverges(u1, u2)) {
+    pts.push({ time: u1.to.time, price: u1.to.price, kind: "1S", detail: "顶背驰:创新高但 MACD 能量减弱" });
+  } else if (diverges(u2, u3) && u1.to.price < u2.to.price) {
+    pts.push({ time: u2.to.time, price: u2.to.price, kind: "1S", detail: "顶背驰:创新高但 MACD 能量减弱" });
+    pts.push({ time: u1.to.time, price: u1.to.price, kind: "2S", detail: "1S 后反弹不破前高" });
   }
 
   // 第三类买卖点:突破中枢后回踩不破 ZG(买)/反抽不破 ZD(卖)
@@ -113,18 +125,6 @@ function buySellPoints(bars: Bar[], st: Stroke[], pivots: Pivot[]): BSPoint[] {
         break;
       }
     }
-  }
-
-  // 第二类买卖点:1B 后首个更高的底(买)/ 1S 后首个更低的顶(卖)
-  const oneB = pts.find((p) => p.kind === "1B");
-  if (oneB) {
-    const after = st.find((s) => s.dir === "down" && s.to.type === "bottom" && s.to.time > oneB.time && s.to.price > oneB.price);
-    if (after) pts.push({ time: after.to.time, price: after.to.price, kind: "2B", detail: "1B 后回调不破前低" });
-  }
-  const oneS = pts.find((p) => p.kind === "1S");
-  if (oneS) {
-    const after = st.find((s) => s.dir === "up" && s.to.type === "top" && s.to.time > oneS.time && s.to.price < oneS.price);
-    if (after) pts.push({ time: after.to.time, price: after.to.price, kind: "2S", detail: "1S 后反弹不破前高" });
   }
 
   // 去重 + 按时间排序
