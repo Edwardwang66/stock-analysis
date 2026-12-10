@@ -90,6 +90,23 @@ class PublishDataTests(unittest.TestCase):
         self.assertEqual(json.loads((self.ws / "feed" / "schema" / "report.schema.json").read_text()), {"main": True})
         self.assertEqual(run(self.ws, "diff", "--cached", "--name-only"), "")
 
+    def test_checkout_removes_files_absent_from_data_so_directory_publish_cannot_resurrect_them(self) -> None:
+        # main 的旧副本里还有一个已从 data 归档删除的文件
+        write(self.ws / "feed" / "screener" / "2026-06-09.json", {"archived": True})
+        run(self.ws, "add", "-A")
+        run(self.ws, "commit", "--quiet", "-m", "stale copy on main")
+        write(self.seed / "feed" / "screener" / "latest.json", {"v": 1})
+        run(self.seed, "add", "-A")
+        run(self.seed, "commit", "--quiet", "-m", "screener on data")
+        run(self.seed, "push", "--quiet", "origin", "HEAD:data")
+        self.assertEqual(self.call("checkout"), 0)
+        self.assertFalse((self.ws / "feed" / "screener" / "2026-06-09.json").exists())
+        self.assertTrue((self.ws / "feed" / "README.md").exists())
+        write(self.ws / "feed" / "screener" / "latest.json", {"v": 2})
+        self.assertEqual(self.call("publish", "-m", "screener", "feed/screener"), 0)
+        self.assertIsNone(self.data_file("feed/screener/2026-06-09.json"))
+        self.assertEqual(json.loads(self.data_file("feed/screener/latest.json")), {"v": 2})
+
     def test_publish_explicit_paths_and_deletion(self) -> None:
         self.call("checkout")
         write(self.ws / "feed" / "market" / "history.json", [1, 2])

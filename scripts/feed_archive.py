@@ -7,6 +7,9 @@
 子命令
   pack   --root R --out DIR [--today YYYY-MM-DD]
          在 DIR 生成 tar.gz 与 pack.json(每个附件的文件清单、SHA-256、字节数)。
+  merge  --manifest pack.json --out DIR --existing DIR2
+         DIR2 里若有 Release 上已存在的同名附件,把其成员并入新包并更新 pack.json;
+         这样重复归档同一「月份 × 家族」时不会用较小的新包覆盖旧包。
   prune  --root R --manifest pack.json --downloaded DIR --repo OWNER/NAME --touched FILE
          先用 DIR 里重新下载的附件逐个核对 SHA-256,全部一致才删除原文件;
          然后更新 feed/archive/index.json、重建 feed/index.json,把涉及的路径写入 FILE。
@@ -15,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import os
 import re
@@ -93,6 +97,33 @@ def cmd_pack(root: Path, out: Path, today: date) -> int:
     return 0
 
 
+def cmd_merge(manifest: Path, out: Path, existing: Path) -> int:
+    """Release 上已有同名附件时,把它的成员并入新包(同名文件以新包为准),避免上传时覆盖掉已归档内容。"""
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    for e in data["entries"]:
+        old = existing / e["asset"]
+        if not old.is_file():
+            continue
+        new = out / e["asset"]
+        merged = out / (e["asset"] + ".merged")
+        members: dict[str, tuple[tarfile.TarInfo, bytes]] = {}
+        for source in (old, new):  # 后者覆盖前者
+            with tarfile.open(source, "r:gz") as tar:
+                for info in tar.getmembers():
+                    if info.isfile():
+                        members[info.name] = (info, tar.extractfile(info).read())
+        with tarfile.open(merged, "w:gz", format=tarfile.PAX_FORMAT) as tar:
+            for name in sorted(members):
+                info, blob = members[name]
+                tar.addfile(info, io.BytesIO(blob))
+        merged.replace(new)
+        added = len(members) - e["count"]
+        e.update(files=sorted(members), count=len(members), bytes=new.stat().st_size, sha256=sha256(new))
+        print(f"{e['asset']}: 与已有附件合并,保留其中 {added} 个本次未打包的文件,共 {len(members)} 个")
+    manifest.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return 0
+
+
 def rebuild_index(root: Path) -> None:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import feed_lib
@@ -153,6 +184,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--root", default=".")
     p.add_argument("--out", required=True)
     p.add_argument("--today", default=None)
+    m = sub.add_parser("merge")
+    m.add_argument("--manifest", required=True)
+    m.add_argument("--out", required=True)
+    m.add_argument("--existing", required=True)
     q = sub.add_parser("prune")
     q.add_argument("--root", default=".")
     q.add_argument("--manifest", required=True)
@@ -160,10 +195,12 @@ def main(argv: list[str] | None = None) -> int:
     q.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", ""))
     q.add_argument("--touched", required=True)
     args = parser.parse_args(argv)
-    root = Path(args.root).resolve()
+    root = Path(getattr(args, "root", ".")).resolve()
     if args.command == "pack":
         today = date.fromisoformat(args.today) if args.today else datetime.now(timezone.utc).date()
         return cmd_pack(root, Path(args.out), today)
+    if args.command == "merge":
+        return cmd_merge(Path(args.manifest), Path(args.out), Path(args.existing))
     if not args.repo:
         parser.error("--repo 或 GITHUB_REPOSITORY 必须提供")
     return cmd_prune(root, Path(args.manifest), Path(args.downloaded), args.repo, Path(args.touched))

@@ -43,12 +43,20 @@ jobs:
           set -euo pipefail
           out="$RUNNER_TEMP/archive"
           dl="$RUNNER_TEMP/archive-downloaded"
-          mkdir -p "$dl"
+          existing="$RUNNER_TEMP/archive-existing"
+          mkdir -p "$dl" "$existing"
           python - "$out/pack.json" > "$RUNNER_TEMP/assets.tsv" <<'PY'
           import json, sys
           for e in json.load(open(sys.argv[1]))["entries"]:
               print(f"{e['release_tag']}\t{e['asset']}\t{e['month']}")
           PY
+          # Release 上已有同名附件时先取回并合并,避免上传时覆盖掉已归档的内容
+          while IFS=$'\t' read -r tag asset month; do
+            if gh release view "$tag" --json assets --jq '.assets[].name' 2>/dev/null | grep -qxF "$asset"; then
+              gh release download "$tag" --pattern "$asset" --dir "$existing" --clobber
+            fi
+          done < "$RUNNER_TEMP/assets.tsv"
+          python scripts/feed_archive.py merge --manifest "$out/pack.json" --out "$out" --existing "$existing"
           while IFS=$'\t' read -r tag asset month; do
             if ! gh release view "$tag" >/dev/null 2>&1; then
               gh release create "$tag" --title "feed 归档 $month" --latest=false \
