@@ -1,33 +1,12 @@
 "use client";
-// 双语股票名称库 + 语言切换(2026-06-10,Edward 要求)。
+// 双语股票名称库:股票、市场、行业的中英文名称(名称是数据,不进界面词典)。
 // - NAME_DB: symbol → [中文名, 英文名]。覆盖每市场代表票 + 云端自选池全量 + 指数/加密。
 // - 解析顺序:NAME_DB[lang] → feed 提供的名称(多为 Yahoo 英文)→ 裸代码。
 // - 不确定的标的宁缺毋错(fallback 显示代码),欢迎随时补充。
-import { useEffect, useState } from "react";
+import type { Lang } from "./i18n";
 
-export type Lang = "zh" | "en";
-const LS_LANG = "ui:lang";
-const EVT = "ui:langchange";
-
-export function getLang(): Lang {
-  if (typeof window === "undefined") return "zh";
-  return (window.localStorage.getItem(LS_LANG) as Lang) || "zh";
-}
-export function setLang(l: Lang): void {
-  window.localStorage.setItem(LS_LANG, l);
-  window.dispatchEvent(new CustomEvent(EVT));
-}
-/** 响应式语言(SSR 安全:首帧 zh,挂载后取真值并监听切换)。 */
-export function useLang(): Lang {
-  const [l, setL] = useState<Lang>("zh");
-  useEffect(() => {
-    setL(getLang());
-    const h = () => setL(getLang());
-    window.addEventListener(EVT, h);
-    return () => window.removeEventListener(EVT, h);
-  }, []);
-  return l;
-}
+// 语言设置在 lib/i18n(界面文案与股票名称共用一个开关);这里转出,旧的导入路径继续可用。
+export { getLang, setLang, useLang, type Lang } from "./i18n";
 
 type Pair = readonly [string, string]; // [zh, en]
 

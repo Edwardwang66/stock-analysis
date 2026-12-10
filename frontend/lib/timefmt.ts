@@ -3,14 +3,17 @@
 "use client";
 import { useEffect, useState } from "react";
 
+import { getLang, translate } from "./i18n";
+
 export type TzKey = "ET" | "CN" | "LOCAL" | "UTC";
 const KEY = "ui:tz:v1";
 
-export const TZ_OPTIONS: { key: TzKey; label: string; tz?: string }[] = [
-  { key: "ET", label: "美东 ET", tz: "America/New_York" },
-  { key: "CN", label: "北京", tz: "Asia/Shanghai" },
-  { key: "LOCAL", label: "本地" },
-  { key: "UTC", label: "UTC", tz: "UTC" },
+// 时区的显示名在词典的 tz.* 里(tz.ET / tz.CN / tz.LOCAL / tz.UTC)
+export const TZ_OPTIONS: { key: TzKey; tz?: string }[] = [
+  { key: "ET", tz: "America/New_York" },
+  { key: "CN", tz: "Asia/Shanghai" },
+  { key: "LOCAL" },
+  { key: "UTC", tz: "UTC" },
 ];
 
 export function getTz(): TzKey {
@@ -46,10 +49,10 @@ function fmt(d: Date, k: TzKey, withDate: boolean, withSec = false): string {
     hour: "2-digit", minute: "2-digit", ...(withSec ? { second: "2-digit" } : {}),
     hour12: false,
   }).format(d);
-  return `${s} ${o.label}`;
+  return `${s} ${translate(getLang(), `tz.${k}`)}`;
 }
 
-/** 时:分(+标签),如 "09:41 美东 ET"。 */
+/** 时:分(+时区标签),如 "09:41 ET"。 */
 export function fmtTime(input: Date | string | number | null | undefined, k?: TzKey, withSec = false): string {
   if (input == null) return "—";
   const d = new Date(input);
@@ -75,14 +78,15 @@ export function useNow(ms = 1000): number {
   return now;
 }
 
-/** 短相对时间:刚刚 / N秒前 / N分钟前 / N小时前(配合 useNow 实时跳动)。 */
+/** 短相对时间:just now / 5s ago / 3m ago / 1.5h ago(配合 useNow 实时跳动)。 */
 export function agoShort(input: Date | string | number | null | undefined, now: number): string {
   if (input == null) return "";
   const t = new Date(input).getTime();
   if (!isFinite(t)) return "";
   const s = Math.max(0, Math.floor((now - t) / 1000));
-  if (s < 5) return "刚刚";
-  if (s < 60) return `${s}秒前`;
-  if (s < 3600) return `${Math.floor(s / 60)}分钟前`;
-  return `${(s / 3600).toFixed(1)}小时前`;
+  const lang = getLang();
+  if (s < 5) return translate(lang, "time.justNow");
+  if (s < 60) return translate(lang, "time.secondsAgo", { n: s });
+  if (s < 3600) return translate(lang, "time.minutesAgo", { n: Math.floor(s / 60) });
+  return translate(lang, "time.hoursAgo", { n: (s / 3600).toFixed(1) });
 }

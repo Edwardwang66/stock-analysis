@@ -49,7 +49,7 @@ function shareHtml({ includeTitle = true } = {}) {
     '<meta property="og:type" content="website">',
     `<meta property="og:url" content="${shareRoot.href}">`,
     `<meta property="og:site_name" content="${shareTitle}">`,
-    '<meta property="og:locale" content="zh_CN">',
+    '<meta property="og:locale" content="en_US">',
     `<meta property="og:image" content="${new URL("og-card-v1.png", shareRoot).href}">`,
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',

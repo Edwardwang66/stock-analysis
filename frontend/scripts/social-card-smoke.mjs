@@ -35,7 +35,7 @@ export function assertSocialMetadata(html, publicRoot) {
     "og:type": "website",
     "og:url": root.href,
     "og:site_name": SHARE_TITLE,
-    "og:locale": "zh_CN",
+    "og:locale": "en_US",
     "og:image": image.href,
     "og:image:width": "1200",
     "og:image:height": "630",
