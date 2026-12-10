@@ -17,6 +17,7 @@ const common = {
     bullish: "Bullish", bearish: "Bearish", neutral: "Neutral",
     strongBullish: "Strong bullish", strongBearish: "Strong bearish",
     overbought: "Overbought", oversold: "Oversold",
+    limitUp: "Limit up", limitDown: "Limit down", preMarket: "Pre-market", afterHours: "After hours",
   },
   state: { loading: "Loading…", empty: "No data", failed: "Failed to load" },
 };

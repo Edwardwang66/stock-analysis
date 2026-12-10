@@ -80,6 +80,7 @@ const TERM_KEYS: Record<string, Key> = {
   看多: "terms.bullish", 看空: "terms.bearish", 中性: "terms.neutral",
   强烈看多: "terms.strongBullish", 强烈看空: "terms.strongBearish",
   超买: "terms.overbought", 超卖: "terms.oversold",
+  涨停: "terms.limitUp", 跌停: "terms.limitDown", 盘前: "terms.preMarket", 盘后: "terms.afterHours",
 };
 export function term(t: T, token: string | null | undefined): string {
   if (!token) return "";

@@ -19,6 +19,7 @@ const zh: Shape<typeof common> = {
     bullish: "看多", bearish: "看空", neutral: "中性",
     strongBullish: "强烈看多", strongBearish: "强烈看空",
     overbought: "超买", oversold: "超卖",
+    limitUp: "涨停", limitDown: "跌停", preMarket: "盘前", afterHours: "盘后",
   },
   state: { loading: "加载中…", empty: "暂无数据", failed: "加载失败" },
 };
