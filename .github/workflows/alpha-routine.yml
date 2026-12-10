@@ -8,13 +8,15 @@ name: Alpha routine (做多做空模型每日/每小时优化)
 # 注:GitHub 定时任务只在默认分支(main)上触发 —— 合并到 main 后自动生效。
 
 on:
-  schedule:
-    - cron: "20 14-21 * * 1-5"   # 盘中每小时(UTC),每点过 20 分
-    - cron: "30 22 * * 1-5"      # 收盘后 EOD 终版
+  # 定时由心跳工作流按 .github/schedule.json 触发(scripts/clock.py);不要在这里加 schedule,否则会重复运行
   workflow_dispatch:
     inputs:
       fast:
         description: "fast 模式(缩短区间,几秒出结果)"
+        type: boolean
+        default: false
+      eod:
+        description: "收盘后终版:额外运行公式因子工厂(时钟在 22:30 UTC 那一班传 true)"
         type: boolean
         default: false
 
@@ -70,7 +72,7 @@ jobs:
           if [ "$FAST" = "true" ]; then ARGS="--fast"; fi
           python scripts/run_routine.py $ARGS
       - name: EOD 公式因子工厂(预算化搜索 + 六门控,仅收盘后那班跑)
-        if: github.event.schedule == '30 22 * * 1-5'
+        if: github.event.inputs.eod == 'true'
         env:
           FEED_HMAC_SECRET: ${{ secrets.FEED_HMAC_SECRET }}
         run: python backtest/factor_factory.py --publish

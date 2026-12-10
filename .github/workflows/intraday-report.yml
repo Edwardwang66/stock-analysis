@@ -1,24 +1,24 @@
-name: Intraday report (盘中5分钟机器报告)
+name: Heartbeat (intraday snapshot + job clock)
 
-# 覆盖:全球时段(亚→欧→美接力,00:00-20:00 UTC 工作日)。
-# ⚠️ GitHub 对 */5 高频 cron 会静默丢弃(2026-06-10 实测 Winter 睡后备胎 4 小时没接上)。
-# 对策:*/15 调度(成功率高)+ 每次 run 内部三轮循环(轮间 sleep 310s>守卫290s,避免第二轮被自己第一轮触发退位),
-#      维持 5 分钟节拍;public 仓库 Actions 分钟免费,sleep 不构成成本问题。
-#      三轮 ≈ 3×(50s 报价 + ≤20s 保活 curl) + 2×310s + checkout/setup ≈ 14-15 分钟,timeout 留 18 分钟
-#      (此前 11 分钟 + 只 sleep 一次 = 实际只跑两轮)。
-# 备胎守卫仍生效:每轮先查 live 新鲜度,Winter 循环在岗(<290s)即跳过该轮。
-# 产物经 git worktree 直接提交 live 分支(不切换主工作区,避免 stash 竞态)。
+# 仓库的心跳:一条靠 workflow_dispatch 自续的链,全天运行,每轮约 5 分钟,做两件事:
+#   1. 任务时钟(每轮):python scripts/clock.py tick 按 .github/schedule.json 触发到点的定时工作流。
+#      GitHub 自带的 schedule 对本仓库延迟数小时(2026-12 实测中位 4.5–7.8 小时),不能用来准点触发。
+#   2. 盘中快照(工作日 00:00–20:59 UTC):Winter 循环不在岗(live 数据超过 290 秒)时,
+#      运行 intraday_report.py 并把 feed/intraday/latest.json 提交到 live 分支。
+# 每次运行三轮(轮间 sleep 310 秒),结束时调起下一棒。下面的 schedule 只是链断掉后的重新点火,
+# 它本身可能迟到数小时;concurrency 保证同一时刻只有一条链(新的排队运行会顶掉旧的排队运行)。
+# public 仓库 Actions 分钟免费,sleep 不构成成本。
 on:
   schedule:
-    - cron: "*/15 0-20 * * 1-5"
+    - cron: "*/15 * * * *"
   push:
-    paths: ["scripts/intraday_report.py"]
+    paths: ["scripts/intraday_report.py", "scripts/clock.py", ".github/schedule.json"]
     branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: write
-  actions: write   # 自续链 gh workflow run 必需
+  actions: write   # 自续链与任务时钟的 workflow_dispatch 必需
 
 concurrency:
   group: intraday-report
@@ -39,11 +39,21 @@ jobs:
         run: |
           git fetch origin live:live 2>/dev/null || git branch live
           git worktree add /tmp/live live
-      - name: 三轮循环(5 分钟节拍 × 3,内嵌备胎守卫)
+      - name: 三轮循环(5 分钟节拍 × 3:任务时钟 + 盘中快照)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3; do
+            # 任务时钟:触发到点的定时工作流;出错只告警,不影响心跳
+            python scripts/clock.py tick || echo "::warning::clock tick 失败"
+            H=$(date -u +%-H); DOW=$(date -u +%u)
+            if [ "$DOW" -gt 5 ] || [ "$H" -gt 20 ]; then
+              echo "第 ${i} 轮:非盘中时段,只跑时钟"
+              [ "$i" -lt 3 ] && sleep 310 || true
+              continue
+            fi
             cd /tmp/live && git pull --ff-only origin live 2>/dev/null || true
             cd "$GITHUB_WORKSPACE"
             AGE=$(python -c "import json,datetime as d; at=json.load(open('/tmp/live/feed/intraday/latest.json')).get('at',''); print(int((d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(at)).total_seconds()) if at else 99999)" 2>/dev/null || echo 99999)
@@ -64,18 +74,14 @@ jobs:
             fi
             [ "$i" -lt 3 ] && sleep 310 || true
           done
-      - name: 自续链:调起下一棒(GITHUB_TOKEN 实验;失败则靠 cron/watchdog 重新点火)
+      - name: 自续链:调起下一棒(失败则靠 schedule 重新点火)
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # 仅交易时段自续(00:00-20:00 UTC 工作日),避免夜里空转
-          H=$(date -u +%H); DOW=$(date -u +%u)
-          if [ "$DOW" -le 5 ] && [ "$H" -lt 20 ]; then
-            for r in 1 2 3; do
-              gh workflow run intraday-report.yml --ref main && { echo "下一棒已调起"; break; }
-              echo "自续第 ${r} 次失败,20s 后重试…"; sleep 20
-            done
-          else
-            echo "非交易时段,链止"
-          fi
+          for r in 1 2 3; do
+            gh workflow run intraday-report.yml --ref main && { echo "下一棒已调起"; exit 0; }
+            echo "自续第 ${r} 次失败,20s 后重试…"; sleep 20
+          done
+          echo "::error::自续失败,心跳将中断,等 schedule 重新点火"
+          exit 1

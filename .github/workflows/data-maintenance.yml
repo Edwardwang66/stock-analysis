@@ -4,8 +4,7 @@ name: Data maintenance (data 分支归档与同步)
 #          重新下载核对 SHA-256 后才从 data 分支删除(重构决策 D4)。
 # sync-from-main:切换期把 main 上的 feed/ 镜像到 data 分支(只在切换写入目标时手动运行)。
 on:
-  schedule:
-    - cron: "17 3 1 * *"
+  # 定时由心跳工作流按 .github/schedule.json 触发(scripts/clock.py);不要在这里加 schedule,否则会重复运行
   workflow_dispatch:
     inputs:
       task:
@@ -22,7 +21,7 @@ concurrency:
 
 jobs:
   archive:
-    if: github.event_name == 'schedule' || inputs.task == 'archive'
+    if: inputs.task == 'archive'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -74,7 +73,7 @@ jobs:
           python scripts/publish_data.py publish --author "data-maintenance[bot]" -m "archive: 归档超期 feed 文件 ($(date -u +%Y-%m))" --paths-from "$RUNNER_TEMP/touched.txt"
 
   sync:
-    if: github.event_name == 'workflow_dispatch' && inputs.task == 'sync-from-main'
+    if: inputs.task == 'sync-from-main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

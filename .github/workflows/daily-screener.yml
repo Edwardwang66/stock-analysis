@@ -4,9 +4,7 @@ name: Daily screener (技术评分≥80)
 #   1) 提交到 feed/screener/(供 /screener 页面实时读取)
 #   2) 开一个 GitHub Issue 并指派给仓库所有者(GitHub 会邮件通知你)
 on:
-  schedule:
-    # 美股收盘 16:00 ET ≈ 20:00/21:00 UTC;留富余在 22:30 UTC 周一到周五跑
-    - cron: "30 22 * * 1-5"
+  # 定时由心跳工作流按 .github/schedule.json 触发(scripts/clock.py);不要在这里加 schedule,否则会重复运行
   push:
     paths: ["backend/app/analysis/signals.py", "scripts/daily_screener.py"]
     branches: [main]

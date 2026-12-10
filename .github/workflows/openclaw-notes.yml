@@ -9,10 +9,7 @@ name: OpenClaw daily notes (个股 AI 解读)
 # 然后 push 到 main。Winter 本机循环活着时这只是备胎;断了由它兜底,保证每日覆盖不空窗。
 # 注:盘前/收盘前的"叙事报告"仍走 LLM 侧(本工作流不产出),这里只负责确定性的全池覆盖。
 on:
-  schedule:
-    # daily-screener 在 22:30 UTC(工作日)跑、约 00:1x UTC 完成;留富余在次日 01:00 UTC 跑 notes。
-    # 2-6 = 周二到周六 UTC,对应周一到周五的美股收盘。
-    - cron: "0 1 * * 2-6"
+  # 定时由心跳工作流按 .github/schedule.json 触发(scripts/clock.py);不要在这里加 schedule,否则会重复运行
   workflow_dispatch:
     inputs:
       throttle:

@@ -7,8 +7,7 @@ name: Hyperliquid monitor (衍生品情报 2h)
 # 写 feed/crypto/state.json + 发布 feed 报告,commit 回仓。加密 24/7,周末照跑。
 
 on:
-  schedule:
-    - cron: "10 */2 * * *"
+  # 定时由心跳工作流按 .github/schedule.json 触发(scripts/clock.py);不要在这里加 schedule,否则会重复运行
   workflow_dispatch:
 
 permissions:

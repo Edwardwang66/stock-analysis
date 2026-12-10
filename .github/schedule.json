@@ -1,0 +1,22 @@
+{
+  "comment": "任务时间表(UTC)。由心跳工作流 intraday-report.yml 每轮调用 scripts/clock.py tick 读取并触发;这里列出的工作流不能再有自己的 schedule 触发。grace_minutes 是心跳中断后仍会补跑的最长迟到时间。",
+  "jobs": [
+    {"workflow": "premarket-pack.yml", "cron": "40 12 * * 1-5", "grace_minutes": 90},
+    {"workflow": "openclaw-watchdog.yml", "cron": "40 13 * * 1-5", "grace_minutes": 60},
+    {"workflow": "openclaw-watchdog.yml", "cron": "45 19 * * 1-5", "grace_minutes": 60},
+    {"workflow": "alpha-routine.yml", "cron": "20 14-21 * * 1-5", "grace_minutes": 45},
+    {"workflow": "alpha-routine.yml", "cron": "30 22 * * 1-5", "grace_minutes": 120, "inputs": {"eod": "true"}},
+    {"workflow": "daily-screener.yml", "cron": "30 22 * * 1-5", "grace_minutes": 180},
+    {"workflow": "market-snapshot.yml", "cron": "30 7 * * 1-5", "grace_minutes": 120},
+    {"workflow": "market-snapshot.yml", "cron": "45 22 * * 1-5", "grace_minutes": 120},
+    {"workflow": "daily-digest.yml", "cron": "30 23 * * 1-5", "grace_minutes": 180},
+    {"workflow": "openclaw-notes.yml", "cron": "0 1 * * 2-6", "grace_minutes": 180},
+    {"workflow": "hyperliquid-monitor.yml", "cron": "10 */2 * * *", "grace_minutes": 100},
+    {"workflow": "feed-watchdog.yml", "cron": "0 9,21 * * *", "grace_minutes": 120},
+    {"workflow": "feed-watchdog.yml", "cron": "25 0-20 * * 1-5", "grace_minutes": 45},
+    {"workflow": "funds-13f.yml", "cron": "0 10 * * 1,4", "grace_minutes": 360},
+    {"workflow": "chan-stats.yml", "cron": "30 0 * * 6", "grace_minutes": 360},
+    {"workflow": "monthly-studies.yml", "cron": "0 23 1 * *", "grace_minutes": 720},
+    {"workflow": "data-maintenance.yml", "cron": "17 3 1 * *", "grace_minutes": 720, "inputs": {"task": "archive"}}
+  ]
+}

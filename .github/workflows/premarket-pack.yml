@@ -6,8 +6,7 @@ name: Premarket pack (盘前隔夜要素包)
 # 顺带把 live 分支的盘中快照 latest.json 作为每日副本提交到 main
 # (审计 SLA、Pages 捆绑快照与 /desk 兜底都读 main 副本;盘中 5 分钟真值仍只进 live 分支)。
 on:
-  schedule:
-    - cron: "40 12 * * 1-5"
+  # 定时由心跳工作流按 .github/schedule.json 触发(scripts/clock.py);不要在这里加 schedule,否则会重复运行
   push:
     paths: ["scripts/premarket_pack.py"]
     branches: [main]
