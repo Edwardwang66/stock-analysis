@@ -1,57 +1,57 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-11T15:21:41Z",
+  "updated_at": "2026-12-11T16:11:02Z",
   "freshness": {
-    "last_report_at": "2026-12-11T15:21:41Z",
+    "last_report_at": "2026-12-11T16:11:01Z",
     "market_data_asof": "2026-12-10",
     "report_age_hours": 0.0,
-    "data_age_days": 1.64,
+    "data_age_days": 1.67,
     "stale": false,
     "sources": {
       "signals_book": {
         "exists": true,
         "asof": "2026-12-10",
-        "age_days": 1.64
+        "age_days": 1.67
       },
       "market_state": {
         "exists": true,
         "asof": "2026-12-10",
-        "age_days": 1.64
+        "age_days": 1.67
       },
       "screener": {
         "exists": true,
         "asof": "2026-12-10",
-        "age_days": 1.64
+        "age_days": 1.67
       },
       "rs_ranks": {
         "exists": true,
         "asof": "2026-12-10",
-        "age_days": 1.64
+        "age_days": 1.67
       },
       "stock_notes": {
         "exists": true,
         "asof": "2026-12-10T14:58:06Z",
-        "age_days": 1.02
+        "age_days": 1.05
       },
       "intraday": {
         "exists": true,
         "asof": "2026-12-11T12:39:42+00:00",
-        "age_days": 0.11
+        "age_days": 0.15
       },
       "market_history": {
         "exists": true,
         "asof": "2026-12-11T07:33:48+00:00",
-        "age_days": 0.32
+        "age_days": 0.36
       },
       "funds_13f": {
         "exists": true,
         "asof": "2026-11-16",
-        "age_days": 25.64
+        "age_days": 25.67
       },
       "crypto_state": {
         "exists": true,
-        "asof": "2026-12-11T14:12:55Z",
-        "age_days": 0.05
+        "asof": "2026-12-11T16:11:00Z",
+        "age_days": 0.0
       }
     }
   },
@@ -64,16 +64,16 @@
     "verdict": "holdout(2025-01-01起)净 Sharpe=-0.45≤0 —— 终检不过,按 R4/R5 应淘汰;全样本净 Sharpe=-0.30≤0(净成本是唯一货币 R4)"
   },
   "stats": {
-    "total_reports": 239,
+    "total_reports": 240,
     "archived_reports": 1539,
     "by_kind": {
-      "routine": 183,
+      "routine": 184,
       "manual": 45,
       "openclaw": 11
     },
     "by_producer": {
+      "hyperliquid-monitor": 117,
       "github-actions-routine": 67,
-      "hyperliquid-monitor": 116,
       "factor-factory-local": 28,
       "study-downshift": 7,
       "study-pbo": 7,
@@ -87,7 +87,7 @@
       "openclaw-agent:residual-analyst": 3
     },
     "last_24h": 8,
-    "last_7d": 37
+    "last_7d": 38
   },
   "timeline": {
     "2026-06-06": 1,
@@ -137,9 +137,24 @@
     "2026-12-08": 5,
     "2026-12-09": 6,
     "2026-12-10": 7,
-    "2026-12-11": 7
+    "2026-12-11": 8
   },
   "reports": [
+    {
+      "id": "hl-monitor-2026-12-11T1611Z",
+      "kind": "routine",
+      "produced_at": "2026-12-11T16:11:01Z",
+      "asof_data": "2026-12-11",
+      "producer": "hyperliquid-monitor",
+      "agent_role": "crowding-monitor",
+      "net_sharpe": null,
+      "verdict": null,
+      "n_alerts": 3,
+      "n_candidates": 0,
+      "contribution_type": "regime_update",
+      "contribution_summary": "HL 衍生品情报:23 流动永续持仓面,跨所错位 65,HIP-3 24/7 资产 129。",
+      "path": "reports/hl-monitor-2026-12-11T1611Z.json"
+    },
     {
       "id": "routine-2026-12-11T1521Z",
       "kind": "routine",
@@ -1024,24 +1039,16 @@
       "contribution_type": "regime_update",
       "contribution_summary": "HL 衍生品情报:22 流动永续持仓面,跨所错位 74,HIP-3 24/7 资产 110。",
       "path": "reports/hl-monitor-2026-11-29T1653Z.json"
-    },
-    {
-      "id": "hl-monitor-2026-11-29T0708Z",
-      "kind": "routine",
-      "produced_at": "2026-11-29T07:08:56Z",
-      "asof_data": "2026-11-29",
-      "producer": "hyperliquid-monitor",
-      "agent_role": "crowding-monitor",
-      "net_sharpe": null,
-      "verdict": null,
-      "n_alerts": 3,
-      "n_candidates": 0,
-      "contribution_type": "regime_update",
-      "contribution_summary": "HL 衍生品情报:18 流动永续持仓面,跨所错位 96,HIP-3 24/7 资产 106。",
-      "path": "reports/hl-monitor-2026-11-29T0708Z.json"
     }
   ],
   "contributions": [
+    {
+      "at": "2026-12-11T16:11:01Z",
+      "producer": "hyperliquid-monitor",
+      "id": "hl-monitor-2026-12-11T1611Z",
+      "type": "regime_update",
+      "summary": "HL 衍生品情报:23 流动永续持仓面,跨所错位 65,HIP-3 24/7 资产 129。"
+    },
     {
       "at": "2026-12-11T15:21:41Z",
       "producer": "github-actions-routine",
@@ -1697,15 +1704,6 @@
       "id": "hl-monitor-2026-11-25T1410Z",
       "type": "regime_update",
       "summary": "HL 衍生品情报:23 流动永续持仓面,跨所错位 88,HIP-3 24/7 资产 124。"
-    },
-    {
-      "at": "2026-11-25T04:59:47Z",
-      "producer": "factor-factory-local",
-      "id": "factory-local-2026-11-25T0459Z",
-      "type": "new_factor",
-      "candidates_proposed": 304,
-      "candidates_accepted": 0,
-      "summary": "本仓公式因子工厂实跑:预注册 N=304,0 过 train 门控,0 过 holdout 终检进 shadow。"
     }
   ]
 }
