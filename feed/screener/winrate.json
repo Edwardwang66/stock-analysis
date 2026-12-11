@@ -1,97 +1,266 @@
 {
-  "generated_at": "2026-06-10T05:16:39+00:00",
-  "source": "winter local Postgres picks + Yahoo current prices",
-  "method": "For each window, includes picks at least that many calendar days old; returns are current_price / pick_price - 1.",
-  "picks_total": 31,
-  "priced": 31,
+  "generated_at": "2026-12-11T23:31:49+00:00",
+  "source": "feed/screener/history.json 入选记录 + Yahoo 日线收盘价",
+  "method": "持有 N 个交易日:入选价所在日线之后第 N 根日线的收盘价 / 入选价 - 1;未走满 N 个交易日的记录不计入。同一只股票连续多日入选按多条记录计,样本之间不独立。",
+  "holding": "trading_days",
+  "picks_total": 2081,
+  "priced": 2071,
   "windows": {
     "d1": {
-      "n": 0,
-      "win_rate": null,
-      "avg_ret": null,
-      "best": null,
-      "worst": null,
+      "n": 2067,
+      "win_rate": 0.493,
+      "avg_ret": -0.001003,
+      "best": {
+        "symbol": "US:DLTR",
+        "date": "2026-11-03",
+        "score": 80,
+        "pick_price": 134.07,
+        "current_price": 147.0,
+        "ret": 0.096442
+      },
+      "worst": {
+        "symbol": "US:ILMN",
+        "date": "2026-10-29",
+        "score": 80,
+        "pick_price": 290.06,
+        "current_price": 235.99,
+        "ret": -0.18641
+      },
       "by_score_band": {
         "80-84": {
-          "n": 0,
-          "win_rate": null,
-          "avg_ret": null,
-          "best": null,
-          "worst": null
+          "n": 1097,
+          "win_rate": 0.4695,
+          "avg_ret": -0.002192,
+          "best": {
+            "symbol": "US:DLTR",
+            "date": "2026-11-03",
+            "score": 80,
+            "pick_price": 134.07,
+            "current_price": 147.0,
+            "ret": 0.096442
+          },
+          "worst": {
+            "symbol": "US:ILMN",
+            "date": "2026-10-29",
+            "score": 80,
+            "pick_price": 290.06,
+            "current_price": 235.99,
+            "ret": -0.18641
+          }
         },
         "85-89": {
-          "n": 0,
-          "win_rate": null,
-          "avg_ret": null,
-          "best": null,
-          "worst": null
+          "n": 933,
+          "win_rate": 0.5166,
+          "avg_ret": 0.000207,
+          "best": {
+            "symbol": "US:MMM",
+            "date": "2026-11-03",
+            "score": 85,
+            "pick_price": 177.05,
+            "current_price": 193.95,
+            "ret": 0.095453
+          },
+          "worst": {
+            "symbol": "US:MRNA",
+            "date": "2026-10-21",
+            "score": 85,
+            "pick_price": 245.81,
+            "current_price": 202.63,
+            "ret": -0.175664
+          }
         },
         "90+": {
-          "n": 0,
-          "win_rate": null,
-          "avg_ret": null,
-          "best": null,
-          "worst": null
+          "n": 37,
+          "win_rate": 0.5946,
+          "avg_ret": 0.003745,
+          "best": {
+            "symbol": "US:GWW",
+            "date": "2026-11-03",
+            "score": 90,
+            "pick_price": 1397.98,
+            "current_price": 1489.39,
+            "ret": 0.065387
+          },
+          "worst": {
+            "symbol": "US:AMCR",
+            "date": "2026-11-04",
+            "score": 90,
+            "pick_price": 48.5,
+            "current_price": 45.84,
+            "ret": -0.054845
+          }
         }
       }
     },
     "d5": {
-      "n": 0,
-      "win_rate": null,
-      "avg_ret": null,
-      "best": null,
-      "worst": null,
+      "n": 1990,
+      "win_rate": 0.4658,
+      "avg_ret": -0.006321,
+      "best": {
+        "symbol": "US:BIIB",
+        "date": "2026-11-25",
+        "score": 80,
+        "pick_price": 261.44,
+        "current_price": 308.25,
+        "ret": 0.179047
+      },
+      "worst": {
+        "symbol": "US:NOW",
+        "date": "2026-10-26",
+        "score": 80,
+        "pick_price": 158.18,
+        "current_price": 106.01,
+        "ret": -0.329814
+      },
       "by_score_band": {
         "80-84": {
-          "n": 0,
-          "win_rate": null,
-          "avg_ret": null,
-          "best": null,
-          "worst": null
+          "n": 1037,
+          "win_rate": 0.4561,
+          "avg_ret": -0.007161,
+          "best": {
+            "symbol": "US:BIIB",
+            "date": "2026-11-25",
+            "score": 80,
+            "pick_price": 261.44,
+            "current_price": 308.25,
+            "ret": 0.179047
+          },
+          "worst": {
+            "symbol": "US:NOW",
+            "date": "2026-10-26",
+            "score": 80,
+            "pick_price": 158.18,
+            "current_price": 106.01,
+            "ret": -0.329814
+          }
         },
         "85-89": {
-          "n": 0,
-          "win_rate": null,
-          "avg_ret": null,
-          "best": null,
-          "worst": null
+          "n": 916,
+          "win_rate": 0.4705,
+          "avg_ret": -0.005733,
+          "best": {
+            "symbol": "US:HPE",
+            "date": "2026-09-29",
+            "score": 85,
+            "pick_price": 61.49,
+            "current_price": 70.48,
+            "ret": 0.146203
+          },
+          "worst": {
+            "symbol": "US:LITE",
+            "date": "2026-10-09",
+            "score": 85,
+            "pick_price": 1103.35,
+            "current_price": 824.13,
+            "ret": -0.253066
+          }
         },
         "90+": {
-          "n": 0,
-          "win_rate": null,
-          "avg_ret": null,
-          "best": null,
-          "worst": null
+          "n": 37,
+          "win_rate": 0.6216,
+          "avg_ret": 0.002658,
+          "best": {
+            "symbol": "US:EW",
+            "date": "2026-11-02",
+            "score": 90,
+            "pick_price": 93.26,
+            "current_price": 104.71,
+            "ret": 0.122775
+          },
+          "worst": {
+            "symbol": "US:IFF",
+            "date": "2026-11-02",
+            "score": 90,
+            "pick_price": 94.63,
+            "current_price": 84.43,
+            "ret": -0.107788
+          }
         }
       }
     },
     "d20": {
-      "n": 0,
-      "win_rate": null,
-      "avg_ret": null,
-      "best": null,
-      "worst": null,
+      "n": 1561,
+      "win_rate": 0.5035,
+      "avg_ret": -0.022019,
+      "best": {
+        "symbol": "US:MRNA",
+        "date": "2026-10-12",
+        "score": 80,
+        "pick_price": 213.74,
+        "current_price": 269.0,
+        "ret": 0.258538
+      },
+      "worst": {
+        "symbol": "US:LITE",
+        "date": "2026-10-09",
+        "score": 85,
+        "pick_price": 1103.35,
+        "current_price": 538.59,
+        "ret": -0.511859
+      },
       "by_score_band": {
         "80-84": {
-          "n": 0,
-          "win_rate": null,
-          "avg_ret": null,
-          "best": null,
-          "worst": null
+          "n": 780,
+          "win_rate": 0.4936,
+          "avg_ret": -0.019856,
+          "best": {
+            "symbol": "US:MRNA",
+            "date": "2026-10-12",
+            "score": 80,
+            "pick_price": 213.74,
+            "current_price": 269.0,
+            "ret": 0.258538
+          },
+          "worst": {
+            "symbol": "US:MRVL",
+            "date": "2026-10-09",
+            "score": 80,
+            "pick_price": 275.28,
+            "current_price": 141.2,
+            "ret": -0.487068
+          }
         },
         "85-89": {
-          "n": 0,
-          "win_rate": null,
-          "avg_ret": null,
-          "best": null,
-          "worst": null
+          "n": 746,
+          "win_rate": 0.5161,
+          "avg_ret": -0.024791,
+          "best": {
+            "symbol": "US:BIIB",
+            "date": "2026-11-04",
+            "score": 85,
+            "pick_price": 254.46,
+            "current_price": 308.25,
+            "ret": 0.211389
+          },
+          "worst": {
+            "symbol": "US:LITE",
+            "date": "2026-10-09",
+            "score": 85,
+            "pick_price": 1103.35,
+            "current_price": 538.59,
+            "ret": -0.511859
+          }
         },
         "90+": {
-          "n": 0,
-          "win_rate": null,
-          "avg_ret": null,
-          "best": null,
-          "worst": null
+          "n": 35,
+          "win_rate": 0.4571,
+          "avg_ret": -0.011142,
+          "best": {
+            "symbol": "US:EW",
+            "date": "2026-11-02",
+            "score": 90,
+            "pick_price": 93.26,
+            "current_price": 104.11,
+            "ret": 0.116341
+          },
+          "worst": {
+            "symbol": "US:PLTR",
+            "date": "2026-10-08",
+            "score": 90,
+            "pick_price": 198.78,
+            "current_price": 154.99,
+            "ret": -0.220294
+          }
         }
       }
     }
