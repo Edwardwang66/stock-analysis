@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "id": "hl-monitor-2026-12-12T0411Z",
+  "kind": "routine",
+  "produced_at": "2026-12-12T04:11:15Z",
+  "asof_data": "2026-12-12",
+  "producer": {
+    "name": "hyperliquid-monitor",
+    "agent_role": "crowding-monitor",
+    "run_url": "https://github.com/Edwardwang66/stock-analysis/actions/runs/48929261608"
+  },
+  "alerts": [
+    {
+      "level": "info",
+      "code": "funding-extreme",
+      "message": "ALGO 资金费年化 -95%(OI $5M)——挤压/单边持仓信号。",
+      "tickers": [
+        "ALGO"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "funding-extreme",
+      "message": "AAVE 资金费年化 -63%(OI $35M)——挤压/单边持仓信号。",
+      "tickers": [
+        "AAVE"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "afterhours-proxy",
+      "message": "24/7 美股代理:SP500 永续 24h +0.91% (mark 7091.0,$388M/日)——盘后/周末缺口参考。",
+      "tickers": []
+    }
+  ],
+  "contribution": {
+    "type": "regime_update",
+    "summary": "HL 衍生品情报:19 流动永续持仓面,跨所错位 70,HIP-3 24/7 资产 128。"
+  },
+  "notes": "数据源 Hyperliquid 公开 info 接口;HIP-3 永续价为 mark 价,仅作参考,非证券报价。",
+  "signature": {
+    "alg": "HMAC-SHA256",
+    "key_id": "default",
+    "value": "3f084edae98959b98fd752b4f7c54fc098d73e8fa52dee13fa352288302df1f0"
+  }
+}
