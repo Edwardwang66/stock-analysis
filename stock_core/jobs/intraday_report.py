@@ -4,7 +4,7 @@
 覆盖池 = 云端自选池(含 SA LP)∪ 当日 screener ≥80 全名单。
 每轮:批量拉实时报价 → 与上一轮快照对比 → 产出:
   - snapshot: 每只 {price, pct, high, low}
-  - events:   5 分钟异动(|Δ|≥0.8%)、当日新高/新低
+  - events:   5 分钟异动(|Δ|≥0.8%)、当日新高/新低;type/detail 是中文说明,kind/value 是供界面翻译的结构化字段
   - summary:  池内涨跌家数/中位涨跌/最强最弱
 写入 feed/intraday/latest.json,并把本轮事件累计进同目录的 event-heat.json(近 7 天事件热度榜)。
 两个文件都由心跳工作流 intraday-report.yml 提交到 live 分支,不进 main 与 data。
@@ -139,11 +139,11 @@ def main() -> int:
         if p and p.get("price") and q["price"]:
             d5 = (q["price"] / p["price"] - 1) * 100
             if abs(d5) >= MOVE_THRESHOLD:
-                events.append({"symbol": s, "type": "异动", "detail": f"5分钟 {d5:+.2f}%", "price": q["price"]})
+                events.append({"symbol": s, "type": "异动", "detail": f"5分钟 {d5:+.2f}%", "price": q["price"], "kind": "move", "value": round(d5, 2)})
         if p and q.get("high") and p.get("high") and q["high"] > p["high"]:
-            events.append({"symbol": s, "type": "新高", "detail": f"刷新当日高点 {q['high']}", "price": q["price"]})
+            events.append({"symbol": s, "type": "新高", "detail": f"刷新当日高点 {q['high']}", "price": q["price"], "kind": "high", "value": q["high"]})
         if p and q.get("low") and p.get("low") and q["low"] < p["low"]:
-            events.append({"symbol": s, "type": "新低", "detail": f"刷新当日低点 {q['low']}", "price": q["price"]})
+            events.append({"symbol": s, "type": "新低", "detail": f"刷新当日低点 {q['low']}", "price": q["price"], "kind": "low", "value": q["low"]})
 
     rows = [(s, v["pct"]) for s, v in snap.items() if v.get("pct") is not None]
     rows.sort(key=lambda x: x[1], reverse=True)

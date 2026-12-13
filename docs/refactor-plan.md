@@ -72,7 +72,6 @@
 
 代理可以接着做：
 - 2026-12-16 观察期结束后：确认 `main` 零机器人提交、watchdog 无 critical，然后删除 `main` 上的旧 `feed/` 数据（只留 `schema/`、`inbox/` 与说明）、`publication.py stage` 子命令、`publish sync` 与 `data-sync-from-main` 任务，并按第 3 节验收指标。
-- feed 中文文字的结构化（阶段 5 最后一项），不急。
 
 ## 5. 执行清单
 
@@ -190,7 +189,7 @@
 - [x] 拆分 `frontend/lib/datasource.ts`：改成 `lib/datasource/` 下的 `types`、`http`、`cache`、`providers`、`quotes`、`bars` 六个模块，对外导出不变。删除 FastAPI 适配路径（`NEXT_PUBLIC_API_BASE`、健康检查、来源页的后端状态面板、搜索的后端分支）。库里不再写死 Vercel 地址：没有 `NEXT_PUBLIC_EDGE_BASE`、也不在 `*.vercel.app` 上时不用 Edge；GitHub Pages 的地址改在 `deploy-pages.yml` 里配置，可用仓库变量 `EDGE_BASE` 覆盖或设为 `off`。
 - [x] 国际化（D1）：`frontend/lib/i18n/`，按命名空间分文件的 `en`/`zh` 词典（中文的类型由英文推出，缺键或多键过不了类型检查），默认英文；页面、组件与 `lib` 里生成展示文字的函数全部改用词典，三元表达式清零；名称语言切换并入同一开关。与 Python 或 feed 共用的中文标识词（看多、涨停、盘前等）保留在代码里，显示时经 `term()` 翻译。`scripts/tests/lib/han.mjs` 检查界面代码里残留的中文，词典测试检查两种语言的键与占位符一致。
 - [x] 修复水合错误：首页、`desk`、`tracker`、`portfolio` 的时钟在静态 HTML 里写的是构建时的时间，开休市徽章也是构建时算的，React 丢掉整页服务端标记重新渲染（`main` 上就有）。改为挂载后再显示，两种语言 11 个页面都没有水合错误。
-- [ ] feed 里的中文文字：盘中事件说明（「刷新当日低点」「5分钟 +0.9%」）、个股解读的方法论字段与规则版正文、期货与指数名称由 Python 写成中文，英文界面下照原样显示。要翻译需让生产者输出结构化字段（事件类型与数值、方法论计数与方向），前端再按词典拼句；规则版正文与模型正文是否出英文版另行决定。
+- [x] feed 里的中文文字：盘中事件增加 `kind`/`value`，个股解读的方法论增加结构化的 `methodology.data`（TD9 方向与计数、距高点与分位、SuperTrend 方向与翻转距离、缠论笔方向、位置与背驰），中文说明照旧保留；前端 `lib/feedText.ts` 按当前语言拼句，旧数据没有这些字段时原样显示。期货与指数名称改从名称库取。个股解读与简报的正文仍是中文：规则版与模型版是否出英文版，等模型试跑后再定。
 - [x] 为 `frontend/lib` 增加单元测试：数据源回退顺序 10 个用例（用假的 `fetch` 记录请求顺序：Edge → 盘中快照 → 公共代理的固定次序、加密直连、缓存命中不发请求、全部失败时抛错），指标手算用例 6 个；与对拍、类型生成检查一起由 `npm run test:lib` 运行。
 
 ### 阶段 6：收尾

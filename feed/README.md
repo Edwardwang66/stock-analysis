@@ -26,7 +26,7 @@ feed 数据契约：存放位置、数据家族与生产者/消费者、写入�
 | `market/` | 报告派生的市场状态与市场历史 | 报告发布、market-snapshot | 首页、desk、intel |
 | `factory/` | 因子候选与来源 | 报告发布 | intel；不检查六门控语义 |
 | `screener/` | 评分、历史、胜率、当日汇总与盘前、收盘前简报 Markdown | daily screener、daily digest、stock-notes、market-brief | screener、tracker、reports、watchdog |
-| `stock-notes/` | 个股解读、索引、立场历史、模型用量（`model-usage.json`） | 个股解读任务、日报 | 个股页与日常任务；仓库内任务直写，不经报告接入 |
+| `stock-notes/` | 个股解读（方法论字段同时有中文说明与结构化的 `methodology.data`）、索引、立场历史、模型用量（`model-usage.json`） | 个股解读任务、日报 | 个股页与日常任务；仓库内任务直写，不经报告接入 |
 | `intraday/` | 盘前要素包与盘中快照的每日副本 | premarket-pack | 首页、desk |
 | `crypto/`、`funds/` | Hyperliquid 状态与 Pre-IPO 历史、13F 持仓 | hyperliquid-monitor、funds-13f | intel 与报告页 |
 | `studies/` | 月度研究 Markdown 与 S&P600 成分股缓存 | monthly-studies | 研究索引 |

@@ -3,26 +3,61 @@
   "title": "IntradayDoc",
   "description": "盘中 5 分钟快照。实时版本在 live 分支;data 分支上是盘前任务存的每日副本。",
   "type": "object",
-  "required": ["at", "pool_size", "quoted", "summary", "events", "snapshot"],
+  "required": [
+    "at",
+    "pool_size",
+    "quoted",
+    "summary",
+    "events",
+    "snapshot"
+  ],
   "properties": {
-    "at": {"type": "string"},
-    "pool_size": {"type": "number"},
-    "quoted": {"type": "number"},
+    "at": {
+      "type": "string"
+    },
+    "pool_size": {
+      "type": "number"
+    },
+    "quoted": {
+      "type": "number"
+    },
     "summary": {
       "type": "object",
-      "required": ["up", "down", "median_pct", "top", "bottom"],
+      "required": [
+        "up",
+        "down",
+        "median_pct",
+        "top",
+        "bottom"
+      ],
       "properties": {
-        "up": {"type": "number"},
-        "down": {"type": "number"},
-        "median_pct": {"type": ["number", "null"]},
+        "up": {
+          "type": "number"
+        },
+        "down": {
+          "type": "number"
+        },
+        "median_pct": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
         "top": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["symbol", "pct"],
+            "required": [
+              "symbol",
+              "pct"
+            ],
             "properties": {
-              "symbol": {"type": "string"},
-              "pct": {"type": "number"}
+              "symbol": {
+                "type": "string"
+              },
+              "pct": {
+                "type": "number"
+              }
             },
             "additionalProperties": true
           }
@@ -31,10 +66,17 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["symbol", "pct"],
+            "required": [
+              "symbol",
+              "pct"
+            ],
             "properties": {
-              "symbol": {"type": "string"},
-              "pct": {"type": "number"}
+              "symbol": {
+                "type": "string"
+              },
+              "pct": {
+                "type": "number"
+              }
             },
             "additionalProperties": true
           }
@@ -46,12 +88,38 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["symbol", "type", "detail", "price"],
+        "required": [
+          "symbol",
+          "type",
+          "detail",
+          "price"
+        ],
         "properties": {
-          "symbol": {"type": "string"},
-          "type": {"type": "string"},
-          "detail": {"type": "string"},
-          "price": {"type": "number"}
+          "symbol": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number"
+          },
+          "kind": {
+            "description": "结构化事件类型,供界面翻译;type/detail 是中文说明",
+            "type": "string",
+            "enum": [
+              "move",
+              "high",
+              "low"
+            ]
+          },
+          "value": {
+            "description": "move 为 5 分钟涨跌幅(%),high/low 为新的当日高低点",
+            "type": "number"
+          }
         },
         "additionalProperties": true
       }
@@ -60,17 +128,41 @@
       "type": "object",
       "additionalProperties": {
         "type": "object",
-        "required": ["price", "pct", "high", "low"],
+        "required": [
+          "price",
+          "pct",
+          "high",
+          "low"
+        ],
         "properties": {
-          "price": {"type": "number"},
-          "pct": {"type": ["number", "null"]},
-          "high": {"type": ["number", "null"]},
-          "low": {"type": ["number", "null"]}
+          "price": {
+            "type": "number"
+          },
+          "pct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "high": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "low": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
         },
         "additionalProperties": true
       }
     },
-    "producer": {"type": "string"}
+    "producer": {
+      "type": "string"
+    }
   },
   "additionalProperties": true
 }

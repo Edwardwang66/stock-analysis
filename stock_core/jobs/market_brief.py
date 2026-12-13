@@ -57,7 +57,7 @@ def methodology_for(symbols: list[str]) -> dict[str, dict]:
         note = fl.load_json(os.path.join(fl.REPO_ROOT, sn.note_relpath(sym)), None)
         if not isinstance(note, dict):
             continue
-        fields = {k: v for k, v in (note.get("methodology") or {}).items() if v not in (None, "")}
+        fields = {k: v for k, v in (note.get("methodology") or {}).items() if v not in (None, "") and k != "data"}
         if fields:
             out[sym] = {"note_date": note.get("date"), "stance": note.get("stance"), **fields}
     return out

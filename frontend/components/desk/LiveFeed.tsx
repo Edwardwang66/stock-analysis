@@ -3,6 +3,7 @@
 import Link from "next/link";
 
 import type { IntradayDoc } from "@/lib/feed";
+import { eventText } from "@/lib/feedText";
 import { useLang, useT } from "@/lib/i18n";
 import { nameOf } from "@/lib/markets";
 import { agoShort, fmtTime, type TzKey } from "@/lib/timefmt";
@@ -56,7 +57,7 @@ export default function LiveFeed({ live, evFilter, setEvFilter, tzKey, nowTick }
                   borderColor: e.type === EVENT_LOW ? DOWN : e.type === EVENT_HIGH ? UP : "#f7b500" }}>{eventLabel(t, e.type)}</span>
                 {nameOf(e.symbol, lang)} <span className="src">{e.symbol.replace(/^US:/, "")}</span>
               </span>
-              <span className="src">{e.detail} @ {fmt(e.price)}</span>
+              <span className="src">{eventText(t, e)} @ {fmt(e.price)}</span>
             </Link>
           ))}
         </div>

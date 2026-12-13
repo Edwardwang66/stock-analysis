@@ -44,5 +44,29 @@ class FreshnessTests(unittest.TestCase):
         self.assertFalse(ir.prev_is_fresh({"at": "2026-12-10T14:58:00"}, NOW))  # 没有时区
 
 
+
+class EventFieldTests(unittest.TestCase):
+    def test_events_carry_kind_and_value(self) -> None:
+        from unittest import mock
+        import json, os, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            out = os.path.join(tmp, "latest.json")
+            prev = {"at": (datetime.now(timezone.utc) - timedelta(minutes=5)).isoformat(),
+                    "snapshot": {"US:A": {"price": 100.0, "pct": 0.0, "high": 101.0, "low": 99.0}}}
+            with open(out, "w") as fh:
+                json.dump(prev, fh)
+            quote = {"price": 102.0, "pct": 2.0, "high": 102.5, "low": 98.5}
+            with mock.patch.object(ir, "OUT", __import__("pathlib").Path(out)), \
+                    mock.patch.object(ir, "HEAT_OUT", __import__("pathlib").Path(tmp) / "heat.json"), \
+                    mock.patch.object(ir, "jload", side_effect=lambda p, d: json.load(open(p)) if os.path.exists(p) else ({"symbols": ["US:A"]} if "watchlist" in str(p) else d)), \
+                    mock.patch.object(ir, "quote", return_value=quote), mock.patch.object(ir.time, "sleep"):
+                ir.main()
+            events = {e["kind"]: e for e in json.load(open(out))["events"]}
+        self.assertEqual(events["move"]["value"], 2.0)
+        self.assertEqual(events["move"]["type"], "异动")
+        self.assertEqual(events["high"]["value"], 102.5)
+        self.assertEqual(events["low"]["value"], 98.5)
+
+
 if __name__ == "__main__":
     unittest.main()

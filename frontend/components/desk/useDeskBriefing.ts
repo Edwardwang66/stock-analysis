@@ -32,10 +32,11 @@ export function useDeskBriefing(input: BriefingInput): BriefItem[] {
     const out: BriefItem[] = [];
     // 1) 宏观:期货 + 亚洲最大异动
     if (ovn?.futures && ovn.date === today()) {
-      const f = Object.values(ovn.futures).map((x) => `${x.name.replace("期货", "")} ${x.pct >= 0 ? "+" : ""}${x.pct}%`).join(" / "); // i18n-ignore: feed 里的期货名称后缀
-      const asia = Object.values(ovn.asia ?? {}).sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct))[0];
+      // 期货与指数名称按当前语言取自名称库(IDX:<代码>),取不到才用 feed 里的中文名
+      const f = Object.entries(ovn.futures).map(([code, x]) => `${nameOf(`IDX:${code}`, lang) || x.name} ${x.pct >= 0 ? "+" : ""}${x.pct}%`).join(" / ");
+      const asia = Object.entries(ovn.asia ?? {}).sort(([, a], [, b]) => Math.abs(b.pct) - Math.abs(a.pct))[0];
       const asiaText = asia
-        ? ` · ${t("desk.briefing.asiaTop", { name: asia.name, pct: `${asia.pct >= 0 ? "+" : ""}${asia.pct}%` })}`
+        ? ` · ${t("desk.briefing.asiaTop", { name: nameOf(`IDX:${asia[0]}`, lang) || asia[1].name, pct: `${asia[1].pct >= 0 ? "+" : ""}${asia[1].pct}%` })}`
         : "";
       out.push({ icon: "🌐", text: `${t("desk.briefing.futures", { list: f })}${asiaText}` });
     }

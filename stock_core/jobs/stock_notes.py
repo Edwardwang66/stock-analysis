@@ -280,31 +280,40 @@ def _supertrend(highs: list[float], lows: list[float], closes: list[float], peri
             direction.append(-1)
         else:
             direction.append(direction[-1])
-    last_flip = "未见近端翻转"
-    for i in range(n - 1, 0, -1):
-        if direction[i] != direction[i - 1]:
-            last_flip = f"约 {n - i} 个交易日前翻转"
-            break
+    flip_bars = next((n - i for i in range(n - 1, 0, -1) if direction[i] != direction[i - 1]), None)
+    last_flip = f"约 {flip_bars} 个交易日前翻转" if flip_bars is not None else "未见近端翻转"
     return ("多头" if direction[-1] > 0 else "空头"), last_flip
 
 
-def _chan_macd_summary(closes: list[float]) -> str:
+def _chan_state(closes: list[float]) -> dict | None:
+    """缠论近似的结构化结果:笔方向 up/down/range、位置 upper/lower/inside、是否有背驰迹象。样本不足时为 None。"""
     if len(closes) < 40:
-        return "缠论近似: 样本不足，无法稳定判断笔/背驰"
+        return None
     ema12, ema26 = _ema(closes, 12), _ema(closes, 26)
     macd = [a - b for a, b in zip(ema12, ema26)]
     signal = _ema(macd, 9)
     hist = [m - s for m, s in zip(macd, signal)]
     short = closes[-1] - closes[-6]
     mid = closes[-1] - closes[-21]
-    pen = "上行笔" if short > 0 and mid >= 0 else ("下行笔" if short < 0 and mid <= 0 else "震荡笔")
+    stroke = "up" if short > 0 and mid >= 0 else ("down" if short < 0 and mid <= 0 else "range")
     recent_high, recent_low = max(closes[-20:]), min(closes[-20:])
     pos = (closes[-1] - recent_low) / (recent_high - recent_low) if recent_high > recent_low else 0.5
-    boundary = "接近中枢上沿" if pos >= 0.75 else ("接近中枢下沿" if pos <= 0.25 else "位于中枢内部")
+    zone = "upper" if pos >= 0.75 else ("lower" if pos <= 0.25 else "inside")
     hist5 = sum(abs(x) for x in hist[-5:])
     hist20 = sum(abs(x) for x in hist[-20:-15]) if len(hist) >= 20 else hist5
-    divergence = "有背驰迹象" if (pen == "上行笔" and hist5 < hist20 * 0.75) or (pen == "下行笔" and hist5 < hist20 * 0.75) else "暂未见明显 MACD 面积背驰"
-    return f"缠论近似: 当前{pen}，{boundary}，{divergence}"
+    return {"stroke": stroke, "zone": zone, "divergence": stroke != "range" and hist5 < hist20 * 0.75}
+
+
+_STROKE_ZH = {"up": "上行笔", "down": "下行笔", "range": "震荡笔"}
+_ZONE_ZH = {"upper": "接近中枢上沿", "lower": "接近中枢下沿", "inside": "位于中枢内部"}
+
+
+def _chan_macd_summary(closes: list[float]) -> str:
+    state = _chan_state(closes)
+    if state is None:
+        return "缠论近似: 样本不足，无法稳定判断笔/背驰"
+    divergence = "有背驰迹象" if state["divergence"] else "暂未见明显 MACD 面积背驰"
+    return f"缠论近似: 当前{_STROKE_ZH[state['stroke']]}，{_ZONE_ZH[state['zone']]}，{divergence}"
 
 
 def _rs_for_symbol(symbol: str) -> int | None:
@@ -337,6 +346,7 @@ def _methodology_fields(metrics: dict, rs: int | None = None) -> dict:
     pos52 = ((price - lo52) / (hi52 - lo52) * 100) if price and hi52 and lo52 and hi52 > lo52 else None
     st_dir, st_flip = _supertrend(highs, lows, closes)
     chan = _chan_macd_summary(closes)
+    flip_bars = int(st_flip.split()[1]) if st_flip.startswith("约 ") else None
     td_text = f"{td_dir}{td_count}" + ("(防衰竭)" if td_count >= 7 else "")
     pos_text = f"距高 {drawdown:.1f}% · {pos52:.0f}分位" if pos52 is not None and drawdown is not None else "样本不足"
     chan_text = chan.replace("缠论近似: 当前", "")
@@ -346,6 +356,13 @@ def _methodology_fields(metrics: dict, rs: int | None = None) -> dict:
         "supertrend": f"{st_dir}·{st_flip}",
         "chan": chan_text,
         **({"rs": rs} if rs is not None else {}),
+        # 同样的结论的结构化版本,界面按当前语言拼句;None 表示样本不足
+        "data": {
+            "td9": {"dir": {"上行": "up", "下行": "down"}.get(td_dir), "count": td_count} if td_dir in ("上行", "下行") else None,
+            "week52": {"from_high_pct": round(drawdown, 1), "percentile": round(pos52)} if pos52 is not None and drawdown is not None else None,
+            "supertrend": {"dir": "up" if st_dir == "多头" else "down", "flip_bars": flip_bars} if st_dir in ("多头", "空头") else None,
+            "chan": _chan_state(closes),
+        },
     }
 
 
