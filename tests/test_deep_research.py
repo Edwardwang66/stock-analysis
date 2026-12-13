@@ -87,6 +87,17 @@ def test_factory_and_score_vs_rs(feed):
     assert "=-1.000" in rs["claim"] and "两者反向" in rs["claim"] and "日期不同" in rs["claim"]
 
 
+def test_notes_coverage_is_measured_against_the_watchlist(feed):
+    feed("watchlist.json", {"version": 1, "updated_at": "x", "symbols": ["US:A", "US:B"]})
+    feed("stock-notes/index.json", {"updated_at": "2026-12-13T01:00:00Z", "symbols": [
+        {"symbol": "US:A", "date": "2026-12-13"}, {"symbol": "US:B", "date": "2026-12-12"},
+        {"symbol": "US:OLD", "date": "2026-07-01"}]})
+    feed("stock-notes/US-A.json", {"symbol": "US:A", "date": "2026-12-13", "producer": "rule-notes"})
+    out = dr.q_notes_coverage()
+    assert "2 只里 1 只" in out["claim"] and "['US:B']" in out["claim"] and out["alert"]
+    assert "{'rule-notes': 1}" in out["claim"] and "另有 1 份" in out["claim"] and "2026-07-01" in out["claim"]
+
+
 def test_missing_inputs_become_open_questions(feed):
     doc = dr.run(now=NOW)
     assert doc["counts"] == {"confirmed": 0, "refuted": 0, "open": len(dr.QUESTIONS)}

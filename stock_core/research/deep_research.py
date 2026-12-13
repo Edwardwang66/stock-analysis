@@ -232,24 +232,30 @@ def q_score_vs_rs() -> dict:
 
 
 def q_notes_coverage() -> dict:
-    """个股解读的覆盖:最新日期覆盖了多少只,其余停在哪天;模型撰写与规则版各占多少。"""
+    """自选池里的标的今天都有解读吗;由谁撰写;索引里还有多少已不在自选池的旧解读。"""
     idx = _feed("stock-notes/index.json")
     syms = (idx or {}).get("symbols") or []
-    if not syms:
-        return {"open": "stock-notes/index.json 缺失或为空"}
-    dates = {}
-    for s in syms:
-        dates[s.get("date")] = dates.get(s.get("date"), 0) + 1
-    newest = max(d for d in dates if d)
+    watch = set((_feed("watchlist.json", {}) or {}).get("symbols") or [])
+    if not syms or not watch:
+        return {"open": "stock-notes/index.json 或 watchlist.json 缺失或为空"}
+    newest = max(s.get("date") or "" for s in syms)
+    by_symbol = {s.get("symbol"): s for s in syms}
+    covered = [sym for sym in watch if (by_symbol.get(sym) or {}).get("date") == newest]
+    behind = sorted(sym for sym in watch if sym not in covered)
+    orphans = [s for s in syms if s.get("symbol") not in watch]
     producers = {}
-    for path in glob.glob(os.path.join(fl.FEED, "stock-notes", "*-*.json")):
-        note = fl.load_json(path, {})
-        if isinstance(note, dict) and note.get("symbol") and note.get("date") == newest:
-            producers[note.get("producer", "?")] = producers.get(note.get("producer", "?"), 0) + 1
-    claim = (f"{len(syms)} 份解读分布在 {len(dates)} 个日期上,最新日 {newest} 覆盖 {dates[newest]} 份({dates[newest] / len(syms):.0%})。"
-             f"最新日的来源:{producers or '无法读取'}。横截面统计要按日期分层,否则会把旧解读当今天的观点。")
-    return {"claim": claim, "asof": newest, "alert": dates[newest] / len(syms) < 0.7,
-            "evidence": [ev("stock-notes/index.json", "symbols[].date", dict(sorted(dates.items())[-5:]), idx.get("updated_at"))]}
+    for sym in covered:
+        note = fl.load_json(os.path.join(fl.FEED, "stock-notes", sym.replace(":", "-") + ".json"), {})
+        name = note.get("producer", "?") if isinstance(note, dict) else "?"
+        producers[name] = producers.get(name, 0) + 1
+    claim = (f"自选池 {len(watch)} 只里 {len(covered)} 只有最新日 {newest} 的解读({len(covered) / len(watch):.0%})"
+             + (f",没跟上的:{behind[:10]}{'…' if len(behind) > 10 else ''}" if behind else "")
+             + f"。最新解读的来源:{producers or '无法读取'}。"
+             + (f"索引里另有 {len(orphans)} 份解读的标的已不在自选池,最早停在 {min(o.get('date') or '' for o in orphans)},"
+                "个股页仍会显示这些旧解读。" if orphans else ""))
+    return {"claim": claim, "asof": newest, "alert": len(covered) / len(watch) < 0.9,
+            "evidence": [ev("watchlist.json", "symbols", f"{len(watch)} 只", None),
+                         ev("stock-notes/index.json", "symbols[].date", f"{len(covered)} 只为 {newest}", idx.get("updated_at"))]}
 
 
 def q_freshness() -> dict:
