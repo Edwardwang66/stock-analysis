@@ -35,7 +35,7 @@ export function chanHistory(bars) {
   for (let t = 60; t <= bars.length; t += 7) {
     const view = bars.slice(0, t);
     const index = new Map(view.map((b, i) => [b.time, i]));
-    for (const p of computeChan(view).points) rows.push([t, index.get(p.time), p.kind, p.price]);
+    for (const p of computeChan(view, "zh").points) rows.push([t, index.get(p.time), p.kind, p.price]);
   }
   return rows;
 }
@@ -46,8 +46,9 @@ export function snapshot(bars) {
   const lows = bars.map((b) => b.low);
   const m = macd(closes);
   const bb = bollinger(closes, 20, 2);
-  const a = analyze(bars);
-  const c = computeChan(bars);
+  // 基准里的信号名是中文(与 Python 侧一致),所以固定用中文词典计算
+  const a = analyze(bars, "zh");
+  const c = computeChan(bars, "zh");
   const index = new Map(bars.map((b, i) => [b.time, i]));
   return {
     indicators: {

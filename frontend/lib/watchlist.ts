@@ -1,4 +1,6 @@
 // 自选列表(localStorage 持久化,静态站点可用)。
+import { getLang, translate, type Lang } from "./i18n";
+
 const KEY = "watchlist";
 
 export function getWatchlist(): string[] {
@@ -41,9 +43,9 @@ export function exportUserData(): void {
 }
 
 /** 合并导入(并集,不覆盖现有);返回新增自选数,格式错误抛异常。 */
-export function importUserData(text: string): number {
+export function importUserData(text: string, lang: Lang = getLang()): number {
   const data = JSON.parse(text);
-  if (!data || !Array.isArray(data.watchlist)) throw new Error("格式不对:缺 watchlist 数组");
+  if (!data || !Array.isArray(data.watchlist)) throw new Error(translate(lang, "analysis.watchlist.badFormat"));
   const cur = getWatchlist();
   const incoming = data.watchlist.filter((s: unknown): s is string => typeof s === "string" && /^[A-Z]+:.+$/.test(s as string));
   const merged = Array.from(new Set([...cur, ...incoming]));

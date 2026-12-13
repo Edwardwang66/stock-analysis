@@ -1,6 +1,7 @@
 // 各数据源的取数实现:盘中快照(live 分支)、Binance(加密,直连)、Yahoo(股票与指数,经公共 CORS 代理)。
 //
 // ⚠️ 免费源仅供演示/自用;商用对外须换授权源(见 docs/compliance.md)。
+import { getLang, translate, type Lang } from "../i18n";
 import { CORS_PROXIES, fetchT } from "./http";
 import { parseSymbol, type Bar, type Quote } from "./types";
 
@@ -42,12 +43,12 @@ const B_INTERVAL: Record<string, string> = {
 // 不同周期下取的根数(配合 range 控制时间跨度)
 const B_LIMIT: Record<string, number> = { "1mo": 30, "3mo": 90, "6mo": 180, "1y": 365, "2y": 730, "5y": 1000 };
 
-async function binanceQuote(code: string): Promise<Quote> {
+async function binanceQuote(code: string, lang: Lang): Promise<Quote> {
   const r = await fetchT(`${BINANCE}/api/v3/ticker/24hr?symbol=${code}`);
   if (!r.ok) throw new Error(`Binance HTTP ${r.status}`);
   const d = await r.json();
   // 无效 symbol 时 Binance 返回 {"code":-1121},+undefined = NaN 会污染下游合计
-  if (d.lastPrice == null || !Number.isFinite(+d.lastPrice)) throw new Error(`Binance 无 ${code} 报价`);
+  if (d.lastPrice == null || !Number.isFinite(+d.lastPrice)) throw new Error(translate(lang, "analysis.datasource.binanceNoQuote", { code }));
   return {
     symbol: `CRYPTO:${code}`, price: +d.lastPrice, change: +d.priceChange, changePct: +d.priceChangePercent,
     high: +d.highPrice, low: +d.lowPrice, currency: "USDT", source: "Binance",
@@ -82,7 +83,7 @@ const Y_INTERVAL: Record<string, string> = {
 // Yahoo 对分钟线有跨度上限:1m≤7d、5m/15m/30m≤60d、60m≤730d
 const Y_INTRADAY_MAX: Record<string, string> = { "1m": "5d", "5m": "1mo", "15m": "1mo", "30m": "3mo", "1h": "3mo" };
 const _RANGE_DAYS: Record<string, number> = { "1d": 1, "5d": 5, "1mo": 30, "3mo": 90, "6mo": 180, "1y": 365, "2y": 730, "5y": 1825 };
-async function yahooChart(ycode: string, range: string, interval: string): Promise<any> {
+async function yahooChart(ycode: string, range: string, interval: string, lang: Lang): Promise<any> {
   // 分钟/小时线 Yahoo 限制跨度,range 上限收窄
   const cap = Y_INTRADAY_MAX[interval];
   const yr = cap
@@ -102,12 +103,12 @@ async function yahooChart(ycode: string, range: string, interval: string): Promi
       lastErr = e;
     }
   }
-  throw new Error(`Yahoo 全部代理失败:${lastErr?.message || lastErr}`);
+  throw new Error(translate(lang, "analysis.datasource.yahooProxiesFailed", { reason: String(lastErr?.message || lastErr) }));
 }
-async function yahooQuote(market: string, code: string): Promise<Quote> {
+async function yahooQuote(market: string, code: string, lang: Lang): Promise<Quote> {
   // ⚠️ range 必须 1d:chartPreviousClose 的语义是「请求窗口前一根的收盘」,
   // 用 5d 会算成对 5 天前的涨跌幅(曾导致 AAPL 显示 -7.82% 实为 -3.64%)。
-  const res = await yahooChart(yahooCode(market, code), "1d", "1d");
+  const res = await yahooChart(yahooCode(market, code), "1d", "1d", lang);
   const m = res.meta;
   const prev = m.regularMarketPreviousClose ?? m.chartPreviousClose ?? m.previousClose;
   const change = m.regularMarketPrice != null && prev != null ? m.regularMarketPrice - prev : null;
@@ -118,8 +119,8 @@ async function yahooQuote(market: string, code: string): Promise<Quote> {
     currency: m.currency ?? "", source: "Yahoo",
   };
 }
-async function yahooOHLCV(market: string, code: string, range: string, interval: string): Promise<Bar[]> {
-  const res = await yahooChart(yahooCode(market, code), range, interval);
+async function yahooOHLCV(market: string, code: string, range: string, interval: string, lang: Lang): Promise<Bar[]> {
+  const res = await yahooChart(yahooCode(market, code), range, interval, lang);
   const ts: number[] = res.timestamp ?? [];
   const q = res.indicators.quote[0];
   const bars: Bar[] = [];
@@ -130,13 +131,13 @@ async function yahooOHLCV(market: string, code: string, range: string, interval:
   return bars;
 }
 
-/** 逐只直连:加密走 Binance,其余走 Yahoo。 */
-export function fetchQuoteDirect(symbol: string): Promise<Quote> {
+/** 逐只直连:加密走 Binance,其余走 Yahoo。lang 只决定出错信息的语言。 */
+export function fetchQuoteDirect(symbol: string, lang: Lang = getLang()): Promise<Quote> {
   const { market, code } = parseSymbol(symbol);
-  return market === "CRYPTO" ? binanceQuote(code) : yahooQuote(market, code);
+  return market === "CRYPTO" ? binanceQuote(code, lang) : yahooQuote(market, code, lang);
 }
 
-export function fetchBarsDirect(symbol: string, range: string, interval: string): Promise<Bar[]> {
+export function fetchBarsDirect(symbol: string, range: string, interval: string, lang: Lang = getLang()): Promise<Bar[]> {
   const { market, code } = parseSymbol(symbol);
-  return market === "CRYPTO" ? binanceOHLCV(code, range, interval) : yahooOHLCV(market, code, range, interval);
+  return market === "CRYPTO" ? binanceOHLCV(code, range, interval) : yahooOHLCV(market, code, range, interval, lang);
 }

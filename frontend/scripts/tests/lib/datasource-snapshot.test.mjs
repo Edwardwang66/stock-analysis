@@ -24,7 +24,7 @@ test("三只以上股票缺报价时用新鲜的盘中快照,不走公共代理"
   assert.equal(quotes["US:AAA"].price, 110);
   assert.ok(Math.abs(quotes["US:AAA"].change - 10) < 1e-9);          // 由涨跌幅反推昨收 100
   assert.equal(quotes["US:BBB"].change, null);
-  assert.match(quotes["US:AAA"].source, /^快照/);
+  assert.match(quotes["US:AAA"].source, /^Snapshot/);
   assert.equal(quotes["CRYPTO:BTCUSDT"].source, "Binance");
   assert.equal(partial.length, 4);                                    // 每只都渐进回调一次
   assert.deepEqual([...new Set(calls.map(hostOf))].sort(), ["data-api.binance.vision", "raw.githubusercontent.com"]);

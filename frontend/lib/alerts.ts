@@ -1,6 +1,8 @@
 // 价格提醒(纯前端:localStorage 存储,首页 30s 刷新循环顺带检查,零后端成本)。
 // 一次性触发:命中后标记 triggered,不重复打扰;可手动删除/重设。
 
+import { getLang, translate, type Lang } from "./i18n";
+
 export interface PriceAlert {
   id: string;
   symbol: string;
@@ -66,12 +68,12 @@ export function checkAlerts(prices: Record<string, number | null | undefined>): 
 }
 
 /** 浏览器通知(用户允许时);失败静默,页内横幅兜底。 */
-export function notify(fired: PriceAlert[], nameOf: (s: string) => string): void {
+export function notify(fired: PriceAlert[], nameOf: (s: string) => string, lang: Lang = getLang()): void {
   if (!fired.length || typeof Notification === "undefined") return;
   const send = () => fired.forEach((a) => {
     try {
       new Notification(`${nameOf(a.symbol)} ${a.dir === "above" ? "≥" : "≤"} ${a.target}`, {
-        body: `当前 ${a.triggeredPrice} · ${a.symbol}`,
+        body: translate(lang, "analysis.alerts.notifyBody", { price: a.triggeredPrice ?? "", symbol: a.symbol }),
       });
     } catch { /* ignore */ }
   });

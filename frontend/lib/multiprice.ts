@@ -1,5 +1,7 @@
 // 跨交易所暗号报价聚合 —— 同一币种并发多家免费源,演示「多源接入 + 互相校验」。
 // 全部无 key、CORS OK:Binance / OKX / Coinbase / CoinPaprika。
+import { getLang, translate, type Lang } from "./i18n";
+
 export interface ExPrice { exchange: string; price: number | null; err?: string }
 
 function base(code: string): string {
@@ -14,7 +16,7 @@ const PAPRIKA: Record<string, string> = {
 
 async function j(url: string): Promise<any> { const r = await fetch(url); if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }
 
-export async function getCrossExchange(code: string): Promise<ExPrice[]> {
+export async function getCrossExchange(code: string, lang: Lang = getLang()): Promise<ExPrice[]> {
   const b = base(code);
   const jobs: { exchange: string; run: () => Promise<number> }[] = [
     { exchange: "Binance", run: async () => +(await j(`https://data-api.binance.vision/api/v3/ticker/price?symbol=${code}`)).price },
@@ -25,6 +27,6 @@ export async function getCrossExchange(code: string): Promise<ExPrice[]> {
 
   return Promise.all(jobs.map(async (job) => {
     try { return { exchange: job.exchange, price: await job.run() }; }
-    catch (e: any) { return { exchange: job.exchange, price: null, err: e?.message || "失败" }; }
+    catch (e: any) { return { exchange: job.exchange, price: null, err: e?.message || translate(lang, "analysis.datasource.failed") }; }
   }));
 }

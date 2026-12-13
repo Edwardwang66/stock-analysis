@@ -9,6 +9,7 @@
 // 为估算参考,非真实持仓成本。
 
 import type { Bar } from "./datasource";
+import { getLang, translate, type Lang } from "./i18n";
 
 export interface ChipLevel { price: number; volume: number; profit: boolean }
 export interface ChipDist {
@@ -22,7 +23,7 @@ export interface ChipDist {
   note: string;
 }
 
-export function computeChips(bars: Bar[], price: number, nBins = 60, halfLife = 60): ChipDist | null {
+export function computeChips(bars: Bar[], price: number, nBins = 60, halfLife = 60, lang: Lang = getLang()): ChipDist | null {
   const data = bars.filter((b) => b.high > 0 && b.low > 0 && b.volume > 0);
   if (data.length < 10 || !(price > 0)) return null;
 
@@ -72,10 +73,10 @@ export function computeChips(bars: Bar[], price: number, nBins = 60, halfLife = 
     if (before < highCut && acc >= highCut) { cHigh = l.price; break; }
   }
 
-  const note =
-    profitRatio >= 0.7 ? "高获利盘,上方抛压偏重,留意获利了结。"
-      : profitRatio <= 0.2 ? "深度套牢盘,上方套牢需化解,反弹易遇压。"
-        : "获利与套牢盘相对均衡。";
+  const note = translate(lang,
+    profitRatio >= 0.7 ? "analysis.chips.note.highProfit"
+      : profitRatio <= 0.2 ? "analysis.chips.note.deepLoss"
+        : "analysis.chips.note.balanced");
 
   return { levels, price, profitRatio, avgCost, support, resistance, conc90: { low: cLow, high: cHigh }, note };
 }
