@@ -34,7 +34,7 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 | `alpha-routine.yml` | 例行报告；收盘后跑公式因子工厂 | 时钟 `20 14-21 * * 1-5`、`30 22 * * 1-5`；手动（`fast`） | `data`（清单记录的报告、信号、市场、索引） | `contents: write` |
 | `hyperliquid-monitor.yml` | Hyperliquid 衍生品快照与 Pre-IPO 历史 | 时钟 `10 */2 * * *`；手动 | `data` | `contents: write` |
 | `daily-screener.yml` | 技术评分选股、RS 排名、当日 Issue | 时钟 `30 22 * * 1-5`；相关脚本 push；手动（`threshold`） | `data`（`screener/`、`watchlist.json`、RS 文件）；Issue | `contents: write`、`issues: write` |
-| `daily-digest.yml` | 重算选股前瞻胜率（持有 1/5/20 个交易日）、选股追踪入库、日报 Issue | 时钟 `30 23 * * 1-5`；手动 | `data`（`screener/history.json`、`screener/winrate.json`、`stock-notes/stance-history.json`）；Issue | `contents: write`、`issues: write` |
+| `daily-digest.yml` | 重算选股前瞻胜率（持有 1/5/20 个交易日）、研究简报、选股追踪入库、日报 Issue | 时钟 `30 23 * * 1-5`；手动 | `data`（`screener/history.json`、`screener/winrate.json`、`research/latest.json`、`stock-notes/stance-history.json`）；Issue | `contents: write`、`issues: write` |
 | `stock-notes.yml` | 个股解读：代码取数，模型撰写叙述字段，规则版兜底 | 时钟 `0 1 * * 2-6`；手动（`throttle`、`model_limit`） | `data`（`stock-notes/`、当日汇总 Markdown） | `contents: write`；Secret `ANTHROPIC_API_KEY`（可缺） |
 | `market-brief.yml` | 盘前与收盘前简报：代码整理数据，模型写解读（可缺） | 时钟 `55 12 * * 1-5`（盘前）、`45 19 * * 1-5`（收盘前）；手动（`kind`） | `data`（`screener/analysis-premarket-*.md`、`analysis-close-*.md`） | `contents: write`；Secret `ANTHROPIC_API_KEY`（可缺） |
 | `market-snapshot.yml` | 指数、FNG、BTC 历史 | 时钟 `30 7 * * 1-5`、`45 22 * * 1-5`；相关脚本 push；手动 | `data`（`market/history.json`） | `contents: write` |

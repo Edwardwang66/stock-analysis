@@ -29,6 +29,7 @@ const zh: Shape<typeof intel> = {
       signalsBook: "持仓簿", marketState: "市场状态", screener: "选股", rsRanks: "RS排名",
       stockNotes: "AI解读", intraday: "盘中", marketHistory: "快照史", funds13f: "13F",
       cryptoState: "HL衍生品",
+      research: "研究简报",
     },
   },
   volume: {
@@ -110,6 +111,16 @@ const zh: Shape<typeof intel> = {
     engine: "流 B 条件因子统计套利残差均值回归",
     costs: "扣成本(净·压力成本为唯一计价货币)",
     notAdvice: "研究/演示用途,非投资建议(Not financial advice)。",
+  },
+  research: {
+    title: "研究简报:对 feed 自身数据的交叉核对",
+    meta: "{time} · 成立 {confirmed} · 驳回 {refuted} · 缺数据 {open}",
+    status: { confirmed: "成立", refuted: "驳回", open: "缺数据" },
+    flagged: "需关注",
+    refutedBy: "驳回:{reason}",
+    missing: "缺少:{what}",
+    evidence: "证据",
+    note: "只读 feed 里已有的数据做确定性核对,不访问网络、不调用模型。「成立」只说明对已记录数据的计算可复现。",
   },
 };
 export default zh;

@@ -28,6 +28,7 @@ const intel = {
       signalsBook: "Book", marketState: "Market state", screener: "Screener", rsRanks: "RS ranks",
       stockNotes: "AI notes", intraday: "Intraday", marketHistory: "Snapshots", funds13f: "13F",
       cryptoState: "HL derivatives",
+      research: "Research brief",
     },
   },
   volume: {
@@ -109,6 +110,16 @@ const intel = {
     engine: "stream B conditional-factor stat-arb on residual mean reversion",
     costs: "net of costs (stressed net cost is the only unit of account)",
     notAdvice: "For research and demo use only. Not financial advice.",
+  },
+  research: {
+    title: "Research brief: cross-checks of the feed's own data",
+    meta: "{time} · {confirmed} confirmed · {refuted} refuted · {open} missing data",
+    status: { confirmed: "Confirmed", refuted: "Refuted", open: "Missing data" },
+    flagged: "Needs attention",
+    refutedBy: "Refuted: {reason}",
+    missing: "Missing: {what}",
+    evidence: "Evidence",
+    note: "Deterministic checks of data already in the feed; no network, no model. The findings are written in Chinese by the job. \"Confirmed\" only means the calculation reproduces on the recorded data.",
   },
 };
 export default intel;

@@ -18,7 +18,7 @@
 - `feed`：`lib`（读写、签名、报告校验、索引重建）、`publish`（唯一的发布入口，写 `data` 分支）、`validate` 与 `ingress`（外部报告接入）、`audit`（新鲜度与一致性审计）、`archive`（保留期与归档）、`publication`（任务写入清单）。
 - `analysis`：指标、信号评分、缠论的 Python 实现，只给批处理用（选股评分、缠论买卖点统计）；数据模型在 `stock_core/models.py`。筹码分布、资金流等只在界面上展示的计算只有 TypeScript 一份。
 - `model`：模型分析层。`client.py` 封装模型 API 调用与用量统计，`notes.py` 与 `briefs.py` 是个股解读、盘前与收盘前简报的提示词、输出 schema 与校验，`grounding.py` 核对输出里的数字是否都来自事实包；任务先用代码取数，再让模型撰写叙述字段，任何失败都退回规则版。
-- `research`：因子、统计套利、加密因子、时点成分等研究与回测程序及其数据文件，见 [研究说明](../stock_core/research/README.md)。
+- `research`：因子、统计套利、加密因子、时点成分等研究与回测程序及其数据文件，见 [研究说明](../stock_core/research/README.md)；`deep_research.py` 每个交易日对 feed 自身的数据做一轮交叉核对，写 `research/latest.json`。
 - `jobs`：定时任务与工具：选股、日报、行情快照、盘前要素包、盘中快照、Hyperliquid 监控、13F、例行报告、个股解读、盘前与收盘前简报、缠论统计、任务时钟、链接检查。
 
 仓库不再包含行情后端服务：原 FastAPI 服务及其数据源、缓存代码已随托管下线删除（重构决策 D2）。

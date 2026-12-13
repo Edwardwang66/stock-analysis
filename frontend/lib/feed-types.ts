@@ -581,3 +581,34 @@ export interface FactoryStore {
   updated_at: string | null;
   candidates: Candidate[];
 }
+
+export interface ResearchEvidence {
+  artifact: string;
+  field: string;
+  value?: unknown;
+  asof?: string | null;
+}
+
+export interface ResearchResult {
+  id: string;
+  question: string;
+  status: "confirmed" | "refuted" | "open";
+  claim?: string;
+  evidence?: ResearchEvidence[];
+  sample?: number | null;
+  alert?: boolean;
+  refuted_by?: string;
+  missing?: string;
+}
+
+/** 深度研究简报:对 feed 里已有数据的交叉核对(stock_core/research/deep_research.py)。 */
+export interface ResearchBrief {
+  schema_version: string;
+  generated_at: string;
+  method: string;
+  counts: Record<string, number>;
+  /** 需要关注的问题 id */
+  alerts: string[];
+  results: ResearchResult[];
+  note?: string;
+}

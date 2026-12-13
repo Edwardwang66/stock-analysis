@@ -5,6 +5,7 @@ import ContributionsSection from "@/components/intel/ContributionsSection";
 import DerivativesSection from "@/components/intel/DerivativesSection";
 import EngineSection from "@/components/intel/EngineSection";
 import FactorySection from "@/components/intel/FactorySection";
+import ResearchSection from "@/components/intel/ResearchSection";
 import FreshnessSection from "@/components/intel/FreshnessSection";
 import FundSection from "@/components/intel/FundSection";
 import { rich } from "@/components/intel/helpers";
@@ -19,7 +20,7 @@ import { useT } from "@/lib/i18n";
 import { useTz } from "@/lib/timefmt";
 
 export default function IntelDashboard() {
-  const { idx, sig, mkt, fac, rep, hist, fund, health, hl, failed, load } = useIntelData();
+  const { idx, sig, mkt, fac, rep, hist, fund, health, hl, failed, load, research } = useIntelData();
   const tzKey = useTz();
   const t = useT();
 
@@ -48,6 +49,7 @@ export default function IntelDashboard() {
       <HistorySection hist={hist} />
       {hl && <DerivativesSection hl={hl} tzKey={tzKey} />}
       {fund && <FundSection fund={fund} />}
+      {research && <ResearchSection brief={research} tzKey={tzKey} />}
       <FactorySection fac={fac} />
       <ContributionsSection idx={idx} tzKey={tzKey} />
       {rep?.alerts && rep.alerts.length > 0 && <AlertsSection alerts={rep.alerts} />}

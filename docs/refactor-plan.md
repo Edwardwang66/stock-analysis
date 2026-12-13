@@ -62,7 +62,8 @@
 | [#483](https://github.com/edwardwang66/stock-analysis/pull/483) | 阶段 4：各 feed 家族的 JSON Schema、审计校验与前端类型生成 | 2026-12-10 合并（`9c865b28`） |
 | [#484](https://github.com/edwardwang66/stock-analysis/pull/484) | 阶段 5a：数据源拆分、删除后端适配、`lib` 单元测试 | 2026-12-10 合并（`3e8afb29`） |
 | [#488](https://github.com/edwardwang66/stock-analysis/pull/488) | 阶段 3b 第 3 步：盘前与收盘前简报；模型输出的数字核对；删除外部代理的遗留代码 | 2026-12-13 合并（`9acb437b`） |
-| `claude/stage-5-i18n` | 阶段 5b：国际化与大页面拆分；修复水合错误 | 见本阶段 PR |
+| [#490](https://github.com/edwardwang66/stock-analysis/pull/490) | 阶段 5b：国际化与大页面拆分；修复水合错误 | 2026-12-13 合并（`74785354`） |
+| `claude/deep-research` | 阶段 3：研究简报（D5 的精简重做） | 见本阶段 PR |
 
 需要用户处理：
 1. 在 GitHub 设置里删除 Variable `API_BASE`，停掉 Render 服务。
@@ -70,7 +71,6 @@
 3. 陈旧分支：用户 2026-12-09 决定暂不清理；需要时按阶段 0 的命令执行。
 
 代理可以接着做（不依赖上面几项的先做）：
-- 阶段 3 的其余项：深度研究引擎。
 - 阶段 4（对拍 fixture、缠论实现合并、feed schema）与阶段 5（前端拆分、英文默认的 i18n）不依赖模型密钥，可以并行推进。
 - 2026-12-16 观察期结束后：删除 `main` 上的旧 `feed/` 数据，合并工作流（阶段 1 剩余项）。
 
@@ -174,7 +174,7 @@
 - [x] 量化 5 角色报告不再生成：原来的「角色」是固定文案加几个统计量，五份里三份固定写 reject，没有分析内容；其中有用的统计（拥挤代理、广度、残差偏离）并入收盘前简报。盘中一句话解读不做：盘中事件已在 `/desk` 与热度榜展示。
 - [x] 选股胜率与事件热度榜不再依赖本地数据库。胜率：`stock_core/jobs/winrate.py` 由 `daily-digest` 工作流每个交易日重算，口径从「选中价→现价」改为固定持有 1/5/20 个交易日；`history.json` 里 2026-12 之前的日期大多比入选价所在交易日晚 1–4 天（当时任务迟到），所以按入选价匹配日线来定位入选日。热度榜：心跳每轮把盘中事件累计进 `live` 分支的 `feed/intraday/event-heat.json`；同时修掉一个旧缺陷，上一轮快照超过 15 分钟（隔夜、断档）时不再把差值记成「5 分钟异动」。`data` 上的旧 `signals/event-heat.json` 留到阶段 1 收尾时删除。
 - [x] 删除外部代理的遗留：`openclaw-watchdog.yml`（盘前、收盘前报告现在由仓库自己生成）、`openclaw_client.py`、`openclaw_intraday_update.py`、`routines/`、`docs/openclaw-stock-notes.md`。个股解读任务改名为 `stock_core/jobs/stock_notes.py` 与 `stock-notes.yml`，去掉投递模式与角色报告，规则版的来源标记改为 `rule-notes`。外部报告接入（`feed-validate.yml`）保留，说明改写为中文的 `docs/report-ingress.md`。
-- [ ] 深度研究引擎（D5）：参考已关闭的 #177，在 `stock_core.research` 上重做，规模控制在原方案的一部分。
+- [x] 深度研究引擎（D5）：`stock_core/research/deep_research.py`，约 360 行（#177 是 2,200 行）。保留原方案里有用的部分：用 feed 里已有的数据回答 10 个固定问题（持仓簿能否复算、被熔断的标的是否还在簿里、多少敞口并不均值回归、信号是否扛不住成本、deflated Sharpe、holdout 差距、因子账本门控证据、评分与 RS 是否同向、自选池的个股解读覆盖、面板新鲜度），每条结论带证据；样本不足或数据过旧的结论驳回但保留原因，缺数据的记为未答。去掉委员会角色、并发取证与单独的工作流：作为 `daily-digest` 的一步运行，结果写 `research/latest.json`，在 `/intel` 显示。#177 里「评分与 RS 名次符号相反」那条结论是误读（RS 是越大越强的百分位），重做时按正确方向计算，两者同向（Spearman 约 +0.74）。
 
 ### 阶段 4：跨语言去重
 
