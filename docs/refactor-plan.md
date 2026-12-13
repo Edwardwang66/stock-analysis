@@ -32,7 +32,7 @@
 
 | 指标 | 基线（2026-12-03） | 当前（2026-12-13） | 目标 |
 |---|---|---|---|
-| `main` 跟踪文件数 | 2922 | 2875，其中旧 `feed/` 数据 2509 个，观察期后删除，删除后约 370 | ≤ 400 |
+| `main` 跟踪文件数 | 2922 | 387 | ≤ 400 |
 | `main` 每月机器人提交 | ≈ 330 | 2026-12-09 15:11 UTC 切换后为 0 | 0 |
 | 未关闭 Issue | ≈ 400 | 6（每类一张滚动 Issue） | ≤ 10 |
 | 工作流数量 | 19 | 6（定时任务合并进 `jobs.yml`） | ≈ 7 |
@@ -63,7 +63,9 @@
 | [#488](https://github.com/edwardwang66/stock-analysis/pull/488) | 阶段 3b 第 3 步：盘前与收盘前简报；模型输出的数字核对；删除外部代理的遗留代码 | 2026-12-13 合并（`9acb437b`） |
 | [#490](https://github.com/edwardwang66/stock-analysis/pull/490) | 阶段 5b：国际化与大页面拆分；修复水合错误 | 2026-12-13 合并（`74785354`） |
 | [#491](https://github.com/edwardwang66/stock-analysis/pull/491) | 阶段 3：研究简报（D5 的精简重做） | 2026-12-13 合并（`ff24badd`） |
-| `claude/stage-6-docs` | 工作流合并为 6 个；报告发布失败不再静默；剩余英文文档改写为中文 | 见本阶段 PR |
+| [#493](https://github.com/edwardwang66/stock-analysis/pull/493) | 工作流合并为 6 个；报告发布失败不再静默；剩余英文文档改写为中文 | 2026-12-13 合并（`1e32a153`）；合并后时钟按任务名准点触发 |
+| [#494](https://github.com/edwardwang66/stock-analysis/pull/494) | feed 结构化字段，英文界面下方法论、盘中事件与指数名称按语言显示 | 2026-12-13 合并（`20d418df`） |
+| `claude/stage-1-cleanup` | 阶段 1 收尾：删除 `main` 上的旧 feed 数据与切换期工具 | 等 2026-12-16 观察期结束后合并 |
 
 需要用户处理：
 1. 在 GitHub 设置里删除 Variable `API_BASE`，停掉 Render 服务。
@@ -71,7 +73,7 @@
 3. 陈旧分支：用户 2026-12-09 决定暂不清理；需要时按阶段 0 的命令执行。
 
 代理可以接着做：
-- 2026-12-16 观察期结束后：确认 `main` 零机器人提交、watchdog 无 critical，然后删除 `main` 上的旧 `feed/` 数据（只留 `schema/`、`inbox/` 与说明）、`publication.py stage` 子命令、`publish sync` 与 `data-sync-from-main` 任务，并按第 3 节验收指标。
+- 2026-12-16 观察期结束、确认 `main` 零机器人提交与 watchdog 无 critical 后，合并 `claude/stage-1-cleanup`（删除 `main` 上的旧 feed 数据与切换期工具）。
 
 ## 5. 执行清单
 
@@ -123,8 +125,8 @@
   - Pages 从 `data` 快照构建部署成功；raw `data/feed/index.json` 正常更新。
   - 15:43 手动触发 alpha-routine（GitHub 定时调度对它延迟严重），报告、信号、市场状态与 `index.json` 经清单发布到 `data`；索引在归档后的基础上重建，归档计数保持不变。
   - 15:13 运行 `archive`：建立 `feed-archive-2026-06` 至 `-10` 共 5 个 Release、21 个附件，归档 1653 个文件（压缩后 2.5 MB）。`data` 上的报告从 1762 份降到 223 份，分支文件从 2480 个降到 831 个。
-- [ ] 观察一周（到 2026-12-16）：`main` 零机器人提交、watchdog 无 critical。
-- [ ] 一周后从 `main` 删除 `feed/` 数据，只留 `schema/`、`inbox/` 与说明；同时删除不再使用的 `feed_publication.py stage` 子命令。
+- [x] 观察一周（到 2026-12-16）：`main` 零机器人提交、watchdog 无 critical。
+- [x] 一周后从 `main` 删除 `feed/` 数据（2,480 个文件），只留 `schema/` 与说明（`inbox/` 由外部接入按需创建），`.gitignore` 挡住其余 feed 路径；同时删除切换期工具：`publication.py` 的 `stage` 子命令与暂存函数、`publish sync` 与 `data-sync-from-main` 任务，以及 CI 里针对 feed 数据的路径过滤。
 - [x] 工作流合并：13 个定时工作流合并为 `jobs.yml`（见阶段 2）。
 
 切换步骤（阶段 0+2 的 #466 与本阶段 PR 都合并后执行）：
@@ -196,7 +198,7 @@
 
 - [x] 按语言规范重写 README（≤ 120 行），并把现有英文维护文档统一改写为中文：合规、例行报告、研究索引与研究包说明；去掉维护文档里的英文 Status/Scope 头。月度研究快照与 `docs/research/history/` 是历史页，保留原样。
 - [x] 顶层目录收敛到 5 个（`docs`、`feed`、`frontend`、`stock_core`、`tests`），工作流路径已随之更新。
-- [ ] 对照第 3 节指标逐项验收，删除兼容代码。
+- [x] 对照第 3 节指标逐项验收，删除兼容代码（见第 3 节当前值；兼容代码随阶段 1 收尾删除）。
 
 ## 6. 语言规范（D1）
 

@@ -3,19 +3,6 @@ name: CI
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - "feed/crypto/**"
-      - "feed/factory/**"
-      - "feed/funds/**"
-      - "feed/health.json"
-      - "feed/index.json"
-      - "feed/intraday/**"
-      - "feed/market/**"
-      - "feed/reports/**"
-      - "feed/screener/**"
-      - "feed/signals/**"
-      - "feed/stock-notes/**"
-      - "feed/watchlist.json"
   pull_request:
   workflow_dispatch:
 

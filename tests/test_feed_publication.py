@@ -1,13 +1,10 @@
 """Tests for the transitional Stage 1A feed publication allowlist."""
 from __future__ import annotations
 
-import contextlib
-import io
 import json
 import os
 import pathlib
 import subprocess
-import sys
 import tempfile
 import threading
 import unittest
@@ -24,7 +21,6 @@ from stock_core.feed.publication import (  # noqa: E402
     load_manifest_paths,
     record_tracked_deletion,
     record_written_path,
-    stage_recorded_paths,
 )
 from stock_core.feed import validate as validate_feed  # noqa: E402
 
@@ -196,23 +192,6 @@ class FeedPublicationTests(unittest.TestCase):
                 feed_root=self.feed,
             )
 
-    def test_tampered_manifest_cannot_stage_parent_path(self) -> None:
-        self.manifest.write_text(
-            json.dumps({"schema_version": "1.0", "paths": ["../AGENTS.md"]}),
-            encoding="utf-8",
-        )
-        runner = FakeRunner()
-
-        with self.assertRaises(ValueError):
-            stage_recorded_paths(
-                self.manifest,
-                repo_root=self.repo,
-                feed_root=self.feed,
-                run=runner,
-            )
-
-        self.assertEqual(runner.commands, [])
-
     def test_manifest_rejects_existing_feed_directory(self) -> None:
         reports = self.feed / "reports"
         reports.mkdir()
@@ -227,300 +206,6 @@ class FeedPublicationTests(unittest.TestCase):
                 repo_root=self.repo,
                 feed_root=self.feed,
             )
-
-    def test_stage_uses_only_sorted_manifest_paths(self) -> None:
-        report = self.feed / "reports" / "openclaw-safe-id.json"
-        report.parent.mkdir(parents=True)
-        report.write_text("{}\n", encoding="utf-8")
-        index = self.feed / "index.json"
-        index.write_text("{}\n", encoding="utf-8")
-        for target in (report, index):
-            record_written_path(
-                target,
-                manifest_path=self.manifest,
-                repo_root=self.repo,
-                feed_root=self.feed,
-            )
-        self._init_repo()
-        runner = RecordingRunner()
-
-        staged = stage_recorded_paths(
-            self.manifest,
-            repo_root=self.repo,
-            feed_root=self.feed,
-            run=runner,
-        )
-
-        self.assertEqual(staged, ("feed/index.json", "feed/reports/openclaw-safe-id.json"))
-        add_commands = [command for command in runner.commands if "add" in command]
-        self.assertEqual(len(add_commands), 1)
-        self.assertEqual(
-            add_commands[0][-5:],
-            [
-                "add",
-                "-A",
-                "--",
-                "feed/index.json",
-                "feed/reports/openclaw-safe-id.json",
-            ],
-        )
-
-    def test_stage_treats_recorded_git_metachar_path_as_literal(self) -> None:
-        reports = self.feed / "reports"
-        reports.mkdir()
-        literal = reports / "report[1].json"
-        sibling = reports / "report1.json"
-        literal.write_text("literal before\n", encoding="utf-8")
-        sibling.write_text("sibling before\n", encoding="utf-8")
-        self._commit_all()
-        literal.write_text("literal after\n", encoding="utf-8")
-        sibling.write_text("sibling after\n", encoding="utf-8")
-        record_written_path(
-            literal,
-            manifest_path=self.manifest,
-            repo_root=self.repo,
-            feed_root=self.feed,
-        )
-
-        stage_recorded_paths(
-            self.manifest,
-            repo_root=self.repo,
-            feed_root=self.feed,
-        )
-
-        cached = subprocess.run(
-            ["git", "diff", "--cached", "--name-only", "--no-renames"],
-            cwd=self.repo,
-            check=True,
-            capture_output=True,
-            text=True,
-        ).stdout.splitlines()
-        self.assertEqual(cached, ["feed/reports/report[1].json"])
-
-    def test_git_operations_ignore_hostile_repository_routing_environment(self) -> None:
-        target = self.feed / "index.json"
-        target.write_text("before\n", encoding="utf-8")
-        self._commit_all()
-        target.write_text("after\n", encoding="utf-8")
-        record_written_path(
-            target,
-            manifest_path=self.manifest,
-            repo_root=self.repo,
-            feed_root=self.feed,
-        )
-
-        hostile = pathlib.Path(self.temp.name) / "hostile"
-        hostile_target = hostile / "feed" / "index.json"
-        hostile_target.parent.mkdir(parents=True)
-        hostile_target.write_text("hostile\n", encoding="utf-8")
-        self._commit_all(hostile, message="hostile seed")
-        hostile_environment = {
-            "GIT_CONFIG_COUNT": "1",
-            "GIT_CONFIG_KEY_0": "core.worktree",
-            "GIT_CONFIG_VALUE_0": str(hostile),
-            "GIT_DIR": str(hostile / ".git"),
-            "GIT_LITERAL_PATHSPECS": "0",
-            "GIT_WORK_TREE": str(hostile),
-            "GIT_INDEX_FILE": str(hostile / ".git" / "index"),
-        }
-
-        with mock.patch.dict(os.environ, hostile_environment, clear=False):
-            stage_recorded_paths(
-                self.manifest,
-                repo_root=self.repo,
-                feed_root=self.feed,
-            )
-
-        cached = subprocess.run(
-            ["git", "diff", "--cached", "--name-only", "--no-renames"],
-            cwd=self.repo,
-            check=True,
-            capture_output=True,
-            text=True,
-        ).stdout.splitlines()
-        hostile_cached = subprocess.run(
-            ["git", "diff", "--cached", "--name-only", "--no-renames"],
-            cwd=hostile,
-            check=True,
-            capture_output=True,
-            text=True,
-        ).stdout.splitlines()
-        self.assertEqual(cached, ["feed/index.json"])
-        self.assertEqual(hostile_cached, [])
-
-    def test_toctou_directory_swap_leaves_real_index_unchanged(self) -> None:
-        target = self.feed / "recorded.json"
-        target.write_text("before\n", encoding="utf-8")
-        self._commit_all()
-        target.write_text("recorded after\n", encoding="utf-8")
-        record_written_path(
-            target,
-            manifest_path=self.manifest,
-            repo_root=self.repo,
-            feed_root=self.feed,
-        )
-        mutated = False
-
-        def swapping_runner(
-            command: list[str], **kwargs: object
-        ) -> subprocess.CompletedProcess[bytes]:
-            nonlocal mutated
-            if "add" in command and not mutated:
-                target.unlink()
-                target.mkdir()
-                (target / "unrecorded.json").write_text("unexpected\n", encoding="utf-8")
-                mutated = True
-            return subprocess.run(command, **kwargs)  # type: ignore[arg-type]
-
-        with self.assertRaisesRegex(ValueError, "unrecorded|changed|regular file"):
-            stage_recorded_paths(
-                self.manifest,
-                repo_root=self.repo,
-                feed_root=self.feed,
-                run=swapping_runner,
-            )
-
-        cached = subprocess.run(
-            ["git", "diff", "--cached", "--name-only", "--no-renames"],
-            cwd=self.repo,
-            check=True,
-            capture_output=True,
-            text=True,
-        ).stdout.splitlines()
-        self.assertEqual(cached, [])
-
-    def test_nonzero_add_result_is_rejected_without_real_index_change(self) -> None:
-        target = self.feed / "recorded.json"
-        target.write_text("before\n", encoding="utf-8")
-        self._commit_all()
-        target.write_text("after\n", encoding="utf-8")
-        record_written_path(
-            target,
-            manifest_path=self.manifest,
-            repo_root=self.repo,
-            feed_root=self.feed,
-        )
-
-        def nonchecking_runner(
-            command: list[str], **kwargs: object
-        ) -> subprocess.CompletedProcess[bytes]:
-            if "add" in command:
-                return subprocess.CompletedProcess(
-                    command,
-                    7,
-                    stdout=b"",
-                    stderr=b"simulated add failure\n",
-                )
-            return subprocess.run(command, **kwargs)  # type: ignore[arg-type]
-
-        with self.assertRaisesRegex(ValueError, "git add failed.*simulated add failure"):
-            stage_recorded_paths(
-                self.manifest,
-                repo_root=self.repo,
-                feed_root=self.feed,
-                run=nonchecking_runner,
-            )
-
-        cached = subprocess.run(
-            ["git", "diff", "--cached", "--name-only", "--no-renames"],
-            cwd=self.repo,
-            check=True,
-            capture_output=True,
-            text=True,
-        ).stdout.splitlines()
-        self.assertEqual(cached, [])
-
-    def test_tracked_metachar_deletion_uses_literal_git_proof(self) -> None:
-        reports = self.feed / "reports"
-        reports.mkdir()
-        literal = reports / "report[1].json"
-        sibling = reports / "report1.json"
-        literal.write_text("literal before\n", encoding="utf-8")
-        sibling.write_text("sibling before\n", encoding="utf-8")
-        self._commit_all()
-        literal.unlink()
-        sibling.write_text("sibling after\n", encoding="utf-8")
-
-        try:
-            recorded = record_tracked_deletion(
-                literal,
-                manifest_path=self.manifest,
-                repo_root=self.repo,
-                feed_root=self.feed,
-            )
-        except ValueError as exc:
-            self.fail(f"literal tracked deletion was rejected: {exc}")
-        self.assertTrue(recorded)
-        stage_recorded_paths(
-            self.manifest,
-            repo_root=self.repo,
-            feed_root=self.feed,
-        )
-
-        cached = subprocess.run(
-            ["git", "diff", "--cached", "--name-only", "--no-renames"],
-            cwd=self.repo,
-            check=True,
-            capture_output=True,
-            text=True,
-        ).stdout.splitlines()
-        self.assertEqual(cached, ["feed/reports/report[1].json"])
-
-    def test_unicode_newline_deletion_uses_nul_safe_git_output(self) -> None:
-        target = self.feed / "reports" / "报告\nline.json"
-        target.parent.mkdir()
-        target.write_text("before\n", encoding="utf-8")
-        self._commit_all()
-        target.unlink()
-
-        try:
-            recorded = record_tracked_deletion(
-                target,
-                manifest_path=self.manifest,
-                repo_root=self.repo,
-                feed_root=self.feed,
-            )
-        except ValueError as exc:
-            self.fail(f"NUL-safe tracked deletion proof failed: {exc}")
-        self.assertTrue(recorded)
-        stage_recorded_paths(
-            self.manifest,
-            repo_root=self.repo,
-            feed_root=self.feed,
-        )
-
-        cached = subprocess.run(
-            ["git", "diff", "--cached", "--name-only", "--no-renames", "-z"],
-            cwd=self.repo,
-            check=True,
-            capture_output=True,
-        ).stdout.split(b"\0")
-        self.assertEqual(cached, ["feed/reports/报告\nline.json".encode(), b""])
-
-    def test_exact_tracked_deletion_can_be_staged(self) -> None:
-        deleted = "feed/reports/openclaw-deleted-id.json"
-        target = self.repo / deleted
-        target.parent.mkdir(parents=True)
-        target.write_text("before\n", encoding="utf-8")
-        self._commit_all()
-        target.unlink()
-        self.manifest.write_text(
-            json.dumps({"schema_version": "1.0", "paths": [deleted]}),
-            encoding="utf-8",
-        )
-        runner = RecordingRunner()
-
-        staged = stage_recorded_paths(
-            self.manifest,
-            repo_root=self.repo,
-            feed_root=self.feed,
-            run=runner,
-        )
-
-        self.assertEqual(staged, (deleted,))
-        add_commands = [command for command in runner.commands if "add" in command]
-        self.assertEqual(len(add_commands), 1)
-        self.assertEqual(add_commands[0][-4:], ["add", "-A", "--", deleted])
 
     def test_tracked_deletion_is_recorded_only_after_exact_git_proof(self) -> None:
         deleted = "feed/inbox/openclaw-tracked-id.json"
@@ -675,51 +360,6 @@ class FeedPublicationTests(unittest.TestCase):
                 feed_root=self.feed,
             )
 
-    def test_missing_untracked_manifest_path_fails_closed(self) -> None:
-        missing = "feed/reports/openclaw-never-written-id.json"
-        self.manifest.write_text(
-            json.dumps({"schema_version": "1.0", "paths": [missing]}),
-            encoding="utf-8",
-        )
-        self._init_repo()
-        runner = RecordingRunner()
-
-        with self.assertRaisesRegex(ValueError, "not an existing or tracked regular file"):
-            stage_recorded_paths(
-                self.manifest,
-                repo_root=self.repo,
-                feed_root=self.feed,
-                run=runner,
-            )
-
-        self.assertFalse(any("add" in command for command in runner.commands))
-
-    def test_staging_surfaces_fatal_git_proof_error(self) -> None:
-        missing = "feed/reports/fatal.json"
-        self.manifest.write_text(
-            json.dumps({"schema_version": "1.0", "paths": [missing]}),
-            encoding="utf-8",
-        )
-        self._init_repo()
-
-        def fatal_runner(
-            command: list[str], **kwargs: object
-        ) -> subprocess.CompletedProcess[bytes]:
-            return subprocess.CompletedProcess(
-                command,
-                128,
-                stdout=b"",
-                stderr=b"fatal: unreadable index\n",
-            )
-
-        with self.assertRaisesRegex(ValueError, "fatal: unreadable index"):
-            stage_recorded_paths(
-                self.manifest,
-                repo_root=self.repo,
-                feed_root=self.feed,
-                run=fatal_runner,
-            )
-
     def test_empty_manifest_fails_closed(self) -> None:
         self.manifest.write_text(
             json.dumps({"schema_version": "1.0", "paths": []}),
@@ -731,20 +371,6 @@ class FeedPublicationTests(unittest.TestCase):
                 repo_root=self.repo,
                 feed_root=self.feed,
             )
-
-    def test_cli_returns_one_without_traceback_for_bad_manifest(self) -> None:
-        result = subprocess.run(
-            [sys.executable, "-m", "stock_core.feed.publication", "stage", str(self.manifest)],
-            cwd=pathlib.Path(__file__).resolve().parents[1],
-            check=False,
-            capture_output=True,
-            text=True,
-        )
-
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("feed publication staging failed", result.stderr)
-        self.assertNotIn("Traceback", result.stderr)
-        self.assertEqual(result.stdout, "")
 
     def test_feed_lib_write_records_path_when_manifest_is_configured(self) -> None:
         target = self.feed / "market" / "state.json"
@@ -798,7 +424,7 @@ class FeedPublicationTests(unittest.TestCase):
                     {"manifest": label},
                 )
 
-    def test_dispatch_create_merge_stage_excludes_temporary_inbox(self) -> None:
+    def test_dispatch_create_then_merge_records_report_not_temporary_inbox(self) -> None:
         subprocess.run(["git", "init", "-q"], cwd=self.repo, check=True)
         inbox = self.feed / "inbox"
         inbox.mkdir()
@@ -850,23 +476,8 @@ class FeedPublicationTests(unittest.TestCase):
         self.assertIn("feed/reports/openclaw-dispatch-lifecycle-test.json", recorded)
         self.assertIn("feed/index.json", recorded)
 
-        staged = stage_recorded_paths(
-            self.manifest,
-            repo_root=self.repo,
-            feed_root=self.feed,
-        )
-        self.assertEqual(staged, recorded)
-        cached = subprocess.run(
-            ["git", "diff", "--cached", "--name-only"],
-            cwd=self.repo,
-            check=True,
-            capture_output=True,
-            text=True,
-        ).stdout.splitlines()
-        self.assertNotIn("feed/inbox/openclaw-dispatch-lifecycle-test.json", cached)
-        self.assertEqual(cached, list(recorded))
 
-    def test_tracked_inbox_deletion_is_recorded_and_staged(self) -> None:
+    def test_tracked_inbox_deletion_is_recorded(self) -> None:
         subprocess.run(["git", "init", "-q"], cwd=self.repo, check=True)
         tracked = self.feed / "inbox" / "openclaw-tracked-delete-test.json"
         tracked.parent.mkdir()
@@ -901,21 +512,8 @@ class FeedPublicationTests(unittest.TestCase):
                 feed_root=self.feed,
             )
         )
-        staged = stage_recorded_paths(
-            self.manifest,
-            repo_root=self.repo,
-            feed_root=self.feed,
-        )
-
-        self.assertEqual(staged, ("feed/inbox/openclaw-tracked-delete-test.json",))
-        status = subprocess.run(
-            ["git", "diff", "--cached", "--name-status"],
-            cwd=self.repo,
-            check=True,
-            capture_output=True,
-            text=True,
-        ).stdout.splitlines()
-        self.assertEqual(status, ["D\tfeed/inbox/openclaw-tracked-delete-test.json"])
+        recorded = load_manifest_paths(self.manifest, repo_root=self.repo, feed_root=self.feed)
+        self.assertEqual(recorded, ("feed/inbox/openclaw-tracked-delete-test.json",))
 
     def test_openclaw_analysis_records_markdown_after_successful_close(self) -> None:
         class TrackingWriter:

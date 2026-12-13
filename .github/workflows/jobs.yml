@@ -26,7 +26,6 @@ on:
           - chan-stats
           - monthly-studies
           - data-archive
-          - data-sync-from-main
       eod:
         description: "alpha-routine:收盘后终版,加跑公式因子工厂"
         type: boolean
@@ -519,20 +518,3 @@ jobs:
       - name: 发布到 data 分支
         run: |
           python -m stock_core.feed.publish publish --author "data-maintenance[bot]" -m "archive: 归档超期 feed 文件 ($(date -u +%Y-%m))" --paths-from "$RUNNER_TEMP/touched.txt"
-
-  # 切换期工具:把 main 的 feed/ 镜像到 data 分支(main 的 feed 数据删除后一并移除)
-  data-sync-from-main:
-    if: inputs.task == 'data-sync-from-main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/prepare
-        with:
-          deps: "false"
-          feed: "false"
-      - name: 把 main 的 feed/ 镜像到 data 分支
-        run: |
-          python -m stock_core.feed.publish sync --author "data-maintenance[bot]" -m "data: 从 main@${GITHUB_SHA::9} 同步 feed/"

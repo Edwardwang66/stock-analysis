@@ -54,7 +54,6 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 | `chan-stats` | 缠论买卖点统计 | `30 0 * * 6` | `data`（`signals/chan-stats.json`） | `contents: write` |
 | `monthly-studies` | 月度 PBO 与下沉对照研究 | `0 23 1 * *` | `data`（研究报告、`studies/`） | `contents: write` |
 | `data-archive` | 每月归档超期 feed 文件 | `17 3 1 * *` | `data`；Release `feed-archive-YYYY-MM` | `contents: write` |
-| `data-sync-from-main` | 切换期工具：把 `main` 的 `feed/` 镜像到 `data`（`main` 的 feed 数据删除后移除） | 只手动 | `data` | `contents: write` |
 
 合并前，选股、缠论统计、盘前要素包、市场快照会在相关脚本 push 到 `main` 时自动跑一次；合并后不再自动跑，改了这些脚本要手动运行对应任务确认。
 
@@ -72,7 +71,6 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 - 重跑前先看上一次运行和 `data` 分支的最新提交。能重跑失败任务时，优先重跑失败任务。
 - 手动运行定时任务：Actions 页选 `Scheduled jobs` → Run workflow，选择 `task` 和需要的输入。
 - `feed-validate.yml` 声明了 `workflow_dispatch`，但两个任务都不接受这个事件，手动触发是空跑。
-- 切换写入目标或修复数据时，可以手动运行 `data-sync-from-main` 任务；只有 `main` 的 `index.json` 比 `data` 新时才会执行。
 - 修正数据：向 `data` 提交新的提交，不要强推。
 
 ## 故障排查

@@ -10,7 +10,6 @@
             其他写入方的新数据。推送被拒时,以 data 的最新提交为基础
             重新叠加本任务的输出(若涉及 feed/index.json 则在新基础上重建索引),最多重试 5 次,
             仍失败则退出码非零。
-  sync      把工作区整个 feed/(不含 schema、inbox、README)镜像到 data 分支,用于切换期补齐数据。
 
 只允许 feed/ 下的普通文件;所有路径都逐个列出,不做宽泛暂存。
 """
@@ -18,7 +17,6 @@ from __future__ import annotations
 
 from stock_core.paths import REPO_ROOT
 import argparse
-import json
 import os
 import shutil
 import subprocess
@@ -31,8 +29,6 @@ DATA_BRANCH = os.environ.get("FEED_DATA_BRANCH", "data")
 REMOTE = os.environ.get("FEED_DATA_REMOTE", "origin")
 # 由 main 维护、不随数据走的路径
 CODE_OWNED = ("feed/schema/", "feed/inbox/", "feed/README.md")
-# 只存在于 data 分支的目录:sync 永不删除
-DATA_ONLY = ("feed/studies/", "feed/archive/")
 INDEX = "feed/index.json"
 MAX_ATTEMPTS = 5
 
@@ -209,47 +205,9 @@ def apply_paths(root: Path, worktree: Path, paths: list[str]) -> None:
             dst.unlink()
 
 
-def mirror_feed(root: Path, worktree: Path) -> list[str]:
-    """镜像工作区 feed/ 到 worktree,返回涉及的全部路径(新增、修改、删除)。"""
-    def listing(base: Path) -> set[str]:
-        feed = base / "feed"
-        if not feed.is_dir():
-            return set()
-        out = set()
-        for p in feed.rglob("*"):
-            if p.is_file() and not p.is_symlink():
-                rel = p.relative_to(base).as_posix()
-                if not is_code_owned(rel):
-                    out.add(rel)
-        return out
-
-    src = listing(root)
-    paths = sorted(src | {p for p in listing(worktree) if not p.startswith(DATA_ONLY)})
-    apply_paths(root, worktree, paths)
-    return paths
-
-
-def index_updated_at(text: str | None) -> str:
-    try:
-        return str(json.loads(text or "{}").get("updated_at") or "")
-    except json.JSONDecodeError:
-        return ""
-
-
-def check_sync_is_newer(root: Path) -> None:
-    """sync 只在切换期使用:main 的 feed 必须比 data 新,防止用旧数据覆盖。"""
-    tip = fetch_data(root)
-    data_index = git(root, "show", f"{tip}:{INDEX}", check=False, capture=True)
-    local = root / INDEX
-    mine = index_updated_at(local.read_text(encoding="utf-8") if local.exists() else None)
-    theirs = index_updated_at(data_index.stdout if data_index.returncode == 0 else None)
-    if theirs and mine < theirs:
-        raise PublishError(f"工作区 feed/index.json({mine or '无'})比 data 分支({theirs})旧,拒绝 sync")
-
-
-def publish(root: Path, message: str, author: str, paths: list[str] | None, *, mirror: bool = False) -> bool:
+def publish(root: Path, message: str, author: str, paths: list[str]) -> bool:
     """返回 True 表示推送了新提交,False 表示无变化。失败抛 PublishError。"""
-    if not mirror and not paths:
+    if not paths:
         print("没有需要发布的路径")
         return False
     tmp = Path(tempfile.mkdtemp(prefix="feed-data-"))
@@ -258,10 +216,9 @@ def publish(root: Path, message: str, author: str, paths: list[str] | None, *, m
     git(root, "worktree", "add", "--quiet", "--detach", str(worktree), tip)
     try:
         for attempt in range(1, MAX_ATTEMPTS + 1):
-            touched = mirror_feed(root, worktree) if mirror else list(paths or [])
-            if not mirror:
-                apply_paths(root, worktree, touched)
-            if INDEX in touched or mirror:
+            touched = list(paths)
+            apply_paths(root, worktree, touched)
+            if INDEX in touched:
                 rebuild_index_in(worktree)
                 if INDEX not in touched:
                     touched.append(INDEX)
@@ -305,9 +262,6 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--manifest", default=os.environ.get("FEED_PUBLICATION_MANIFEST"))
     p.add_argument("--paths-from", help="从文件读取路径,每行一个")
     p.add_argument("paths", nargs="*")
-    s = sub.add_parser("sync")
-    s.add_argument("-m", "--message", default="data: 从 main 同步 feed/")
-    s.add_argument("--author", default="feed-sync[bot]")
     args = parser.parse_args(argv)
     root = Path(os.environ.get("FEED_REPO_ROOT", REPO_ROOT))
     try:
@@ -319,9 +273,6 @@ def main(argv: list[str] | None = None) -> int:
                 explicit += [l.strip() for l in Path(args.paths_from).read_text(encoding="utf-8").splitlines() if l.strip()]
             candidates = collect_paths(root, args.manifest, explicit)
             pushed = publish(root, args.message, args.author, changed_paths(root, candidates) if candidates else [])
-        else:
-            check_sync_is_newer(root)
-            pushed = publish(root, args.message, args.author, None, mirror=True)
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
                 fh.write(f"published={'true' if pushed else 'false'}\n")
