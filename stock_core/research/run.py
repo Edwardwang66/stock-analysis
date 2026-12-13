@@ -1,8 +1,8 @@
 """回测主程序:加载全市场 -> 计算 TQM 信号 -> 多 horizon 统计正确率 -> 出报告。
 
 用法:
-    python run.py                # 默认全 universe,多 horizon
-    python run.py --horizon 126  # 指定单一持有期
+    python -m stock_core.research.run  # 默认全 universe,多 horizon
+    python -m stock_core.research.run --horizons 126   # 指定持有期(可给多个)
 """
 from __future__ import annotations
 

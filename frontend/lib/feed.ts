@@ -99,7 +99,7 @@ export const getStockNote = (symbol: string) =>
 
 export const getScreener = () => fetchJson<ScreenerList>("screener/latest.json");
 
-// 每日市场快照历史(market-snapshot.yml 工作日两次追加,保留 400 天)
+// 每日市场快照历史(jobs.yml 的 market-snapshot 任务 工作日两次追加,保留 400 天)
 export const getMarketHistory = () => fetchJson<MarketSnapshot[]>("market/history.json");
 
 // 盘中快照(live 分支,心跳工作流每 5 分钟写入)
@@ -124,20 +124,20 @@ export const getRsHistory = () => fetchJson<RsHistoryDay[]>("signals/rs-history.
 // 个股解读索引(stock-notes 工作流生成;updated_at 用于判断当日覆盖)
 export const getNotesIndex = () => fetchJson<NotesIndex>("stock-notes/index.json");
 
-// 跟踪基金 13F 持仓(funds-13f.yml 周检自动更新)
+// 跟踪基金 13F 持仓(jobs.yml 的 funds-13f 任务 周检自动更新)
 export const getFundHoldings = (slug: string) => fetchJson<FundHoldings>(`funds/${slug}.json`);
 
 // 云端自选池(每日个股解读的覆盖范围)
 export const getRepoWatchlist = () => fetchJson<RepoWatchlist>("watchlist.json");
 
-// 选股追踪历史(daily-digest.yml 每日入库;/tracker 页消费)
+// 选股追踪历史(jobs.yml 的 daily-digest 任务 每日入库;/tracker 页消费)
 export const getScreenerHistory = () => fetchJson<TrackedDay[]>("screener/history.json");
 
 // 选股前瞻胜率(stock_core/jobs/winrate.py,daily-digest 工作流每个交易日重算)
 export const getWinrate = () => fetchJson<WinrateDoc>("screener/winrate.json");
 
 
-// 盘前隔夜要素包(premarket-pack.yml 12:40 UTC;盘前报告与 /desk 共用)
+// 盘前隔夜要素包(jobs.yml 的 premarket-pack 任务 12:40 UTC;盘前报告与 /desk 共用)
 export const getOvernight = () => fetchJson<OvernightDoc>("intraday/overnight.json");
 
 // 事件热度榜(心跳工作流把盘中快照的事件按日累计,近 7 天,存在 live 分支)
@@ -152,7 +152,7 @@ export async function getEventHeat(): Promise<EventHeatDoc | null> {
 // Pre-IPO/24-7 历史(hyperliquid-monitor 每 2h 追加 preipo_history.py)
 export const getPreipoHistory = () => fetchJson<PreipoPoint[]>("crypto/preipo-history.json");
 
-// 缠论买卖点全宇宙统计(chan-stats.yml 每周六;stock_core/analysis/chan.py 与前端 chan.ts 同口径)
+// 缠论买卖点全宇宙统计(jobs.yml 的 chan-stats 任务 每周六;stock_core/analysis/chan.py 与前端 chan.ts 同口径)
 export const getChanStats = () => fetchJson<ChanStatsDoc>("signals/chan-stats.json");
 
 // stance 历史(daily-digest 追加维护 30 天;翻转检测与个股轨迹同源)

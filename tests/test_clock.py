@@ -62,46 +62,52 @@ class CronTests(unittest.TestCase):
 
 
 class FakeGitHub:
-    def __init__(self, last: dict[str, datetime | None], fail: set[str] = frozenset()) -> None:
-        self.last, self.fail, self.dispatched = last, set(fail), []
+    """模仿 clock.GitHub:runs 是 {task: [运行的创建时间]}。"""
 
-    def last_run_at(self, workflow: str):
-        if workflow in self.fail:
+    def __init__(self, runs: dict[str, list[datetime]], fail: set[str] = frozenset()) -> None:
+        self.runs, self.fail, self.dispatched = runs, set(fail), []
+
+    def ran_since(self, task: str, since: datetime) -> bool:
+        if task in self.fail:
             raise urllib.error.URLError("boom")
-        return self.last.get(workflow)
+        return any(t >= since for t in self.runs.get(task, []))
 
-    def dispatch(self, workflow: str, ref: str, inputs: dict) -> None:
-        self.dispatched.append((workflow, ref, inputs))
+    def dispatch(self, task: str, ref: str, inputs: dict) -> None:
+        self.dispatched.append((task, ref, inputs))
 
 
 JOBS = [
-    {"workflow": "alpha-routine.yml", "cron": "20 14-21 * * 1-5", "grace_minutes": 45},
-    {"workflow": "alpha-routine.yml", "cron": "30 22 * * 1-5", "grace_minutes": 120, "inputs": {"eod": "true"}},
-    {"workflow": "daily-screener.yml", "cron": "30 22 * * 1-5", "grace_minutes": 180},
-    {"workflow": "premarket-pack.yml", "cron": "40 12 * * 1-5", "grace_minutes": 90},
+    {"task": "alpha-routine", "cron": "20 14-21 * * 1-5", "grace_minutes": 45},
+    {"task": "alpha-routine", "cron": "30 22 * * 1-5", "grace_minutes": 120, "inputs": {"eod": "true"}},
+    {"task": "daily-screener", "cron": "30 22 * * 1-5", "grace_minutes": 180},
+    {"task": "premarket-pack", "cron": "40 12 * * 1-5", "grace_minutes": 90},
 ]
 
 
 class TickTests(unittest.TestCase):
     def test_dispatches_due_jobs_once(self) -> None:
         now = utc(2026, 12, 9, 22, 33)
-        gh = FakeGitHub({"alpha-routine.yml": utc(2026, 12, 9, 21, 21), "daily-screener.yml": None})
+        gh = FakeGitHub({"alpha-routine": [utc(2026, 12, 9, 21, 21)]})
         fired = clock.tick(JOBS, now, gh)
-        self.assertEqual(fired, ["alpha-routine.yml", "daily-screener.yml"])
+        self.assertEqual(fired, ["alpha-routine", "daily-screener"])
         # 22:30 的终版班次带 eod 输入(最近的计划时刻优先于 21:20 那班)
-        self.assertEqual(gh.dispatched, [("alpha-routine.yml", "main", {"eod": "true"}), ("daily-screener.yml", "main", {})])
+        self.assertEqual(gh.dispatched, [("alpha-routine", "main", {"eod": "true"}), ("daily-screener", "main", {})])
         # 触发后再执行一次:已有运行,不重复触发
-        gh2 = FakeGitHub({"alpha-routine.yml": utc(2026, 12, 9, 22, 34), "daily-screener.yml": utc(2026, 12, 9, 22, 34)})
+        gh2 = FakeGitHub({"alpha-routine": [utc(2026, 12, 9, 22, 34)], "daily-screener": [utc(2026, 12, 9, 22, 34)]})
         self.assertEqual(clock.tick(JOBS, utc(2026, 12, 9, 22, 39), gh2), [])
         self.assertEqual(gh2.dispatched, [])
 
+    def test_runs_of_other_tasks_do_not_count(self) -> None:
+        gh = FakeGitHub({"daily-screener": [utc(2026, 12, 9, 12, 41)]})
+        self.assertEqual(clock.tick(JOBS, utc(2026, 12, 9, 12, 45), gh), ["premarket-pack"])
+
     def test_run_at_exactly_the_scheduled_minute_counts(self) -> None:
-        gh = FakeGitHub({"premarket-pack.yml": utc(2026, 12, 9, 12, 40)})
+        gh = FakeGitHub({"premarket-pack": [utc(2026, 12, 9, 12, 40)]})
         self.assertEqual(clock.tick(JOBS, utc(2026, 12, 9, 12, 45), gh), [])
 
     def test_missed_job_is_caught_up_within_grace_only(self) -> None:
-        stale = {"premarket-pack.yml": utc(2026, 12, 8, 12, 41)}
-        self.assertEqual(clock.tick(JOBS, utc(2026, 12, 9, 14, 5), FakeGitHub(dict(stale))), ["premarket-pack.yml"])
+        stale = {"premarket-pack": [utc(2026, 12, 8, 12, 41)]}
+        self.assertEqual(clock.tick(JOBS, utc(2026, 12, 9, 14, 5), FakeGitHub(dict(stale))), ["premarket-pack"])
         self.assertEqual(clock.tick(JOBS, utc(2026, 12, 9, 14, 15), FakeGitHub(dict(stale))), [])  # 超过 90 分钟宽限
 
     def test_nothing_due_on_weekend(self) -> None:
@@ -109,11 +115,37 @@ class TickTests(unittest.TestCase):
 
     def test_dry_run_and_error_isolation(self) -> None:
         now = utc(2026, 12, 9, 22, 33)
-        gh = FakeGitHub({}, fail={"alpha-routine.yml"})
-        self.assertEqual(clock.tick(JOBS, now, gh), ["daily-screener.yml"])
+        gh = FakeGitHub({}, fail={"alpha-routine"})
+        self.assertEqual(clock.tick(JOBS, now, gh), ["daily-screener"])
         dry = FakeGitHub({})
-        self.assertEqual(clock.tick(JOBS, now, dry, dry_run=True), ["alpha-routine.yml", "daily-screener.yml"])
+        self.assertEqual(clock.tick(JOBS, now, dry, dry_run=True), ["alpha-routine", "daily-screener"])
         self.assertEqual(dry.dispatched, [])
+
+
+class GitHubClientTests(unittest.TestCase):
+    def test_ran_since_matches_run_name_and_pages(self) -> None:
+        gh = clock.GitHub("o/r", "t", "jobs.yml")
+        pages = {1: [{"display_title": "feed-watchdog"}] * 100, 2: [{"display_title": "stock-notes"}]}
+        calls = []
+
+        def fake(method, path, body=None):
+            calls.append(path)
+            page = int(path.rsplit("page=", 1)[1])
+            return {"workflow_runs": pages.get(page, [])}
+        gh._request = fake
+        self.assertTrue(gh.ran_since("stock-notes", utc(2026, 12, 13, 1, 0)))
+        self.assertEqual(len(calls), 2)
+        self.assertIn("/actions/workflows/jobs.yml/runs?created=%3E%3D2026-12-13T01:00:00Z&per_page=100&page=1", calls[0])
+        calls.clear()
+        self.assertFalse(gh.ran_since("chan-stats", utc(2026, 12, 13, 1, 0)))
+
+    def test_dispatch_sends_the_task_input(self) -> None:
+        gh = clock.GitHub("o/r", "t", "jobs.yml")
+        sent = []
+        gh._request = lambda method, path, body=None: sent.append((method, path, body))
+        gh.dispatch("alpha-routine", "main", {"eod": "true"})
+        self.assertEqual(sent, [("POST", "/actions/workflows/jobs.yml/dispatches",
+                                 {"ref": "main", "inputs": {"task": "alpha-routine", "eod": "true"}})])
 
 
 def load_workflow(name: str) -> dict:
@@ -125,22 +157,37 @@ def load_workflow(name: str) -> dict:
 class ScheduleFileTests(unittest.TestCase):
     def setUp(self) -> None:
         self.jobs = clock.load_schedule()
+        self.workflow = clock.load_workflow()
+        self.wf = load_workflow(self.workflow)
 
-    def test_every_job_targets_a_dispatchable_workflow_without_its_own_schedule(self) -> None:
+    def test_every_task_is_a_job_of_the_dispatchable_workflow(self) -> None:
         self.assertTrue(self.jobs)
+        self.assertIn("workflow_dispatch", self.wf["on"], "时钟靠 workflow_dispatch 触发")
+        self.assertNotIn("schedule", self.wf["on"], "任务工作流不能保留自己的 schedule,否则会重复运行")
+        self.assertEqual(self.wf["run-name"], "${{ inputs.task }}", "时钟靠 run-name 识别任务")
+        inputs = self.wf["on"]["workflow_dispatch"]["inputs"]
+        options = set(inputs["task"]["options"])
+        jobs = self.wf["jobs"]
         for job in self.jobs:
             with self.subTest(job=job):
-                wf = load_workflow(job["workflow"])
-                self.assertIn("workflow_dispatch", wf["on"], "时钟靠 workflow_dispatch 触发")
-                self.assertNotIn("schedule", wf["on"], "时间表里的工作流不能保留自己的 schedule,否则会重复运行")
-                declared = set(((wf["on"]["workflow_dispatch"] or {}).get("inputs") or {}))
-                self.assertLessEqual(set(job.get("inputs") or {}), declared, "inputs 必须是工作流声明过的")
+                self.assertIn(job["task"], options)
+                self.assertIn(job["task"], jobs)
+                self.assertLessEqual(set(job.get("inputs") or {}), set(inputs) - {"task"}, "inputs 必须是工作流声明过的")
                 self.assertGreater(int(job.get("grace_minutes", clock.DEFAULT_GRACE_MINUTES)), 0)
+
+    def test_each_job_runs_only_for_its_own_task(self) -> None:
+        options = set(self.wf["on"]["workflow_dispatch"]["inputs"]["task"]["options"])
+        self.assertEqual(set(self.wf["jobs"]), options)
+        for name, job in self.wf["jobs"].items():
+            with self.subTest(job=name):
+                self.assertEqual(job["if"], f"inputs.task == '{name}'")
+                self.assertIn("permissions", job, "每个任务单独声明权限")
+        self.assertEqual(self.wf["concurrency"]["group"], "jobs-${{ inputs.task }}")
 
     def test_only_the_heartbeat_uses_github_schedule_and_it_ticks_the_clock(self) -> None:
         scheduled = sorted(p.name for p in WORKFLOWS.glob("*.yml") if "schedule" in load_workflow(p.name)["on"])
         self.assertEqual(scheduled, [HEARTBEAT])
-        self.assertNotIn(HEARTBEAT, {j["workflow"] for j in self.jobs})
+        self.assertNotEqual(HEARTBEAT, self.workflow)
         text = (WORKFLOWS / HEARTBEAT).read_text(encoding="utf-8")
         self.assertIn("python -m stock_core.jobs.clock tick", text)
         self.assertIn("gh workflow run intraday-report.yml --ref main", text)

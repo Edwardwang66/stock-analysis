@@ -119,7 +119,7 @@ jobs:
       - name: actionlint
         run: actionlint
       - name: zizmor
-        run: zizmor --offline --min-severity medium --config .github/zizmor.yml .github/workflows
+        run: zizmor --offline --min-severity medium --config .github/zizmor.yml .github/workflows .github/actions
       - name: Markdown links
         run: python -m stock_core.jobs.check_links
 

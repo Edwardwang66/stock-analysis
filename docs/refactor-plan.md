@@ -1,7 +1,6 @@
 # 仓库瘦身与重构执行计划
 
-> **Status:** Accepted implementation plan
-> **Scope:** 2026-12 起的仓库瘦身、结构重构与语言规范；取代 2026-07 程序设计中尚未执行的 Stage 2–4。
+已确认并在执行的计划：2026-12 起的仓库瘦身、结构重构与语言规范，取代 2026-07 程序设计中尚未执行的 Stage 2–4。
 
 ## 1. 为什么重构
 
@@ -31,21 +30,21 @@
 
 ## 3. 目标指标
 
-| 指标 | 基线（2026-12-03） | 当前（2026-12-09） | 目标 |
+| 指标 | 基线（2026-12-03） | 当前（2026-12-13） | 目标 |
 |---|---|---|---|
-| `main` 跟踪文件数 | 2922 | 2737（旧 `feed/` 待观察期后删除；`data` 分支归档后 831 个文件） | ≤ 400 |
-| `main` 每月机器人提交 | ≈ 330 | 2026-12-09 15:11 UTC 切换后为 0（观察中） | 0 |
-| 未关闭 Issue | ≈ 400 | 5（每类一张滚动 Issue） | ≤ 10 |
-| 工作流数量 | 19 | 18（新增 `data-maintenance`） | ≈ 7 |
+| `main` 跟踪文件数 | 2922 | 2875，其中旧 `feed/` 数据 2509 个，观察期后删除，删除后约 370 | ≤ 400 |
+| `main` 每月机器人提交 | ≈ 330 | 2026-12-09 15:11 UTC 切换后为 0 | 0 |
+| 未关闭 Issue | ≈ 400 | 6（每类一张滚动 Issue） | ≤ 10 |
+| 工作流数量 | 19 | 6（定时任务合并进 `jobs.yml`） | ≈ 7 |
 | Python 锁文件 | 7 | 1 | 1 |
-| 文档行数 | ≈ 15300 | 2960（维护文档 1430，其余为历史研究） | ≤ 2500 |
+| 文档行数 | ≈ 15300 | 约 2350（`docs/` 内维护文档约 830，其余为历史研究与月度研究快照） | ≤ 2500 |
 | 治理代码行数 | ≈ 11600 | 438 | ≤ 1500 |
 | 修改 `sys.path` 的文件 | 26 | 0 | 0 |
 | 顶层目录 | 11 | 5（`docs`、`feed`、`frontend`、`stock_core`、`tests`） | 6 |
 
-## 4. 当前进度与下一步（2026-12-10）
+## 4. 当前进度与下一步（2026-12-13）
 
-阶段 0 已完成；陈旧分支清理按用户决定推迟。阶段 1 已切换，观察期到 2026-12-16。
+阶段 0、2、3、4、5 已完成；陈旧分支清理按用户决定推迟。阶段 1 已切换，观察期到 2026-12-16，之后删除 `main` 上的旧 `feed/` 数据与切换期工具。阶段 6 只剩这一步之后的指标验收。
 
 | PR / 分支 | 内容 | 状态 |
 |---|---|---|
@@ -63,16 +62,17 @@
 | [#484](https://github.com/edwardwang66/stock-analysis/pull/484) | 阶段 5a：数据源拆分、删除后端适配、`lib` 单元测试 | 2026-12-10 合并（`3e8afb29`） |
 | [#488](https://github.com/edwardwang66/stock-analysis/pull/488) | 阶段 3b 第 3 步：盘前与收盘前简报；模型输出的数字核对；删除外部代理的遗留代码 | 2026-12-13 合并（`9acb437b`） |
 | [#490](https://github.com/edwardwang66/stock-analysis/pull/490) | 阶段 5b：国际化与大页面拆分；修复水合错误 | 2026-12-13 合并（`74785354`） |
-| `claude/deep-research` | 阶段 3：研究简报（D5 的精简重做） | 见本阶段 PR |
+| [#491](https://github.com/edwardwang66/stock-analysis/pull/491) | 阶段 3：研究简报（D5 的精简重做） | 2026-12-13 合并（`ff24badd`） |
+| `claude/stage-6-docs` | 工作流合并为 6 个；报告发布失败不再静默；剩余英文文档改写为中文 | 见本阶段 PR |
 
 需要用户处理：
 1. 在 GitHub 设置里删除 Variable `API_BASE`，停掉 Render 服务。
 2. 模型试跑：在仓库 Settings → Secrets and variables → Actions 里新增 Secret `ANTHROPIC_API_KEY`（不要发到对话或写进仓库）。没有这个 Secret 时个股解读保持规则版，其他任务不受影响。试跑一晚后按 `feed/stock-notes/model-usage.json` 的实际用量确认模型档位（Variable `STOCK_MODEL`），再把 Variable `NOTES_MODEL_LIMIT` 设为 `0` 放到全池。
 3. 陈旧分支：用户 2026-12-09 决定暂不清理；需要时按阶段 0 的命令执行。
 
-代理可以接着做（不依赖上面几项的先做）：
-- 阶段 4（对拍 fixture、缠论实现合并、feed schema）与阶段 5（前端拆分、英文默认的 i18n）不依赖模型密钥，可以并行推进。
-- 2026-12-16 观察期结束后：删除 `main` 上的旧 `feed/` 数据，合并工作流（阶段 1 剩余项）。
+代理可以接着做：
+- 2026-12-16 观察期结束后：确认 `main` 零机器人提交、watchdog 无 critical，然后删除 `main` 上的旧 `feed/` 数据（只留 `schema/`、`inbox/` 与说明）、`publication.py stage` 子命令、`publish sync` 与 `data-sync-from-main` 任务，并按第 3 节验收指标。
+- feed 中文文字的结构化（阶段 5 最后一项），不急。
 
 ## 5. 执行清单
 
@@ -126,7 +126,7 @@
   - 15:13 运行 `archive`：建立 `feed-archive-2026-06` 至 `-10` 共 5 个 Release、21 个附件，归档 1653 个文件（压缩后 2.5 MB）。`data` 上的报告从 1762 份降到 223 份，分支文件从 2480 个降到 831 个。
 - [ ] 观察一周（到 2026-12-16）：`main` 零机器人提交、watchdog 无 critical。
 - [ ] 一周后从 `main` 删除 `feed/` 数据，只留 `schema/`、`inbox/` 与说明；同时删除不再使用的 `feed_publication.py stage` 子命令。
-- [ ] 工作流合并为约 7 个：切换稳定后单独做。
+- [x] 工作流合并：13 个定时工作流合并为 `jobs.yml`（见阶段 2）。
 
 切换步骤（阶段 0+2 的 #466 与本阶段 PR 都合并后执行）：
 
@@ -142,13 +142,13 @@
 
 - [x] 删除 12 个跳转占位页、已执行的阶段计划、`docs/rfcs/` 与 `docs/archive/`；8 份 backtest 历史研究 README、`research/` 与两份历史调研移入 `docs/research/history/`，`backtest/` 只留一份 README。
 - [x] `routines/`、`state/` 随阶段 3 的 Agent 层重构删除（`state/` 在 3a，`routines/` 在 3b 第 3 步）。
-- [ ] 文档最终只保留：README、架构、运维、feed 数据契约、研究索引、合规、贡献规范（含语言规范）。目前 `configuration.md`、`deployment-matrix.md`、`operations/workflows.md` 仍分立，阶段 6 合并为运维文档。
+- [x] 文档最终保留：README、架构、运维（部署与配置、工作流、例行报告）、feed 数据契约、外部报告接入、研究索引、方法论、合规；贡献规范与语言规范在 `CLAUDE.md` 与本计划第 6 节。`configuration.md` 与 `deployment-matrix.md` 已在阶段 3a 并入 `operations/deployment.md`。
 - [x] 取消「Last verified commit」盖章与 `verification.json`，以 `stock_core/jobs/check_links.py`（约 100 行，含测试）替换 `check_docs.py`；`docs.yml` 并入 CI。
 - [x] 删除 `test_workflow_security.py`（工作流正文快照）；HMAC、路径穿越、ingress 行为测试原本就在 `test_feed_*` 中保留。新增 `test_workflow_policy.py`（权限显式、禁止宽泛暂存 feed、`pull_request_target` 只读数据、Dependabot 合并固定 SHA、只读任务不保留凭据），CI 加 actionlint 与 zizmor。顺带修复 3 处模板注入与 1 处只读任务保留凭据。
 - [x] 依赖：根目录 `requirements.in` + 带 pip-compile 文件头的哈希锁 `requirements.txt`，只保留 Python 3.11；删除 6 份旧锁、`check_lock_consistency` 与 3.12 矩阵。`pyproject.toml` 随阶段 3 的 `stock_core` 包引入。
 - [x] Dependabot：pip 指向根目录锁文件并分组；`dependabot_merge_gate.py` 与旧自动合并工作流替换为 `dependabot-merge.yml`（CI 成功后按 CI 验证的 SHA 合并）。2026-12-09 已端到端跑通：pip 分组更新 #471 重新编译锁文件，CI 通过后被自动合并。这是 8 月以来第一个成功的 pip 更新。
-- [ ] 工作流合并为约 7 个（ci、deploy、每日数据、盘中数据、周期数据、依赖），公共步骤抽为 composite action。发布逻辑已统一到一行命令；合并本身等阶段 1 切换稳定后单独做，降低风险。
-- [ ] 修复已知吞错点：`tee` 吞退出码与推送重试无最终失败已随 #305 修复；推送失败现在由发布脚本统一以非零退出。剩余：Hyperliquid 与研究脚本的 `publish_report()` 失败仍以 0 退出，随工作流合并处理。
+- [x] 工作流合并为 6 个：`tests`、`deploy-pages`、`dependabot-merge`、`feed-validate`、心跳 `intraday-report`，以及承载全部 15 个定时任务的 `jobs.yml`（每个任务一个 job，按输入 `task` 选择，`run-name` 为任务名）；公共步骤抽为 `.github/actions/prepare`。任务时钟改为按任务名判断：查计划时刻之后有没有同名运行。代价：选股、缠论统计、盘前要素包、市场快照不再在相关脚本 push 时自动跑。
+- [x] 修复已知吞错点：`tee` 吞退出码与推送重试无最终失败已随 #305 修复；推送失败由发布脚本统一以非零退出；Hyperliquid、研究脚本与因子工厂的报告没通过校验时，任务以 1 退出。
 - [x] 后端下线（D2）：删除 `render.yaml`、`keep-warm.yml`、Dockerfile/Procfile/runtime.txt，Pages 构建不再注入 `API_BASE`，盘中任务去掉 health curl。仓库 Variable `API_BASE` 需由你在 GitHub 设置里删除。
 
 ### 阶段 3：Python 单包、Agent 层重构与研究引擎
@@ -195,8 +195,8 @@
 
 ### 阶段 6：收尾
 
-- [ ] 按语言规范重写 README（≤ 120 行），并把现有英文维护文档统一改写为中文。
-- [ ] 顶层目录收敛到 6 个，更新工作流路径。
+- [x] 按语言规范重写 README（≤ 120 行），并把现有英文维护文档统一改写为中文：合规、例行报告、研究索引与研究包说明；去掉维护文档里的英文 Status/Scope 头。月度研究快照与 `docs/research/history/` 是历史页，保留原样。
+- [x] 顶层目录收敛到 5 个（`docs`、`feed`、`frontend`、`stock_core`、`tests`），工作流路径已随之更新。
 - [ ] 对照第 3 节指标逐项验收，删除兼容代码。
 
 ## 6. 语言规范（D1）
