@@ -38,7 +38,7 @@ export default function DeskPage() {
   const nowTick = useNow(1000);
   const { wl, localWl, scr, rs, notes, idx, mh, quotes, loading, rows, noteMap } = useDeskData();
 
-  const briefing = useDeskBriefing({ ovn, wl, rows, quotes, chanA, scrHist, heat, rs, mdPre, mdIntra, mdClose });
+  const briefing = useDeskBriefing({ ovn, wl, rows, quotes, chanA, scrHist, heat, rs, mdPre, mdClose });
 
   const sectors = useMemo(
     () => [ALL_SECTORS, ...Array.from(new Set(rows.map((r) => r.sector))).sort()],

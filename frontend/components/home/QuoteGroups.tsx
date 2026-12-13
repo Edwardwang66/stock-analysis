@@ -6,6 +6,7 @@ import QuoteCard from "@/components/QuoteCard";
 import { useLang, useT } from "@/lib/i18n";
 import { marketStatus } from "@/lib/marketstatus";
 import { marketLabel } from "@/lib/names";
+import { useNow } from "@/lib/timefmt";
 import type { NightBoard } from "@/lib/nightquotes";
 
 import Rich from "./Rich";
@@ -27,6 +28,9 @@ const NIGHT_INDICES = ["SP500", "USTECH", "MAG7"];
 export default function QuoteGroups({ tab, symbols, groups, quotes, errors, loading, night, onRetry }: Props) {
   const t = useT();
   const lang = useLang();
+  // 开休市状态取决于当前时间和语言,挂载前(静态 HTML 与水合)不显示,之后每分钟刷新
+  const mounted = useNow(60_000) > 0;
+  const status = (market: string) => (mounted ? marketStatus(market, lang) : { open: false, label: "" });
   // 大分组默认 12 张卡,可展开全部(250 代表票时代的页面长度控制)
   const [expandedMkts, setExpandedMkts] = useState<Set<string>>(new Set());
   const renderCards = (list: string[], collapseKey?: string) => {
@@ -60,10 +64,10 @@ export default function QuoteGroups({ tab, symbols, groups, quotes, errors, load
   if (!groups) {
     return (
       <>
-        {tab !== "ALL" && marketStatus(tab).label && (
+        {tab !== "ALL" && status(tab).label && (
           <p className="src" style={{ margin: "0 0 8px" }}>
             <Rich text={t("home.quotes.status")} parts={{
-              status: <span className={marketStatus(tab).open ? "up" : "muted"}>{marketStatus(tab).label}</span>,
+              status: <span className={status(tab).open ? "up" : "muted"}>{status(tab).label}</span>,
             }} />
           </p>
         )}
@@ -75,7 +79,7 @@ export default function QuoteGroups({ tab, symbols, groups, quotes, errors, load
   return (
     <>
       {groups.map((g) => {
-        const st = marketStatus(g.mkt);
+        const st = status(g.mkt);
         const { rows, up, down, avg } = breadth(quotes, g.symbols);
         return (
           <div key={g.mkt}>

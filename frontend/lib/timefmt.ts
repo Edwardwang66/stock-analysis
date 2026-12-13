@@ -68,10 +68,13 @@ export function fmtDateTime(input: Date | string | number | null | undefined, k?
   return fmt(d, k ?? getTz(), true);
 }
 
-/** 每 ms 毫秒滴答一次的当前时间(驱动活动时钟与"N秒前"自动跳动)。 */
+/** 每 ms 毫秒滴答一次的当前时间(驱动活动时钟与"N秒前"自动跳动)。
+ *  挂载前返回 0:静态导出的 HTML 是构建时渲染的,首帧若用 Date.now() 会与水合时不一致,
+ *  React 会丢掉整页服务端标记重新渲染。调用方在 0 时显示占位。 */
 export function useNow(ms = 1000): number {
-  const [now, setNow] = useState(() => Date.now());
+  const [now, setNow] = useState(0);
   useEffect(() => {
+    setNow(Date.now());
     const id = window.setInterval(() => setNow(Date.now()), ms);
     return () => window.clearInterval(id);
   }, [ms]);

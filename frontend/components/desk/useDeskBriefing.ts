@@ -21,14 +21,13 @@ export interface BriefingInput {
   heat: EventHeatDoc | null;
   rs: RsTable | null;
   mdPre: string | null;
-  mdIntra: string | null;
   mdClose: string | null;
 }
 
 export function useDeskBriefing(input: BriefingInput): BriefItem[] {
   const t = useT();
   const lang = useLang();
-  const { ovn, wl, rows, quotes, chanA, scrHist, heat, rs, mdPre, mdIntra, mdClose } = input;
+  const { ovn, wl, rows, quotes, chanA, scrHist, heat, rs, mdPre, mdClose } = input;
   return useMemo(() => {
     const out: BriefItem[] = [];
     // 1) 宏观:期货 + 亚洲最大异动
@@ -93,15 +92,13 @@ export function useDeskBriefing(input: BriefingInput): BriefItem[] {
       const key = h0.lows > h0.highs ? "desk.briefing.hottestLows" : h0.highs > h0.lows ? "desk.briefing.hottestHighs" : "desk.briefing.hottest";
       out.push({ icon: "🔥", text: t(key, { name: nameOf(h0.symbol, lang), n: h0.total }) });
     }
-    // 6) Winter 盘前观点(报告已投时抽首两行)
-    if (mdPre) {
-      const lines = mdPre.split("\n").map((x) => x.replace(/^#+\s*/, "").trim()).filter((x) => x && !x.startsWith("---"));
-      const gist = lines.slice(0, 2).join(" / ").slice(0, 120);
-      if (gist) out.push({ icon: "🌅", text: t("desk.briefing.preView", { gist }), href: "/reports/" });
-    }
-    // 7) OpenClaw 节拍
+    // 6) 盘前简报的模型解读标题(只有数据部分时不显示)
+    const headline = mdPre?.split("\n").find((x) => x.startsWith("## ") && /[:：]/.test(x));
+    const gist = headline?.replace(/^##\s*[^:：]*[:：]\s*/, "").trim().slice(0, 120);
+    if (gist) out.push({ icon: "🌅", text: t("desk.briefing.preView", { gist }), href: "/reports/" });
+    // 7) 当日简报状态
     const mark = (md: string | null) => (md ? "✅" : "⏳");
-    out.push({ icon: "🤖", text: t("desk.briefing.reports", { pre: mark(mdPre), intra: mark(mdIntra), close: mark(mdClose) }), href: "/reports/" });
+    out.push({ icon: "🤖", text: t("desk.briefing.reports", { pre: mark(mdPre), close: mark(mdClose) }), href: "/reports/" });
     return out;
-  }, [ovn, wl, rows, quotes, chanA, scrHist, heat, rs, mdPre, mdIntra, mdClose, lang, t]);
+  }, [ovn, wl, rows, quotes, chanA, scrHist, heat, rs, mdPre, mdClose, lang, t]);
 }

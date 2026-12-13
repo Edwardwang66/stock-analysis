@@ -374,5 +374,5 @@ def publish_report(report: dict, secret: str | None = None) -> dict:
 
 
 def has_report(report_id: str) -> bool:
-    """幂等:同 id 报告是否已存在(防 OpenClaw 重复投递)。"""
+    """幂等:同 id 报告是否已存在(防外部报告重复提交)。"""
     return os.path.exists(report_path(report_id))

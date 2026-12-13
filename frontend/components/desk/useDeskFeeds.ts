@@ -16,7 +16,7 @@ export interface ScreenerDay { date: string; items: { symbol: string }[] }
 export function useDeskFeeds() {
   // 盘中机器流(live 分支,60s 轮询;非交易时段自动为 null)
   const [live, setLiveDoc] = useState<IntradayDoc | null>(null);
-  // OpenClaw 三报告状态(盘前/盘中滚动/收盘前;5 分钟轮询)
+  // 当日报告:盘前与收盘前简报(以及旧的盘中滚动报告);5 分钟轮询
   const [mdPre, setMdPre] = useState<string | null>(null);
   const [mdIntra, setMdIntra] = useState<string | null>(null);
   const [mdClose, setMdClose] = useState<string | null>(null);

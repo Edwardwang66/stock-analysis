@@ -1,5 +1,5 @@
 "use client";
-// 盘中机器流(交易时段才有;Winter 5 分钟循环 → live 分支)。
+// 盘中快照(交易时段才有;心跳工作流每 5 分钟写 live 分支,watchdog 补跑)。
 import Link from "next/link";
 
 import type { IntradayDoc } from "@/lib/feed";
@@ -25,9 +25,9 @@ export default function LiveFeed({ live, evFilter, setEvFilter, tzKey, nowTick }
       <h2>⚡ {t("desk.live.title", { time: fmtTime(live.at, tzKey), ago: agoShort(live.at, nowTick), quoted: live.quoted, size: live.pool_size })}
         {live.producer && (
           <span className="badge" style={{ marginLeft: 8, fontSize: 11,
-            color: live.producer === "winter-loop" ? "#26c6da" : "#f7b500",
-            borderColor: live.producer === "winter-loop" ? "#26c6da" : "#f7b500" }}>
-            {live.producer === "winter-loop" ? t("desk.live.producerWinter") : live.producer === "watchdog" ? t("desk.live.producerWatchdog") : t("desk.live.producerBackup")}
+            color: live.producer === "watchdog" ? "#f7b500" : "#26c6da",
+            borderColor: live.producer === "watchdog" ? "#f7b500" : "#26c6da" }}>
+            {live.producer === "actions-backup" ? t("desk.live.producerHeartbeat") : live.producer === "watchdog" ? t("desk.live.producerWatchdog") : t("desk.live.producerOther")}
           </span>
         )}
         <span className="src" style={{ marginLeft: 10 }}>

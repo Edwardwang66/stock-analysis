@@ -6,7 +6,7 @@ import { CORS_PROXIES, fetchT } from "./http";
 import { parseSymbol, type Bar, type Quote } from "./types";
 
 // ---- 盘中机器快照(live 分支)作为免代理报价缓存 ----
-// Winter 循环/Actions 每 5 分钟产出全池快照;6 分钟内视为可用。模块级 60s 记忆防重复拉取。
+// 心跳工作流每 5 分钟产出全池快照;6 分钟内视为可用。模块级 60s 记忆防重复拉取。
 interface LiveSnap { data: Record<string, { price: number; pct: number | null; high: number | null; low: number | null }>; ageMin: number }
 let liveSnapCache: { snap: LiveSnap | null; at: number } | null = null;
 let liveSnapInflight: Promise<LiveSnap | null> | null = null;

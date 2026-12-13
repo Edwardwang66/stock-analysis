@@ -1,5 +1,5 @@
 "use client";
-// OpenClaw 三报告状态(盘前 → 盘中滚动 → 收盘前)。
+// 盘前与收盘前简报的状态;6 月以前的盘中滚动报告如果当天存在也一并显示。
 import Link from "next/link";
 
 import type { OvernightDoc } from "@/lib/feed";
@@ -21,12 +21,11 @@ const PRE_STYLE = {
 
 export default function ReportCadence({ mdPre, mdIntra, mdClose, ovn }: Props) {
   const t = useT();
-  const intra = mdIntra ? t("desk.cadence.lines", { mark: "✅", n: mdIntra.split("\n").filter(Boolean).length }) : "⏳";
   return (
     <div className="section" style={{ marginTop: 4 }}>
       <h2>🤖 {t("desk.cadence.title")}
         <span className="src" style={{ marginLeft: 10 }}>
-          {t("desk.cadence.status", { pre: mdPre ? "✅" : "⏳", intra, close: mdClose ? "✅" : "⏳" })}
+          {t("desk.cadence.status", { pre: mdPre ? "✅" : "⏳", close: mdClose ? "✅" : "⏳" })}
         </span>
         <Link href="/reports/" className="src" style={{ marginLeft: 10, color: "var(--accent)" }}>{t("desk.cadence.reportsLink")}</Link>
       </h2>

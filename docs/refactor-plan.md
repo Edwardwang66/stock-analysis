@@ -61,8 +61,8 @@
 | [#482](https://github.com/edwardwang66/stock-analysis/pull/482) | 阶段 4：缠论统计改为逐日滚动识别；修复二买、二卖不出现 | 2026-12-10 合并（`0a5c9aa7`） |
 | [#483](https://github.com/edwardwang66/stock-analysis/pull/483) | 阶段 4：各 feed 家族的 JSON Schema、审计校验与前端类型生成 | 2026-12-10 合并（`9c865b28`） |
 | [#484](https://github.com/edwardwang66/stock-analysis/pull/484) | 阶段 5a：数据源拆分、删除后端适配、`lib` 单元测试 | 2026-12-10 合并（`3e8afb29`） |
-| `claude/model-briefs` | 阶段 3b 第 3 步：盘前与收盘前简报；模型输出的数字核对；删除外部代理的遗留代码 | 见本阶段 PR |
-| `claude/stage-5-i18n` | 阶段 5b：国际化与大页面拆分 | 进行中 |
+| [#488](https://github.com/edwardwang66/stock-analysis/pull/488) | 阶段 3b 第 3 步：盘前与收盘前简报；模型输出的数字核对；删除外部代理的遗留代码 | 2026-12-13 合并（`9acb437b`） |
+| `claude/stage-5-i18n` | 阶段 5b：国际化与大页面拆分；修复水合错误 | 见本阶段 PR |
 
 需要用户处理：
 1. 在 GitHub 设置里删除 Variable `API_BASE`，停掉 Render 服务。
@@ -186,9 +186,11 @@
 
 ### 阶段 5：前端整理与国际化
 
-- [ ] 拆分大页面：`desk`、首页、`intel`、`symbol`，抽出 hooks 与展示组件。
+- [x] 拆分大页面：`desk`（886 行）、首页（528）、`intel`（517）、`symbol`（423）的路由文件都只剩状态组装（90–111 行），数据加载放进 hooks，各区块拆成 `frontend/components/<页面>/` 下的组件，单个文件不超过约 200 行。
 - [x] 拆分 `frontend/lib/datasource.ts`：改成 `lib/datasource/` 下的 `types`、`http`、`cache`、`providers`、`quotes`、`bars` 六个模块，对外导出不变。删除 FastAPI 适配路径（`NEXT_PUBLIC_API_BASE`、健康检查、来源页的后端状态面板、搜索的后端分支）。库里不再写死 Vercel 地址：没有 `NEXT_PUBLIC_EDGE_BASE`、也不在 `*.vercel.app` 上时不用 Edge；GitHub Pages 的地址改在 `deploy-pages.yml` 里配置，可用仓库变量 `EDGE_BASE` 覆盖或设为 `off`。
-- [ ] 国际化（D1）：全部界面文案进入 `en`/`zh` 词典，默认 `en`，清除页面内 `lang === "en" ? … : …` 三元表达式；名称语言切换并入同一机制。
+- [x] 国际化（D1）：`frontend/lib/i18n/`，按命名空间分文件的 `en`/`zh` 词典（中文的类型由英文推出，缺键或多键过不了类型检查），默认英文；页面、组件与 `lib` 里生成展示文字的函数全部改用词典，三元表达式清零；名称语言切换并入同一开关。与 Python 或 feed 共用的中文标识词（看多、涨停、盘前等）保留在代码里，显示时经 `term()` 翻译。`scripts/tests/lib/han.mjs` 检查界面代码里残留的中文，词典测试检查两种语言的键与占位符一致。
+- [x] 修复水合错误：首页、`desk`、`tracker`、`portfolio` 的时钟在静态 HTML 里写的是构建时的时间，开休市徽章也是构建时算的，React 丢掉整页服务端标记重新渲染（`main` 上就有）。改为挂载后再显示，两种语言 11 个页面都没有水合错误。
+- [ ] feed 里的中文文字：盘中事件说明（「刷新当日低点」「5分钟 +0.9%」）、个股解读的方法论字段与规则版正文、期货与指数名称由 Python 写成中文，英文界面下照原样显示。要翻译需让生产者输出结构化字段（事件类型与数值、方法论计数与方向），前端再按词典拼句；规则版正文与模型正文是否出英文版另行决定。
 - [x] 为 `frontend/lib` 增加单元测试：数据源回退顺序 10 个用例（用假的 `fetch` 记录请求顺序：Edge → 盘中快照 → 公共代理的固定次序、加密直连、缓存命中不发请求、全部失败时抛错），指标手算用例 6 个；与对拍、类型生成检查一起由 `npm run test:lib` 运行。
 
 ### 阶段 6：收尾
