@@ -2,8 +2,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { type Quote } from "@/lib/datasource";
+import { term, useLang, useT } from "@/lib/i18n";
 import { cnLimitTag, marketOf, nameOf } from "@/lib/markets";
-import { useLang } from "@/lib/names";
 import { useNightQuotes } from "@/lib/nightquotes";
 import { marketStatus } from "@/lib/marketstatus";
 import { inWatchlist, toggleWatchlist } from "@/lib/watchlist";
@@ -26,6 +26,7 @@ export default function QuoteCard({
   tag?: string;
 }) {
   const lang = useLang();
+  const t = useT();
   const night = useNightQuotes();
   const q = quote;
   const isCrypto = marketOf(symbol) === "CRYPTO";
@@ -38,9 +39,9 @@ export default function QuoteCard({
     const p = q?.price ?? null;
     if (p != null && prevPrice.current != null && p !== prevPrice.current) {
       setFlash(p > prevPrice.current ? "flash-up" : "flash-down");
-      const t = setTimeout(() => setFlash(""), 700);
+      const timer = setTimeout(() => setFlash(""), 700);
       prevPrice.current = p;
-      return () => clearTimeout(t);
+      return () => clearTimeout(timer);
     }
     prevPrice.current = p;
   }, [q?.price]);
@@ -55,8 +56,8 @@ export default function QuoteCard({
       <div className="card">
         <button
           className={`star ${starred ? "on" : ""}`}
-          title={starred ? "移出自选" : "加入自选"}
-          aria-label={starred ? "移出自选" : "加入自选"}
+          title={t(starred ? "widgets.quote.removeWatch" : "widgets.quote.addWatch")}
+          aria-label={t(starred ? "widgets.quote.removeWatch" : "widgets.quote.addWatch")}
           onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleWatchlist(symbol); }}
         >{starred ? "★" : "☆"}</button>
         <div className="sym">{nameOf(symbol, lang)}{tag && <span className="badge" style={{ marginLeft: 6, fontSize: 10, padding: "1px 6px" }}>{tag}</span>}</div>
@@ -66,20 +67,24 @@ export default function QuoteCard({
             <div className={`price ${dir} ${flash}`}>{q.price?.toLocaleString(undefined, { maximumFractionDigits: 2 })}
               {(() => {
                 const lt = cnLimitTag(symbol, q.changePct);
+                const limitUp = lt === "涨停"; // i18n-ignore: cnLimitTag 返回的标识
                 return lt ? <span className="badge" style={{ marginLeft: 6, fontSize: 10, padding: "1px 6px",
-                  color: lt === "涨停" ? "#fff" : "#fff", background: lt === "涨停" ? "#ef5350" : "#26a69a",
-                  borderColor: "transparent" }}>{lt}</span> : null;
+                  color: "#fff", background: limitUp ? "#ef5350" : "#26a69a",
+                  borderColor: "transparent" }}>{term(t, lt)}</span> : null;
               })()}
             </div>
             <div className={dir}>
               {q.change != null && `${q.change >= 0 ? "+" : ""}${q.change.toLocaleString(undefined, { maximumFractionDigits: 2 })} `}
               {q.changePct != null ? `${q.changePct >= 0 ? "+" : ""}${q.changePct.toFixed(2)}%` : "—"}
-              {q.changePct != null && <span className="muted" style={{ fontSize: 11 }}>{isCrypto ? " 24h" : " 当日"}</span>}
+              {q.changePct != null && <span className="muted" style={{ fontSize: 11 }}>{isCrypto ? " 24h" : ` ${t("widgets.quote.today")}`}</span>}
               <span className="muted"> {q.currency}</span>
             </div>
             {(q.high != null || q.low != null) && (
               <div className="src" style={{ marginTop: 4 }}>
-                最高 {q.high?.toLocaleString(undefined, { maximumFractionDigits: 2 }) ?? "—"} · 最低 {q.low?.toLocaleString(undefined, { maximumFractionDigits: 2 }) ?? "—"}
+                {t("widgets.quote.highLow", {
+                  high: q.high?.toLocaleString(undefined, { maximumFractionDigits: 2 }) ?? "—",
+                  low: q.low?.toLocaleString(undefined, { maximumFractionDigits: 2 }) ?? "—",
+                })}
               </div>
             )}
             {(() => {
@@ -88,19 +93,19 @@ export default function QuoteCard({
               const gap = q.price ? (nq.mark / q.price - 1) * 100 : null;
               return (
                 <div className="src" style={{ marginTop: 4 }}>
-                  🌙 夜盘 <span style={{ color: "var(--text)" }}>{nq.mark.toLocaleString(undefined, { maximumFractionDigits: 2 })}</span>
+                  🌙 {t("widgets.quote.night")} <span style={{ color: "var(--text)" }}>{nq.mark.toLocaleString(undefined, { maximumFractionDigits: 2 })}</span>
                   {nq.chg24h != null && <span className={nq.chg24h >= 0 ? "up" : "down"}> {nq.chg24h >= 0 ? "+" : ""}{(nq.chg24h * 100).toFixed(2)}%<span className="muted" style={{ fontSize: 10 }}>24h</span></span>}
-                  {gap != null && Math.abs(gap) >= 0.3 && <span className={gap >= 0 ? "up" : "down"}> · 隐含{gap >= 0 ? "高开" : "低开"} {Math.abs(gap).toFixed(1)}%</span>}
+                  {gap != null && Math.abs(gap) >= 0.3 && <span className={gap >= 0 ? "up" : "down"}> · {t(gap >= 0 ? "widgets.quote.gapUp" : "widgets.quote.gapDown", { pct: Math.abs(gap).toFixed(1) })}</span>}
                 </div>
               );
             })()}
-            <div className="src" style={{ marginTop: 6 }}>来源 {q.source} · 点击看分析 →</div>
+            <div className="src" style={{ marginTop: 6 }}>{t("widgets.quote.footer", { source: q.source })}</div>
           </>
         ) : error ? (
           <div className="err" style={{ fontSize: 12 }}>
             {error}
             {onRetry && (
-              <button className="retry" onClick={(e) => { e.preventDefault(); e.stopPropagation(); onRetry(); }}>重试</button>
+              <button className="retry" onClick={(e) => { e.preventDefault(); e.stopPropagation(); onRetry(); }}>{t("widgets.quote.retry")}</button>
             )}
           </div>
         ) : loading ? (
@@ -110,7 +115,7 @@ export default function QuoteCard({
             <div className="skeleton" style={{ width: "75%", height: 10, marginTop: 12 }} />
           </div>
         ) : (
-          <div className="src" style={{ marginTop: 8 }}>等待数据…</div>
+          <div className="src" style={{ marginTop: 8 }}>{t("widgets.quote.waiting")}</div>
         )}
       </div>
     </Link>

@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createChart, ColorType, LineStyle, CrosshairMode, PriceScaleMode, type IChartApi } from "lightweight-charts";
 import type { Bar } from "@/lib/datasource";
+import { useT } from "@/lib/i18n";
 import { anchoredVwap, sma, superTrend, tdSetup, ttmSqueeze, vsaSignals } from "@/lib/indicators";
 import { computeChan } from "@/lib/chan";
 
@@ -42,6 +43,7 @@ export default function Chart({
   const [showIchi, setShowIchi] = useState(false); // Ichimoku 简版(转换/基准/云)
   const [showVsa, setShowVsa] = useState(false); // VSA 量价信号(四类)
   const [full, setFull] = useState(false); // 全屏
+  const t = useT();
   useEffect(() => {
     if (!full) return;
     const h = (e: KeyboardEvent) => { if (e.key === "Escape") setFull(false); };
@@ -101,7 +103,7 @@ export default function Chart({
         if (b.low < seg[loI].low) loI = i;
         if (b.high > seg[hiI].high) hiI = i;
       });
-      for (const [aIdx, color, label] of [[off + loI, "#26c6da", "AVWAP·低锚"], [off + hiI, "#ab47bc", "AVWAP·高锚"]] as const) {
+      for (const [aIdx, color, label] of [[off + loI, "#26c6da", t("widgets.chart.series.avwapLow")], [off + hiI, "#ab47bc", t("widgets.chart.series.avwapHigh")]] as const) {
         const av = anchoredVwap(bars, aIdx);
         const series = chart.addLineSeries({ color, lineWidth: 2, lineStyle: LineStyle.Solid,
           priceLineVisible: false, lastValueVisible: true, title: label, crosshairMarkerVisible: false });
@@ -139,25 +141,25 @@ export default function Chart({
         const ser = chart.addLineSeries({ color, lineWidth: w as any, priceLineVisible: false, lastValueVisible: false, title, crosshairMarkerVisible: false });
         ser.setData(bars.flatMap((b, i) => (data[i] != null ? [{ time: b.time as any, value: data[i] as number }] : [])));
       };
-      mk(tenkan, "#26c6da", 1, "转换9");
-      mk(kijun, "#ab47bc", 1, "基准26");
-      mk(spanA, "rgba(38,166,154,0.5)", 1, "云A");
-      mk(spanB, "rgba(239,83,80,0.5)", 1, "云B");
+      mk(tenkan, "#26c6da", 1, t("widgets.chart.series.tenkan"));
+      mk(kijun, "#ab47bc", 1, t("widgets.chart.series.kijun"));
+      mk(spanA, "rgba(38,166,154,0.5)", 1, t("widgets.chart.series.spanA"));
+      mk(spanB, "rgba(239,83,80,0.5)", 1, t("widgets.chart.series.spanB"));
     }
 
     // VSA 量价四信号:高量滞涨⊗ / 无供应◦ / 承接▲ / 放量突破★
     if (showVsa && !compare && bars.length >= 30) {
       const marks = vsaSignals(bars.map((b) => b.open), bars.map((b) => b.high),
                                bars.map((b) => b.low), bars.map((b) => b.close), bars.map((b) => b.volume));
-      const KIND: Record<string, { pos: string; color: string; shape: string; text: string }> = {
-        churn: { pos: "aboveBar", color: "#f7b500", shape: "circle", text: "高量滞涨" },
-        noSupply: { pos: "belowBar", color: "#4c8dff", shape: "circle", text: "无供应" },
-        stopping: { pos: "belowBar", color: "#26a69a", shape: "arrowUp", text: "承接" },
-        breakout: { pos: "aboveBar", color: "#69f0ae", shape: "arrowUp", text: "放量突破" },
+      const KIND: Record<string, { pos: string; color: string; shape: string }> = {
+        churn: { pos: "aboveBar", color: "#f7b500", shape: "circle" },
+        noSupply: { pos: "belowBar", color: "#4c8dff", shape: "circle" },
+        stopping: { pos: "belowBar", color: "#26a69a", shape: "arrowUp" },
+        breakout: { pos: "aboveBar", color: "#69f0ae", shape: "arrowUp" },
       };
       const markers = marks.slice(-60).map((m) => {
         const k = KIND[m.kind];
-        return { time: bars[m.idx].time as any, position: k.pos as any, color: k.color, shape: k.shape as any, text: k.text };
+        return { time: bars[m.idx].time as any, position: k.pos as any, color: k.color, shape: k.shape as any, text: t(`widgets.chart.vsa.${m.kind}`) };
       });
       if (markers.length) {
         const host = chart.addLineSeries({ color: "rgba(0,0,0,0)", priceLineVisible: false,
@@ -175,7 +177,7 @@ export default function Chart({
         if (sq.fired[j]) {
           const up = (sq.mom[j] ?? 0) >= 0;
           markers.push({ time: b.time as any, position: up ? "belowBar" : "aboveBar",
-                         color: up ? "#26a69a" : "#ef5350", shape: up ? "arrowUp" : "arrowDown", text: "SQZ释放" });
+                         color: up ? "#26a69a" : "#ef5350", shape: up ? "arrowUp" : "arrowDown", text: t("widgets.chart.series.sqzFired") });
         } else if (sq.on[j]) {
           markers.push({ time: b.time as any, position: "belowBar", color: "#f7b500", shape: "circle", text: "" });
         }
@@ -262,15 +264,19 @@ export default function Chart({
 
     // 十字光标 tooltip:日期 + OHLC + 涨跌% + 量
     const volByTime = new Map(bars.map((b) => [b.time, b.volume]));
+    const L = {
+      open: t("widgets.chart.legend.open"), high: t("widgets.chart.legend.high"), low: t("widgets.chart.legend.low"),
+      close: t("widgets.chart.legend.close"), volume: t("widgets.chart.legend.volume"),
+    };
     const renderLegend = (b: { time: number; open: number; high: number; low: number; close: number }) => {
       if (!legendRef.current) return;
       const chg = ((b.close - b.open) / b.open) * 100;
       const cls = b.close >= b.open ? "up" : "down";
       const v = volByTime.get(b.time) ?? 0;
       legendRef.current.innerHTML =
-        `<b>${fmtDate(b.time)}</b> &nbsp; 开 ${b.open.toFixed(2)} 高 ${b.high.toFixed(2)} 低 ${b.low.toFixed(2)} ` +
-        `<span class="${cls}">收 ${b.close.toFixed(2)} (${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%)</span> ` +
-        `&nbsp; 量 ${v >= 1e6 ? (v / 1e6).toFixed(2) + "M" : v.toFixed(0)}`;
+        `<b>${fmtDate(b.time)}</b> &nbsp; ${L.open} ${b.open.toFixed(2)} ${L.high} ${b.high.toFixed(2)} ${L.low} ${b.low.toFixed(2)} ` +
+        `<span class="${cls}">${L.close} ${b.close.toFixed(2)} (${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%)</span> ` +
+        `&nbsp; ${L.volume} ${v >= 1e6 ? (v / 1e6).toFixed(2) + "M" : v.toFixed(0)}`;
     };
     const lastBar = bars[bars.length - 1];
     renderLegend(lastBar);
@@ -282,13 +288,15 @@ export default function Chart({
 
     chart.timeScale().fitContent();
     return () => { chart.remove(); chartRef.current = null; };
-  }, [bars, showChan, showTd, showSt, showLv, showAv, showSq, showFib, showIchi, showVsa, full, levels, compare]);
+  }, [bars, showChan, showTd, showSt, showLv, showAv, showSq, showFib, showIchi, showVsa, full, levels, compare, t]);
+
+  const mark = (on: boolean, label: string) => (on ? `✓ ${label}` : label);
 
   return (
     <>
       <div className="ranges" style={{ justifyContent: "flex-end" }}>
         <button className={showTd ? "active" : ""} onClick={() => setShowTd((v) => !v)}>
-          {showTd ? "✓ 神奇九转" : "神奇九转"}
+          {mark(showTd, t("widgets.chart.toggles.td9"))}
         </button>
         <button className={showSt ? "active" : ""} onClick={() => setShowSt((v) => !v)}>
           {showSt ? "✓ SuperTrend" : "SuperTrend"}
@@ -300,24 +308,24 @@ export default function Chart({
           {showSq ? "✓ Squeeze" : "Squeeze"}
         </button>
         <button className={showFib ? "active" : ""} onClick={() => setShowFib((v) => !v)}>
-          {showFib ? "✓ 斐波" : "斐波"}
+          {mark(showFib, t("widgets.chart.toggles.fib"))}
         </button>
         <button className={showIchi ? "active" : ""} onClick={() => setShowIchi((v) => !v)}>
-          {showIchi ? "✓ 一目" : "一目"}
+          {mark(showIchi, t("widgets.chart.toggles.ichimoku"))}
         </button>
         <button className={showVsa ? "active" : ""} onClick={() => setShowVsa((v) => !v)}>
           {showVsa ? "✓ VSA" : "VSA"}
         </button>
-        <button onClick={() => setFull((v) => !v)} title="全屏/还原(Esc 退出)">
-          {full ? "✕ 退出全屏" : "⛶ 全屏"}
+        <button onClick={() => setFull((v) => !v)} title={t("widgets.chart.fullscreenTitle")}>
+          {full ? `✕ ${t("widgets.chart.exitFullscreen")}` : `⛶ ${t("widgets.chart.fullscreen")}`}
         </button>
         {levels && levels.length > 0 && (
           <button className={showLv ? "active" : ""} onClick={() => setShowLv((v) => !v)}>
-            {showLv ? "✓ 支撑压力" : "支撑压力"}
+            {mark(showLv, t("widgets.chart.toggles.levels"))}
           </button>
         )}
         <button className={showChan ? "active" : ""} onClick={() => setShowChan((v) => !v)}>
-          {showChan ? "✓ 缠论结构" : "缠论结构"}
+          {mark(showChan, t("widgets.chart.toggles.chan"))}
         </button>
       </div>
       <div style={{ position: "relative" }}>
@@ -326,11 +334,11 @@ export default function Chart({
       </div>
       <div className="src" style={{ marginTop: 6 }}>
         {compare
-          ? <>对比模式:右轴为<strong>百分比</strong>(两者均按区间首值归一)· <span style={{ color: "#26c6da" }}>青线 = {compare.name}</span> · K线 = 本标的</>
+          ? <>{t("widgets.chart.notes.comparePrefix")}<strong>{t("widgets.chart.notes.comparePercent")}</strong>{t("widgets.chart.notes.compareRebased")}<span style={{ color: "#26c6da" }}>{t("widgets.chart.notes.compareLine", { name: compare.name })}</span>{t("widgets.chart.notes.compareCandles")}</>
           : showChan
-          ? "缠论:白线=笔 · 黄虚线=中枢 · 标签 1/2/3B=买点 1/2/3S=卖点(含背驰,简化版,灵感来自观潮 TideView)"
-          : <>均线:<span style={{ color: "#4c8dff" }}>MA20</span> · <span style={{ color: "#f7b500" }}>MA50</span> · <span style={{ color: "#ab47bc" }}>MA200</span> · 底部为成交量 · 鼠标移到图上看每日明细</>}
-        {showTd && <> · 九转:<span className="up">绿数字=下跌段(超卖)</span> <span className="down">红数字=上涨段(衰竭)</span>,6 起显示、9✓=完美九转(预警非建议)</>}
+          ? t("widgets.chart.notes.chan")
+          : <>{t("widgets.chart.notes.maPrefix")}<span style={{ color: "#4c8dff" }}>MA20</span> · <span style={{ color: "#f7b500" }}>MA50</span> · <span style={{ color: "#ab47bc" }}>MA200</span>{t("widgets.chart.notes.maSuffix")}</>}
+        {showTd && <>{t("widgets.chart.notes.tdPrefix")}<span className="up">{t("widgets.chart.notes.tdGreen")}</span> <span className="down">{t("widgets.chart.notes.tdRed")}</span>{t("widgets.chart.notes.tdSuffix")}</>}
       </div>
     </>
   );

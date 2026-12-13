@@ -2,10 +2,12 @@
 import { useMemo } from "react";
 import type { Bar } from "@/lib/datasource";
 import { computeChan } from "@/lib/chan";
+import { useLang, useT, type Key } from "@/lib/i18n";
 
 const UP = "#26a69a", DOWN = "#ef5350", WARN = "#f7b500", MUT = "#787b86";
-const KIND_LABEL: Record<string, string> = {
-  "1B": "一买(底背驰)", "2B": "二买", "3B": "三买", "1S": "一卖(顶背驰)", "2S": "二卖", "3S": "三卖",
+const KIND_LABEL: Record<string, Key> = {
+  "1B": "widgets.chan.kinds.b1", "2B": "widgets.chan.kinds.b2", "3B": "widgets.chan.kinds.b3",
+  "1S": "widgets.chan.kinds.s1", "2S": "widgets.chan.kinds.s2", "3S": "widgets.chan.kinds.s3",
 };
 
 function fmtD(t: number): string {
@@ -15,7 +17,9 @@ function fmtD(t: number): string {
 
 /** 缠论面板:背驰度徽章 + 当前结构 + 买卖点历史表(含事后表现)。methodology §4 前端实装。 */
 export default function ChanPanel({ bars }: { bars: Bar[] }) {
-  const chan = useMemo(() => (bars.length >= 8 ? computeChan(bars) : null), [bars]);
+  const lang = useLang();
+  const t = useT();
+  const chan = useMemo(() => (bars.length >= 8 ? computeChan(bars) : null), [bars, lang]);
   const rows = useMemo(() => {
     if (!chan) return [];
     const idxByTime = new Map(bars.map((b, i) => [b.time, i]));
@@ -40,13 +44,16 @@ export default function ChanPanel({ bars }: { bars: Bar[] }) {
   return (
     <div className="section">
       <h2>
-        ☯ 缠论结构
+        ☯ {t("widgets.chan.title")}
         <span className="badge" style={{ marginLeft: 8, fontSize: 11, color: last.dir === "up" ? UP : DOWN, borderColor: last.dir === "up" ? UP : DOWN }}>
-          {last.dir === "up" ? "向上笔" : "向下笔"}
+          {t(last.dir === "up" ? "widgets.chan.strokeUp" : "widgets.chan.strokeDown")}
         </span>
         {piv && price != null && (
           <span className="badge" style={{ marginLeft: 6, fontSize: 11 }}>
-            中枢 [{piv.zd.toFixed(2)}, {piv.zg.toFixed(2)}] · {price > piv.zg ? "上方(强)" : price < piv.zd ? "下方(弱)" : "区间内"}
+            {t("widgets.chan.pivot", {
+              zd: piv.zd.toFixed(2), zg: piv.zg.toFixed(2),
+              where: t(price > piv.zg ? "widgets.chan.above" : price < piv.zd ? "widgets.chan.below" : "widgets.chan.inside"),
+            })}
           </span>
         )}
         {dv && dv.degree > 0 && dv.priceExtended && (
@@ -55,27 +62,28 @@ export default function ChanPanel({ bars }: { bars: Bar[] }) {
             color: dv.significant ? (dv.side === "top" ? DOWN : UP) : WARN,
             borderColor: dv.significant ? (dv.side === "top" ? DOWN : UP) : WARN,
           }}>
-            {dv.side === "top" ? "顶背驰" : "底背驰"}{dv.significant ? "✓" : "?"} 度 {(dv.degree * 100).toFixed(0)}%
+            {t(dv.side === "top" ? "widgets.chan.topDiv" : "widgets.chan.bottomDiv")}{dv.significant ? "✓" : "?"} {t("widgets.chan.degree", { pct: (dv.degree * 100).toFixed(0) })}
           </span>
         )}
       </h2>
       <p className="src" style={{ marginTop: 0 }}>{chan.note}</p>
       {dv && dv.degree > 0 && dv.priceExtended && (
         <p className="src" style={{ color: MUT }}>
-          确认三件套:创新{dv.side === "top" ? "高" : "低"} {dv.priceExtended ? "✓" : "✗"} ·
-          B段DIF回拉 {dv.difPull ? "✓" : "✗"} · DIF峰值缩 {dv.difPeakShrink ? "✓" : "✗"}
-          (口径:原文24课,面积=同色MACD柱按笔端点截取,度≥30%+三件套全✓才算显著)
+          {t("widgets.chan.confirm", {
+            extreme: t(dv.side === "top" ? "widgets.chan.newHigh" : "widgets.chan.newLow"),
+            a: dv.priceExtended ? "✓" : "✗", b: dv.difPull ? "✓" : "✗", c: dv.difPeakShrink ? "✓" : "✗",
+          })}
         </p>
       )}
       {rows.length > 0 && (
         <div style={{ overflowX: "auto" }}>
           <table>
-            <thead><tr><th>日期</th><th>买卖点</th><th>价格</th><th>+5根</th><th>+20根</th><th>依据</th></tr></thead>
+            <thead><tr><th>{t("widgets.chan.cols.date")}</th><th>{t("widgets.chan.cols.point")}</th><th>{t("widgets.chan.cols.price")}</th><th>{t("widgets.chan.cols.bars5")}</th><th>{t("widgets.chan.cols.bars20")}</th><th>{t("widgets.chan.cols.basis")}</th></tr></thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={`${r.time}${r.kind}`}>
                   <td className="muted">{fmtD(r.time)}</td>
-                  <td style={{ color: r.kind.endsWith("B") ? UP : DOWN }}>{KIND_LABEL[r.kind] ?? r.kind}</td>
+                  <td style={{ color: r.kind.endsWith("B") ? UP : DOWN }}>{KIND_LABEL[r.kind] ? t(KIND_LABEL[r.kind]) : r.kind}</td>
                   <td>{r.price.toFixed(2)}</td>
                   {cell(r.r5)}
                   {cell(r.r20)}
@@ -87,7 +95,7 @@ export default function ChanPanel({ bars }: { bars: Bar[] }) {
         </div>
       )}
       <p className="src" style={{ marginTop: 8 }}>
-        买卖点为简化缠论自动识别(当前K线周期);「+5/+20根」为该点之后 N 根K线的收盘变动,用于自检信号质量。仅供参考,非投资建议。
+        {t("widgets.chan.footer")}
       </p>
     </div>
   );

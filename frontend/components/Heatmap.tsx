@@ -2,8 +2,8 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { type Quote } from "@/lib/datasource";
+import { useLang, useT } from "@/lib/i18n";
 import { cnLimitTag, marketOf, nameOf } from "@/lib/markets";
-import { useLang } from "@/lib/names";
 import { useNightQuotes } from "@/lib/nightquotes";
 import { getRsRanks, type RsTable } from "@/lib/feed";
 import { marketStatus } from "@/lib/marketstatus";
@@ -22,6 +22,7 @@ function color(pct: number | null): string {
 let _rsCache: RsTable | null = null;
 function Tiles({ symbols, quotes, mode }: { symbols: string[]; quotes: Record<string, Quote | null>; mode: "pct" | "rs" }) {
   const lang = useLang();
+  const t = useT();
   const night = useNightQuotes();
   const [rsT, setRsT] = useState<RsTable | null>(_rsCache);
   useEffect(() => {
@@ -40,20 +41,20 @@ function Tiles({ symbols, quotes, mode }: { symbols: string[]; quotes: Record<st
   );
   return (
     <div className="heatmap">
-      {tiles.map((t) => (
-        <Link key={t.symbol} href={`/symbol/?s=${encodeURIComponent(t.symbol)}`}>
+      {tiles.map((tile) => (
+        <Link key={tile.symbol} href={`/symbol/?s=${encodeURIComponent(tile.symbol)}`}>
           <div
             className="tile"
             style={{ background: mode === "rs"
-              ? (() => { const v = rsT?.ranks?.[t.symbol.replace(/^US:/, "")]?.rs; return v == null ? "#2a2e39" : v >= 50 ? `rgba(38,166,154,${0.2 + (v - 50) / 49 * 0.65})` : `rgba(239,83,80,${0.2 + (50 - v) / 49 * 0.65})`; })()
-              : color(t.pct),
-              ...(cnLimitTag(t.symbol, t.pct) ? { border: "1.5px solid #f7b500", boxShadow: "0 0 6px rgba(247,181,0,.4)" } : {}) }}
-            title={`${nameOf(t.symbol, lang)} ${t.price ?? "—"} · ${t.pct == null ? "—" : `${t.pct >= 0 ? "+" : ""}${t.pct.toFixed(2)}%`}${t.night ? "(🌙夜盘24h)" : marketOf(t.symbol) === "CRYPTO" ? "(24h)" : "(当日)"}`}
+              ? (() => { const v = rsT?.ranks?.[tile.symbol.replace(/^US:/, "")]?.rs; return v == null ? "#2a2e39" : v >= 50 ? `rgba(38,166,154,${0.2 + (v - 50) / 49 * 0.65})` : `rgba(239,83,80,${0.2 + (50 - v) / 49 * 0.65})`; })()
+              : color(tile.pct),
+              ...(cnLimitTag(tile.symbol, tile.pct) ? { border: "1.5px solid #f7b500", boxShadow: "0 0 6px rgba(247,181,0,.4)" } : {}) }}
+            title={`${nameOf(tile.symbol, lang)} ${tile.price ?? "—"} · ${tile.pct == null ? "—" : `${tile.pct >= 0 ? "+" : ""}${tile.pct.toFixed(2)}%`}${tile.night ? t("widgets.heatmap.tagNight") : marketOf(tile.symbol) === "CRYPTO" ? "(24h)" : t("widgets.heatmap.tagToday")}`}
           >
-            <div className="tile-name">{t.night ? "🌙" : ""}{nameOf(t.symbol, lang)}</div>
+            <div className="tile-name">{tile.night ? "🌙" : ""}{nameOf(tile.symbol, lang)}</div>
             <div className="tile-pct">{mode === "rs"
-              ? (() => { const v = rsT?.ranks?.[t.symbol.replace(/^US:/, "")]?.rs; return v == null ? "—" : `RS ${v}`; })()
-              : t.pct == null ? "—" : `${t.pct >= 0 ? "+" : ""}${t.pct.toFixed(2)}%`}</div>
+              ? (() => { const v = rsT?.ranks?.[tile.symbol.replace(/^US:/, "")]?.rs; return v == null ? "—" : `RS ${v}`; })()
+              : tile.pct == null ? "—" : `${tile.pct >= 0 ? "+" : ""}${tile.pct.toFixed(2)}%`}</div>
           </div>
         </Link>
       ))}
@@ -74,18 +75,19 @@ export default function Heatmap({
   sections?: { label: string; symbols: string[] }[] | null;
 }) {
   const [mode, setMode] = useState<"pct" | "rs">("pct");
+  const t = useT();
   useEffect(() => {
     const m0 = window.localStorage.getItem("heatmap:mode");
     if (m0 === "rs") setMode("rs");
   }, []);
   const pickMode = (k: "pct" | "rs") => { setMode(k); try { window.localStorage.setItem("heatmap:mode", k); } catch { /* */ } };
-  if (loading || (!symbols.length && !sections?.length)) return <div className="loading">热力图加载中…</div>;
+  if (loading || (!symbols.length && !sections?.length)) return <div className="loading">{t("widgets.heatmap.loading")}</div>;
   const chips = (
     <div style={{ display: "flex", gap: 8, marginBottom: 6 }}>
       {(["pct", "rs"] as const).map((k) => (
         <button key={k} className="linklike" style={{ fontSize: 12,
           color: mode === k ? "var(--accent)" : "var(--muted)", textDecoration: mode === k ? "underline" : "none" }}
-          onClick={() => pickMode(k)}>{k === "pct" ? "涨跌" : "RS 强弱"}</button>
+          onClick={() => pickMode(k)}>{t(k === "pct" ? "widgets.heatmap.modePct" : "widgets.heatmap.modeRs")}</button>
       ))}
     </div>
   );

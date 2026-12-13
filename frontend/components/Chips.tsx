@@ -2,6 +2,7 @@
 import { useMemo } from "react";
 import type { Bar } from "@/lib/datasource";
 import { computeChips } from "@/lib/chips";
+import { useLang, useT } from "@/lib/i18n";
 
 const UP = "#26a69a", DOWN = "#ef5350";
 
@@ -11,7 +12,9 @@ function fmt(n: number | null, d = 2) {
 
 // 横向筹码柱:价格在纵轴,获利盘绿、套牢盘红(对标富途筹码分布)
 export default function Chips({ bars, price }: { bars: Bar[]; price: number | null }) {
-  const chips = useMemo(() => (price ? computeChips(bars, price) : null), [bars, price]);
+  const lang = useLang();
+  const t = useT();
+  const chips = useMemo(() => (price ? computeChips(bars, price) : null), [bars, price, lang]);
   if (!chips || price == null) return null;
 
   const maxV = Math.max(...chips.levels.map((l) => l.volume)) || 1;
@@ -19,23 +22,23 @@ export default function Chips({ bars, price }: { bars: Bar[]; price: number | nu
 
   return (
     <div className="section">
-      <h2>筹码分布（成本分布 · 估算）</h2>
+      <h2>{t("widgets.chips.title")}</h2>
       <table style={{ marginBottom: 12 }}>
         <tbody>
           <tr>
-            <th>获利比例</th>
+            <th>{t("widgets.chips.profitRatio")}</th>
             <td style={{ color: chips.profitRatio >= 0.5 ? UP : DOWN, fontWeight: 600 }}>{(chips.profitRatio * 100).toFixed(2)}%</td>
-            <th>平均成本</th>
+            <th>{t("widgets.chips.avgCost")}</th>
             <td>{fmt(chips.avgCost)}</td>
           </tr>
           <tr>
-            <th>支撑位</th>
+            <th>{t("widgets.chips.support")}</th>
             <td style={{ color: UP }}>{fmt(chips.support)}</td>
-            <th>压力位</th>
+            <th>{t("widgets.chips.resistance")}</th>
             <td style={{ color: DOWN }}>{fmt(chips.resistance)}</td>
           </tr>
           <tr>
-            <th>90%成本区间</th>
+            <th>{t("widgets.chips.range90")}</th>
             <td colSpan={3}>{fmt(chips.conc90.low)} ~ {fmt(chips.conc90.high)}</td>
           </tr>
         </tbody>
@@ -57,11 +60,11 @@ export default function Chips({ bars, price }: { bars: Bar[]; price: number | nu
         })}
       </div>
       <div style={{ display: "flex", gap: 16, fontSize: 11, color: "#787b86", marginTop: 8 }}>
-        <span><span style={{ color: UP }}>■</span> 获利盘(成本&lt;现价)</span>
-        <span><span style={{ color: DOWN }}>■</span> 套牢盘(成本&gt;现价)</span>
-        <span>◄ 现价 {fmt(price)}</span>
+        <span><span style={{ color: UP }}>■</span> {t("widgets.chips.legendProfit")}</span>
+        <span><span style={{ color: DOWN }}>■</span> {t("widgets.chips.legendLoss")}</span>
+        <span>◄ {t("widgets.chips.current", { price: fmt(price) })}</span>
       </div>
-      <p className="src" style={{ marginTop: 8 }}>{chips.note} 估算自历史日 K 的量价堆积(时间衰减),非真实持仓成本,仅供参考。</p>
+      <p className="src" style={{ marginTop: 8 }}>{chips.note} {t("widgets.chips.note")}</p>
     </div>
   );
 }
