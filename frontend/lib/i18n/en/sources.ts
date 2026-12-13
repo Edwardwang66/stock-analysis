@@ -37,7 +37,7 @@ const sources = {
     free: "free, with no key or a free key",
     mid: ", and ",
     demoOnly: "for demo / personal use only",
-    tail: "; commercial redistribution requires licensed data sources (see docs/compliance.md in the repo). Sources marked \"Browser direct ❌\" need a public CORS proxy or a self-hosted backend. Everything on this page is for information only, not investment advice.",
+    tail: "; commercial redistribution requires licensed data sources (see docs/compliance.md in the repo). Sources marked \"Browser direct ❌\" need a public CORS proxy. Everything on this page is for information only, not investment advice.",
   },
   catalog: {
     binance: {

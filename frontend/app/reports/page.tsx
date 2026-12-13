@@ -1,5 +1,5 @@
 "use client";
-// 📜 报告中心:OpenClaw 四类报告(盘前/盘中滚动/收盘前/收盘后汇总)站内阅读。
+// 📜 报告中心:盘前与收盘前简报、当日个股汇总(以及 6 月以前的盘中滚动报告)站内阅读。
 // 数据 = feed/screener/analysis-*.md(raw GitHub 即时可见);最近 N 个交易日探测存在性。
 import Link from "next/link";
 import Nav from "@/components/Nav";

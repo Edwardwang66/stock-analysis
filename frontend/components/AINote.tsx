@@ -6,7 +6,7 @@ import { term, useT } from "@/lib/i18n";
 const STANCE: Record<string, string> = { "看多": "#26a69a", "看空": "#ef5350", "中性": "#f7b500" }; // i18n-ignore: feed 里的态度标识
 const TRAIL_GLYPH: Record<string, string> = { "看多": "▲", "看空": "▼", "中性": "●" }; // i18n-ignore: feed 里的态度标识
 
-// 每日个股 AI 解读 —— 由外部 OpenClaw(stock-analyst 角色)产出,投递到 feed/stock-notes/。
+// 每日个股解读 —— 由 stock-notes 工作流(stock_core/jobs/stock_notes.py)生成,存在 feed/stock-notes/。
 // 没有解读时静默(只在有数据时显示),避免占位噪音;但本仓自带 AAPL 占位示例演示形态。
 export default function AINote({ symbol }: { symbol: string }) {
   const [note, setNote] = useState<StockNote | null>(null);
@@ -113,7 +113,7 @@ export default function AINote({ symbol }: { symbol: string }) {
         </p>
       )}
       <p className="src" style={{ marginTop: 8 }}>
-        {note.date} · {note.model || "OpenClaw"} · {t("widgets.aiNote.producedBy")} · <strong>{t("widgets.aiNote.disclaimer")}</strong>
+        {note.date} · {note.model || "rules"} · {t("widgets.aiNote.producedBy")} · <strong>{t("widgets.aiNote.disclaimer")}</strong>
       </p>
     </div>
   );

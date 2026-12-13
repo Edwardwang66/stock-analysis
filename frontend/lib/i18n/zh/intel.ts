@@ -4,11 +4,11 @@ import type intel from "../en/intel";
 const zh: Shape<typeof intel> = {
   header: {
     title: "市场情报看板",
-    tagline: "例行任务 + OpenClaw 投递 → feed/ → 本页 · 做多做空引擎(流 B 残差统计套利)",
+    tagline: "例行任务 + 外部报告接入 → feed/ → 本页 · 做多做空引擎(流 B 残差统计套利)",
     refresh: "刷新",
   },
   loadFailed: "无法加载 feed/index.json(远端与捆绑快照均失败)。",
-  kind: { routine: "例行", openclaw: "OpenClaw", manual: "手动" },
+  kind: { routine: "例行", openclaw: "外部", manual: "手动" },
   level: { info: "提示", warning: "警告", critical: "严重" },
   regime: { riskOn: "风险偏好 (risk-on)", neutral: "中性 (neutral)", riskOff: "避险 (risk-off)", unknown: "未知" },
   decision: { accept: "接受", shadow: "影子", reject: "拒绝" },

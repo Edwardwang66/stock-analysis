@@ -2,12 +2,12 @@
 const intel = {
   header: {
     title: "Market intel",
-    tagline: "Routine jobs + OpenClaw deliveries → feed/ → this page · long/short engine (stream B residual stat-arb)",
+    tagline: "Routine jobs + external report ingress → feed/ → this page · long/short engine (stream B residual stat-arb)",
     refresh: "Refresh",
   },
   loadFailed: "Could not load feed/index.json (the remote feed and the bundled snapshot both failed).",
   // feed 里的枚举值对应的显示名
-  kind: { routine: "Routine", openclaw: "OpenClaw", manual: "Manual" },
+  kind: { routine: "Routine", openclaw: "External", manual: "Manual" },
   level: { info: "Info", warning: "Warning", critical: "Critical" },
   regime: { riskOn: "Risk-on", neutral: "Neutral", riskOff: "Risk-off", unknown: "Unknown" },
   decision: { accept: "Accept", shadow: "Shadow", reject: "Reject" },

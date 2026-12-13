@@ -39,7 +39,7 @@ export function useHomeQuotes(tab: string, refreshId: number) {
     return () => window.removeEventListener("watchlist-changed", sync);
   }, []);
 
-  // 云端跟踪池(feed/watchlist.json):OpenClaw 每日全覆盖分析的标的,自动并入自选区
+  // 云端跟踪池(feed/watchlist.json):每日个股解读覆盖的标的,自动并入自选区
   const [cloudWatch, setCloudWatch] = useState<string[]>([]);
   useEffect(() => {
     getRepoWatchlist().then((w) => setCloudWatch(w?.symbols ?? [])).catch(() => {});

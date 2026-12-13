@@ -44,7 +44,7 @@ const zh: Shape<typeof home> = {
     title: "云端跟踪池({n})",
     collapse: "收起",
     expand: "展开",
-    note: "OpenClaw 每日全析 · 按涨跌排序",
+    note: "每日个股解读覆盖 · 按涨跌排序",
     deskLink: "标签/行业/评分视图",
   },
   watchlist: {
@@ -65,7 +65,7 @@ const zh: Shape<typeof home> = {
     stillNoData: "仍无数据,稍后再试",
   },
   disclaimer: {
-    sources: "数据来源:暗号 = Binance(data-api.binance.vision)· 美/港/A股 = Yahoo Finance(经公共 CORS 代理,自动多代理回退)。",
+    sources: "数据来源:加密 = Binance(data-api.binance.vision)· 美/港/A股 = Yahoo Finance(经公共 CORS 代理,自动多代理回退)。",
     change: "加密涨跌为 {rolling},股票为 {prevClose}。",
     rolling: "24h 滚动",
     prevClose: "较上一交易日收盘",

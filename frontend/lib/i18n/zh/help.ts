@@ -6,7 +6,7 @@ const zh: Shape<typeof help> = {
     heading: "❓ 功能地图",
     tagline: "全站能力一页速查 · 口径细节见 docs/methodology.md",
     open: "打开 →",
-    team: "三个 agent 协作维护:看板侧 Claude(开发)· Winter/OpenClaw(每日分析投递+盘中循环+本地数据仓)· Cycle Claude(量化引擎)。",
+    team: "数据由仓库里的 GitHub Actions 定时任务生成,写到 data 与 live 分支;个股解读与盘前、收盘前简报在配置了模型密钥时由模型撰写叙述部分,数字都来自代码整理的数据。",
     disclaimerLead: "全部数据与分析",
     disclaimerStrong: "仅供信息参考,非投资建议",
     disclaimerTail: "。",
@@ -27,7 +27,7 @@ const zh: Shape<typeof help> = {
     },
     pool: {
       name: "云端跟踪池",
-      desc: "feed/watchlist.json 的跟踪池(OpenClaw 每日全析对象),默认收起,▼ 展开为热力图",
+      desc: "feed/watchlist.json 的跟踪池(每日个股解读的覆盖对象),默认收起,▼ 展开为热力图",
     },
     lang: {
       name: "语言切换",
@@ -42,15 +42,15 @@ const zh: Shape<typeof help> = {
     title: "📋 总览 /desk · 一页作战台",
     brief: {
       name: "📌 今日要点",
-      desc: "期货/亚洲异动、自选夜盘异动、自选缠论信号、≥80 名单进出、🚀领涨且加速、Winter 盘前观点",
+      desc: "期货/亚洲异动、自选夜盘异动、自选缠论信号、≥80 名单进出、🚀领涨且加速、盘前简报的开头",
     },
     intraday: {
       name: "⚡ 盘中流",
-      desc: "5 分钟机器报告(Winter 循环→Actions 自续链三层保障),来源徽章:Winter 在岗/备胎顶班",
+      desc: "5 分钟盘中快照(心跳工作流自续链生成,watchdog 兜底),来源徽章显示由谁生成",
     },
     openclaw: {
-      name: "🤖 OpenClaw 节拍",
-      desc: "盘前/盘中滚动/收盘前三报告状态 + 盘前要素行(期货/亚洲/BTC)",
+      name: "🤖 当日简报",
+      desc: "盘前与收盘前简报的状态 + 盘前要素行(期货/亚洲/BTC)",
     },
     overnight: {
       name: "🌙 24/7 夜盘代理",
@@ -58,7 +58,7 @@ const zh: Shape<typeof help> = {
     },
     volatile: {
       name: "🔥 高波动榜 / ☯ 缠论进行中",
-      desc: "Winter PG 7天事件聚合;最近3根内的买卖点信号",
+      desc: "盘中事件近 7 天累计(live 分支);最近3根内的买卖点信号",
     },
     rrg: {
       name: "📡 轮动象限(RRG)",
@@ -85,7 +85,7 @@ const zh: Shape<typeof help> = {
     },
     ai: {
       name: "🤖 AI 解读",
-      desc: "Winter 每日投递:多空逻辑/财报/新闻/风险 + 方法论徽章 + 📊基本面层(Codex 插件)+ 态度轨迹 ▲●▼",
+      desc: "每日个股解读:多空逻辑/财报/新闻/风险 + 方法论徽章 + 📊基本面层(SEC 财报)+ 态度轨迹 ▲●▼",
     },
     compare: {
       name: "对比叠加 / CSV 导出 / 盘前盘后",
@@ -100,7 +100,7 @@ const zh: Shape<typeof help> = {
     },
     winRate: {
       name: "🏆 周度胜率报告",
-      desc: "Winter·PG 全历史 picks:d1/d5/d20 窗口 + 分数段(周五自动)",
+      desc: "近 60 个交易日的入选记录:持有 1/5/20 个交易日的胜率 + 分数段(每个交易日重算)",
     },
     chanStats: {
       name: "☯ 缠论买卖点统计",
@@ -121,7 +121,7 @@ const zh: Shape<typeof help> = {
   intel: {
     title: "🛰️ 情报 /intel + 📊 选股 /screener + 🔌 数据源 /sources",
     quant: {
-      name: "量化引擎(Cycle 线)",
+      name: "量化引擎(例行报告)",
       desc: "残差统计套利净值/holdout 终检/因子工厂/PBO 研究/健康审计/Hyperliquid 持仓面",
     },
     screener: {
@@ -137,15 +137,15 @@ const zh: Shape<typeof help> = {
     title: "🤖 自动化(GitHub Actions 定时,你不用做任何事;时间均为 UTC)",
     intraday: {
       name: "盘中 5 分钟机器报告",
-      desc: "工作日 00:00-20:00:Winter 循环在岗时由她推 live 分支;掉线则 Actions 自续链三轮循环 + 每小时看门狗兜底",
+      desc: "工作日 00:00-20:59 UTC:心跳工作流每 5 分钟生成快照推到 live 分支,同时累计事件热度榜;断流时 watchdog 补跑",
     },
     premarket: {
       name: "12:40 盘前要素包",
-      desc: "期货/亚欧/隔夜加密/昨日异动 → /desk 今日要点;13:40 与 19:45 看门狗核对 Winter 盘前/收盘前报告,缺投只维护一张滚动 Issue,补投自动关闭",
+      desc: "期货/亚欧/隔夜加密/昨日异动 → /desk 今日要点;12:55 与 19:45 UTC 生成盘前、收盘前简报",
     },
     screener: {
       name: "22:30 选股 · 01:00 个股解读",
-      desc: "标普500∪纳指100 全扫描 ≥80 入池,当日 Issue 只保留一张;次日 01:00 全池确定性解读(Actions 备胎,非 LLM)",
+      desc: "标普500∪纳指100 全扫描 ≥80 入池,当日 Issue 只保留一张;次日 01:00 UTC 全池个股解读(规则版,配置模型密钥后由模型撰写叙述)",
     },
     digest: {
       name: "23:30 日报 Issue",

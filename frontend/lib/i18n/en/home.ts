@@ -42,7 +42,7 @@ const home = {
     title: "Cloud Pool ({n})",
     collapse: "Collapse",
     expand: "Expand",
-    note: "OpenClaw daily coverage · sorted by change",
+    note: "Covered by daily stock notes · sorted by change",
     deskLink: "Tags / sectors / scores view",
   },
   watchlist: {

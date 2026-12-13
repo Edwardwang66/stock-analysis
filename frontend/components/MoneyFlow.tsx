@@ -103,7 +103,7 @@ function FlowLine({ mf }: { mf: MoneyFlow }) {
   );
 }
 
-// 买卖盘口(暗号真实 depth,对标富途「买盘/卖盘 %」)
+// 买卖盘口(加密真实 depth,对标富途「买盘/卖盘 %」)
 function OrderBookBar({ ob }: { ob: OrderBook }) {
   const t = useT();
   const bid = ob.bidPct * 100;
@@ -134,7 +134,7 @@ export default function MoneyFlow({ symbol }: { symbol: string }) {
   const lang = useLang();
   const t = useT();
 
-  // 暗号的说明文字随抓取结果一起生成,换语言要重新取;股票的文字在下面的 useMemo 里重算,不必重新拉行情
+  // 加密的说明文字随抓取结果一起生成,换语言要重新取;股票的文字在下面的 useMemo 里重算,不必重新拉行情
   const fetchLang = isCrypto ? lang : null;
   useEffect(() => {
     let alive = true;

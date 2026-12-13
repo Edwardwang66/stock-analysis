@@ -17,7 +17,7 @@ const zh: Shape<typeof screener> = {
     caption: "距 52 周高 ≤3%(George-Hwang 动量区)· 全宇宙扫描 · RS 同显",
   },
   report: {
-    label: "当日 OpenClaw 汇总报告:",
+    label: "当日个股解读汇总:",
     note: "(同步嵌入每日 Issue 日报;盘前/收盘前版本同目录)",
   },
   empty: {

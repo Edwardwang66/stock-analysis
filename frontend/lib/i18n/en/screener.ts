@@ -15,7 +15,7 @@ const screener = {
     caption: "Within 3% of the 52-week high (George–Hwang momentum zone) · full-universe scan · RS shown alongside",
   },
   report: {
-    label: "Today's OpenClaw summary report:",
+    label: "Today's stock-note summary:",
     note: "(also embedded in the daily Issue digest; pre-market and pre-close versions are in the same folder)",
   },
   empty: {

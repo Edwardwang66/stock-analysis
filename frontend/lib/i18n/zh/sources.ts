@@ -38,11 +38,11 @@ const zh: Shape<typeof sources> = {
     free: "免费 / 无 key 或免费 key",
     mid: " 公开源,",
     demoOnly: "仅供演示/自用",
-    tail: ";商用对外重分发须更换授权数据源(见仓库 docs/compliance.md)。 「浏览器直连 ❌」者需经公共 CORS 代理或自建后端。本页所有数据为信息参考,非投资建议。",
+    tail: ";商用对外重分发须更换授权数据源(见仓库 docs/compliance.md)。 「浏览器直连 ❌」者需经公共 CORS 代理。本页所有数据为信息参考,非投资建议。",
   },
   catalog: {
     binance: {
-      provides: "暗号 行情 / K线 / 逐笔 / 盘口",
+      provides: "加密 行情 / K线 / 逐笔 / 盘口",
       note: "真实逐笔(aggTrades)+ 盘口(depth)→ 真·主力资金/买卖盘",
     },
     yahooChart: {
@@ -54,17 +54,17 @@ const zh: Shape<typeof sources> = {
       note: "美国证监会官方;companyconcept 端点",
     },
     frankfurter: { provides: "外汇汇率", note: "欧洲央行参考汇率;回退 open.er-api" },
-    okx: { provides: "暗号 跨所报价", note: "跨交易所校验" },
-    coinbase: { provides: "暗号 跨所报价", note: "v2/prices spot" },
-    coinPaprika: { provides: "暗号 报价 / 市值", note: "含市值/供应量" },
+    okx: { provides: "加密 跨所报价", note: "跨交易所校验" },
+    coinbase: { provides: "加密 跨所报价", note: "v2/prices spot" },
+    coinPaprika: { provides: "加密 报价 / 市值", note: "含市值/供应量" },
     openErApi: { provides: "外汇汇率(备用)", note: "Frankfurter 失败时回退" },
     coinGecko: {
-      provides: "暗号 价格/市值/历史/全局",
+      provides: "加密 价格/市值/历史/全局",
       note: "限频 ~10-30/分;含 /global、/trending",
     },
     yahooSearch: { provides: "代码联想 / 搜索", note: "经代理;做搜索框自动补全" },
     yahooSpark: { provides: "多标的迷你走势", note: "轻量批量 sparkline" },
-    kraken: { provides: "暗号 行情 / OHLC", note: "服务端可用;浏览器需代理" },
+    kraken: { provides: "加密 行情 / OHLC", note: "服务端可用;浏览器需代理" },
     alphaVantage: {
       provides: "美股/外汇/基本面",
       note: "免费 25/日;demo key 仅 IBM 等",
@@ -72,11 +72,11 @@ const zh: Shape<typeof sources> = {
     finnhub: { provides: "美股 实时/基本面/新闻", note: "免费 60/分,CORS OK" },
     sina: {
       provides: "A/港/美股 实时(GBK)",
-      note: "需 Referer + GBK 解码,仅后端",
+      note: "需 Referer + GBK 解码,仅服务端可用",
     },
     tencent: {
       provides: "A股 实时 + 5档盘口",
-      note: "含买卖5档,仅后端;GBK",
+      note: "含买卖5档,仅服务端可用;GBK",
     },
     eastmoney: {
       provides: "A股 实时 + 真·资金流",
@@ -87,9 +87,9 @@ const zh: Shape<typeof sources> = {
       note: "已改为落地页,失效;改用 allorigins/codetabs",
     },
     stooq: { provides: "全球 EOD", note: "加了 JS 反爬挑战页" },
-    coinCap: { provides: "暗号 行情", note: "改为反爬/需 key" },
+    coinCap: { provides: "加密 行情", note: "改为反爬/需 key" },
     binanceMain: {
-      provides: "暗号 行情",
+      provides: "加密 行情",
       note: "Binance 本体;451 地域封;用 data-api.binance.vision",
     },
   },

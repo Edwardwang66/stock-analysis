@@ -44,7 +44,7 @@ export default function SourcesPage() {
         <p className="src">{t("sources.method.body")}</p>
       </div>
 
-      {/* 实时演示 1:跨交易所暗号报价(多源并发 + 校验) */}
+      {/* 实时演示 1:跨交易所加密报价(多源并发 + 校验) */}
       <div className="section">
         <h2>{t("sources.crypto.title")}</h2>
         <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))" }}>
