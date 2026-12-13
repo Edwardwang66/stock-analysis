@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { getFundamentals, type Fundamentals } from "@/lib/fundamentals";
+import { useLang, useT } from "@/lib/i18n";
 
 const UP = "#26a69a", DOWN = "#ef5350";
 
@@ -17,6 +18,8 @@ export default function Fundamentals({ symbol }: { symbol: string }) {
   const [market, code] = symbol.split(":");
   const [data, setData] = useState<Fundamentals | null>(null);
   const [state, setState] = useState<"load" | "ok" | "none">("load");
+  const lang = useLang();
+  const t = useT();
 
   useEffect(() => {
     if (market !== "US") { setState("none"); return; }
@@ -26,18 +29,18 @@ export default function Fundamentals({ symbol }: { symbol: string }) {
       .then((d) => { if (alive) { setData(d); setState(d ? "ok" : "none"); } })
       .catch(() => alive && setState("none"));
     return () => { alive = false; };
-  }, [symbol, market, code]);
+  }, [symbol, market, code, lang]);
 
   if (market !== "US" || state === "none") return null;
 
   return (
     <div className="section">
-      <h2>基本面财报 <span className="badge" style={{ marginLeft: 8, fontSize: 11, borderColor: UP, color: UP }}>SEC 官方</span></h2>
-      {state === "load" ? <div className="loading">从 SEC EDGAR 拉取财报中…</div> : data && (
+      <h2>{t("widgets.fundamentals.title")} <span className="badge" style={{ marginLeft: 8, fontSize: 11, borderColor: UP, color: UP }}>{t("widgets.fundamentals.badge")}</span></h2>
+      {state === "load" ? <div className="loading">{t("widgets.fundamentals.loading")}</div> : data && (
         <>
           <table>
             <thead>
-              <tr><th>科目</th><th>最近年度</th><th>同比 YoY</th><th>期间</th></tr>
+              <tr><th>{t("widgets.fundamentals.cols.item")}</th><th>{t("widgets.fundamentals.cols.latest")}</th><th>{t("widgets.fundamentals.cols.yoy")}</th><th>{t("widgets.fundamentals.cols.period")}</th></tr>
             </thead>
             <tbody>
               {data.rows.map((r) => (
@@ -53,8 +56,7 @@ export default function Fundamentals({ symbol }: { symbol: string }) {
             </tbody>
           </table>
           <p className="src" style={{ marginTop: 8 }}>
-            数据源:SEC EDGAR XBRL(美国证监会官方申报,companyconcept 端点,无 key)。
-            年度口径取最近完整财年(10-K);仅美国注册公司有 XBRL 申报。仅供信息参考,非投资建议。
+            {t("widgets.fundamentals.note")}
           </p>
         </>
       )}

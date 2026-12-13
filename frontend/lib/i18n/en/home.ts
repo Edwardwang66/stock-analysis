@@ -1,0 +1,77 @@
+// home 的文案。键按界面区块分组;加键时两种语言一起加。
+const home = {
+  title: "Multi-Market Stock Dashboard",
+  tagline: "US · HK · A-shares · Crypto · Live quotes · Money flow · Non-LLM technical analysis",
+  indices: {
+    fngTitle: "Crypto Fear & Greed Index (alternative.me) · updated {date}",
+    fngLabel: "Crypto sentiment",
+  },
+  live: { title: "Intraday", all: "All", move: "Unusual move", high: "New high", low: "New low" },
+  night: {
+    movers: "Overnight movers",
+    source: "24h · HIP-3 perps",
+    sp500: "S&P 500",
+    ustech: "Nasdaq",
+    perps: "Overnight perps: {items} (24h · Hyperliquid) · stock cards show a 🌙 overnight row",
+  },
+  alerts: {
+    fired: "Price alert triggered: {items}",
+    item: "{name} {op} {target} (now {price})",
+    dismiss: "Got it",
+  },
+  stale: {
+    text: "Intel feed data is stale, so strategy and screener calls may lag — see {link}. Quote cards are not affected (fetched live).",
+    textAsOf: "Intel feed data is stale (latest data {asof}), so strategy and screener calls may lag — see {link}. Quote cards are not affected (fetched live).",
+    link: "Intel board",
+  },
+  notice: {
+    freeSource: "US / HK / A-share quotes come from free public sources (edge proxy, intraday snapshots or public proxies) and can be slow or fail when those are unstable; cards fill in as quotes arrive. Crypto is fetched directly and loads instantly.",
+  },
+  stats: { up: "Up", down: "Down", avg: "Avg" },
+  toolbar: {
+    loaded: "Loaded {loaded}/{total}",
+    sortDefault: "Default",
+    sortGainers: "Gainers",
+    sortLosers: "Losers",
+    refreshing: "Refreshing",
+    refresh: "Refresh quotes",
+    updated: "Updated {time} ({ago})",
+  },
+  movers: { title: "Today's movers" },
+  cloud: {
+    title: "Cloud Pool ({n})",
+    collapse: "Collapse",
+    expand: "Expand",
+    note: "Covered by daily stock notes · sorted by change",
+    deskLink: "Tags / sectors / scores view",
+  },
+  watchlist: {
+    title: "My Watchlist (local)",
+    export: "Export backup",
+    import: "Import",
+    imported: "Import complete: {n} new watchlist symbols",
+    importFailed: "Import failed: {message}",
+  },
+  heatmap: { title: "Heatmap", label24h: "{label} (24h)" },
+  quotes: {
+    title: "Quotes",
+    count: "{n} symbols",
+    showAll: "Show all {n}",
+    collapse: "Collapse (show first 12)",
+    status: "Market status: {status} (local estimate, holidays not included)",
+    noData: "No data right now",
+    stillNoData: "Still no data, try again later",
+  },
+  disclaimer: {
+    sources: "Data sources: crypto = Binance (data-api.binance.vision) · US / HK / A-shares = Yahoo Finance (via public CORS proxies with automatic fallback).",
+    change: "Crypto change is {rolling}; stock change is {prevClose}.",
+    rolling: "rolling 24h",
+    prevClose: "vs. the previous session's close",
+    freeUse: "Free sources are for demo and personal use only; commercial or public use needs licensed data.",
+    analysis: "All analysis on this page is {nfa}.",
+    nfa: "rule-based technical indicators plus a simplified Chan theory (not financial advice)",
+    chan: "Chan structure detection is inspired by {tideview} (an independent simplified implementation, not their code).",
+    tideview: "TideView",
+  },
+};
+export default home;

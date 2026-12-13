@@ -1,13 +1,10 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useLang, useT } from "@/lib/i18n";
 import { searchSymbols } from "@/lib/search";
 import type { SymInfo } from "@/lib/markets";
-
-const MK: Record<string, string> = {
-  US: "美股", HK: "港股", CN: "A股", CRYPTO: "加密", IDX: "指数",
-  JP: "日股", KR: "韩股", DE: "德股", GB: "英股",
-};
+import { marketLabel } from "@/lib/names";
 
 export default function SearchBox() {
   const [q, setQ] = useState("");
@@ -16,15 +13,17 @@ export default function SearchBox() {
   const [hi, setHi] = useState(0);
   const boxRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
+  const lang = useLang();
+  const t = useT();
 
   // 防抖搜索
   useEffect(() => {
     if (!q.trim()) { setList([]); return; }
-    const t = setTimeout(async () => {
+    const timer = setTimeout(async () => {
       const r = await searchSymbols(q);
       setList(r); setOpen(true); setHi(0);
     }, 250);
-    return () => clearTimeout(t);
+    return () => clearTimeout(timer);
   }, [q]);
 
   // 点击外部关闭
@@ -70,7 +69,7 @@ export default function SearchBox() {
         onChange={(e) => setQ(e.target.value)}
         onFocus={() => list.length && setOpen(true)}
         onKeyDown={onKey}
-        placeholder="搜索:苹果 / AAPL / 茅台 / 0700 / BTC …(按 / 聚焦)"
+        placeholder={t("widgets.search.placeholder")}
         autoComplete="off"
       />
       {open && list.length > 0 && (
@@ -83,7 +82,7 @@ export default function SearchBox() {
               onMouseDown={(e) => { e.preventDefault(); goto(s.symbol); }}
             >
               <span className="s-name">{s.name}</span>
-              <span className="s-meta">{MK[s.market] || s.market} · {s.symbol}</span>
+              <span className="s-meta">{marketLabel(s.market, lang)} · {s.symbol}</span>
             </div>
           ))}
         </div>

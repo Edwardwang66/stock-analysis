@@ -1,4 +1,4 @@
-// 情报馈送(feed/)客户端 —— 让静态网页「不断接受」例行任务 / OpenClaw 投递的报告。
+// 情报馈送(feed/)客户端 —— 静态网页直接读取定时任务写到 data 分支的数据,不用重新部署。
 //
 // 取数策略(双源,前者新鲜、后者兜底):
 //   1) 远端 raw GitHub(默认 data 分支 feed/,自动化任务只写该分支):新 commit 即时可见,无需重建 Pages —— 这就是
@@ -79,7 +79,7 @@ async function fetchJson<T>(rel: string): Promise<T | null> {
 }
 
 
-// OpenClaw 盘中三报告(markdown 文本;存在性=投递状态)
+// 当日报告(markdown 文本;文件存在即已生成):盘前与收盘前简报、当日个股汇总
 export async function getAnalysisMd(kind: "premarket" | "intraday" | "close" | "", date: string): Promise<string | null> {
   const name = kind ? `analysis-${kind}-${date}.md` : `analysis-${date}.md`;
   for (const base of [REMOTE, LOCAL]) {
@@ -101,7 +101,7 @@ export const getScreener = () => fetchJson<ScreenerList>("screener/latest.json")
 // 每日市场快照历史(market-snapshot.yml 工作日两次追加,保留 400 天)
 export const getMarketHistory = () => fetchJson<MarketSnapshot[]>("market/history.json");
 
-// 盘中机器报告(live 分支,Winter 循环每5分钟推;Actions 备胎)
+// 盘中快照(live 分支,心跳工作流每 5 分钟写入)
 const LIVE_REMOTE = REMOTE.replace("/data/feed", "/live/feed");
 export async function getIntradayLive(): Promise<IntradayDoc | null> {
   try {
@@ -120,13 +120,13 @@ export const getRsRanks = () => fetchJson<RsTable>("signals/rs-ranks.json");
 // RS 历史(daily_screener 每日追加 40 天;分位迁移趋势)
 export const getRsHistory = () => fetchJson<RsHistoryDay[]>("signals/rs-history.json");
 
-// 个股 AI 解读索引(OpenClaw 投递;updated_at 用于判断当日覆盖)
+// 个股解读索引(stock-notes 工作流生成;updated_at 用于判断当日覆盖)
 export const getNotesIndex = () => fetchJson<NotesIndex>("stock-notes/index.json");
 
 // 跟踪基金 13F 持仓(funds-13f.yml 周检自动更新)
 export const getFundHoldings = (slug: string) => fetchJson<FundHoldings>(`funds/${slug}.json`);
 
-// 云端自选池(Edward 重点跟踪 = OpenClaw 每日必须全覆盖)
+// 云端自选池(每日个股解读的覆盖范围)
 export const getRepoWatchlist = () => fetchJson<RepoWatchlist>("watchlist.json");
 
 // 选股追踪历史(daily-digest.yml 每日入库;/tracker 页消费)

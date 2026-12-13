@@ -1,17 +1,19 @@
 "use client";
-// 📜 报告中心:OpenClaw 四类报告(盘前/盘中滚动/收盘前/收盘后汇总)站内阅读。
+// 📜 报告中心:盘前与收盘前简报、当日个股汇总(以及 6 月以前的盘中滚动报告)站内阅读。
 // 数据 = feed/screener/analysis-*.md(raw GitHub 即时可见);最近 N 个交易日探测存在性。
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import { useEffect, useState } from "react";
 import { getAnalysisMd } from "@/lib/feed";
 import LangSelect from "@/components/LangSelect";
+import { useT, type Key } from "@/lib/i18n";
 
-const KINDS = [
-  { k: "premarket" as const, label: "盘前", icon: "🌅" },
-  { k: "intraday" as const, label: "盘中滚动", icon: "⚡" },
-  { k: "close" as const, label: "收盘前", icon: "🔔" },
-  { k: "" as const, label: "收盘后汇总", icon: "📋" },
+const DAYS = 5;
+const KINDS: { k: "premarket" | "intraday" | "close" | ""; label: Key; icon: string }[] = [
+  { k: "premarket", label: "terms.preMarket", icon: "🌅" },
+  { k: "intraday", label: "reports.kinds.intraday", icon: "⚡" },
+  { k: "close", label: "reports.kinds.close", icon: "🔔" },
+  { k: "", label: "reports.kinds.summary", icon: "📋" },
 ];
 
 function lastTradingDays(n: number): string[] {
@@ -25,9 +27,10 @@ function lastTradingDays(n: number): string[] {
   return out;
 }
 
-interface Item { date: string; kind: typeof KINDS[number]["k"]; label: string; icon: string; text: string }
+interface Item { date: string; kind: typeof KINDS[number]["k"]; label: Key; icon: string; text: string }
 
 export default function ReportsPage() {
+  const t = useT();
   const [items, setItems] = useState<Item[]>([]);
   const [open, setOpen] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -35,7 +38,7 @@ export default function ReportsPage() {
   useEffect(() => {
     let alive = true;
     (async () => {
-      const days = lastTradingDays(5);
+      const days = lastTradingDays(DAYS);
       const found: Item[] = [];
       // 逐日逐类探测(串行按天、并行按类,控请求峰值)
       for (const date of days) {
@@ -57,25 +60,25 @@ export default function ReportsPage() {
   return (
     <div className="container">
       <div className="header">
-        <h1>📜 报告中心</h1>
-        <span className="tag">OpenClaw 四类报告 · 最近 5 个交易日 · 即投即读(raw 直连)</span>
+        <h1>📜 {t("reports.header.title")}</h1>
+        <span className="tag">{t("reports.header.tag", { n: DAYS })}</span>
         <span style={{ marginLeft: "auto" }} />
         <LangSelect />
       </div>
       <Nav />
 
-      {loading && items.length === 0 && <div className="loading">扫描报告中…</div>}
+      {loading && items.length === 0 && <div className="loading">{t("reports.list.scanning")}</div>}
       {!loading && items.length === 0 && (
-        <div className="hint">最近 5 个交易日没有任何报告投递。盘前(13:30 UTC)/收盘前(19:30 UTC)/收盘后由 OpenClaw 按 playbook 投递,缺投会被看门狗开 Issue 点名。</div>
+        <div className="hint">{t("reports.list.empty", { n: DAYS })}</div>
       )}
 
       {Array.from(new Set(items.map((i) => i.date))).map((date) => (
         <div className="section" key={date}>
-          <h2>{date}{date === todayKey && <span className="badge" style={{ marginLeft: 8, fontSize: 11 }}>今天</span>}
+          <h2>{date}{date === todayKey && <span className="badge" style={{ marginLeft: 8, fontSize: 11 }}>{t("reports.list.today")}</span>}
             <span className="src" style={{ marginLeft: 10 }}>
               {KINDS.map((kk) => {
                 const has = items.some((i) => i.date === date && i.kind === kk.k);
-                return <span key={kk.k} style={{ marginRight: 10, opacity: has ? 1 : 0.4 }}>{kk.icon} {kk.label} {has ? "✅" : "—"}</span>;
+                return <span key={kk.k} style={{ marginRight: 10, opacity: has ? 1 : 0.4 }}>{kk.icon} {t(kk.label)} {has ? "✅" : "—"}</span>;
               })}
             </span>
           </h2>
@@ -85,8 +88,10 @@ export default function ReportsPage() {
             return (
               <div key={id} style={{ marginBottom: 8 }}>
                 <button className="linklike" style={{ fontSize: 13 }} onClick={() => setOpen(isOpen ? null : id)}>
-                  {isOpen ? "▼" : "▶"} {i.icon} {i.label}
-                  <span className="src" style={{ marginLeft: 8 }}>{i.text.length.toLocaleString()} 字符 · {i.text.split("\n").filter(Boolean).length} 行</span>
+                  {isOpen ? "▼" : "▶"} {i.icon} {t(i.label)}
+                  <span className="src" style={{ marginLeft: 8 }}>
+                    {t("reports.list.stats", { chars: i.text.length.toLocaleString(), lines: i.text.split("\n").filter(Boolean).length })}
+                  </span>
                 </button>
                 {isOpen && (
                   <pre style={{ whiteSpace: "pre-wrap", fontSize: 13, lineHeight: 1.75, color: "var(--text)",
@@ -100,7 +105,7 @@ export default function ReportsPage() {
         </div>
       ))}
 
-      <div className="disclaimer">报告由 OpenClaw(Winter)按 playbook 投递,机器盘中流见 /desk;均为信息整理,<strong>非投资建议</strong>。</div>
+      <div className="disclaimer">{t("reports.disclaimer.lead")}<strong>{t("reports.disclaimer.strong")}</strong>{t("reports.disclaimer.tail")}</div>
     </div>
   );
 }

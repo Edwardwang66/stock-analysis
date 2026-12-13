@@ -1,0 +1,113 @@
+import type { Shape } from "../shape";
+import type analysis from "../en/analysis";
+
+// signals.name 与 Python 侧的信号名、对拍基准(tests/fixtures/parity/expected.json)逐字一致,改动前先看 parity.mjs。
+const zh: Shape<typeof analysis> = {
+  signals: {
+    name: {
+      trend: "趋势(MA50)", macdZero: "MACD零轴", boll: "布林带",
+      pos52w: "52周位置", mom1m: "1月动量", volPrice: "量价",
+    },
+    detail: {
+      trendAbove: "价格 {price} 在 50 日均线 {ma} 上方",
+      trendBelow: "价格 {price} 在 50 日均线 {ma} 下方",
+      maLongBull: "多头排列(50>200)",
+      maLongBear: "空头排列(50<200)",
+      maShortBull: "短期均线在中期均线上方(动能向上)",
+      maShortBear: "短期均线在中期均线下方(动能转弱)",
+      rsiHot: "RSI {rsi} ≥ 80,显著过热",
+      rsiStrong: "RSI {rsi} 处 55-70 强势区",
+      rsiWeak: "RSI {rsi} 处 30-45 弱势区",
+      macdAbove: "MACD 在信号线上方",
+      macdBelow: "MACD 在信号线下方",
+      difAbove: "DIF 在零轴上方(多头市场)",
+      difBelow: "DIF 在零轴下方",
+      bollUpper: "触及上轨",
+      bollLower: "触及下轨",
+      bollInside: "通道内",
+      nearHigh: "距 52 周高 {pct}%,接近新高(动量偏强)",
+      upperRange: "区间上沿(距高点 {pct}%)",
+      drawdown: "距 52 周高回撤 {pct}%",
+      fromHigh: "距 52 周高 {pct}%",
+      mom1m: "近 21 交易日 {pct}%",
+      volUp: "量比 {ratio} 放量上涨",
+      volDown: "量比 {ratio} 放量下跌",
+    },
+    summary: "综合技术面【{verdict}】(评分 {score},v2 十因子)。看多 {bull} 项、看空 {bear} 项。仅供信息参考,非投资建议。",
+  },
+  moneyflow: {
+    bucket: { xl: "特大单", large: "大单", medium: "中单", small: "小单" },
+    note: {
+      empty: "数据不足,无法估算资金流向。",
+      tradesIn: "主力资金净流入,主动买盘(外盘)占优,资金在进场。",
+      tradesOut: "主力资金净流出,主动卖盘(内盘)占优,资金在撤离。",
+      barsIn: "主力资金净流入,{bucket}主导,资金在「进场」。",
+      barsOut: "主力资金净流出,{bucket}主导,资金在「撤离」。",
+      balanced: "主力资金基本均衡。",
+    },
+  },
+  chan: {
+    point: {
+      bottomDivergence: "底背驰:创新低但 MACD 能量减弱",
+      secondBuy: "1B 后回调不破前低",
+      topDivergence: "顶背驰:创新高但 MACD 能量减弱",
+      secondSell: "1S 后反弹不破前高",
+      thirdBuy: "回踩不破中枢上沿 ZG {zg}",
+      thirdSell: "反抽不破中枢下沿 ZD {zd}",
+    },
+    divergence: {
+      top: "顶背驰",
+      bottom: "底背驰",
+      significant: "{label}显著(背驰度 {pct}%):进入背驰段,关注其后次级别回试。",
+      tentative: "{label}迹象(背驰度 {pct}%,未确认:{missing})。",
+      missDifPull: "B段DIF未回拉",
+      missDifPeak: "DIF峰值未缩",
+      missArea: "面积缩幅不足",
+      missJoin: "{a}、{b}",
+      upIntact: "当前上涨笔动能未衰竭,无背驰。",
+      upFading: "当前上涨笔动能衰竭中,无背驰。",
+      downIntact: "当前下跌笔动能未衰竭,无背驰。",
+      downFading: "当前下跌笔动能衰竭中,无背驰。",
+    },
+    note: {
+      insufficient: "数据不足,无法识别缠论结构",
+      strokeUp: "当前为向上笔。",
+      strokeDown: "当前为向下笔。",
+      pivotAbove: "最近中枢 [{zd}, {zg}],价格位于中枢上方(强势)。",
+      pivotBelow: "最近中枢 [{zd}, {zg}],价格位于中枢下方(弱势)。",
+      pivotInside: "最近中枢 [{zd}, {zg}],价格位于中枢震荡区内。",
+      noPivot: "暂未形成有效中枢。",
+      lastPoint: "最近买卖点:{kind}({detail})。",
+      join: "{a}{b}",
+      disclaimer: "{note} 简化缠论,仅供参考,非投资建议。",
+    },
+  },
+  chips: {
+    note: {
+      highProfit: "高获利盘,上方抛压偏重,留意获利了结。",
+      deepLoss: "深度套牢盘,上方套牢需化解,反弹易遇压。",
+      balanced: "获利与套牢盘相对均衡。",
+    },
+  },
+  fundamentals: {
+    revenue: "营业收入", netIncome: "净利润", grossProfit: "毛利", opCashFlow: "经营现金流",
+    assets: "总资产", liabilities: "总负债", equity: "股东权益", eps: "摊薄EPS",
+  },
+  marketStatus: { open: "盘中", closed: "休市", lunch: "午休" },
+  news: { daysAgo: "{n}天前" },
+  sentiment: {
+    extremeFear: "极度恐惧", fear: "恐惧", neutral: "中性", greed: "贪婪", extremeGreed: "极度贪婪",
+  },
+  datasource: {
+    snapshotSource: "快照({n}分钟)",
+    liveSource: "Binance·实时",
+    proxiesFailed: "代理全部失败:{reason}",
+    yahooProxiesFailed: "Yahoo 全部代理失败:{reason}",
+    binanceNoQuote: "Binance 无 {code} 报价",
+    noQuote: "无法获取 {symbol} 行情",
+    failed: "失败",
+  },
+  alerts: { notifyBody: "当前 {price} · {symbol}" },
+  watchlist: { badFormat: "格式不对:缺 watchlist 数组" },
+};
+export default zh;

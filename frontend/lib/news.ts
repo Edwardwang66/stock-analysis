@@ -1,5 +1,6 @@
 // 个股新闻(Yahoo Finance RSS,免费无 key;经公共代理取 XML,失败静默)。
 import { fetchTextViaProxy, parseSymbol } from "./datasource";
+import { getLang, translate, type Lang } from "./i18n";
 
 export interface NewsItem { title: string; link: string; pubDate: string | null; ts: number }
 
@@ -48,12 +49,12 @@ export async function getNews(symbol: string, limit = 6): Promise<NewsItem[]> {
   return items.slice(0, limit);
 }
 
-export function timeAgo(ts: number): string {
+export function timeAgo(ts: number, lang: Lang = getLang()): string {
   if (!ts) return "";
   const m = Math.floor((Date.now() - ts) / 60000);
-  if (m < 1) return "刚刚";
-  if (m < 60) return `${m} 分钟前`;
+  if (m < 1) return translate(lang, "time.justNow");
+  if (m < 60) return translate(lang, "time.minutesAgo", { n: m });
   const h = Math.floor(m / 60);
-  if (h < 24) return `${h} 小时前`;
-  return `${Math.floor(h / 24)} 天前`;
+  if (h < 24) return translate(lang, "time.hoursAgo", { n: h });
+  return translate(lang, "analysis.news.daysAgo", { n: Math.floor(h / 24) });
 }

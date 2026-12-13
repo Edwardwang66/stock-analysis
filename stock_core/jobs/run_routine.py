@@ -12,7 +12,7 @@
   python -m stock_core.jobs.run_routine --demo-candidate  # 注入 1 条「契约示例」因子候选(明确标注未过门控)
 
 环境变量:
-  FEED_HMAC_SECRET  设置则给报告签名(与 OpenClaw 同一套校验)。
+  FEED_HMAC_SECRET  设置则给报告签名(与外部报告接入同一套校验)。
 """
 from __future__ import annotations
 

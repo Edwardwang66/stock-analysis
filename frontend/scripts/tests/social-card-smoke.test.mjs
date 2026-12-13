@@ -16,7 +16,7 @@ const metas = {
   "og:type": "website",
   "og:url": root.href,
   "og:site_name": title,
-  "og:locale": "zh_CN",
+  "og:locale": "en_US",
   "og:image": new URL("og-card-v1.png", root).href,
   "og:image:width": "1200",
   "og:image:height": "630",

@@ -5,7 +5,7 @@
   1. 把今天 feed/screener/latest.json 的 ≥阈值 选股(按分数取前 TRACK_TOP)追加到
      feed/screener/history.json(选股追踪看板 /tracker 的数据源,保留 60 个交易日)
   2. 取最近一个历史交易日的选股,拉实时报价算「第二天涨没涨」(命中率/平均涨幅)
-  3. 云端自选池 feed/watchlist.json 全量报价 + 是否有当日 OpenClaw note
+  3. 云端自选池 feed/watchlist.json 全量报价 + 是否有当日个股解读
   4. 市场快照(指数/恐惧贪婪)取 feed/market/history.json 最新一条
   5. 汇总成 Markdown,经 GitHub REST 开 Issue 指派 owner(邮件即推送)
 
@@ -149,7 +149,7 @@ def main() -> int:
     wl = jload(WATCHLIST, {}).get("symbols", [])
     if wl:
         lines.append("## ⭐ 自选池(云端跟踪)\n")
-        lines.append("| 代码 | 现价 | 当日 | OpenClaw 解读 |")
+        lines.append("| 代码 | 现价 | 当日 | 个股解读 |")
         lines.append("|---|---|---|---|")
         for s in wl:
             q = quote(s)
@@ -160,16 +160,16 @@ def main() -> int:
             lines.append(f"| {s} | {q['price'] if q else '—'} | {fmt_pct(q['pct']) if q else '—'} | {has_note} |")
         lines.append("")
 
-    # 3.5) OpenClaw 当日汇总报告(若已投递则全文嵌入)+ 覆盖率审计
+    # 3.5) 当日个股解读汇总(已生成则全文嵌入)+ 覆盖率审计
     analysis_md = ROOT / "feed" / "screener" / f"analysis-{today}.md"
     if not analysis_md.exists() and latest and latest.get("date"):
         analysis_md = ROOT / "feed" / "screener" / f"analysis-{latest['date']}.md"
     if analysis_md.exists():
-        lines.append("## 🤖 OpenClaw 当日汇总报告\n")
+        lines.append("## 🤖 当日个股解读汇总\n")
         lines.append(analysis_md.read_text().strip())
         lines.append("")
     else:
-        lines.append("## 🤖 OpenClaw 当日汇总报告\n\n_今日尚未投递(期望文件 feed/screener/analysis-日期.md)。_\n")
+        lines.append("## 🤖 当日个股解读汇总\n\n_今日尚未生成(期望文件 feed/screener/analysis-日期.md)。_\n")
 
     # 覆盖率审计:三池(自选池 ∪ 看多全名单 ∪ SA LP 前8+INFY)逐一检查当日 note
     fund_doc = jload(ROOT / "feed" / "funds" / "situational-awareness.json", {})
@@ -208,7 +208,7 @@ def main() -> int:
         prev_st, cur_st = sh[-2].get("stances", {}), sh[-1].get("stances", {})
         flips = [(s, prev_st[s], v) for s, v in cur_st.items() if s in prev_st and prev_st[s] != v]
         if flips:
-            lines.append(f"## 🔄 OpenClaw 态度翻转({sh[-2]['date']} → {sh[-1]['date']},{len(flips)} 只)\n")
+            lines.append(f"## 🔄 个股解读立场翻转({sh[-2]['date']} → {sh[-1]['date']},{len(flips)} 只)\n")
             order = {"看空": 0, "中性": 1, "看多": 2}
             for s, a, b in sorted(flips, key=lambda f: order.get(f[2], 1))[:20]:
                 emo = "🔻" if b == "看空" else ("🔺" if b == "看多" else "➖")

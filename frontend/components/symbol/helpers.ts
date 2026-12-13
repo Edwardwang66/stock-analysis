@@ -1,0 +1,86 @@
+// 个股页的纯函数与常量:数字格式、CSV 导出、末根 K 线跟价、Pivot 支撑压力位。
+import type { Bar } from "@/lib/datasource";
+import type { Key, T } from "@/lib/i18n";
+import { pivotPoints, prevMonthHLC, prevWeekHLC } from "@/lib/indicators";
+
+export const RANGES = ["6mo", "1y", "2y", "5y"];
+export const INTERVALS: { k: string; label: Key }[] = [
+  { k: "1d", label: "symbol.chart.daily" },
+  { k: "1wk", label: "symbol.chart.weekly" },
+  { k: "1h", label: "symbol.chart.hourly" },
+];
+
+/** 加载失败的原因;message 为空时界面显示通用文案。 */
+export interface LoadError { message: string }
+
+export function fmt(n: number | null | undefined, d = 2): string {
+  return n == null ? "—" : n.toLocaleString(undefined, { maximumFractionDigits: d });
+}
+
+export function exportCSV(symbol: string, range: string, interval: string, bars: Bar[]) {
+  const head = "time,open,high,low,close,volume";
+  const lines = bars.map((b) =>
+    `${new Date(b.time * 1000).toISOString()},${b.open},${b.high},${b.low},${b.close},${b.volume}`);
+  const blob = new Blob(["﻿" + [head, ...lines].join("\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${symbol.replace(/[:^.]/g, "_")}_${range}_${interval}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/** 只有日线和周线的末根 bar 跟随实时价。 */
+export function followsLivePrice(interval: string): boolean {
+  return interval === "1d" || interval === "1wk";
+}
+
+/** 用实时价修正一根 bar:收盘取实时价,最高最低随之扩展。 */
+export function withLivePrice(bar: Bar, price: number): Bar {
+  return { ...bar, close: price, high: Math.max(bar.high, price), low: Math.min(bar.low, price) };
+}
+
+/** 末根 bar 跟价(价格、K线、指标保持同源);价格没变时返回原数组,避免无谓重渲染。 */
+export function patchLastBar(prev: Bar[], price: number): Bar[] {
+  if (!prev.length) return prev;
+  const last = prev[prev.length - 1];
+  if (last.close === price) return prev;
+  const next = [...prev];
+  next[next.length - 1] = withLivePrice(last, price);
+  return next;
+}
+
+export interface PivotLevel { price: number; label: string; color: string }
+
+/** 周 Pivot 支撑压力(日线才有意义;上一完整周 HLC),有上月数据时再加月 Pivot。 */
+export function pivotLevels(bars: Bar[], interval: string, t: T): PivotLevel[] | null {
+  if (interval !== "1d" || bars.length < 10) return null;
+  const w = prevWeekHLC(bars);
+  if (!w) return null;
+  const p = pivotPoints(w.H, w.L, w.C);
+  const week = (level: string) => t("symbol.chart.weekPivot", { level });
+  const month = (level: string) => t("symbol.chart.monthPivot", { level });
+  const out: PivotLevel[] = [
+    { price: p.R2, label: week("R2"), color: "#ef5350" },
+    { price: p.R1, label: week("R1"), color: "#ef9a9a" },
+    { price: p.P, label: week("P"), color: "#9aa0aa" },
+    { price: p.S1, label: week("S1"), color: "#80cbc4" },
+    { price: p.S2, label: week("S2"), color: "#26a69a" },
+  ];
+  const mo = prevMonthHLC(bars);
+  if (mo) {
+    const mp = pivotPoints(mo.H, mo.L, mo.C);
+    out.push(
+      { price: mp.R1, label: month("R1"), color: "#b71c1c" },
+      { price: mp.P, label: month("P"), color: "#6b7280" },
+      { price: mp.S1, label: month("S1"), color: "#0b8043" },
+    );
+  }
+  return out;
+}
+
+/** 把带 {slot} 占位的文案拆成占位前后两段,中间由组件放入链接、加粗等元素。 */
+export function splitSlot(text: string, slot: string): [string, string] {
+  const at = text.indexOf(`{${slot}}`);
+  if (at < 0) return [text, ""];
+  return [text.slice(0, at), text.slice(at + slot.length + 2)];
+}

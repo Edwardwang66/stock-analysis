@@ -21,14 +21,14 @@ const SHARE_IMAGE = {
 };
 
 export const metadata: Metadata = {
-  title: "多市场股票数据看板",
-  description: "美股 · 港股 · A股 · 加密 · 指数 实时行情,主力资金 / 筹码 / 缠论等非 LLM 技术分析,价格提醒,零成本静态部署",
+  title: "Multi-Market Workbench",
+  description: "Quotes for US, Hong Kong, mainland China, crypto and indices, with rule-based technical analysis, price alerts and a static, zero-cost deployment.",
   manifest: `${BASE_PATH}/manifest.json`,
   metadataBase: PUBLIC_SITE_URL,
   openGraph: {
     type: "website",
     siteName: SHARE_TITLE,
-    locale: "zh_CN",
+    locale: "en_US",
     title: SHARE_TITLE,
     description: SHARE_DESCRIPTION,
     url: PUBLIC_SITE_URL,
@@ -50,7 +50,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="zh">
+    <html lang="en">
       <body>
         <HotKeys />
         <ErrorCollector />

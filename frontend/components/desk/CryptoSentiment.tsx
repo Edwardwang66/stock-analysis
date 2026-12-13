@@ -1,0 +1,36 @@
+"use client";
+// ₿ 加密情绪:资金费率、总持仓、拥挤与跨所错位。
+import type { CryptoState } from "@/lib/feed";
+import { useT } from "@/lib/i18n";
+
+interface Props {
+  crypto: NonNullable<CryptoState["crypto"]>;
+  venues: CryptoState["venues"];
+}
+
+export default function CryptoSentiment({ crypto, venues }: Props) {
+  const t = useT();
+  return (
+    <p className="src" style={{ marginTop: 8 }}>
+      ₿ {t("desk.crypto.summary", {
+        btc: ((crypto.btc?.funding_apr ?? 0) * 100).toFixed(1),
+        eth: ((crypto.eth?.funding_apr ?? 0) * 100).toFixed(1),
+        pos: ((crypto.pct_positive_funding ?? 0) * 100).toFixed(0),
+        oi: ((crypto.total_oi_usd ?? 0) / 1e9).toFixed(1),
+      })}
+      {crypto.crowding_flag && <span style={{ color: "#f7b500" }}> · ⚠ {t("desk.crypto.crowded")}</span>}
+      {!!crypto.funding_extremes?.length && (
+        <> · {t("desk.crypto.extremes", { list: crypto.funding_extremes.slice(0, 3).map((c) => `${c.coin} ${((c.funding_apr ?? 0) * 100).toFixed(0)}%`).join(" / ") })}</>
+      )}
+      {venues?.n_dislocated != null && (
+        <> · {t("desk.crypto.dislocated", { n: venues.n_dislocated })}
+          {!!venues.top?.length && (
+            <span title={t("desk.crypto.venuesTitle")}>
+              {t("desk.crypto.largest", { list: venues.top.slice(0, 3).map((v) => `${v.coin} ${(v.spread_apr * 100).toFixed(0)}%`).join(" / ") })}
+            </span>
+          )}
+        </>
+      )}
+    </p>
+  );
+}

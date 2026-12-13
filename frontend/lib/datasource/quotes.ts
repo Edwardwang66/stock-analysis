@@ -2,6 +2,7 @@
 import {
   QUOTE_STALE_MAX_MS, getStoredQuotes, persistQuotes, quoteCache, quoteInflight, quoteTtl,
 } from "./cache";
+import { getLang, translate, type Lang } from "../i18n";
 import { CORS_PROXIES, edgeBase, fetchT } from "./http";
 import { fetchQuoteDirect, getLiveSnapshot } from "./providers";
 import { parseSymbol, type Quote } from "./types";
@@ -24,10 +25,12 @@ export function getCachedQuotesSync(symbols: string[]): Record<string, Quote> {
 /**
  * 批量取报价。onPartial:每拿到一个报价立刻回调(渐进式渲染,快源先上屏,
  * 不必等最慢的公共代理),最终仍 resolve 完整 map。
+ * lang 决定快照报价的 source 文案和出错信息的语言。
  */
 export async function getQuotes(
   symbols: string[],
   onPartial?: (quote: Quote) => void,
+  lang: Lang = getLang(),
 ): Promise<Record<string, Quote>> {
   const unique = Array.from(new Set(symbols.map((s) => s.trim().toUpperCase()).filter(Boolean)));
   const now = Date.now();
@@ -95,7 +98,7 @@ export async function getQuotes(
           const quote: Quote = {
             symbol, price: v.price,
             change: prev != null ? v.price - prev : null, changePct: v.pct,
-            high: v.high, low: v.low, currency: "", source: `快照(${snap.ageMin}分钟)`,
+            high: v.high, low: v.low, currency: "", source: translate(lang, "analysis.datasource.snapshotSource", { n: snap.ageMin }),
           };
           quoteCache.set(symbol, { quote, expires: Date.now() + 60_000 });
           out[symbol] = quote;
@@ -110,7 +113,7 @@ export async function getQuotes(
   await Promise.all(missing.filter((s) => !out[s]).map(async (symbol) => {
     let req = quoteInflight.get(symbol);
     if (!req) {
-      req = fetchQuoteDirect(symbol).finally(() => quoteInflight.delete(symbol));
+      req = fetchQuoteDirect(symbol, lang).finally(() => quoteInflight.delete(symbol));
       quoteInflight.set(symbol, req);
     }
     try {
@@ -129,18 +132,19 @@ export async function getQuotes(
   return out;
 }
 
-export async function getQuote(symbol: string): Promise<Quote> {
+export async function getQuote(symbol: string, lang: Lang = getLang()): Promise<Quote> {
   const normalized = symbol.trim().toUpperCase();
-  const quotes = await getQuotes([normalized]);
-  if (!quotes[normalized]) throw new Error(`无法获取 ${normalized} 行情`);
+  const quotes = await getQuotes([normalized], undefined, lang);
+  if (!quotes[normalized]) throw new Error(translate(lang, "analysis.datasource.noQuote", { symbol: normalized }));
   return quotes[normalized];
 }
 
 // ---- 美股盘前/盘后(扩展时段)----
 // Yahoo chart includePrePost=true:用扩展时段最后一根 1m bar 当前价。
 // 盘前涨跌基准 = 昨收;盘后基准 = 当日常规收盘。免费源无「夜盘」(Blue Ocean 为付费通道)。
+// session 是标识词(界面上用 term() 显示),任何语言下都保持原值。
 export interface ExtendedQuote {
-  session: "盘前" | "盘后";
+  session: "盘前" | "盘后"; // i18n-ignore: 标识词
   price: number;
   change: number;
   changePct: number;
@@ -170,13 +174,13 @@ export async function getExtendedQuote(symbol: string): Promise<ExtendedQuote | 
   while (i >= 0 && closes[i] == null) i--;
   if (i < 0 || !ctp?.regular) return null;
   const t = ts[i], price = closes[i] as number;
-  let session: "盘前" | "盘后";
+  let session: ExtendedQuote["session"];
   let base: number | null;
   if (ctp.post && t >= ctp.post.start) {
-    session = "盘后";
+    session = "盘后"; // i18n-ignore: 标识词
     base = m.regularMarketPrice ?? null;
   } else if (ctp.pre && t < ctp.regular.start) {
-    session = "盘前";
+    session = "盘前"; // i18n-ignore: 标识词
     base = m.regularMarketPreviousClose ?? m.chartPreviousClose ?? m.previousClose ?? null;
   } else {
     return null; // 常规时段内无需扩展报价

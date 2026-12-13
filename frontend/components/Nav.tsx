@@ -4,19 +4,21 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export interface NavItem { href: string; icon: string; label: string; key: string }
+import { useT, type Key } from "@/lib/i18n";
+
+export interface NavItem { href: string; icon: string; label: Key; key: string }
 
 export const NAV_ITEMS: NavItem[] = [
-  { href: "/",           icon: "🏠", label: "首页",   key: "h" },
-  { href: "/desk/",      icon: "📋", label: "总览",   key: "d" },
-  { href: "/screener/",  icon: "📈", label: "选股",   key: "s" },
-  { href: "/tracker/",   icon: "🎯", label: "追踪",   key: "t" },
-  { href: "/intel/",     icon: "🛰️", label: "情报",   key: "i" },
-  { href: "/reports/",   icon: "📜", label: "报告",   key: "r" },
-  { href: "/portfolio/", icon: "💼", label: "持仓",   key: "p" },
-  { href: "/alerts/",    icon: "⏰", label: "告警",   key: "a" },
-  { href: "/sources/",   icon: "🔌", label: "数据源", key: "o" },
-  { href: "/help/",      icon: "❓", label: "帮助",   key: "?" },
+  { href: "/",           icon: "🏠", label: "nav.home",      key: "h" },
+  { href: "/desk/",      icon: "📋", label: "nav.desk",      key: "d" },
+  { href: "/screener/",  icon: "📈", label: "nav.screener",  key: "s" },
+  { href: "/tracker/",   icon: "🎯", label: "nav.tracker",   key: "t" },
+  { href: "/intel/",     icon: "🛰️", label: "nav.intel",     key: "i" },
+  { href: "/reports/",   icon: "📜", label: "nav.reports",   key: "r" },
+  { href: "/portfolio/", icon: "💼", label: "nav.portfolio", key: "p" },
+  { href: "/alerts/",    icon: "⏰", label: "nav.alerts",    key: "a" },
+  { href: "/sources/",   icon: "🔌", label: "nav.sources",   key: "o" },
+  { href: "/help/",      icon: "❓", label: "nav.help",      key: "?" },
 ];
 
 /** 把 usePathname() 归一成带尾斜杠的站内路径。App Router 返回的值已不含 basePath;
@@ -32,8 +34,9 @@ function normalizePath(path: string | null): string {
 
 export default function Nav() {
   const current = normalizePath(usePathname());
+  const t = useT();
   return (
-    <nav className="nav" aria-label="站内导航">
+    <nav className="nav" aria-label={t("nav.aria")}>
       {NAV_ITEMS.map((it) => {
         const active = it.href === "/" ? current === "/" : current.startsWith(it.href);
         return (
@@ -42,10 +45,10 @@ export default function Nav() {
             href={it.href}
             className={active ? "active" : undefined}
             aria-current={active ? "page" : undefined}
-            title={`${it.label} · 快捷键 g ${it.key}`}
+            title={t("nav.hotkey", { label: t(it.label), key: it.key })}
           >
             <span className="nav-icon" aria-hidden="true">{it.icon}</span>
-            <span className="nav-label">{it.label}</span>
+            <span className="nav-label">{t(it.label)}</span>
           </Link>
         );
       })}

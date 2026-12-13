@@ -3,6 +3,7 @@
 //   · depth:真实买卖盘口(委买/委卖)→ 真·买卖盘比
 // 这是免费源里少数能拿到「真实逐笔/盘口」的市场,股票侧无此数据(需券商 LV2)。
 
+import { getLang, type Lang } from "./i18n";
 import { flowFromTrades, type MoneyFlow } from "./moneyflow";
 
 const BINANCE = "https://data-api.binance.vision";
@@ -29,7 +30,7 @@ export async function getOrderBook(code: string, limit = 20): Promise<OrderBook>
 
 // 真实主力资金:取最近 N 笔聚合逐笔,按成交额分档(特大/大/中/小),
 // isBuyerMaker=false→主动买入(流入)、true→主动卖出(流出)。
-export async function getCryptoFlow(code: string, limit = 1000): Promise<MoneyFlow> {
+export async function getCryptoFlow(code: string, limit = 1000, lang: Lang = getLang()): Promise<MoneyFlow> {
   const r = await fetch(`${BINANCE}/api/v3/aggTrades?symbol=${code}&limit=${limit}`);
   const d: any[] = await r.json();
   const trades = d.map((t) => ({
@@ -37,5 +38,5 @@ export async function getCryptoFlow(code: string, limit = 1000): Promise<MoneyFl
     buy: t.m === false,        // m=isBuyerMaker;false=买方为吃单方=主动买
     time: Math.floor(t.T / 1000),
   }));
-  return flowFromTrades(trades, true);
+  return flowFromTrades(trades, true, lang);
 }
