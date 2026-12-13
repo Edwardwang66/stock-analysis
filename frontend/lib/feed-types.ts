@@ -223,6 +223,26 @@ export interface StockNote {
     supertrend?: string;
     chan?: string;
     rs?: number | null;
+    /** 上面几个字段的结构化版本,界面按当前语言拼句;某项为 null 表示样本不足 */
+    data?: {
+      td9?: {
+        dir: "up" | "down";
+        count: number;
+      } | null;
+      week52?: {
+        from_high_pct: number;
+        percentile: number;
+      } | null;
+      supertrend?: {
+        dir: "up" | "down";
+        flip_bars?: number | null;
+      } | null;
+      chan?: {
+        stroke: "up" | "down" | "range";
+        zone: "upper" | "lower" | "inside";
+        divergence: boolean;
+      } | null;
+    };
   };
   intraday_update?: {
     at: string;
@@ -401,12 +421,16 @@ export interface IntradayDoc {
       pct: number;
     }[];
   };
-  events: {
+  events: ({
     symbol: string;
     type: string;
     detail: string;
     price: number;
-  }[];
+    /** 结构化事件类型,供界面翻译;type/detail 是中文说明 */
+    kind?: "move" | "high" | "low";
+    /** move 为 5 分钟涨跌幅(%),high/low 为新的当日高低点 */
+    value?: number;
+  })[];
   snapshot: Record<string, {
     price: number;
     pct: number | null;

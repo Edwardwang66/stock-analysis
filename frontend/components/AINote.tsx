@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { getRepoWatchlist, getStanceHistory, getStockNote, type StockNote } from "@/lib/feed";
+import { methodText } from "@/lib/feedText";
 import { term, useT } from "@/lib/i18n";
 
 const STANCE: Record<string, string> = { "看多": "#26a69a", "看空": "#ef5350", "中性": "#f7b500" }; // i18n-ignore: feed 里的态度标识
@@ -40,6 +41,7 @@ export default function AINote({ symbol }: { symbol: string }) {
     }
     return null; // 不在池内则不显示
   }
+  const method = note.methodology ? methodText(t, note.methodology) : null;
 
   return (
     <div className="section">
@@ -51,13 +53,13 @@ export default function AINote({ symbol }: { symbol: string }) {
         {note._placeholder && <span className="badge" style={{ marginLeft: 8, fontSize: 11 }}>{t("widgets.aiNote.sample")}</span>}
         {note.intraday_update && <span className="badge" style={{ marginLeft: 8, fontSize: 11, borderColor: "#f7b500", color: "#f7b500" }}>{t("widgets.aiNote.intraday")}</span>}
       </h2>
-      {note.methodology && (
+      {method && (
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap", margin: "2px 0 10px" }}>
-          {note.methodology.td9 && <span className="badge" style={{ fontSize: 11 }}>{t("widgets.aiNote.method.td9")} {note.methodology.td9}</span>}
-          {note.methodology.week52 && <span className="badge" style={{ fontSize: 11 }}>{t("widgets.aiNote.method.week52")} {note.methodology.week52}</span>}
-          {note.methodology.supertrend && <span className="badge" style={{ fontSize: 11 }}>ST {note.methodology.supertrend}</span>}
-          {note.methodology.chan && <span className="badge" style={{ fontSize: 11 }}>{t("widgets.aiNote.method.chan")} {note.methodology.chan}</span>}
-          {note.methodology.rs != null && <span className="badge" style={{ fontSize: 11, color: note.methodology.rs >= 80 ? "#26a69a" : undefined }}>RS {note.methodology.rs}</span>}
+          {method.td9 && <span className="badge" style={{ fontSize: 11 }}>{t("widgets.aiNote.method.td9")} {method.td9}</span>}
+          {method.week52 && <span className="badge" style={{ fontSize: 11 }}>{t("widgets.aiNote.method.week52")} {method.week52}</span>}
+          {method.supertrend && <span className="badge" style={{ fontSize: 11 }}>ST {method.supertrend}</span>}
+          {method.chan && <span className="badge" style={{ fontSize: 11 }}>{t("widgets.aiNote.method.chan")} {method.chan}</span>}
+          {note.methodology?.rs != null && <span className="badge" style={{ fontSize: 11, color: note.methodology.rs >= 80 ? "#26a69a" : undefined }}>RS {note.methodology.rs}</span>}
         </div>
       )}
       {note.intraday_update && (

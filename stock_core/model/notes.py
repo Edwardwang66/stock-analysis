@@ -86,7 +86,7 @@ def facts_payload(facts: dict) -> dict:
         "technical_score": item.get("score"),
         "rsi14": item.get("rsi14"),
         "watchlist_context": item.get("source_context"),
-        "methodology": facts.get("methodology"),
+        "methodology": {k: v for k, v in (facts.get("methodology") or {}).items() if k != "data"},  # 结构化副本不重复发给模型
         "sec_latest": {
             key: {"value": fact.get("val"), "form": fact.get("form"), "period_end": fact.get("end")}
             for key, fact in sec.items() if isinstance(fact, dict)
