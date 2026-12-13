@@ -313,9 +313,8 @@ jobs:
       issues: write
     steps:
       - uses: actions/checkout@v7
+      # 审计里的结构校验需要 jsonschema,要装依赖
       - uses: ./.github/actions/prepare
-        with:
-          deps: "false"
       - name: 三级备胎:live 盘中流 >30 分钟陈旧则就地补跑一轮
         run: |
           # 只在盘中流应当在岗的时段补跑(工作日 00-20 点 UTC,与 intraday-report.yml 的 cron 同窗,含 20:25 这一班);
