@@ -2,7 +2,7 @@ name: Premarket pack (盘前隔夜要素包)
 
 # 每个交易日 12:40 UTC(美东 ~08:40,开盘前 50 分钟):
 # 期货/亚欧指数/隔夜加密/昨日异动 → feed/intraday/overnight.json
-# OpenClaw 盘前 report(13:00-13:30 UTC)直接引用,不用自己抓数。
+# 盘前简报(market-brief.yml,12:55 UTC)直接引用。
 # 顺带把 live 分支的盘中快照 latest.json 作为每日副本提交到 main
 # (审计 SLA、Pages 捆绑快照与 /desk 兜底都读 main 副本;盘中 5 分钟真值仍只进 live 分支)。
 on:

@@ -1,4 +1,4 @@
-# 平台统一方法论(前端实装 与 OpenClaw 调研 共用同一口径)
+# 平台统一方法论(界面、个股解读与简报共用同一口径)
 > **Status:** Current
 > **Scope:** Active analytical-method playbook; it does not prove cross-language implementation parity.
 

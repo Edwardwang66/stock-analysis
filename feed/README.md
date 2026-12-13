@@ -21,13 +21,13 @@
 |---|---|---|---|
 | `index.json` | 报告摘要、最新指针、统计、贡献、新鲜度 | `feed_lib.rebuild_index()`（报告发布、接入合并、归档后） | 首页、desk、intel；不是快照清单 |
 | `health.json` | 审计结果与各数据源新鲜度 | feed watchdog 的 `audit_feed.py --write` | intel 与运维；`ok` 只表示没有 critical |
-| `watchlist.json` | 自选池分层 | 维护者；daily screener 轮换其中的 screener 层 | 界面、OpenClaw 解读、日报 |
-| `reports/` | 例行、OpenClaw、研究报告 | 例行任务、研究发布、Hyperliquid、外部接入 | 报告与 intel 页面；`schema/report.schema.json` 加上 `validate.py` 的语义校验 |
-| `signals/` | 报告派生的持仓簿、RS 排名与历史、缠论统计、Winter 输出 | 报告发布、daily screener、chan-stats、Winter | 信号与个股页；各自约定 |
+| `watchlist.json` | 自选池分层 | 维护者；daily screener 轮换其中的 screener 层 | 界面、个股解读、日报 |
+| `reports/` | 例行、研究、外部接入的报告 | 例行任务、研究发布、Hyperliquid、外部接入 | 报告与 intel 页面；`schema/report.schema.json` 加上 `validate.py` 的语义校验 |
+| `signals/` | 报告派生的持仓簿、RS 排名与历史、缠论统计 | 报告发布、daily screener、chan-stats | 信号与个股页；各自约定 |
 | `market/` | 报告派生的市场状态与市场历史 | 报告发布、market-snapshot | 首页、desk、intel |
 | `factory/` | 因子候选与来源 | 报告发布 | intel；不检查六门控语义 |
-| `screener/` | 评分、历史、胜率、每日分析 Markdown | daily screener、daily digest、OpenClaw 解读、Winter | screener、tracker、reports、watchdog |
-| `stock-notes/` | 个股解读、索引、立场历史、模型用量（`model-usage.json`） | 个股解读任务、日报、盘中更新 | 个股页与日常任务；受信直写，不经报告接入 |
+| `screener/` | 评分、历史、胜率、当日汇总与盘前、收盘前简报 Markdown | daily screener、daily digest、stock-notes、market-brief | screener、tracker、reports、watchdog |
+| `stock-notes/` | 个股解读、索引、立场历史、模型用量（`model-usage.json`） | 个股解读任务、日报 | 个股页与日常任务；仓库内任务直写，不经报告接入 |
 | `intraday/` | 盘前要素包与盘中快照的每日副本 | premarket-pack | 首页、desk |
 | `crypto/`、`funds/` | Hyperliquid 状态与 Pre-IPO 历史、13F 持仓 | hyperliquid-monitor、funds-13f | intel 与报告页 |
 | `studies/` | 月度研究 Markdown 与 S&P600 成分股缓存 | monthly-studies | 研究索引 |
@@ -81,7 +81,7 @@
 - 单份报告不超过 512 KiB、400 个持仓、50 个因子候选。
 - 写入路径必须留在批准的根目录内。
 
-个股解读的独立直写模式不经过这些校验，只能交给受信操作者。
+个股解读由仓库内的工作流直接写入，不经过这些校验。签名、两个入口与拒绝条件见 [外部报告接入](../docs/report-ingress.md)。
 
 ## 本地验证
 

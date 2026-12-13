@@ -35,16 +35,16 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 | `hyperliquid-monitor.yml` | Hyperliquid 衍生品快照与 Pre-IPO 历史 | 时钟 `10 */2 * * *`；手动 | `data` | `contents: write` |
 | `daily-screener.yml` | 技术评分选股、RS 排名、当日 Issue | 时钟 `30 22 * * 1-5`；相关脚本 push；手动（`threshold`） | `data`（`screener/`、`watchlist.json`、RS 文件）；Issue | `contents: write`、`issues: write` |
 | `daily-digest.yml` | 重算选股前瞻胜率（持有 1/5/20 个交易日）、选股追踪入库、日报 Issue | 时钟 `30 23 * * 1-5`；手动 | `data`（`screener/history.json`、`screener/winrate.json`、`stock-notes/stance-history.json`）；Issue | `contents: write`、`issues: write` |
-| `openclaw-notes.yml` | 个股解读：代码取数，模型撰写叙述字段，规则版兜底 | 时钟 `0 1 * * 2-6`；手动（`throttle`、`model_limit`） | `data`（`stock-notes/`、分析 Markdown） | `contents: write`；Secret `ANTHROPIC_API_KEY`（可缺） |
+| `stock-notes.yml` | 个股解读：代码取数，模型撰写叙述字段，规则版兜底 | 时钟 `0 1 * * 2-6`；手动（`throttle`、`model_limit`） | `data`（`stock-notes/`、当日汇总 Markdown） | `contents: write`；Secret `ANTHROPIC_API_KEY`（可缺） |
+| `market-brief.yml` | 盘前与收盘前简报：代码整理数据，模型写解读（可缺） | 时钟 `55 12 * * 1-5`（盘前）、`45 19 * * 1-5`（收盘前）；手动（`kind`） | `data`（`screener/analysis-premarket-*.md`、`analysis-close-*.md`） | `contents: write`；Secret `ANTHROPIC_API_KEY`（可缺） |
 | `market-snapshot.yml` | 指数、FNG、BTC 历史 | 时钟 `30 7 * * 1-5`、`45 22 * * 1-5`；相关脚本 push；手动 | `data`（`market/history.json`） | `contents: write` |
 | `premarket-pack.yml` | 盘前要素包，并把 `live` 盘中快照存一份每日副本 | 时钟 `40 12 * * 1-5`；相关脚本 push；手动 | `data`（`intraday/overnight.json`、`intraday/latest.json`） | `contents: write` |
 | `chan-stats.yml` | 缠论买卖点统计 | 时钟 `30 0 * * 6`；相关脚本 push；手动 | `data`（`signals/chan-stats.json`） | `contents: write` |
 | `funds-13f.yml` | 13F 持仓；有新披露才开 Issue | 时钟 `0 10 * * 1,4`；手动 | `data`（`funds/`）；Issue | `contents: write`、`issues: write` |
 | `monthly-studies.yml` | 月度 PBO 与下沉对照研究 | 时钟 `0 23 1 * *`；手动 | `data`（研究报告、`studies/`） | `contents: write` |
-| `feed-validate.yml` | 校验签名投递并并入 | push `main` 的 `feed/inbox/**`；`pull_request_target`（只校验）；`repository_dispatch`（`openclaw-report`） | `data`（报告、索引）；`main`（删除已并入的 inbox 文件） | 校验 `contents: read`；发布 `contents: write` |
+| `feed-validate.yml` | 校验外部签名报告并并入（[外部报告接入](../report-ingress.md)） | push `main` 的 `feed/inbox/**`；`pull_request_target`（只校验）；`repository_dispatch`（`openclaw-report`） | `data`（报告、索引）；`main`（删除已并入的 inbox 文件） | 校验 `contents: read`；发布 `contents: write` |
 | `feed-watchdog.yml` | 审计新鲜度与一致性；盘中流断流时补跑；critical 时开 Issue | 时钟 `0 9,21 * * *`、`25 0-20/1 * * 1-5`；手动 | `data`（`health.json`）；`live`；Issue | `contents: write`、`issues: write` |
 | `intraday-report.yml`（心跳） | 全天自续的链，每轮约 5 分钟：运行任务时钟；工作日 00:00–20:59 UTC 另做盘中快照备胎并累计事件热度榜 | 自续（`workflow_dispatch`）；GitHub cron `*/15 * * * *` 仅用于链断后重新点火；相关脚本 push；手动 | `live`；触发其他工作流 | `contents: write`、`actions: write` |
-| `openclaw-watchdog.yml` | 检查盘前/收盘前报告是否送达，维护滚动 Issue | 时钟 `40 13 * * 1-5`、`45 19 * * 1-5`；手动 | Issue | `contents: read`、`issues: write` |
 | `data-maintenance.yml` | 每月归档超期 feed 文件；切换期从 `main` 同步 | 时钟 `17 3 1 * *`；手动（`archive` / `sync-from-main`） | `data`；Release `feed-archive-YYYY-MM` | `contents: write` |
 
 ## Variables 与 Secrets
@@ -67,8 +67,8 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 
 - **watchdog**：直接捕获 `audit_feed.py` 的退出码；即使审计报告 critical，也照常发布 `health.json`。盘中补跑失败时这一步仍退出 0，绿色运行不代表 `live` 快照是新的。
 - **funds-13f**：发布失败时任务失败、不开 Issue；没有新数据时也不开 Issue。
-- **openclaw-notes**：单个标的失败会重试一次，最后打印失败清单；可能以退出码 0 发布部分覆盖。模型调用失败、拒答、被截断或输出没通过校验时，该只保留规则版并在日志里说明原因；每次运行的调用次数、失败次数、token 与估算费用写在运行摘要和 `stock-notes/model-usage.json`。
-- **openclaw-watchdog**：Issue 的创建、编辑、关闭失败都被吞掉，以 Issue 列表为准。
+- **stock-notes**：单个标的失败会重试一次，最后打印失败清单；可能以退出码 0 发布部分覆盖。模型调用失败、拒答、被截断或输出没通过校验时，该只保留规则版并在日志里说明原因；每次运行的调用次数、失败次数、token 与估算费用写在运行摘要和 `stock-notes/model-usage.json`。
+- **market-brief**：数据部分总是发布；模型不可用、拒答、输出含交易指令用词或有数字与数据对不上时，只发布数据部分并在日志里说明原因。收盘前简报读 `live` 分支的盘中快照，取不到时用 `data` 上的每日副本，快照超过 30 分钟会在简报里标明。
 - **Hyperliquid 与研究发布**：`publish_report()` 失败只打印、不让任务失败（计划随工作流合并修复）。
 - **心跳与 watchdog 的 `live` 推送**：尽力而为；以 `live` 上的 `at` 和 `producer` 字段为准。
 - **任务没有按时运行**：先看心跳工作流最近一次运行的日志里「到点」和「时钟」两行；心跳本身停了就手动运行一次。

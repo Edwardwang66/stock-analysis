@@ -101,7 +101,7 @@ def main() -> int:
         "europe": block(EUROPE),
         "crypto": {k: v for k, v in (("BTCUSDT", binance("BTCUSDT")), ("ETHUSDT", binance("ETHUSDT"))) if v},
         "yesterday_movers": movers[:20],
-        "note": "盘前要素包:期货/亚欧指数/隔夜加密/昨日异动;供 OpenClaw 盘前 report 与 /desk。",
+        "note": "盘前要素包:期货/亚欧指数/隔夜加密/昨日异动;供盘前简报与 /desk。",
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n")
