@@ -6,13 +6,14 @@ import { useEffect, useMemo, useState } from "react";
 import { addAlert, checkAlerts, clearTriggered, getAlerts, notify, removeAlert, type PriceAlert } from "@/lib/alerts";
 import { getQuotes, type Quote } from "@/lib/datasource";
 import { nameOf } from "@/lib/markets";
-import { useLang } from "@/lib/names";
+import { useLang, useT } from "@/lib/i18n";
 import { useNightQuotes } from "@/lib/nightquotes";
 import { marketStatus } from "@/lib/marketstatus";
 import LangSelect from "@/components/LangSelect";
 
 export default function AlertsPage() {
   const lang = useLang();
+  const t = useT();
   const night = useNightQuotes();
   const [list, setList] = useState<PriceAlert[]>([]);
   const [quotes, setQuotes] = useState<Record<string, Quote | null>>({});
@@ -57,9 +58,9 @@ export default function AlertsPage() {
 
   const add = () => {
     const s = sym.trim().toUpperCase();
-    const t = Number(target);
-    if (!s.includes(":") || !(t > 0)) return;
-    addAlert(s, t, quotes[s]?.price ?? null);
+    const price = Number(target);
+    if (!s.includes(":") || !(price > 0)) return;
+    addAlert(s, price, quotes[s]?.price ?? null);
     setSym(""); setTarget("");
   };
 
@@ -79,58 +80,68 @@ export default function AlertsPage() {
           {dist == null ? "—" : `${dist >= 0 ? "+" : ""}${dist.toFixed(1)}%`}
         </td>
         <td className="muted" style={{ fontSize: 12 }}>
-          {a.triggeredAt ? `已触发 @${a.triggeredPrice}(${new Date(a.triggeredAt).toLocaleString()})` : "监控中(含夜盘)"}
+          {a.triggeredAt
+            ? t("alerts.list.fired", { price: String(a.triggeredPrice), time: new Date(a.triggeredAt).toLocaleString() })
+            : t("alerts.list.watching")}
         </td>
-        <td><button className="linklike" style={{ color: "var(--down)" }} onClick={() => removeAlert(a.id)}>删除</button></td>
+        <td><button className="linklike" style={{ color: "var(--down)" }} onClick={() => removeAlert(a.id)}>{t("alerts.list.remove")}</button></td>
       </tr>
     );
   };
 
+  // 「监控中」「已触发」两张表共用的表头
+  const head = (
+    <tr>
+      <th>{t("alerts.list.cols.symbol")}</th><th>{t("alerts.list.cols.condition")}</th><th>{t("alerts.list.cols.price")}</th>
+      <th>{t("alerts.list.cols.distance")}</th><th>{t("alerts.list.cols.status")}</th><th></th>
+    </tr>
+  );
+
   return (
     <div className="container">
       <div className="header">
-        <h1>⏰ 告警中心</h1>
-        <span className="tag">价格提醒 · 30s 轮询 · 闭市时夜盘永续价也触发 · 数据存本机</span>
+        <h1>⏰ {t("alerts.header.title")}</h1>
+        <span className="tag">{t("alerts.header.tag")}</span>
         <span style={{ marginLeft: "auto" }} />
         <LangSelect />
       </div>
       <Nav />
 
       <div className="section">
-        <h2>新建提醒</h2>
+        <h2>{t("alerts.create.title")}</h2>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <input value={sym} onChange={(e) => setSym(e.target.value)} placeholder="代码,如 US:MU"
+          <input value={sym} onChange={(e) => setSym(e.target.value)} placeholder={t("alerts.create.symbol")}
             style={{ background: "var(--bg)", border: "1px solid var(--border)", color: "var(--text)", borderRadius: 8, padding: "9px 12px", width: 160 }} />
-          <input value={target} onChange={(e) => setTarget(e.target.value)} placeholder="目标价" inputMode="decimal"
+          <input value={target} onChange={(e) => setTarget(e.target.value)} placeholder={t("alerts.create.target")} inputMode="decimal"
             style={{ background: "var(--bg)", border: "1px solid var(--border)", color: "var(--text)", borderRadius: 8, padding: "9px 12px", width: 120 }} />
-          <button className="btn" onClick={add} disabled={!sym.includes(":") || !(Number(target) > 0)}>添加</button>
-          <span className="src">方向自动:目标低于现价=跌破提醒,高于=突破提醒。</span>
+          <button className="btn" onClick={add} disabled={!sym.includes(":") || !(Number(target) > 0)}>{t("alerts.create.submit")}</button>
+          <span className="src">{t("alerts.create.hint")}</span>
         </div>
       </div>
 
       <div className="section" style={{ overflowX: "auto" }}>
-        <h2>监控中({active.length})</h2>
+        <h2>{t("alerts.list.activeTitle", { n: active.length })}</h2>
         {active.length ? (
           <table>
-            <thead><tr><th>标的</th><th>条件</th><th>现价</th><th>距目标</th><th>状态</th><th></th></tr></thead>
+            <thead>{head}</thead>
             <tbody>{active.map(row)}</tbody>
           </table>
-        ) : <p className="src">暂无监控中的提醒。个股页与上方均可新建。</p>}
+        ) : <p className="src">{t("alerts.list.empty")}</p>}
       </div>
 
       {fired.length > 0 && (
         <div className="section" style={{ overflowX: "auto" }}>
-          <h2>已触发({fired.length})
-            <button className="linklike" style={{ marginLeft: 10, fontSize: 12 }} onClick={() => clearTriggered()}>清空已触发</button>
+          <h2>{t("alerts.list.firedTitle", { n: fired.length })}
+            <button className="linklike" style={{ marginLeft: 10, fontSize: 12 }} onClick={() => clearTriggered()}>{t("alerts.list.clearFired")}</button>
           </h2>
           <table>
-            <thead><tr><th>标的</th><th>条件</th><th>现价</th><th>距目标</th><th>状态</th><th></th></tr></thead>
+            <thead>{head}</thead>
             <tbody>{fired.map(row)}</tbody>
           </table>
         </div>
       )}
 
-      <div className="disclaimer">提醒存于浏览器本机(localStorage),换设备不同步;页面开着才会轮询触发。非投资建议。</div>
+      <div className="disclaimer">{t("alerts.disclaimer")}</div>
     </div>
   );
 }
