@@ -19,7 +19,7 @@ FACTS = {
     "news": [{"title": "Nvidia unveils new chips", "publisher": "Reuters", "link": "https://example.com/a"}],
 }
 RULE_NOTE = {
-    "symbol": "US:NVDA", "date": "2026-12-10", "model": "OpenClaw notes (Actions)", "producer": "openclaw-agent:stock-analyst",
+    "symbol": "US:NVDA", "date": "2026-12-10", "model": "rules", "producer": "rule-notes",
     "stance": "看多", "thesis": "规则版", "earnings": "规则版", "news": "规则版", "risks": "规则版", "view": "规则版",
     "sources": [{"title": "Yahoo", "url": "https://finance.yahoo.com/quote/NVDA/chart/"}],
     "methodology": FACTS["methodology"],
@@ -108,9 +108,16 @@ class ModelNoteTests(unittest.TestCase):
         self.assertNotIn("betas", sdk.calls[0])
 
     def test_no_fundamentals_without_sec_facts(self) -> None:
-        client, _ = make_client(response(GOOD))
+        no_numbers = {**GOOD, "earnings": "本次没有取得最近一期财报数字。"}
+        client, _ = make_client(response(no_numbers))
         note = model_notes.model_note(RULE_NOTE, {**FACTS, "sec": None}, client)
         self.assertNotIn("fundamentals", note)
+
+    def test_numbers_not_in_the_facts_reject_the_note(self) -> None:
+        # 没有 SEC 数据时,「350.8 亿美元」就是模型自己写的数字
+        client, _ = make_client(response(GOOD))
+        with self.assertRaisesRegex(model_client.ModelError, "350.8"):
+            model_notes.model_note(RULE_NOTE, {**FACTS, "sec": None}, client)
 
     def test_unusable_outputs_raise_so_the_caller_keeps_the_rule_note(self) -> None:
         bad_cases = {
@@ -179,7 +186,7 @@ class NotesJobWiringTests(unittest.TestCase):
         from unittest import mock
 
         from stock_core.feed import lib as fl
-        from stock_core.jobs import openclaw_daily as job
+        from stock_core.jobs import stock_notes as job
 
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -193,8 +200,8 @@ class NotesJobWiringTests(unittest.TestCase):
                 mock.patch.object(job, "write_daily_analysis"), \
                 mock.patch.object(job.model_client, "configured", return_value=configured), \
                 mock.patch.object(job.model_client, "ModelClient", return_value=client), \
-                mock.patch.dict(os.environ, {"OPENCLAW_THROTTLE": "0"}, clear=False), \
-                mock.patch.object(sys, "argv", ["openclaw_daily", "--mode", "local", "--stocks-only", *argv]):
+                mock.patch.dict(os.environ, {"NOTES_THROTTLE": "0"}, clear=False), \
+                mock.patch.object(sys, "argv", ["stock_notes", *argv]):
             os.environ.pop("FEED_PUBLICATION_MANIFEST", None)
             os.environ.pop("GITHUB_STEP_SUMMARY", None)
             job.main()
@@ -210,7 +217,7 @@ class NotesJobWiringTests(unittest.TestCase):
     def test_pilot_limit_uses_model_for_first_n_only(self) -> None:
         notes, usage, index, sdk = self.run_job(["--model-limit", "2"], [response(GOOD), response(GOOD)])
         producers = [notes[f"US:T{i}"]["producer"] for i in range(3)]
-        self.assertEqual(producers, ["model-notes", "model-notes", "openclaw-agent:stock-analyst"])
+        self.assertEqual(producers, ["model-notes", "model-notes", "rule-notes"])
         self.assertEqual(len(sdk.calls), 2)
         self.assertEqual((usage["calls"], usage["failures"]), (2, 0))
         self.assertEqual(usage["model"], "claude-opus-5-5")
@@ -219,14 +226,14 @@ class NotesJobWiringTests(unittest.TestCase):
     def test_model_failure_keeps_rule_note_for_that_symbol(self) -> None:
         notes, usage, _, _ = self.run_job([], [response(GOOD), response(GOOD, stop_reason="refusal"), response(GOOD)])
         producers = sorted(n["producer"] for n in notes.values())
-        self.assertEqual(producers, ["model-notes", "model-notes", "openclaw-agent:stock-analyst"])
+        self.assertEqual(producers, ["model-notes", "model-notes", "rule-notes"])
         self.assertEqual((usage["calls"], usage["failures"]), (3, 1))
         for note in notes.values():
             self.assertTrue(note["thesis"])
 
     def test_without_credentials_everything_is_rule_based(self) -> None:
         notes, usage, _, sdk = self.run_job([], [], configured=False)
-        self.assertEqual({n["producer"] for n in notes.values()}, {"openclaw-agent:stock-analyst"})
+        self.assertEqual({n["producer"] for n in notes.values()}, {"rule-notes"})
         self.assertIsNone(usage)
         self.assertEqual(sdk.calls, [])
 

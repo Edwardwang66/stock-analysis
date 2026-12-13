@@ -1,16 +1,13 @@
 #!/usr/bin/env python3
-"""OpenClaw 每日调度骨架 —— 拉选股清单 + 自选 → 遍历 → 投递。
+"""每日个股解读 → feed/stock-notes/<MARKET>-<CODE>.json、索引与当日汇总 Markdown。
 
-管道已写好(拉取/遍历/投递/校验);你只需把 analyze_stock() / analyze_role()
-接到你的 OpenClaw/Claude(让它按 prompt 做真分析,返回 dict)。
-不接也能跑:默认产出占位模板,用于先打通链路。
+对 feed/watchlist.json 的全部标的逐只取数(Yahoo 日线与新闻、SEC companyfacts),按固定规则算出
+方法论字段(TD9、52 周位置、SuperTrend、缠论近似、RS)并写出规则版解读;配置了模型凭据时,
+叙述字段改由模型根据同一份事实撰写(stock_core/model/notes.py),任何失败都保留规则版。
 
-用法:
-  # 先打通(本地写占位,不联网投递)
-  python -m stock_core.jobs.openclaw_daily --mode local
-  # 真投递(需 GITHUB_TOKEN;量化报告另需 FEED_HMAC_SECRET)
-  GITHUB_TOKEN=... FEED_HMAC_SECRET=... python -m stock_core.jobs.openclaw_daily --mode github-api
-  python -m stock_core.jobs.openclaw_daily --stocks-only
+用法(工作流里先 `python -m stock_core.feed.publish checkout`):
+  python -m stock_core.jobs.stock_notes
+  python -m stock_core.jobs.stock_notes --no-model --top 5
 """
 from __future__ import annotations
 
@@ -18,25 +15,21 @@ import argparse
 import json
 import math
 import os
-import subprocess
 import statistics
-import sys
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
-from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from stock_core.feed import lib as fl  # noqa: E402
 from stock_core.model import client as model_client
 from stock_core.model import notes as model_notes
-from . import openclaw_client as oc  # noqa: E402
 
 SCREENER_URL = "https://raw.githubusercontent.com/edwardwang66/stock-analysis/data/feed/screener/latest.json"
-UA = {"User-Agent": "Mozilla/5.0 (compatible; OpenClaw stock-analysis/1.0)"}
-SEC_UA = {"User-Agent": "OpenClaw stock-analysis edwardwang66/stock-analysis"}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; stock-dashboard-notes/1.0)"}
+SEC_UA = {"User-Agent": "stock-analysis notes edwardwang66/stock-analysis"}
 DEFAULT_DAILY_STOCK_NOTES = [
     ("CN:600519", "贵州茅台"),
     ("CN:000001", "平安银行"),
@@ -50,8 +43,15 @@ RS_RANKS_FILE = os.path.join(fl.REPO_ROOT, "feed", "signals", "rs-ranks.json")
 _RS_CACHE: dict | None = None
 
 
+RULE_PRODUCER = "rule-notes"      # 规则版解读的来源标记;模型版是 model-notes(stock_core/model/notes.py)
+
+
+def note_relpath(symbol: str) -> str:
+    return f"feed/stock-notes/{symbol.upper().replace(':', '-')}.json"
+
+
 # ======================================================================
-# OpenClaw 本地分析实现。只使用可回溯的公开源:Yahoo chart/search/RSS + SEC companyfacts。
+# 取数与规则版解读。只使用可回溯的公开源:Yahoo chart/search/RSS + SEC companyfacts。
 # ======================================================================
 
 def _url_json(url: str, headers: dict | None = None, timeout: int = 20):
@@ -386,13 +386,14 @@ def rule_note(facts: dict) -> dict:
     quote, sec, news = facts["quote"], facts["sec"], facts["news"]
     method = _methodology_summary(methodology)
 
-    note = oc.stock_note_template(symbol)
-    note["methodology"] = methodology
+    note = {"symbol": symbol.upper(), "date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+            "model": "rules", "producer": RULE_PRODUCER, "stance": "中性",
+            "thesis": "", "earnings": "", "news": "", "risks": "", "view": "", "sources": [],
+            "methodology": methodology}
     score = (screener_item or {}).get("score")
     rsi = (screener_item or {}).get("rsi14")
     price = metrics["price"] or (screener_item or {}).get("price")
     above50 = bool(price and metrics["sma50"] and price > metrics["sma50"])
-    above200 = bool(price and metrics["sma200"] and price > metrics["sma200"])
     extended = bool(rsi and rsi >= 68)
     if score is None:
         note["stance"] = "看多" if above50 and not extended else "中性"
@@ -506,7 +507,7 @@ def write_daily_analysis(date: str, universe: list[tuple[str, str, dict | None]]
 
     notes = []
     for sym, _, _ in universe:
-        rel = oc.stock_note_relpath(sym)
+        rel = note_relpath(sym)
         n = fl.load_json(os.path.join(fl.REPO_ROOT, rel), {})
         if n:
             notes.append(n)
@@ -529,7 +530,7 @@ def write_daily_analysis(date: str, universe: list[tuple[str, str, dict | None]]
     exited = sorted(prev_set - cur_set)[:25]
 
     lines = [
-        f"# OpenClaw 全量投递汇总 {date}",
+        f"# 个股解读汇总 {date}",
         "",
         "## ① 三池总览",
         f"- 自选池: {len(watch.get('symbols') or [])} 只；本轮与看多清单去重后覆盖 {len(universe)} 只。",
@@ -565,123 +566,18 @@ def write_daily_analysis(date: str, universe: list[tuple[str, str, dict | None]]
     with open(out, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     fl.record_publication_path(out)
-    print(f"[daily] 本地写入 {os.path.relpath(out, fl.REPO_ROOT)}")
-
-
-def analyze_role(role: str, context: dict) -> dict:
-    """用 screener + Yahoo 日线构造 5 个角色的可审计日报。"""
-    scr = fl.load_json(os.path.join(fl.REPO_ROOT, "feed", "screener", "latest.json"), {"items": []})
-    items = (scr.get("items") or [])[:30]
-    symbols = [it["symbol"] for it in items]
-    close_map, ret_map = {}, {}
-    for s in symbols + ["SPY"]:
-        try:
-            closes, _ = _closes(s, "6mo")
-            close_map[s] = closes
-            ret_map[s] = _returns(closes)
-            time.sleep(0.05)
-        except Exception:
-            pass
-    spy_ret = ret_map.get("SPY", [])
-    residual_rows = []
-    for s in symbols:
-        res = _linreg_residuals(ret_map.get(s, []), spy_ret)
-        z = _zscore(res, 60) if res else None
-        if z is not None:
-            residual_rows.append((s, z, statistics.stdev(res[-60:]) if len(res) >= 20 else 0.0))
-    residual_rows.sort(key=lambda x: abs(x[1]), reverse=True)
-    residual_disp = statistics.mean([r[2] for r in residual_rows]) if residual_rows else None
-    pair_corrs = []
-    for i, a in enumerate(symbols[:15]):
-        for b in symbols[i + 1:15]:
-            c = _corr(ret_map.get(a, []), ret_map.get(b, []))
-            if c is not None:
-                pair_corrs.append(c)
-    crowding = statistics.mean(pair_corrs) if pair_corrs else None
-    above50 = [1 for s in symbols if close_map.get(s) and _sma(close_map[s], 50) and close_map[s][-1] > _sma(close_map[s], 50)]
-    breadth = len(above50) / len(symbols) if symbols else None
-    now = datetime.now(timezone.utc)
-    report = {
-        "schema_version": "1.0",
-        "id": f"openclaw-{role}-{now.strftime('%Y-%m-%dT%H%M')}Z",
-        "kind": "openclaw",
-        "produced_at": fl.now_iso(),
-        "asof_data": scr.get("date") or now.strftime("%Y-%m-%d"),
-        "producer": {"name": f"openclaw-agent:{role}", "model": os.environ.get("OPENCLAW_MODEL", "OpenClaw"),
-                     "agent_role": role, "run_url": os.environ.get("OPENCLAW_RUN_URL", "local-openclaw-daily")},
-    }
-    top_z = residual_rows[:3]
-    if role == "residual-analyst":
-        report.update({
-            "market_state": {"residual_dispersion": residual_disp or 0, "crowding_proxy": crowding or 0,
-                             "breadth_pct_above_50dma": breadth or 0},
-            "alerts": [
-                {"level": "warning" if abs(z) >= 2 else "info", "code": "residual_health",
-                 "message": f"{s} 对 SPY 日收益残差 60日 z-score={z:.2f}; 仅提示残差偏离，不作方向预测。",
-                 "tickers": [s]} for s, z, _ in top_z
-            ],
-            "contribution": {"type": "risk_alert", "summary": f"用看多清单前 {len(symbols)} 只与 SPY 日线重算残差偏离，标出 {len(top_z)} 个最大偏离。"},
-            "notes": "残差=个股日收益对 SPY 日收益的一元滚动回归残差；免费日线近似，不等同完整行业中性协整检验。",
-        })
-    elif role == "crowding-monitor":
-        alert = bool(crowding is not None and crowding > 0.45)
-        report.update({
-            "market_state": {"crowding_proxy": crowding or 0, "crowding_alert": alert, "breadth_pct_above_50dma": breadth or 0},
-            "alerts": [{"level": "warning" if alert else "info", "code": "crowding",
-                        "message": f"看多清单前15只 6个月日收益平均相关约 {crowding or 0:.2f}，50日均线上方占比约 {(breadth or 0):.0%}；拥挤只代表尾部同向风险，不是做空信号。",
-                        "tickers": symbols[:5]}],
-            "contribution": {"type": "risk_alert", "summary": "更新看多清单同质化/拥挤代理，供仓位层做预防性降杠杆参考。"},
-            "notes": "拥挤代理=前15只看多标的两两日收益相关均值；免费公开日线口径。",
-        })
-    elif role == "event-risk":
-        report.update({
-            "alerts": [{"level": "info", "code": "earnings",
-                        "message": "本地公开源未接入完整 PIT 财报日历；对前15只看多标的建议在财报 T±1 暂降单名敞口并复核 SEC/IR 新闻。",
-                        "tickers": symbols[:15]}],
-            "contribution": {"type": "risk_alert", "summary": "事件风险采用保守标注: 未验证日历不编造日期，只给财报窗口降敞口规则。"},
-            "notes": "大盘综述: 当前看多清单广度约 %.0f%%，拥挤代理约 %.2f；事件风险只做回避/降敞口，不做方向 alpha。"
-                     % ((breadth or 0) * 100, crowding or 0),
-        })
-    elif role == "factor-factory":
-        report.update({
-            "factory_candidates": [
-                {"expr": "rank(ts_zscore(close / sma(close, 50) - 1, 20))",
-                 "hypothesis": "看多清单中相对50日均线的温和趋势延续可能反映机构缓慢调仓。",
-                 "incremental_ic": 0.0, "post_cutoff": True, "pbo": 1.0, "t_stat": 0.0,
-                 "passed_gates": False, "decision": "reject",
-                 "note": "本轮只有公开日线与规则化看多清单，未完成正交增量 IC、相依 FDR、成本后 IR 和真 holdout；按 R6 拒绝。"}
-            ],
-            "contribution": {"type": "new_factor", "candidates_proposed": 1, "candidates_accepted": 0,
-                             "summary": "提出 1 个可读公式候选，但因六门控证据不足直接 reject，没有上线或 shadow。"},
-            "notes": "LLM 只生成假设；证不出截止后净·扣成本增量，结论必须 reject。",
-        })
-    else:
-        report.update({
-            "factory_candidates": [
-                {"expr": "rank(ts_zscore(close / sma(close, 50) - 1, 20))",
-                 "hypothesis": "复核 factor-factory 同名趋势延续候选。",
-                 "incremental_ic": 0.0, "post_cutoff": True, "pbo": 1.0, "t_stat": 0.0,
-                 "passed_gates": False, "decision": "reject",
-                 "note": "红队否决: 未计入完整试验次数、未做风险中性化后增量 IC、未过真 holdout 与成本后 IR。"}
-            ],
-            "alerts": [{"level": "info", "code": "red-team",
-                        "message": "五偏差自查: 当前数据通路不足以排除幸存者/叙事/目标/成本偏差；全部候选维持 reject。",
-                        "tickers": []}],
-            "contribution": {"type": "new_factor", "summary": "红队复核并否决本轮唯一候选，避免把技术筛选误当新增 alpha。"},
-            "notes": "无真 holdout 时不把 CPCV/DSR 写成确定结论；保守拒绝。",
-        })
-    return report
+    print(f"[notes] 本地写入 {os.path.relpath(out, fl.REPO_ROOT)}")
 
 
 # ======================================================================
-# 以下为管道,通常无需改动。
+# 覆盖池、落盘与索引
 # ======================================================================
 def fetch_json(url: str):
     try:
         with urllib.request.urlopen(url, timeout=30) as r:
             return json.loads(r.read())
     except Exception as e:  # noqa: BLE001
-        print(f"[daily] 拉取失败 {url}: {e}")
+        print(f"[notes] 拉取失败 {url}: {e}")
         return None
 
 
@@ -724,7 +620,8 @@ def load_universe(top: int, watchlist: str | None, screener_file: str | None) ->
     # 每日覆盖范围: feed/watchlist.json symbols 是完整必析池。
     # daily_screener 会把 >=80 清单轮换写入 tier=screener,SA LP 也在 tier=salp;
     # screener/SA 文件这里只用于补充分数、行业和持仓背景,不再额外扩池。
-    scr = fl.load_json(screener_file) if screener_file else fetch_json(SCREENER_URL)
+    local = screener_file or os.path.join(fl.FEED, "screener", "latest.json")
+    scr = fl.load_json(local) if os.path.exists(local) else fetch_json(SCREENER_URL)
     all_items = (scr or {}).get("items", [])
     items = all_items if top <= 0 else all_items[:top]
     screener_by_symbol = {f"US:{it['symbol']}".upper(): it for it in items if it.get("symbol")}
@@ -760,13 +657,10 @@ def load_universe(top: int, watchlist: str | None, screener_file: str | None) ->
     return [(s, n, i) for s, (n, i) in uni.items()]
 
 
-def dispatch_stock(note: dict, mode: str, repo: str, token: str | None):
-    rel = oc.stock_note_relpath(note["symbol"])
-    if mode == "local":
-        fl.save_json(os.path.join(fl.REPO_ROOT, rel), note)
-        print(f"[daily] 本地写入 {rel}")
-    else:
-        oc.put_github_path(note, repo, token, rel, f"openclaw: 个股解读 {note['symbol']} {note['date']}")
+def save_note(note: dict) -> None:
+    rel = note_relpath(note["symbol"])
+    fl.save_json(os.path.join(fl.REPO_ROOT, rel), note)
+    print(f"[notes] 写入 {rel}")
 
 
 def rebuild_stock_note_index() -> None:
@@ -782,32 +676,18 @@ def rebuild_stock_note_index() -> None:
                             "stance": note.get("stance"), "view": note.get("view", "")[:160]})
     fl.save_json(os.path.join(root, "index.json"), {
         "updated_at": fl.now_iso(),
-        "note": "每日个股 AI 解读索引。由外部 OpenClaw(stock-analyst 角色)产出,经 feed/stock-notes/<MARKET-CODE>.json 投递。",
+        "note": "每日个股解读索引。解读由 stock_core/jobs/stock_notes.py 生成,文件在 feed/stock-notes/<MARKET-CODE>.json。",
         "symbols": symbols,
     })
 
 
-def dispatch_role(report: dict, mode: str, repo: str, token: str | None, secret: str | None):
-    if secret:
-        fl.sign_report(report, secret)
-    ok, errs = fl.validate_report(report)
-    if not ok:
-        print(f"[daily] 报告校验失败 {report.get('id')}: {errs}")
-        return
-    if mode == "local":
-        oc.post_local(report)
-    else:
-        oc.post_dispatch(report, repo, token)
-
-
-def report_model_usage(client, local: bool) -> None:
+def report_model_usage(client) -> None:
     """打印并保存本轮模型用量,用实际数字校准成本估算。"""
     summary = client.usage.summary(client.model)
     summary["date"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     summary["effort"] = client.effort
-    print(f"[daily] 模型用量: {json.dumps(summary, ensure_ascii=False)}")
-    if local:
-        fl.save_json(os.path.join(fl.FEED, "stock-notes", "model-usage.json"), summary)
+    print(f"[notes] 模型用量: {json.dumps(summary, ensure_ascii=False)}")
+    fl.save_json(os.path.join(fl.FEED, "stock-notes", "model-usage.json"), summary)
     step_summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if step_summary:
         cost = summary["estimated_cost_usd"]
@@ -821,104 +701,79 @@ def report_model_usage(client, local: bool) -> None:
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["local", "github-api", "dispatch"], default="local")
-    ap.add_argument("--top", type=int, default=0, help="看多清单取前 N 只(0=全部看多清单;默认全量覆盖 ≥80 清单)")
-    ap.add_argument("--watchlist", default=os.environ.get("OPENCLAW_WATCHLIST"))
-    ap.add_argument("--screener-file", default=None)
-    ap.add_argument("--repo", default=os.environ.get("OPENCLAW_REPO", oc.DEFAULT_REPO))
-    ap.add_argument("--stocks-only", action="store_true")
-    ap.add_argument("--roles-only", action="store_true")
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--top", type=int, default=0, help="看多清单只取前 N 只来补充背景(0 = 全部)")
+    ap.add_argument("--watchlist", default=os.environ.get("NOTES_WATCHLIST"), help="额外的本地自选文件,每行一个 MARKET:CODE")
+    ap.add_argument("--screener-file", default=None, help="改用指定的选股清单文件")
     ap.add_argument("--model-limit", type=int, default=int(os.environ.get("NOTES_MODEL_LIMIT", "0") or "0"),
                     help="只对前 N 只使用模型解读(0=全部);用于小范围试跑校准成本")
     ap.add_argument("--no-model", action="store_true", help="即使配置了模型凭据也只用规则版")
     args = ap.parse_args()
 
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("OPENCLAW_TOKEN")
-    secret = os.environ.get("FEED_HMAC_SECRET")
-    if args.mode != "local" and not token:
-        print("[daily] 非 local 模式需 GITHUB_TOKEN/OPENCLAW_TOKEN"); sys.exit(2)
+    uni = load_universe(args.top, args.watchlist, args.screener_file)
+    # Yahoo 与 SEC 在数据中心 IP 上会限流:NOTES_THROTTLE 是每只之间的间隔秒数。
+    # 失败的标的最后统一重试一轮。
+    throttle = float(os.environ.get("NOTES_THROTTLE", "0") or "0")
+    print(f"[notes] 个股解读 {len(uni)} 只(throttle={throttle}s)")
 
-    # 任务 A:个股解读
-    if not args.roles_only:
-        uni = load_universe(args.top, args.watchlist, args.screener_file)
-        # 数据源(Yahoo/SEC)在数据中心 IP 上会限流;OPENCLAW_THROTTLE 给每只之间加节流(秒),
-        # 默认 0 保持原行为(本机/residential IP 无需节流)。失败的标的最后统一重试一轮补齐覆盖。
-        throttle = float(os.environ.get("OPENCLAW_THROTTLE", "0") or "0")
-        print(f"[daily] 个股解读 {len(uni)} 只(mode={args.mode}, throttle={throttle}s)")
+    client = None
+    if not args.no_model and model_client.configured():
+        client = model_client.ModelClient()
+        scope = "全部" if args.model_limit <= 0 else f"前 {args.model_limit} 只"
+        print(f"[notes] 模型解读已启用: {client.model}(effort={client.effort}),范围 {scope};失败时保留规则版")
+    else:
+        print("[notes] 未配置模型凭据或已关闭,全部使用规则版解读")
+    budget = {"left": args.model_limit if args.model_limit > 0 else len(uni)}
 
-        client = None
-        if not args.no_model and model_client.configured():
-            client = model_client.ModelClient()
-            scope = "全部" if args.model_limit <= 0 else f"前 {args.model_limit} 只"
-            print(f"[daily] 模型解读已启用: {client.model}(effort={client.effort}),范围 {scope};失败时保留规则版")
-        else:
-            print("[daily] 未配置模型凭据或已关闭,全部使用规则版解读")
-        budget = {"left": args.model_limit if args.model_limit > 0 else len(uni)}
+    def _with_model(note: dict, facts: dict) -> dict:
+        try:
+            return model_notes.model_note(note, facts, client)
+        except model_client.ModelError as e:
+            print(f"[notes] {facts['symbol']} 模型解读不可用,保留规则版: {e}")
+            return note
 
-        def _with_model(note: dict, facts: dict) -> dict:
+    def _run(items: list[tuple[str, str, dict | None]]) -> list[tuple[str, str, dict | None]]:
+        failed: list[tuple[str, str, dict | None]] = []
+        ready: list[tuple[tuple[str, str, dict | None], dict, dict]] = []
+        for entry in items:
+            sym, name, item = entry
             try:
-                return model_notes.model_note(note, facts, client)
-            except model_client.ModelError as e:
-                print(f"[daily] {facts['symbol']} 模型解读不可用,保留规则版: {e}")
-                return note
-
-        def _run(items: list[tuple[str, str, dict | None]]) -> list[tuple[str, str, dict | None]]:
-            failed: list[tuple[str, str, dict | None]] = []
-            ready: list[tuple[tuple[str, str, dict | None], dict, dict]] = []
-            for entry in items:
-                sym, name, item = entry
-                try:
-                    facts = gather_facts(sym, name, item)
-                    ready.append((entry, rule_note(facts), facts))
-                except Exception as e:  # noqa: BLE001
-                    failed.append(entry)
-                    print(f"[daily] {sym} 失败: {e}")
-                if throttle:
-                    time.sleep(throttle)
-            notes = [note for _, note, _ in ready]
-            if client is not None and budget["left"] > 0:
-                chosen = list(range(min(budget["left"], len(ready))))
-                budget["left"] -= len(chosen)
-                # 取数已完成,模型调用互不依赖,并发执行;SDK 自己处理限流重试
-                with ThreadPoolExecutor(max_workers=4) as pool:
-                    for i, note in zip(chosen, pool.map(lambda k: _with_model(ready[k][1], ready[k][2]), chosen)):
-                        notes[i] = note
-            for (entry, _, _), note in zip(ready, notes):
-                try:
-                    dispatch_stock(note, args.mode, args.repo, token)
-                except Exception as e:  # noqa: BLE001
-                    failed.append(entry)
-                    print(f"[daily] {entry[0]} 失败: {e}")
-            return failed
-
-        failed = _run(uni)
-        if failed:
-            print(f"[daily] 首轮失败 {len(failed)} 只,20s 后重试一轮")
-            time.sleep(20)
-            failed = _run(failed)
-            if failed:
-                print(f"[daily] 最终失败 {len(failed)} 只: {[s for s, _, _ in failed]}")
-        if client is not None:
-            report_model_usage(client, local=args.mode == "local")
-        if args.mode == "local":
-            rebuild_stock_note_index()
-            scr = fl.load_json(args.screener_file) if args.screener_file else fl.load_json(os.path.join(fl.FEED, "screener", "latest.json"), {})
-            write_daily_analysis(scr.get("date") or datetime.now(timezone.utc).strftime("%Y-%m-%d"), uni)
-
-    # 任务 B:量化 5 角色
-    if not args.stocks_only:
-        ctx = {"market": fetch_json(SCREENER_URL.replace("screener/latest.json", "market/state.json")),
-               "signals": fetch_json(SCREENER_URL.replace("screener/latest.json", "signals/latest.json"))}
-        print(f"[daily] 量化 5 角色(mode={args.mode})")
-        for role in oc.ROLES:
-            try:
-                rep = analyze_role(role, ctx)
-                dispatch_role(rep, args.mode, args.repo, token, secret)
+                facts = gather_facts(sym, name, item)
+                ready.append((entry, rule_note(facts), facts))
             except Exception as e:  # noqa: BLE001
-                print(f"[daily] 角色 {role} 失败: {e}")
+                failed.append(entry)
+                print(f"[notes] {sym} 失败: {e}")
+            if throttle:
+                time.sleep(throttle)
+        notes = [note for _, note, _ in ready]
+        if client is not None and budget["left"] > 0:
+            chosen = list(range(min(budget["left"], len(ready))))
+            budget["left"] -= len(chosen)
+            # 取数已完成,模型调用互不依赖,并发执行;SDK 自己处理限流重试
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                for i, note in zip(chosen, pool.map(lambda k: _with_model(ready[k][1], ready[k][2]), chosen)):
+                    notes[i] = note
+        for (entry, _, _), note in zip(ready, notes):
+            try:
+                save_note(note)
+            except Exception as e:  # noqa: BLE001
+                failed.append(entry)
+                print(f"[notes] {entry[0]} 失败: {e}")
+        return failed
 
-    print("[daily] 完成。")
+    failed = _run(uni)
+    if failed:
+        print(f"[notes] 首轮失败 {len(failed)} 只,20s 后重试一轮")
+        time.sleep(20)
+        failed = _run(failed)
+        if failed:
+            print(f"[notes] 最终失败 {len(failed)} 只: {[s for s, _, _ in failed]}")
+    if client is not None:
+        report_model_usage(client)
+    rebuild_stock_note_index()
+    scr = fl.load_json(args.screener_file) if args.screener_file else fl.load_json(os.path.join(fl.FEED, "screener", "latest.json"), {})
+    write_daily_analysis(scr.get("date") or datetime.now(timezone.utc).strftime("%Y-%m-%d"), uni)
+    print("[notes] 完成。")
 
 
 if __name__ == "__main__":

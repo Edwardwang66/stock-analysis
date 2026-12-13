@@ -35,7 +35,7 @@ def analyze(symbol: str, bars: list[Bar], source: str = "") -> AnalysisResult:
     signals: list[dict] = []
     score = 0
 
-    # ===== 评分 v2(2026-06-09,与 frontend/lib/analysis.ts 与 routines/methodology.md 严格同口径)=====
+    # ===== 评分 v2(2026-06-09,与 frontend/lib/analysis.ts 与 docs/methodology.md 严格同口径)=====
     # v1 缺陷:正分只有 趋势20+排列15+MACD15=50,RSI/布林加分项与上升趋势互斥 → 全部卡在 50。
     # v2:10 因子,强趋势+强动能+接近新高可拉开 50~90 区分度。
 

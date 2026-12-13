@@ -74,9 +74,8 @@ python -m stock_core.jobs.check_links
 .
 ├── .github/      工作流、任务时间表 schedule.json、依赖更新配置
 ├── docs/         架构、运维、研究索引、合规、重构计划
-├── feed/         报告 schema、外部投递入口与 feed 说明（数据在 data 分支）
+├── feed/         各家族 schema、外部报告入口与 feed 说明（数据在 data 分支）
 ├── frontend/     Next.js 界面、数据适配、构建脚本
-├── routines/     外部代理的任务说明（阶段 3 随模型分析层替换）
 ├── stock_core/   Python 包：feed 发布、分析、研究、定时任务
 └── tests/        Python 测试
 ```

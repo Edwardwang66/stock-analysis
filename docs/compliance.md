@@ -29,7 +29,7 @@ Interfaces and exported artifacts should retain source, timestamp, data-as-of, p
 
 Artifacts produced or materially transformed by a model should identify the producer, model/provenance label when known, run link when available, generation time, data-as-of date, and any review status.
 
-Do not label every file under `stock-notes/` or every workflow output as AI-generated. The scheduled OpenClaw-notes workflow currently uses deterministic market-data and filing logic while preserving a producer/model provenance label. Deterministic indicators and schema-valid reports are also not evidence of human review, analytical approval, or investment suitability.
+Do not label every file under `stock-notes/` or every workflow output as AI-generated. Stock notes record their producer: `rule-notes` notes are written by deterministic rules, `model-notes` notes have narrative fields written by the model named in `model`. Market briefs state in their header whether a model section is present. Deterministic indicators and schema-valid reports are also not evidence of human review, analytical approval, or investment suitability.
 
 ## Secret handling
 
