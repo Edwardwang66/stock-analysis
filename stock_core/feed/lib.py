@@ -2,7 +2,6 @@
 
 被三方复用:
   - stock_core/jobs/run_routine.py    : 本仓 GitHub Actions 例行任务写报告。
-  - stock_core/jobs/openclaw_client.py : 外部 OpenClaw agent 投递报告(参考实现)。
   - stock_core/feed/validate.py   : CI 校验 inbox 投递(schema + 签名)。
 
 设计:feed/ 是「静态网页不断接受」的单一真相源 —— 都是 JSON,GitHub raw / Pages 直接可取。

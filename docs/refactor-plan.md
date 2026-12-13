@@ -41,7 +41,7 @@
 | 文档行数 | ≈ 15300 | 2960（维护文档 1430，其余为历史研究） | ≤ 2500 |
 | 治理代码行数 | ≈ 11600 | 438 | ≤ 1500 |
 | 修改 `sys.path` 的文件 | 26 | 0 | 0 |
-| 顶层目录 | 11 | 6（`docs`、`feed`、`frontend`、`routines`、`stock_core`、`tests`） | 6 |
+| 顶层目录 | 11 | 5（`docs`、`feed`、`frontend`、`stock_core`、`tests`） | 6 |
 
 ## 4. 当前进度与下一步（2026-12-10）
 
@@ -60,7 +60,9 @@
 | [#481](https://github.com/edwardwang66/stock-analysis/pull/481) | 阶段 4：TS 与 Python 对拍基准、缠论实现合并、删除没有调用方的 Python 分析模块 | 2026-12-10 合并（`e7f093a2`） |
 | [#482](https://github.com/edwardwang66/stock-analysis/pull/482) | 阶段 4：缠论统计改为逐日滚动识别；修复二买、二卖不出现 | 2026-12-10 合并（`0a5c9aa7`） |
 | [#483](https://github.com/edwardwang66/stock-analysis/pull/483) | 阶段 4：各 feed 家族的 JSON Schema、审计校验与前端类型生成 | 2026-12-10 合并（`9c865b28`） |
-| `claude/stage-5-frontend` | 阶段 5a：数据源拆分、删除后端适配、`lib` 单元测试 | 见本阶段 PR |
+| [#484](https://github.com/edwardwang66/stock-analysis/pull/484) | 阶段 5a：数据源拆分、删除后端适配、`lib` 单元测试 | 2026-12-10 合并（`3e8afb29`） |
+| `claude/model-briefs` | 阶段 3b 第 3 步：盘前与收盘前简报；模型输出的数字核对；删除外部代理的遗留代码 | 见本阶段 PR |
+| `claude/stage-5-i18n` | 阶段 5b：国际化与大页面拆分 | 进行中 |
 
 需要用户处理：
 1. 在 GitHub 设置里删除 Variable `API_BASE`，停掉 Render 服务。
@@ -68,7 +70,7 @@
 3. 陈旧分支：用户 2026-12-09 决定暂不清理；需要时按阶段 0 的命令执行。
 
 代理可以接着做（不依赖上面几项的先做）：
-- 阶段 3 的其余项：盘前、收盘前与角色报告接入模型层；深度研究引擎。
+- 阶段 3 的其余项：深度研究引擎。
 - 阶段 4（对拍 fixture、缠论实现合并、feed schema）与阶段 5（前端拆分、英文默认的 i18n）不依赖模型密钥，可以并行推进。
 - 2026-12-16 观察期结束后：删除 `main` 上的旧 `feed/` 数据，合并工作流（阶段 1 剩余项）。
 
@@ -139,7 +141,7 @@
 ### 阶段 2：治理瘦身与后端下线（先于阶段 1 执行）
 
 - [x] 删除 12 个跳转占位页、已执行的阶段计划、`docs/rfcs/` 与 `docs/archive/`；8 份 backtest 历史研究 README、`research/` 与两份历史调研移入 `docs/research/history/`，`backtest/` 只留一份 README。
-- [ ] `routines/`、`state/` 随阶段 3 的 Agent 层重构处理（外部代理可能按路径读取，先不动）。
+- [x] `routines/`、`state/` 随阶段 3 的 Agent 层重构删除（`state/` 在 3a，`routines/` 在 3b 第 3 步）。
 - [ ] 文档最终只保留：README、架构、运维、feed 数据契约、研究索引、合规、贡献规范（含语言规范）。目前 `configuration.md`、`deployment-matrix.md`、`operations/workflows.md` 仍分立，阶段 6 合并为运维文档。
 - [x] 取消「Last verified commit」盖章与 `verification.json`，以 `stock_core/jobs/check_links.py`（约 100 行，含测试）替换 `check_docs.py`；`docs.yml` 并入 CI。
 - [x] 删除 `test_workflow_security.py`（工作流正文快照）；HMAC、路径穿越、ingress 行为测试原本就在 `test_feed_*` 中保留。新增 `test_workflow_policy.py`（权限显式、禁止宽泛暂存 feed、`pull_request_target` 只读数据、Dependabot 合并固定 SHA、只读任务不保留凭据），CI 加 actionlint 与 zizmor。顺带修复 3 处模板注入与 1 处只读任务保留凭据。
@@ -167,9 +169,11 @@
 - [x] 任务时钟（方案 A 第 1 步，与模型无关，#477）：GitHub 自带 `schedule` 对本仓库中位延迟 4.5–7.8 小时，盘前要素包通常在开盘后才生成。改为由心跳链每轮调用 `stock_core/jobs/clock.py tick`，按 `.github/schedule.json` 准点触发；13 个工作流去掉各自的 `schedule`。
 - [x] 个股解读（第 2 步）的代码：`stock_core/model/client.py` 封装 Messages API（结构化输出、系统提示缓存、服务端模型回退、用量与估算费用统计），`stock_core/model/notes.py` 定义提示词、输出 schema 与校验。`openclaw_daily.py` 拆成取数（`gather_facts`）与规则版（`rule_note`）：数字、方法论字段、来源链接始终由代码给出，模型只写叙述字段；输出含交易指令用词、字段为空、被截断或拒答时整份作废，该只保留规则版。没有 `ANTHROPIC_API_KEY` 时行为与之前完全一致。
 - [ ] 个股解读试跑与放量：默认只对自选池前 10 只调用模型（`NOTES_MODEL_LIMIT`），用量写到 `feed/stock-notes/model-usage.json` 与运行摘要；等用户加上密钥后试跑，按实际用量确认档位再放到全池。收盘后的全量解读可走批量接口（五折，24 小时内返回，无时效保证）。估算每月：Opus 5.5 约 140–255 美元，Sonnet 5.5 约 70–130 美元，Haiku 5.5 约 4–7 美元（按文件大小估算，误差可能一倍；价格为 2026-11-03 的官方价目）。模型档位由用户确定，默认 Opus 5.5。
-- [ ] 盘前与收盘前报告（第 3 步，同步调用），然后量化 5 角色报告；盘中一句话解读放最后或不做。
+- [x] 盘前与收盘前报告（第 3 步）：`stock_core/jobs/market_brief.py` 与 `market-brief.yml`（12:55、19:45 UTC）。数据部分由代码整理，总是发布：隔夜期货与亚欧指数、加密、夜盘永续与昨日异动、看多清单、相对强度、缠论信号；收盘前另有盘中结构、当日事件、清单的拥挤与广度、对大盘的残差偏离；涉及的个股附方法论字段。有模型凭据时在最前面加一段解读。
+- [x] 模型输出的数字核对（`stock_core/model/grounding.py`）：个股解读与简报里每个带小数或三位以上的数字，都必须能在事实包里找到（允许四舍五入、百分数与小数互换、换成万或亿为单位），否则整份作废、退回规则版或只发布数据。
+- [x] 量化 5 角色报告不再生成：原来的「角色」是固定文案加几个统计量，五份里三份固定写 reject，没有分析内容；其中有用的统计（拥挤代理、广度、残差偏离）并入收盘前简报。盘中一句话解读不做：盘中事件已在 `/desk` 与热度榜展示。
 - [x] 选股胜率与事件热度榜不再依赖本地数据库。胜率：`stock_core/jobs/winrate.py` 由 `daily-digest` 工作流每个交易日重算，口径从「选中价→现价」改为固定持有 1/5/20 个交易日；`history.json` 里 2026-12 之前的日期大多比入选价所在交易日晚 1–4 天（当时任务迟到），所以按入选价匹配日线来定位入选日。热度榜：心跳每轮把盘中事件累计进 `live` 分支的 `feed/intraday/event-heat.json`；同时修掉一个旧缺陷，上一轮快照超过 15 分钟（隔夜、断档）时不再把差值记成「5 分钟异动」。`data` 上的旧 `signals/event-heat.json` 留到阶段 1 收尾时删除。
-- [ ] 模型层上线后删除 `openclaw-watchdog.yml`、外部投递客户端（`openclaw_client.py`、`openclaw_intraday_update.py`）与 `routines/` 下的外部代理说明。
+- [x] 删除外部代理的遗留：`openclaw-watchdog.yml`（盘前、收盘前报告现在由仓库自己生成）、`openclaw_client.py`、`openclaw_intraday_update.py`、`routines/`、`docs/openclaw-stock-notes.md`。个股解读任务改名为 `stock_core/jobs/stock_notes.py` 与 `stock-notes.yml`，去掉投递模式与角色报告，规则版的来源标记改为 `rule-notes`。外部报告接入（`feed-validate.yml`）保留，说明改写为中文的 `docs/report-ingress.md`。
 - [ ] 深度研究引擎（D5）：参考已关闭的 #177，在 `stock_core.research` 上重做，规模控制在原方案的一部分。
 
 ### 阶段 4：跨语言去重

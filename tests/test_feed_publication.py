@@ -19,7 +19,7 @@ import fcntl
 from stock_core.feed import lib as fl  # noqa: E402
 from stock_core.feed import ingress as feed_ingress  # noqa: E402
 from stock_core.feed import publication as publication  # noqa: E402
-from stock_core.jobs import openclaw_daily  # noqa: E402
+from stock_core.jobs import stock_notes  # noqa: E402
 from stock_core.feed.publication import (  # noqa: E402
     load_manifest_paths,
     record_tracked_deletion,
@@ -938,9 +938,9 @@ class FeedPublicationTests(unittest.TestCase):
         with mock.patch.object(fl, "FEED", str(self.feed)), mock.patch.object(
             fl, "REPO_ROOT", str(self.repo)
         ), mock.patch.object(
-            openclaw_daily, "WATCHLIST_FILE", str(missing)
+            stock_notes, "WATCHLIST_FILE", str(missing)
         ), mock.patch.object(
-            openclaw_daily, "SA_LP_FILE", str(missing)
+            stock_notes, "SA_LP_FILE", str(missing)
         ), mock.patch(
             "builtins.open", return_value=writer
         ), mock.patch.object(
@@ -948,7 +948,7 @@ class FeedPublicationTests(unittest.TestCase):
         ) as recorder:
             recorder.side_effect = lambda path: self.assertTrue(writer.closed)
 
-            openclaw_daily.write_daily_analysis("2026-07-16", [])
+            stock_notes.write_daily_analysis("2026-07-16", [])
 
         recorder.assert_called_once_with(str(out))
 
@@ -968,16 +968,16 @@ class FeedPublicationTests(unittest.TestCase):
         with mock.patch.object(fl, "FEED", str(self.feed)), mock.patch.object(
             fl, "REPO_ROOT", str(self.repo)
         ), mock.patch.object(
-            openclaw_daily, "WATCHLIST_FILE", str(missing)
+            stock_notes, "WATCHLIST_FILE", str(missing)
         ), mock.patch.object(
-            openclaw_daily, "SA_LP_FILE", str(missing)
+            stock_notes, "SA_LP_FILE", str(missing)
         ), mock.patch(
             "builtins.open", return_value=FailingWriter()
         ), mock.patch.object(
             fl, "record_publication_path"
         ) as recorder:
             with self.assertRaisesRegex(OSError, "simulated Markdown write failure"):
-                openclaw_daily.write_daily_analysis("2026-07-16", [])
+                stock_notes.write_daily_analysis("2026-07-16", [])
 
         recorder.assert_not_called()
 

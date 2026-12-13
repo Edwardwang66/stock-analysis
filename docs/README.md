@@ -16,7 +16,7 @@
 | [`architecture.md`](architecture.md) | 当前组成、数据路径、持久化、信任边界与重复实现 |
 | [`operations/deployment.md`](operations/deployment.md) | 两种构建、Pages 与 Vercel 部署、环境变量与 Secrets、回滚 |
 | [`operations/workflows.md`](operations/workflows.md) | GitHub Actions 清单、权限、写入方与故障排查 |
-| [`openclaw-integration.md`](openclaw-integration.md)、[`openclaw-stock-notes.md`](openclaw-stock-notes.md) | 外部报告接入与个股解读（阶段 3 重构） |
+| [`report-ingress.md`](report-ingress.md) | 外部报告接入：格式、签名、两个入口、拒绝条件 |
 | [`compliance.md`](compliance.md) | 数据许可与使用限制 |
 | [`../feed/README.md`](../feed/README.md) | feed 数据契约：存放位置、家族、写入读取、外部接入 |
 | [`../stock_core/research/README.md`](../stock_core/research/README.md) | 研究与回测入口 |

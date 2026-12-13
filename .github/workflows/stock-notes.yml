@@ -1,4 +1,4 @@
-name: OpenClaw daily notes (个股 AI 解读)
+name: Stock notes (个股解读)
 
 # 每日个股解读:美股收盘、当日 screener 跑完之后,对 feed/watchlist.json 全池逐只取数
 # (TD9/52周/SuperTrend/缠论/RS,OHLCV + SEC companyfacts),产出:
@@ -23,7 +23,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: openclaw-notes
+  group: stock-notes
   cancel-in-progress: false
 
 jobs:
@@ -45,14 +45,13 @@ jobs:
         run: python -m stock_core.feed.publish checkout
       - name: 全池个股解读(代码取数,模型撰写,规则兜底)
         env:
-          OPENCLAW_MODEL: "OpenClaw notes (Actions)"
-          OPENCLAW_THROTTLE: ${{ github.event.inputs.throttle || '1.0' }}
+          NOTES_THROTTLE: ${{ github.event.inputs.throttle || '1.0' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           STOCK_MODEL: ${{ vars.STOCK_MODEL }}
           STOCK_MODEL_EFFORT: ${{ vars.STOCK_MODEL_EFFORT }}
           NOTES_MODEL_LIMIT: ${{ github.event.inputs.model_limit || vars.NOTES_MODEL_LIMIT || '10' }}
-        run: python -m stock_core.jobs.openclaw_daily --mode local --stocks-only
+        run: python -m stock_core.jobs.stock_notes
 
       - name: 发布到 data 分支
         run: |
-          python -m stock_core.feed.publish publish --author "openclaw-notes[bot]" -m "openclaw: 每日个股解读 $(date -u +%F)"
+          python -m stock_core.feed.publish publish --author "stock-notes[bot]" -m "notes: 每日个股解读 $(date -u +%F)"
