@@ -12,7 +12,7 @@ feed 数据契约：存放位置、数据家族与生产者/消费者、写入�
 | `live` 分支 `feed/intraday/event-heat.json` | 近 7 天盘中事件热度榜，心跳每轮累计；`data` 上的 `signals/event-heat.json` 是 2026-06 的旧文件，不再更新 |
 | GitHub Release `feed-archive-YYYY-MM` | 超出保留期、已打包归档的历史文件 |
 
-`main` 上的其余 `feed/` 文件是切换前的旧副本，阶段 1 验收后会删除（见 `docs/refactor-plan.md`）。
+`main` 上不放 feed 数据，`.gitignore` 会挡住 `feed/` 下除 `schema/`、`inbox/` 与本说明以外的文件；任务运行时由 `publish checkout` 把 `data` 分支的数据放进工作区。
 
 ## 数据家族
 

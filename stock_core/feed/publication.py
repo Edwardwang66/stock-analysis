@@ -1,15 +1,12 @@
 #!/usr/bin/env python3
-"""Transitional Stage 1A allowlist for staging current feed writes."""
+"""写入清单:写入任务把写过的 feed 路径记进清单(FEED_PUBLICATION_MANIFEST),发布脚本按清单挑选要提交的文件。"""
 from __future__ import annotations
 
 from stock_core.paths import REPO_ROOT
-import argparse
 import json
 import os
-import shutil
 import stat
 import subprocess
-import sys
 import tempfile
 from collections.abc import Callable
 from pathlib import Path
@@ -132,38 +129,6 @@ def _git_command(repo: Path, git_dir: Path, *arguments: str) -> list[str]:
     ]
 
 
-def _run_git_checked(
-    run: Runner,
-    command: list[str],
-    *,
-    repo: Path,
-    environment: dict[str, str],
-    operation: str,
-) -> subprocess.CompletedProcess[str | bytes]:
-    try:
-        result = run(
-            command,
-            cwd=str(repo),
-            check=True,
-            capture_output=True,
-            env=environment,
-        )
-    except subprocess.CalledProcessError as exc:
-        failed = subprocess.CompletedProcess(
-            exc.cmd,
-            exc.returncode,
-            stdout=exc.stdout,
-            stderr=exc.stderr,
-        )
-        raise ValueError(
-            f"{operation} failed with exit {exc.returncode}: {_git_diagnostic(failed)}"
-        ) from exc
-    if result.returncode != 0:
-        raise ValueError(
-            f"{operation} failed with exit {result.returncode}: {_git_diagnostic(result)}"
-        )
-    return result
-
 
 def _parse_index_entries(output: str | bytes | None) -> IndexEntries:
     payload = _output_bytes(output)
@@ -189,21 +154,6 @@ def _parse_index_entries(output: str | bytes | None) -> IndexEntries:
         for path, path_entries in entries.items()
     }
 
-
-def _read_index_entries(
-    repo: Path,
-    git_dir: Path,
-    index_file: Path,
-    run: Runner,
-) -> IndexEntries:
-    result = _run_git_checked(
-        run,
-        _git_command(repo, git_dir, "ls-files", "--stage", "-z"),
-        repo=repo,
-        environment=_literal_git_environment(index_file),
-        operation="git index listing",
-    )
-    return _parse_index_entries(result.stdout)
 
 
 def _regular_index_entry(entries: tuple[IndexEntry, ...] | None) -> bool:
@@ -361,130 +311,3 @@ def record_tracked_deletion(
         feed_root=feed_root,
     )
     return True
-
-
-def stage_recorded_paths(
-    manifest_path: str | os.PathLike[str],
-    *,
-    repo_root: str | os.PathLike[str] | None = None,
-    feed_root: str | os.PathLike[str] | None = None,
-    run: Runner = subprocess.run,
-) -> tuple[str, ...]:
-    repo, _ = _roots(repo_root, feed_root)
-    recorded = load_manifest_paths(
-        manifest_path,
-        repo_root=repo_root,
-        feed_root=feed_root,
-    )
-    git_dir = _git_directory(repo)
-    index_path = git_dir / "index"
-    lock_path = git_dir / "index.lock"
-    try:
-        lock_fd = os.open(lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
-    except FileExistsError as exc:
-        raise ValueError(f"git index is locked: {lock_path}") from exc
-    os.close(lock_fd)
-
-    temporary_index: Path | None = None
-    temporary_lock: Path | None = None
-    committed = False
-    try:
-        descriptor, temporary_name = tempfile.mkstemp(
-            dir=git_dir,
-            prefix=".feed-publication-index.",
-        )
-        os.close(descriptor)
-        temporary_index = Path(temporary_name)
-        temporary_lock = Path(temporary_name + ".lock")
-        if _publication_path_kind(index_path) == "regular":
-            shutil.copyfile(index_path, temporary_index)
-            shutil.copymode(index_path, temporary_index)
-        else:
-            temporary_index.unlink()
-
-        before = _read_index_entries(repo, git_dir, temporary_index, run)
-        initial_kinds: dict[str, str] = {}
-        for relative_path in recorded:
-            kind = _publication_path_kind(repo / relative_path)
-            if kind == "missing" and not _regular_index_entry(before.get(relative_path)):
-                raise ValueError(
-                    f"publication path is not an existing or tracked regular file: {relative_path}"
-                )
-            initial_kinds[relative_path] = kind
-
-        _run_git_checked(
-            run,
-            _git_command(repo, git_dir, "add", "-A", "--", *recorded),
-            repo=repo,
-            environment=_literal_git_environment(temporary_index),
-            operation="git add",
-        )
-        after = _read_index_entries(repo, git_dir, temporary_index, run)
-        changed_paths = {
-            path
-            for path in before.keys() | after.keys()
-            if before.get(path) != after.get(path)
-        }
-        unexpected = sorted(changed_paths - set(recorded))
-        if unexpected:
-            raise ValueError(f"git add staged unrecorded paths: {', '.join(unexpected)}")
-
-        for relative_path, initial_kind in initial_kinds.items():
-            final_kind = _publication_path_kind(repo / relative_path)
-            if final_kind != initial_kind:
-                raise ValueError(f"publication path changed type during staging: {relative_path}")
-            final_entries = after.get(relative_path)
-            if final_kind == "regular" and not _regular_index_entry(final_entries):
-                raise ValueError(
-                    f"publication path was not staged as a regular file: {relative_path}"
-                )
-            if final_kind == "missing" and final_entries is not None:
-                raise ValueError(f"tracked publication deletion was not staged: {relative_path}")
-
-        worktree_check = run(
-            _git_command(repo, git_dir, "diff-files", "--quiet", "--", *recorded),
-            cwd=str(repo),
-            capture_output=True,
-            env=_literal_git_environment(temporary_index),
-        )
-        if worktree_check.returncode != 0:
-            if worktree_check.returncode == 1:
-                raise ValueError("publication paths changed while staging")
-            raise ValueError(
-                "git worktree verification failed with exit "
-                f"{worktree_check.returncode}: {_git_diagnostic(worktree_check)}"
-            )
-
-        os.replace(temporary_index, lock_path)
-        temporary_index = None
-        os.replace(lock_path, index_path)
-        committed = True
-    finally:
-        if temporary_index is not None and temporary_index.exists():
-            temporary_index.unlink()
-        if temporary_lock is not None and temporary_lock.exists():
-            temporary_lock.unlink()
-        if not committed and lock_path.exists():
-            lock_path.unlink()
-    return recorded
-
-
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser()
-    subparsers = parser.add_subparsers(dest="command", required=True)
-    stage_parser = subparsers.add_parser("stage")
-    stage_parser.add_argument("manifest")
-    args = parser.parse_args(argv)
-    try:
-        staged = stage_recorded_paths(args.manifest)
-    except (OSError, ValueError, subprocess.SubprocessError) as exc:
-        print(f"feed publication staging failed: {exc}", file=sys.stderr)
-        return 1
-    print("staged feed paths:")
-    for path in staged:
-        print(f"  {path}")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

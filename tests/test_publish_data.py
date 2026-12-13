@@ -211,32 +211,5 @@ class PublishDataTests(unittest.TestCase):
         self.call("checkout")
         self.assertEqual(self.call("publish", "-m", "all", "feed"), 1)
 
-    def test_sync_refuses_when_workspace_is_older(self) -> None:
-        write(self.seed / "feed" / "index.json", {"updated_at": "2026-12-09T10:00:00Z"})
-        run(self.seed, "add", "-A")
-        run(self.seed, "commit", "--quiet", "-m", "newer data")
-        run(self.seed, "push", "--quiet", "origin", "HEAD:data")
-        write(self.ws / "feed" / "index.json", {"updated_at": "2026-12-08T10:00:00Z"})
-        self.assertEqual(self.call("sync"), 1)
-        self.assertEqual(self.data_log()[0], "newer data")
-
-    def test_sync_mirrors_feed_without_code_owned_paths(self) -> None:
-        # main 上的 feed 比 data 新:新增、修改、删除都应镜像过去;data 独有目录保留
-        write(self.seed / "feed" / "studies" / "study-pbo-2026-12-01.md", "keep")
-        run(self.seed, "add", "-A")
-        run(self.seed, "commit", "--quiet", "-m", "studies")
-        run(self.seed, "push", "--quiet", "origin", "HEAD:data")
-        write(self.ws / "feed" / "market" / "history.json", [9])
-        write(self.ws / "feed" / "funds" / "x.json", {"a": 1})
-        self.assertEqual(self.call("sync"), 0)
-        self.assertEqual(json.loads(self.data_file("feed/market/history.json")), [9])
-        self.assertIsNotNone(self.data_file("feed/funds/x.json"))
-        self.assertIsNone(self.data_file("feed/reports/old.json"))
-        # data 上原有的 schema 副本不被 main 覆盖,也不被删除
-        self.assertEqual(json.loads(self.data_file("feed/schema/report.schema.json")), {"stale-copy": True})
-        self.assertIsNotNone(self.data_file("feed/index.json"))
-        self.assertEqual(json.loads(self.data_file("feed/studies/study-pbo-2026-12-01.md")), "keep")
-
-
 if __name__ == "__main__":
     unittest.main()
