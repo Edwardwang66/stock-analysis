@@ -9,7 +9,7 @@ import { addHolding, getHoldings, removeHolding, type Holding } from "@/lib/port
 import { agoShort, fmtTime, useNow, useTz } from "@/lib/timefmt";
 import LiveClock from "@/components/LiveClock";
 import LangSelect from "@/components/LangSelect";
-import { useLang } from "@/lib/names";
+import { useLang, useT } from "@/lib/i18n";
 import { useNightQuotes } from "@/lib/nightquotes";
 import { NAME_DB } from "@/lib/names";
 import { marketStatus } from "@/lib/marketstatus";
@@ -19,6 +19,7 @@ const fmt = (n: number | null | undefined, d = 2) =>
 
 export default function PortfolioPage() {
   const lang = useLang();
+  const t = useT();
   const night = useNightQuotes();
   const [list, setList] = useState<Holding[]>([]);
   const [quotes, setQuotes] = useState<Record<string, Quote>>({});
@@ -75,9 +76,9 @@ export default function PortfolioPage() {
     const m = new Map<string, { mv: number; cost: number; pnl: number }>();
     for (const r of rows) {
       if (r.mv == null || !r.currency) continue;
-      const t = m.get(r.currency) ?? { mv: 0, cost: 0, pnl: 0 };
-      t.mv += r.mv; t.cost += r.costTotal; t.pnl += r.pnl ?? 0;
-      m.set(r.currency, t);
+      const sum = m.get(r.currency) ?? { mv: 0, cost: 0, pnl: 0 };
+      sum.mv += r.mv; sum.cost += r.costTotal; sum.pnl += r.pnl ?? 0;
+      m.set(r.currency, sum);
     }
     return Array.from(m.entries());
   }, [rows]);
@@ -92,18 +93,18 @@ export default function PortfolioPage() {
   return (
     <div className="container">
       <div className="header">
-        <h1>💼 模拟持仓</h1>
+        <h1>💼 {t("portfolio.header.title")}</h1>
         <LangSelect />
-        <span className="tag">本地存储 · 实时估值与首页同源 · 非真实账户</span>
+        <span className="tag">{t("portfolio.header.tag")}</span>
         <span style={{ marginLeft: "auto" }}><LiveClock /></span>
-        {updatedAt && <span className="src">估值更新 {fmtTime(updatedAt, tzKey)}({agoShort(updatedAt, nowTick)})</span>}
+        {updatedAt && <span className="src">{t("portfolio.header.valuedAt", { time: fmtTime(updatedAt, tzKey), ago: agoShort(updatedAt, nowTick) })}</span>}
       </div>
       <Nav />
 
       <div className="section">
-        <h2>添加持仓</h2>
+        <h2>{t("portfolio.add.title")}</h2>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <input list="pf-syms" placeholder="标的(如 US:AAPL)" value={sym}
+          <input list="pf-syms" placeholder={t("portfolio.add.symbol")} value={sym}
             onChange={(e) => setSym(e.target.value.trim().toUpperCase())}
             style={{ background: "var(--bg)", border: "1px solid var(--border)", color: "var(--text)", borderRadius: 8, padding: "9px 12px", width: 200 }} />
           <datalist id="pf-syms">
@@ -111,11 +112,11 @@ export default function PortfolioPage() {
               <option key={sym2} value={sym2}>{zh === en ? zh : `${zh} ${en}`}</option>
             ))}
           </datalist>
-          <input type="number" inputMode="decimal" placeholder="数量" value={qty} onChange={(e) => setQty(e.target.value)}
+          <input type="number" inputMode="decimal" placeholder={t("portfolio.add.qty")} value={qty} onChange={(e) => setQty(e.target.value)}
             style={{ background: "var(--bg)", border: "1px solid var(--border)", color: "var(--text)", borderRadius: 8, padding: "9px 12px", width: 120 }} />
-          <input type="number" inputMode="decimal" placeholder="成本价" value={cost} onChange={(e) => setCost(e.target.value)}
+          <input type="number" inputMode="decimal" placeholder={t("portfolio.add.cost")} value={cost} onChange={(e) => setCost(e.target.value)}
             style={{ background: "var(--bg)", border: "1px solid var(--border)", color: "var(--text)", borderRadius: 8, padding: "9px 12px", width: 120 }} />
-          <button className="btn" onClick={add} disabled={!sym.includes(":") || !(Number(qty) > 0)}>添加</button>
+          <button className="btn" onClick={add} disabled={!sym.includes(":") || !(Number(qty) > 0)}>{t("portfolio.add.submit")}</button>
         </div>
       </div>
 
@@ -130,7 +131,7 @@ export default function PortfolioPage() {
             const sorted = [...withMv].sort((a, b) => (b.mv as number) - (a.mv as number));
             return (
               <div className="section" style={{ marginBottom: 12 }}>
-                <h2>占比<span className="src" style={{ marginLeft: 8 }}>按市值 · 跨币种未折算</span></h2>
+                <h2>{t("portfolio.allocation.title")}<span className="src" style={{ marginLeft: 8 }}>{t("portfolio.allocation.caption")}</span></h2>
                 <div style={{ display: "flex", height: 14, borderRadius: 7, overflow: "hidden", border: "1px solid var(--border)" }}>
                   {sorted.map((r, i) => (
                     <div key={r.id} title={`${nameOf(r.symbol, lang)} ${((r.mv as number) / total * 100).toFixed(1)}%`}
@@ -146,10 +147,10 @@ export default function PortfolioPage() {
             );
           })()}
           <div className="section" style={{ overflowX: "auto" }}>
-            <h2>持仓明细</h2>
+            <h2>{t("portfolio.holdings.title")}</h2>
             <table>
               <thead>
-                <tr><th>标的</th><th>数量</th><th>成本价</th><th>现价</th><th>市值</th><th>盈亏</th><th>盈亏%</th><th>币种</th><th></th></tr>
+                <tr><th>{t("portfolio.holdings.cols.symbol")}</th><th>{t("portfolio.holdings.cols.qty")}</th><th>{t("portfolio.holdings.cols.cost")}</th><th>{t("portfolio.holdings.cols.price")}</th><th>{t("portfolio.holdings.cols.value")}</th><th>{t("portfolio.holdings.cols.pnl")}</th><th>{t("portfolio.holdings.cols.pnlPct")}</th><th>{t("portfolio.holdings.cols.currency")}</th><th></th></tr>
               </thead>
               <tbody>
                 {rows.map((r) => (
@@ -176,7 +177,7 @@ export default function PortfolioPage() {
                     <td className={r.pnl == null ? "muted" : r.pnl >= 0 ? "up" : "down"}>{r.pnl == null ? "—" : `${r.pnl >= 0 ? "+" : ""}${fmt(r.pnl)}`}</td>
                     <td className={r.pnlPct == null ? "muted" : r.pnlPct >= 0 ? "up" : "down"}>{r.pnlPct == null ? "—" : `${r.pnlPct >= 0 ? "+" : ""}${r.pnlPct.toFixed(2)}%`}</td>
                     <td className="muted">{r.currency || "—"}</td>
-                    <td><button className="linklike" style={{ color: "var(--down)" }} onClick={() => removeHolding(r.id)}>删除</button></td>
+                    <td><button className="linklike" style={{ color: "var(--down)" }} onClick={() => removeHolding(r.id)}>{t("portfolio.holdings.remove")}</button></td>
                   </tr>
                 ))}
               </tbody>
@@ -184,35 +185,35 @@ export default function PortfolioPage() {
           </div>
 
           <div className="section">
-            <h2>合计(按币种)
+            <h2>{t("portfolio.totals.title")}
               <label style={{ marginLeft: 12, fontSize: 12, color: "var(--muted)", fontWeight: 400, cursor: "pointer" }}>
                 <input type="checkbox" checked={toUSD} onChange={(e) => setToUSD(e.target.checked)} disabled={!fx} style={{ marginRight: 4 }} />
-                折算 USD{!fx && "(汇率加载中)"}
+                {t(fx ? "portfolio.totals.toUsd" : "portfolio.totals.toUsdLoading")}
               </label>
             </h2>
             <table>
-              <thead><tr><th>币种</th><th>总市值</th><th>总成本</th><th>总盈亏</th><th>收益率</th></tr></thead>
+              <thead><tr><th>{t("portfolio.totals.cols.currency")}</th><th>{t("portfolio.totals.cols.value")}</th><th>{t("portfolio.totals.cols.cost")}</th><th>{t("portfolio.totals.cols.pnl")}</th><th>{t("portfolio.totals.cols.ret")}</th></tr></thead>
               <tbody>
-                {totals.map(([cur, t]) => (
+                {totals.map(([cur, sum]) => (
                   <tr key={cur}>
                     <td>{cur}</td>
-                    <td>{fmt(t.mv)}</td>
-                    <td>{fmt(t.cost)}</td>
-                    <td className={t.pnl >= 0 ? "up" : "down"}>{t.pnl >= 0 ? "+" : ""}{fmt(t.pnl)}</td>
-                    <td className={t.pnl >= 0 ? "up" : "down"}>{t.cost ? `${t.pnl >= 0 ? "+" : ""}${((t.pnl / t.cost) * 100).toFixed(2)}%` : "—"}</td>
+                    <td>{fmt(sum.mv)}</td>
+                    <td>{fmt(sum.cost)}</td>
+                    <td className={sum.pnl >= 0 ? "up" : "down"}>{sum.pnl >= 0 ? "+" : ""}{fmt(sum.pnl)}</td>
+                    <td className={sum.pnl >= 0 ? "up" : "down"}>{sum.cost ? `${sum.pnl >= 0 ? "+" : ""}${((sum.pnl / sum.cost) * 100).toFixed(2)}%` : "—"}</td>
                   </tr>
                 ))}
                 {toUSD && fx && (() => {
                   let mv = 0, cost = 0, skipped: string[] = [];
-                  for (const [cur, t] of totals) {
+                  for (const [cur, sum] of totals) {
                     const r = usdRate(cur);
                     if (r == null) { skipped.push(cur); continue; }
-                    mv += t.mv * r; cost += t.cost * r;
+                    mv += sum.mv * r; cost += sum.cost * r;
                   }
                   const pnl = mv - cost;
                   return (
                     <tr style={{ borderTop: "2px solid var(--border)" }}>
-                      <td><strong>≈ USD 合计</strong>{skipped.length > 0 && <span className="src">(未含 {skipped.join("/")})</span>}</td>
+                      <td><strong>{t("portfolio.totals.usdTotal")}</strong>{skipped.length > 0 && <span className="src">{t("portfolio.totals.excluded", { list: skipped.join("/") })}</span>}</td>
                       <td><strong>{fmt(mv)}</strong></td>
                       <td>{fmt(cost)}</td>
                       <td className={pnl >= 0 ? "up" : "down"}><strong>{pnl >= 0 ? "+" : ""}{fmt(pnl)}</strong></td>
@@ -224,16 +225,16 @@ export default function PortfolioPage() {
             </table>
             <p className="src" style={{ marginTop: 8 }}>
               {toUSD && fx
-                ? `折算口径:${fx.source} ${fx.date} 中间价;USDT 视为 ≈1 USD。仅供参考。`
-                : "默认不跨币种合并(避免汇率口径误导);勾选「折算 USD」按 ECB 中间价估算。"}
+                ? t("portfolio.totals.noteConverted", { source: fx.source, date: fx.date })
+                : t("portfolio.totals.noteSeparate")}
             </p>
           </div>
         </>
       ) : (
-        <div className="hint">还没有持仓。在上方添加(支持美股/港股/A股/加密/指数,数量可小数)。数据只存在你的浏览器里。</div>
+        <div className="hint">{t("portfolio.empty")}</div>
       )}
 
-      <div className="disclaimer">模拟持仓仅供学习与跟踪,**非真实账户、非投资建议**(Not financial advice)。</div>
+      <div className="disclaimer">{t("portfolio.disclaimer")}</div>
     </div>
   );
 }

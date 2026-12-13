@@ -6,17 +6,23 @@ import { getQuotes, type Quote } from "@/lib/datasource";
 import { getChanStats, getRsRanks, getScreenerHistory, getWinrate, type ChanStatsDoc, type RsTable, type TrackedDay, type WinrateCell, type WinrateDoc } from "@/lib/feed";
 import TzSelect from "@/components/TzSelect";
 import LangSelect from "@/components/LangSelect";
-import { useLang } from "@/lib/names";
+import { useT, type Key } from "@/lib/i18n";
 import LiveClock from "@/components/LiveClock";
 import { agoShort, fmtTime, useNow, useTz } from "@/lib/timefmt";
 
 const AUTO_DAYS = 2;    // 最近 N 个交易日自动实时估值;更早的按需点击估值(控代理压力)
+// 缠论买卖点代码(feed 里的数据值)对应的词典键
+const CHAN_KINDS = ["1B", "2B", "3B", "1S", "2S", "3S"] as const;
+const CHAN_KIND_KEYS: Record<(typeof CHAN_KINDS)[number], Key> = {
+  "1B": "tracker.chan.kinds.buy1", "2B": "tracker.chan.kinds.buy2", "3B": "tracker.chan.kinds.buy3",
+  "1S": "tracker.chan.kinds.sell1", "2S": "tracker.chan.kinds.sell2", "3S": "tracker.chan.kinds.sell3",
+};
 
 const fmt = (n: number | null | undefined, d = 2) =>
   n == null || !isFinite(n as number) ? "—" : (n as number).toLocaleString(undefined, { maximumFractionDigits: d });
 
 export default function TrackerPage() {
-  const lang = useLang();
+  const t = useT();
   const [hist, setHist] = useState<TrackedDay[]>([]);
   const [live, setLive] = useState<Record<string, Quote>>({});
   const [valuedDays, setValuedDays] = useState<Set<string>>(new Set());
@@ -82,49 +88,49 @@ export default function TrackerPage() {
   return (
     <div className="container">
       <div className="header">
-        <h1>🎯 选股追踪</h1>
-        <span className="tag">每日达标选股全量入库 = 当日持仓 · 逐日回看「选中后涨没涨」</span>
+        <h1>🎯 {t("tracker.header.title")}</h1>
+        <span className="tag">{t("tracker.header.tag")}</span>
         <span style={{ marginLeft: "auto" }}><LiveClock /></span>
         <LangSelect />
         <TzSelect />
-        {updatedAt && <span className="src">估值 {fmtTime(updatedAt, tzKey)}({agoShort(updatedAt, nowTick)})</span>}
+        {updatedAt && <span className="src">{t("tracker.header.valuedAt", { time: fmtTime(updatedAt, tzKey), ago: agoShort(updatedAt, nowTick) })}</span>}
       </div>
       <Nav />
 
       {overall && (
         <div className="toolbar">
           <div className="stat">
-            <span>已估值样本 {overall.n} 笔</span>
-            <span className="up">胜率 {(overall.wins / overall.n * 100).toFixed(0)}%</span>
-            <span className={overall.avg >= 0 ? "up" : "down"}>平均 {overall.avg >= 0 ? "+" : ""}{overall.avg.toFixed(2)}%</span>
-            <span className="src">(自选中收盘价至今;最近 {AUTO_DAYS} 天自动估值,更早的逐日点「估值」)</span>
+            <span>{t("tracker.overall.samples", { n: overall.n })}</span>
+            <span className="up">{t("tracker.overall.winRate", { pct: (overall.wins / overall.n * 100).toFixed(0) })}</span>
+            <span className={overall.avg >= 0 ? "up" : "down"}>{t("tracker.overall.avg", { ret: `${overall.avg >= 0 ? "+" : ""}${overall.avg.toFixed(2)}` })}</span>
+            <span className="src">{t("tracker.overall.note", { n: AUTO_DAYS })}</span>
           </div>
         </div>
       )}
 
       {!wr?.windows && !loading && (
         <p className="src" style={{ margin: "0 2px 8px" }}>
-          🏆 选股胜率每个交易日收盘后重算(持有 1/5/20 个交易日 + 分数段),首份出炉后在此显示。
+          🏆 {t("tracker.winrate.pending")}
         </p>
       )}
       {wr?.windows && (
         <div className="section">
-          <h2>🏆 选股胜率
+          <h2>🏆 {t("tracker.winrate.title")}
             <span className="src" style={{ marginLeft: 10 }}>
               {wr.holding === "trading_days"
-                ? `近 60 个交易日 ≥80 入选记录 ${wr.picks_total ?? ""} 条 · ${String(wr.generated_at ?? "").slice(0, 10)} 计算 · 收益=入选价→持有 N 个交易日后的收盘价;同一只连续入选按多条计`
-                : `${String(wr.generated_at ?? "").slice(0, 10)} 的旧口径数据(收益=选中价→现价,非固定持有期),等待下一次重算`}
+                ? t("tracker.winrate.captionHolding", { n: wr.picks_total ?? "", date: String(wr.generated_at ?? "").slice(0, 10) })
+                : t("tracker.winrate.captionLegacy", { date: String(wr.generated_at ?? "").slice(0, 10) })}
             </span>
           </h2>
           <div style={{ overflowX: "auto" }}>
             <table>
-              <thead><tr><th>口径</th><th>样本</th><th>胜率</th><th>平均收益</th><th>最佳</th><th>最差</th></tr></thead>
+              <thead><tr><th>{t("tracker.winrate.cols.group")}</th><th>{t("tracker.winrate.cols.samples")}</th><th>{t("tracker.winrate.cols.winRate")}</th><th>{t("tracker.winrate.cols.avgRet")}</th><th>{t("tracker.winrate.cols.best")}</th><th>{t("tracker.winrate.cols.worst")}</th></tr></thead>
               <tbody>
                 {([
-                  ...(["d1", "d5", "d20"] as const).map((k) => [(wr.holding === "trading_days" ? `持有 ${k.slice(1)} 个交易日` : `入库≥${k.slice(1)}天`), wr.windows?.[k]] as const),
+                  ...(["d1", "d5", "d20"] as const).map((k) => [t(wr.holding === "trading_days" ? "tracker.winrate.rows.hold" : "tracker.winrate.rows.legacy", { n: k.slice(1) }), wr.windows?.[k]] as const),
                   // 分数段嵌套在各窗口内;这里展示持有 5 个交易日的分段(旧口径数据没有 holding 字段,退回 d1)
                   ...Object.entries(wr.by_score_band ?? wr.windows?.[wr.holding === "trading_days" ? "d5" : "d1"]?.by_score_band ?? {})
-                    .map(([k, v]) => [`评分 ${k}${wr.holding === "trading_days" ? "(持有 5 日)" : ""}`, v] as const),
+                    .map(([k, v]) => [t(wr.holding === "trading_days" ? "tracker.winrate.rows.bandHold5" : "tracker.winrate.rows.band", { band: k }), v] as const),
                 ]).filter((x): x is readonly [string, WinrateCell] => !!x[1] && x[1].n > 0).map(([label, c]) => (
                   <tr key={label}>
                     <td>{label}</td>
@@ -142,22 +148,26 @@ export default function TrackerPage() {
               </tbody>
             </table>
           </div>
-          <p className="src" style={{ marginTop: 8 }}>每周五美股收盘后由 Winter 从本地数据仓全量重算(picks 表),回答「≥80 体系准不准、哪个分数段最值钱」。</p>
+          <p className="src" style={{ marginTop: 8 }}>{t("tracker.winrate.footnote")}</p>
         </div>
       )}
 
       {cs?.stats && Object.keys(cs.stats).length > 0 && (
         <div className="section">
-          <h2>☯ 缠论买卖点统计
+          <h2>☯ {t("tracker.chan.title")}
             <span className="src" style={{ marginLeft: 10 }}>
-              全宇宙 {cs.universe ?? "—"} 只 · {String(cs.generated_at ?? "").slice(0, 10)} · 每周六重算 · 买点胜=后涨,卖点胜=后跌 · {cs.method === "rolling" ? "逐日滚动识别,信号当日收盘入场" : "旧口径:整段事后识别,胜率含未来信息"}
+              {t("tracker.chan.caption", {
+                n: cs.universe ?? "—",
+                date: String(cs.generated_at ?? "").slice(0, 10),
+                method: t(cs.method === "rolling" ? "tracker.chan.methodRolling" : "tracker.chan.methodLegacy"),
+              })}
             </span>
           </h2>
           <div style={{ overflowX: "auto" }}>
             <table>
-              <thead><tr><th>买卖点</th><th>样本</th><th>+5根胜率</th><th>+5根均值</th><th>+20根胜率</th><th>+20根均值</th></tr></thead>
+              <thead><tr><th>{t("tracker.chan.cols.kind")}</th><th>{t("tracker.chan.cols.samples")}</th><th>{t("tracker.chan.cols.win5")}</th><th>{t("tracker.chan.cols.avg5")}</th><th>{t("tracker.chan.cols.win20")}</th><th>{t("tracker.chan.cols.avg20")}</th></tr></thead>
               <tbody>
-                {(["1B", "2B", "3B", "1S", "2S", "3S"] as const).flatMap((k) => {
+                {CHAN_KINDS.flatMap((k) => {
                   const v = cs.stats?.[k];
                   if (!v) return [];
                   const isB = k.endsWith("B");
@@ -166,7 +176,7 @@ export default function TrackerPage() {
                   return [(
                     <tr key={k}>
                       <td style={{ color: isB ? "#26a69a" : "#ef5350" }}>
-                        {{ "1B": "一买(底背驰)", "2B": "二买", "3B": "三买", "1S": "一卖(顶背驰)", "2S": "二卖", "3S": "三卖" }[k]}
+                        {t(CHAN_KIND_KEYS[k])}
                       </td>
                       <td>{v.d5.n}</td>
                       <td className={(v.d5.win_rate ?? 0) >= 0.5 ? "up" : "down"}>{pc(v.d5.win_rate)}</td>
@@ -181,7 +191,7 @@ export default function TrackerPage() {
           </div>
           {!!cs.active?.length && (
             <p className="src" style={{ marginTop: 8 }}>
-              ⚡ 进行中信号(最近3根内):{cs.active.slice(0, 15).map((a, i) => (
+              ⚡ {t("tracker.chan.active")}{cs.active.slice(0, 15).map((a, i) => (
                 <span key={i}>{i > 0 && " · "}
                   <Link href={`/symbol/?s=${encodeURIComponent("US:" + a.symbol)}`} style={{ color: a.kind.endsWith("B") ? "#26a69a" : "#ef5350" }}>
                     {a.symbol} {a.kind}
@@ -193,31 +203,30 @@ export default function TrackerPage() {
         </div>
       )}
 
-      {loading ? <div className="loading">加载中…</div> : !dayStats.length ? (
+      {loading ? <div className="loading">{t("state.loading")}</div> : !dayStats.length ? (
         <div className="hint">
-          还没有追踪数据。daily-digest 工作流每个交易日美股收盘后把当日达标(现行 ≥80 分)选股全量入库,
-          次日起这里按「当日持仓」逐日显示表现。也可在 GitHub Actions 手动触发 <code>Daily digest</code>。
+          {t("tracker.days.emptyLead")} <code>Daily digest</code>{t("tracker.days.emptyTail")}
         </div>
       ) : (showAllDays ? dayStats : dayStats.slice(0, 5)).map((d, di) => (
         <div className="section" key={d.date}>
           <h2>
-            {d.date} <span className="src">美东交易日 · 持仓 {d.items.length} 只</span>
-            {di === 0 && <span className="badge" style={{ marginLeft: 8, fontSize: 11 }}>最新</span>}
+            {d.date} <span className="src">{t("tracker.days.subtitle", { n: d.items.length })}</span>
+            {di === 0 && <span className="badge" style={{ marginLeft: 8, fontSize: 11 }}>{t("tracker.days.latest")}</span>}
             {d.valued && d.n > 0 && (
               <span className="src" style={{ marginLeft: 10 }}>
-                命中 {d.wins}/{d.n} · 平均 <span className={d.avg! >= 0 ? "up" : "down"}>{d.avg! >= 0 ? "+" : ""}{d.avg!.toFixed(2)}%</span>
+                {t("tracker.days.hits", { wins: d.wins, n: d.n })} <span className={d.avg! >= 0 ? "up" : "down"}>{d.avg! >= 0 ? "+" : ""}{d.avg!.toFixed(2)}%</span>
               </span>
             )}
             {!d.valued && (
               <button className="btn subtle" style={{ marginLeft: 10, padding: "3px 12px", fontSize: 12 }}
                 disabled={loadingDays.has(d.date)} onClick={() => valueDay(d)}>
-                {loadingDays.has(d.date) ? "估值中…" : "⚡ 实时估值"}
+                {loadingDays.has(d.date) ? t("tracker.days.valuing") : `⚡ ${t("tracker.days.valueNow")}`}
               </button>
             )}
           </h2>
           <div style={{ overflowX: "auto" }}>
             <table>
-              <thead><tr><th>#</th><th>{lang === "en" ? "Code" : "代码"}</th><th>{lang === "en" ? "Name" : "名称"}</th><th>{lang === "en" ? "Score" : "评分"}</th><th>RS</th><th>{lang === "en" ? "Pick" : "选中价"}</th><th>{lang === "en" ? "Now" : "现价"}</th><th>{lang === "en" ? "Ret" : "收益"}</th></tr></thead>
+              <thead><tr><th>#</th><th>{t("tracker.days.cols.code")}</th><th>{t("tracker.days.cols.name")}</th><th>{t("tracker.days.cols.score")}</th><th>RS</th><th>{t("tracker.days.cols.pick")}</th><th>{t("tracker.days.cols.now")}</th><th>{t("tracker.days.cols.ret")}</th></tr></thead>
               <tbody>
                 {d.rows.slice().sort((a, b) => (b.ret ?? -999) - (a.ret ?? -999)).map((r, i) => (
                   <tr key={r.symbol}>
@@ -229,7 +238,7 @@ export default function TrackerPage() {
                     <td>{fmt(r.pick_price)}</td>
                     <td>{fmt(r.price)}</td>
                     <td className={r.ret == null ? "muted" : r.ret >= 0 ? "up" : "down"}>
-                      {r.ret == null ? (d.valued ? "—" : "待估值") : `${r.ret >= 0 ? "+" : ""}${r.ret.toFixed(2)}%`}
+                      {r.ret == null ? (d.valued ? "—" : t("tracker.days.pending")) : `${r.ret >= 0 ? "+" : ""}${r.ret.toFixed(2)}%`}
                     </td>
                   </tr>
                 ))}
@@ -241,13 +250,12 @@ export default function TrackerPage() {
 
       {!showAllDays && dayStats.length > 5 && (
         <button className="linklike" style={{ margin: "4px 0 12px", fontSize: 13 }} onClick={() => setShowAllDays(true)}>
-          ▼ 展开更早的 {dayStats.length - 5} 个交易日
+          ▼ {t("tracker.days.showMore", { n: dayStats.length - 5 })}
         </button>
       )}
 
       <div className="disclaimer">
-        「选中价」= 入选当日(美东交易日)收盘价;日期均为美东交易日;收益按实时价计算,未含交易成本。历史保留 60 个交易日,每日全量(≥阈值一只不落)。
-        评分为规则化技术指标(v2 十因子),<strong>仅供信息参考,不构成投资建议</strong>(Not financial advice)。
+        {t("tracker.disclaimer.lead")}<strong>{t("tracker.disclaimer.strong")}</strong>{t("tracker.disclaimer.tail")}
       </div>
     </div>
   );
