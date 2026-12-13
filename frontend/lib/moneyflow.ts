@@ -11,9 +11,13 @@
 //   这是趋势性参考,非真实主力逐笔。要还原券商口径需接入 LV2 逐笔(见 docs/compliance.md)。
 
 import type { Bar } from "./datasource";
+import { getLang, translate, type Key, type Lang } from "./i18n";
 
-export type BucketName = "特大单" | "大单" | "中单" | "小单";
-export interface FlowBucket { name: BucketName; inflow: number; outflow: number; net: number }
+/** 成交额档位:特大 / 大 / 中 / 小。 */
+export type BucketKey = "xl" | "large" | "medium" | "small";
+/** 档位的显示名,随语言变化;要按档位判断时用 FlowBucket.key。 */
+export type BucketName = string;
+export interface FlowBucket { key: BucketKey; name: BucketName; inflow: number; outflow: number; net: number }
 export interface FlowPoint { time: number; cumAll: number; cumMain: number }
 
 export interface MoneyFlow {
@@ -30,52 +34,56 @@ export interface MoneyFlow {
   note: string;
 }
 
-const EMPTY: MoneyFlow = {
-  inflow: 0, outflow: 0, net: 0, mainInflow: 0, mainOutflow: 0, mainNet: 0,
-  buckets: [
-    { name: "特大单", inflow: 0, outflow: 0, net: 0 },
-    { name: "大单", inflow: 0, outflow: 0, net: 0 },
-    { name: "中单", inflow: 0, outflow: 0, net: 0 },
-    { name: "小单", inflow: 0, outflow: 0, net: 0 },
-  ],
-  series: [], bars: 0, real: false, note: "数据不足,无法估算资金流向。",
+const BUCKET_NAME: Record<BucketKey, Key> = {
+  xl: "analysis.moneyflow.bucket.xl", large: "analysis.moneyflow.bucket.large",
+  medium: "analysis.moneyflow.bucket.medium", small: "analysis.moneyflow.bucket.small",
 };
+
+function newBuckets(lang: Lang): Record<BucketKey, FlowBucket> {
+  const make = (key: BucketKey): FlowBucket => ({ key, name: translate(lang, BUCKET_NAME[key]), inflow: 0, outflow: 0, net: 0 });
+  return { xl: make("xl"), large: make("large"), medium: make("medium"), small: make("small") };
+}
+
+function emptyFlow(real: boolean, lang: Lang): MoneyFlow {
+  const b = newBuckets(lang);
+  return {
+    inflow: 0, outflow: 0, net: 0, mainInflow: 0, mainOutflow: 0, mainNet: 0,
+    buckets: [b.xl, b.large, b.medium, b.small],
+    series: [], bars: 0, real, note: translate(lang, "analysis.moneyflow.note.empty"),
+  };
+}
 
 // 由「逐笔成交」直接计算资金流向(暗号 Binance aggTrades 为真实主动买卖盘)。
 // trades: { amt 成交额, buy 是否主动买入, time 秒 }
 export function flowFromTrades(
   trades: { amt: number; buy: boolean; time: number }[],
   real = true,
+  lang: Lang = getLang(),
 ): MoneyFlow {
-  if (trades.length < 4) return { ...EMPTY, real };
+  if (trades.length < 4) return emptyFlow(real, lang);
   const sorted = trades.map((t) => t.amt).filter((x) => x > 0).sort((a, b) => a - b);
   const tSmall = quantile(sorted, 0.55), tMed = quantile(sorted, 0.8), tLarge = quantile(sorted, 0.95);
-  const buckets: Record<BucketName, FlowBucket> = {
-    特大单: { name: "特大单", inflow: 0, outflow: 0, net: 0 },
-    大单: { name: "大单", inflow: 0, outflow: 0, net: 0 },
-    中单: { name: "中单", inflow: 0, outflow: 0, net: 0 },
-    小单: { name: "小单", inflow: 0, outflow: 0, net: 0 },
-  };
+  const buckets = newBuckets(lang);
   const series: FlowPoint[] = [];
   let cumAll = 0, cumMain = 0;
   for (const t of trades) {
     if (t.amt <= 0) continue;
-    const bk = t.amt > tLarge ? buckets.特大单 : t.amt > tMed ? buckets.大单 : t.amt > tSmall ? buckets.中单 : buckets.小单;
+    const bk = t.amt > tLarge ? buckets.xl : t.amt > tMed ? buckets.large : t.amt > tSmall ? buckets.medium : buckets.small;
     if (t.buy) bk.inflow += t.amt; else bk.outflow += t.amt;
     const signed = (t.buy ? 1 : -1) * t.amt;
     cumAll += signed;
-    if (bk === buckets.特大单 || bk === buckets.大单) cumMain += signed;
+    if (bk === buckets.xl || bk === buckets.large) cumMain += signed;
     series.push({ time: t.time, cumAll, cumMain });
   }
-  const list = [buckets.特大单, buckets.大单, buckets.中单, buckets.小单];
+  const list = [buckets.xl, buckets.large, buckets.medium, buckets.small];
   list.forEach((b) => { b.net = b.inflow - b.outflow; });
   const inflow = list.reduce((s, b) => s + b.inflow, 0);
   const outflow = list.reduce((s, b) => s + b.outflow, 0);
-  const mainInflow = buckets.特大单.inflow + buckets.大单.inflow;
-  const mainOutflow = buckets.特大单.outflow + buckets.大单.outflow;
+  const mainInflow = buckets.xl.inflow + buckets.large.inflow;
+  const mainOutflow = buckets.xl.outflow + buckets.large.outflow;
   const mainNet = mainInflow - mainOutflow;
-  const note = mainNet > 0 ? "主力资金净流入,主动买盘(外盘)占优,资金在进场。"
-    : mainNet < 0 ? "主力资金净流出,主动卖盘(内盘)占优,资金在撤离。" : "主力资金基本均衡。";
+  const note = translate(lang, mainNet > 0 ? "analysis.moneyflow.note.tradesIn"
+    : mainNet < 0 ? "analysis.moneyflow.note.tradesOut" : "analysis.moneyflow.note.balanced");
   return {
     inflow, outflow, net: inflow - outflow, buckets: list,
     mainInflow, mainOutflow, mainNet, series, bars: trades.length, real, note,
@@ -87,8 +95,8 @@ function quantile(sorted: number[], p: number): number {
   return sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))];
 }
 
-export function computeMoneyFlow(bars: Bar[]): MoneyFlow {
-  if (bars.length < 4) return EMPTY;
+export function computeMoneyFlow(bars: Bar[], lang: Lang = getLang()): MoneyFlow {
+  if (bars.length < 4) return emptyFlow(false, lang);
 
   // 单根成交额
   const amt = bars.map((b) => ((b.high + b.low + b.close) / 3) * (b.volume || 0));
@@ -98,12 +106,7 @@ export function computeMoneyFlow(bars: Bar[]): MoneyFlow {
   const tMed = quantile(sorted, 0.8);
   const tLarge = quantile(sorted, 0.95);
 
-  const buckets: Record<BucketName, FlowBucket> = {
-    特大单: { name: "特大单", inflow: 0, outflow: 0, net: 0 },
-    大单: { name: "大单", inflow: 0, outflow: 0, net: 0 },
-    中单: { name: "中单", inflow: 0, outflow: 0, net: 0 },
-    小单: { name: "小单", inflow: 0, outflow: 0, net: 0 },
-  };
+  const buckets = newBuckets(lang);
 
   const series: FlowPoint[] = [];
   let cumAll = 0, cumMain = 0;
@@ -116,31 +119,31 @@ export function computeMoneyFlow(bars: Bar[]): MoneyFlow {
     const sign = bars[i].close > ref ? 1 : bars[i].close < ref ? -1 : 0;
     if (sign === 0) { series.push({ time: bars[i].time, cumAll, cumMain }); continue; }
 
-    const bk = a > tLarge ? buckets.特大单 : a > tMed ? buckets.大单 : a > tSmall ? buckets.中单 : buckets.小单;
+    const bk = a > tLarge ? buckets.xl : a > tMed ? buckets.large : a > tSmall ? buckets.medium : buckets.small;
     if (sign > 0) bk.inflow += a; else bk.outflow += a;
 
     const signed = sign * a;
     cumAll += signed;
-    if (bk === buckets.特大单 || bk === buckets.大单) cumMain += signed;
+    if (bk === buckets.xl || bk === buckets.large) cumMain += signed;
     series.push({ time: bars[i].time, cumAll, cumMain });
   }
 
-  const list = [buckets.特大单, buckets.大单, buckets.中单, buckets.小单];
+  const list = [buckets.xl, buckets.large, buckets.medium, buckets.small];
   list.forEach((b) => { b.net = b.inflow - b.outflow; });
 
   const inflow = list.reduce((s, b) => s + b.inflow, 0);
   const outflow = list.reduce((s, b) => s + b.outflow, 0);
-  const mainInflow = buckets.特大单.inflow + buckets.大单.inflow;
-  const mainOutflow = buckets.特大单.outflow + buckets.大单.outflow;
+  const mainInflow = buckets.xl.inflow + buckets.large.inflow;
+  const mainOutflow = buckets.xl.outflow + buckets.large.outflow;
   const mainNet = mainInflow - mainOutflow;
   const net = inflow - outflow;
 
   const where =
     mainNet > 0
-      ? `主力资金净流入,${buckets.特大单.net >= 0 ? "特大单" : "大单"}主导,资金在「进场」。`
+      ? translate(lang, "analysis.moneyflow.note.barsIn", { bucket: (buckets.xl.net >= 0 ? buckets.xl : buckets.large).name })
       : mainNet < 0
-        ? `主力资金净流出,${buckets.特大单.net <= 0 ? "特大单" : "大单"}主导,资金在「撤离」。`
-        : "主力资金基本均衡。";
+        ? translate(lang, "analysis.moneyflow.note.barsOut", { bucket: (buckets.xl.net <= 0 ? buckets.xl : buckets.large).name })
+        : translate(lang, "analysis.moneyflow.note.balanced");
 
   return {
     inflow, outflow, net, buckets: list, mainInflow, mainOutflow, mainNet, series,
@@ -148,11 +151,17 @@ export function computeMoneyFlow(bars: Bar[]): MoneyFlow {
   };
 }
 
-// 金额格式化:对标富途,自动用「亿 / 万」缩放(保留货币无关的纯数值口径)。
-export function fmtAmount(v: number): string {
+// 金额缩放:中文按「亿 / 万」(对标富途),英文按 B / M / K;纯数值口径,与货币无关。
+const AMOUNT_SCALES: Record<Lang, [number, string][]> = {
+  en: [[1e9, "B"], [1e6, "M"], [1e3, "K"]],
+  zh: [[1e8, "亿"], [1e4, "万"]], // i18n-ignore: 中文金额单位,和除数成对,只在中文界面使用
+};
+
+export function fmtAmount(v: number, lang: Lang = getLang()): string {
   const a = Math.abs(v);
   const sign = v < 0 ? "-" : "";
-  if (a >= 1e8) return `${sign}${(a / 1e8).toFixed(2)}亿`;
-  if (a >= 1e4) return `${sign}${(a / 1e4).toFixed(2)}万`;
+  for (const [unit, suffix] of AMOUNT_SCALES[lang]) {
+    if (a >= unit) return `${sign}${(a / unit).toFixed(2)}${suffix}`;
+  }
   return `${sign}${a.toFixed(0)}`;
 }

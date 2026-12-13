@@ -3,6 +3,7 @@
 // 此处为独立实现的简化版:包含处理 -> 分型 -> 笔 -> 中枢。教学/参考用,非精确缠论。
 import type { Bar } from "./datasource";
 import { macd } from "./indicators";
+import { getLang, translate, type Lang, type T } from "./i18n";
 
 export interface Fractal { time: number; price: number; type: "top" | "bottom"; idx: number }
 export interface Stroke { from: Fractal; to: Fractal; dir: "up" | "down"; area: number }
@@ -83,7 +84,7 @@ function strokes(fs: Fractal[], mk: MK[]): Stroke[] {
 }
 
 // 买卖点 + 背驰(简化):基于 MACD 能量(hist 面积)与中枢。
-function buySellPoints(bars: Bar[], st: Stroke[], pivots: Pivot[]): BSPoint[] {
+function buySellPoints(bars: Bar[], st: Stroke[], pivots: Pivot[], t: T): BSPoint[] {
   const pts: BSPoint[] = [];
   if (st.length < 3) return pts;
 
@@ -98,17 +99,17 @@ function buySellPoints(bars: Bar[], st: Stroke[], pivots: Pivot[]): BSPoint[] {
   const ups = st.filter((s) => s.dir === "up");
   const [d1, d2, d3] = [downs[downs.length - 1], downs[downs.length - 2], downs[downs.length - 3]];
   if (diverges(d1, d2)) {
-    pts.push({ time: d1.to.time, price: d1.to.price, kind: "1B", detail: "底背驰:创新低但 MACD 能量减弱" });
+    pts.push({ time: d1.to.time, price: d1.to.price, kind: "1B", detail: t("analysis.chan.point.bottomDivergence") });
   } else if (diverges(d2, d3) && d1.to.price > d2.to.price) {
-    pts.push({ time: d2.to.time, price: d2.to.price, kind: "1B", detail: "底背驰:创新低但 MACD 能量减弱" });
-    pts.push({ time: d1.to.time, price: d1.to.price, kind: "2B", detail: "1B 后回调不破前低" });
+    pts.push({ time: d2.to.time, price: d2.to.price, kind: "1B", detail: t("analysis.chan.point.bottomDivergence") });
+    pts.push({ time: d1.to.time, price: d1.to.price, kind: "2B", detail: t("analysis.chan.point.secondBuy") });
   }
   const [u1, u2, u3] = [ups[ups.length - 1], ups[ups.length - 2], ups[ups.length - 3]];
   if (diverges(u1, u2)) {
-    pts.push({ time: u1.to.time, price: u1.to.price, kind: "1S", detail: "顶背驰:创新高但 MACD 能量减弱" });
+    pts.push({ time: u1.to.time, price: u1.to.price, kind: "1S", detail: t("analysis.chan.point.topDivergence") });
   } else if (diverges(u2, u3) && u1.to.price < u2.to.price) {
-    pts.push({ time: u2.to.time, price: u2.to.price, kind: "1S", detail: "顶背驰:创新高但 MACD 能量减弱" });
-    pts.push({ time: u1.to.time, price: u1.to.price, kind: "2S", detail: "1S 后反弹不破前高" });
+    pts.push({ time: u2.to.time, price: u2.to.price, kind: "1S", detail: t("analysis.chan.point.topDivergence") });
+    pts.push({ time: u1.to.time, price: u1.to.price, kind: "2S", detail: t("analysis.chan.point.secondSell") });
   }
 
   // 第三类买卖点:突破中枢后回踩不破 ZG(买)/反抽不破 ZD(卖)
@@ -117,11 +118,11 @@ function buySellPoints(bars: Bar[], st: Stroke[], pivots: Pivot[]): BSPoint[] {
     for (const s of st) {
       if (s.to.time <= piv.endTime) continue;
       if (s.dir === "down" && s.to.type === "bottom" && s.to.price > piv.zg) {
-        pts.push({ time: s.to.time, price: s.to.price, kind: "3B", detail: `回踩不破中枢上沿 ZG ${piv.zg.toFixed(2)}` });
+        pts.push({ time: s.to.time, price: s.to.price, kind: "3B", detail: t("analysis.chan.point.thirdBuy", { zg: piv.zg.toFixed(2) }) });
         break;
       }
       if (s.dir === "up" && s.to.type === "top" && s.to.price < piv.zd) {
-        pts.push({ time: s.to.time, price: s.to.price, kind: "3S", detail: `反抽不破中枢下沿 ZD ${piv.zd.toFixed(2)}` });
+        pts.push({ time: s.to.time, price: s.to.price, kind: "3S", detail: t("analysis.chan.point.thirdSell", { zd: piv.zd.toFixed(2) }) });
         break;
       }
     }
@@ -137,7 +138,7 @@ function buySellPoints(bars: Bar[], st: Stroke[], pivots: Pivot[]): BSPoint[] {
 // 背驰度(methodology §4,原文 24 课):A、C 同向两笔,B 为其间反向笔。
 // degree = 1 − |面积C|/|面积A|;确认:C 创新高/低 且 B 段 |DIF| 回拉 且 C 段 |DIF| 峰值缩。
 function computeDivergence(
-  st: Stroke[], dif: (number | null)[], idxByTime: Map<number, number>,
+  st: Stroke[], dif: (number | null)[], idxByTime: Map<number, number>, t: T,
 ): Divergence | null {
   if (st.length < 3) return null;
   const C = st[st.length - 1];
@@ -170,15 +171,22 @@ function computeDivergence(
   const difPeakShrink = peakC < peakA;
   const significant = degree >= 0.3 && priceExtended && difPull && difPeakShrink;
 
-  const label = side === "top" ? "顶背驰" : "底背驰";
+  const label = t(side === "top" ? "analysis.chan.divergence.top" : "analysis.chan.divergence.bottom");
+  const pct = (degree * 100).toFixed(0);
   let text: string;
   if (significant) {
-    text = `${label}显著(背驰度 ${(degree * 100).toFixed(0)}%):进入背驰段,关注其后次级别回试。`;
+    text = t("analysis.chan.divergence.significant", { label, pct });
   } else if (degree > 0 && priceExtended) {
-    const miss = [!difPull && "B段DIF未回拉", !difPeakShrink && "DIF峰值未缩", degree < 0.3 && "面积缩幅不足"].filter(Boolean).join("、");
-    text = `${label}迹象(背驰度 ${(degree * 100).toFixed(0)}%,未确认:${miss})。`;
+    const missing = [
+      !difPull && t("analysis.chan.divergence.missDifPull"),
+      !difPeakShrink && t("analysis.chan.divergence.missDifPeak"),
+      degree < 0.3 && t("analysis.chan.divergence.missArea"),
+    ].filter((x): x is string => !!x).reduce((a, b) => (a ? t("analysis.chan.divergence.missJoin", { a, b }) : b), "");
+    text = t("analysis.chan.divergence.tentative", { label, pct, missing });
+  } else if (C.dir === "up") {
+    text = t(degree <= 0 ? "analysis.chan.divergence.upIntact" : "analysis.chan.divergence.upFading");
   } else {
-    text = `当前${C.dir === "up" ? "上涨" : "下跌"}笔动能${degree <= 0 ? "未衰竭" : "衰竭中"},无背驰。`;
+    text = t(degree <= 0 ? "analysis.chan.divergence.downIntact" : "analysis.chan.divergence.downFading");
   }
   return { side, degree: Math.round(degree * 1000) / 1000, priceExtended, difPull, difPeakShrink, significant, text };
 }
@@ -198,8 +206,10 @@ function pivots(st: Stroke[]): Pivot[] {
   return ps.slice(-2);
 }
 
-export function computeChan(bars: Bar[]): ChanResult {
-  if (bars.length < 8) return { fractals: [], strokes: [], pivots: [], points: [], divergence: null, note: "数据不足,无法识别缠论结构" };
+/** 结构(分型、笔、中枢、买卖点的 kind)不随语言变化;detail、text、note 按 lang 生成。 */
+export function computeChan(bars: Bar[], lang: Lang = getLang()): ChanResult {
+  const t: T = (key, params) => translate(lang, key, params);
+  if (bars.length < 8) return { fractals: [], strokes: [], pivots: [], points: [], divergence: null, note: t("analysis.chan.note.insufficient") };
   const mk = mergeInclusion(bars);
   const fs = fractals(mk);
   const st = strokes(fs, mk);
@@ -221,26 +231,27 @@ export function computeChan(bars: Bar[]): ChanResult {
   }
 
   // 背驰度(笔对笔,带 B 段 |DIF| 回拉验证)
-  const divergence = computeDivergence(st, dif, idxByTime);
+  const divergence = computeDivergence(st, dif, idxByTime, t);
 
   const ps = pivots(st);
-  const points = buySellPoints(bars, st, ps);
+  const points = buySellPoints(bars, st, ps, t);
   const lastStroke = st[st.length - 1];
   const lastPivot = ps[ps.length - 1];
   const price = bars[bars.length - 1].close;
-  let note = "";
-  if (lastStroke) note += `当前为${lastStroke.dir === "up" ? "向上" : "向下"}笔。`;
+  const parts: string[] = [];
+  if (lastStroke) parts.push(t(lastStroke.dir === "up" ? "analysis.chan.note.strokeUp" : "analysis.chan.note.strokeDown"));
   if (lastPivot) {
-    const loc = price > lastPivot.zg ? "中枢上方(强势)" : price < lastPivot.zd ? "中枢下方(弱势)" : "中枢震荡区内";
-    note += `最近中枢 [${lastPivot.zd.toFixed(2)}, ${lastPivot.zg.toFixed(2)}],价格位于${loc}。`;
+    const where = price > lastPivot.zg ? "analysis.chan.note.pivotAbove"
+      : price < lastPivot.zd ? "analysis.chan.note.pivotBelow" : "analysis.chan.note.pivotInside";
+    parts.push(t(where, { zd: lastPivot.zd.toFixed(2), zg: lastPivot.zg.toFixed(2) }));
   } else {
-    note += "暂未形成有效中枢。";
+    parts.push(t("analysis.chan.note.noPivot"));
   }
   if (points.length) {
     const last = points[points.length - 1];
-    note += `最近买卖点:${last.kind}(${last.detail})。`;
+    parts.push(t("analysis.chan.note.lastPoint", { kind: last.kind, detail: last.detail }));
   }
-  if (divergence) note += divergence.text;
-  note += " 简化缠论,仅供参考,非投资建议。";
+  if (divergence) parts.push(divergence.text);
+  const note = t("analysis.chan.note.disclaimer", { note: parts.reduce((a, b) => t("analysis.chan.note.join", { a, b })) });
   return { fractals: fs, strokes: st, pivots: ps, points, divergence, note };
 }

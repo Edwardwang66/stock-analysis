@@ -1,4 +1,5 @@
 // 取数的底层工具:带超时的 fetch、公共 CORS 代理、自有 Edge 代理的地址。
+import { getLang, translate, type Lang } from "../i18n";
 
 // Vercel Edge 代理(自有,替代公共 CORS 代理)的地址,按顺序确定:
 //   1. 构建时的 NEXT_PUBLIC_EDGE_BASE(填 off 表示明确关闭);
@@ -35,7 +36,7 @@ export async function fetchT(url: string, ms = 8000): Promise<Response> {
 }
 
 // 通用:经公共 CORS 代理取纯文本(XML/RSS 等非 JSON 源)。
-export async function fetchTextViaProxy(url: string): Promise<string> {
+export async function fetchTextViaProxy(url: string, lang: Lang = getLang()): Promise<string> {
   let lastErr: any;
   for (const proxy of CORS_PROXIES) {
     try {
@@ -46,11 +47,11 @@ export async function fetchTextViaProxy(url: string): Promise<string> {
       lastErr = new Error("empty body");
     } catch (e) { lastErr = e; }
   }
-  throw new Error(`代理全部失败:${lastErr?.message || lastErr}`);
+  throw new Error(translate(lang, "analysis.datasource.proxiesFailed", { reason: String(lastErr?.message || lastErr) }));
 }
 
 // 通用:经公共 CORS 代理取 JSON(给无 CORS 的源用,如 Yahoo search / SEC ticker 映射)。
-export async function fetchViaProxy(url: string): Promise<any> {
+export async function fetchViaProxy(url: string, lang: Lang = getLang()): Promise<any> {
   let lastErr: any;
   for (const proxy of CORS_PROXIES) {
     try {
@@ -60,5 +61,5 @@ export async function fetchViaProxy(url: string): Promise<any> {
       if (j) return j;
     } catch (e) { lastErr = e; }
   }
-  throw new Error(`代理全部失败:${lastErr?.message || lastErr}`);
+  throw new Error(translate(lang, "analysis.datasource.proxiesFailed", { reason: String(lastErr?.message || lastErr) }));
 }

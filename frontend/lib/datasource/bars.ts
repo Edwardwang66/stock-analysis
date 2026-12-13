@@ -1,10 +1,11 @@
 // K 线入口。新鲜期内直接用 localStorage;否则 Edge 代理 → 直连;网络全挂时用 24 小时内的旧数据。
 import { BARS_STALE_MAX_MS, barsFreshMs, barsKey, readBarsCache, writeBarsCache } from "./cache";
+import { getLang, type Lang } from "../i18n";
 import { edgeBase, fetchT } from "./http";
 import { fetchBarsDirect } from "./providers";
 import type { Bar } from "./types";
 
-async function fetchBars(symbol: string, range: string, interval: string): Promise<Bar[]> {
+async function fetchBars(symbol: string, range: string, interval: string, lang: Lang): Promise<Bar[]> {
   // Edge 代理的 K 线(全市场含指数与加密),失败再直连
   const eb = edgeBase();
   if (eb !== null) {
@@ -16,18 +17,18 @@ async function fetchBars(symbol: string, range: string, interval: string): Promi
       }
     } catch { /* fall through */ }
   }
-  return fetchBarsDirect(symbol, range, interval);
+  return fetchBarsDirect(symbol, range, interval, lang);
 }
 
 // K线统一入口:新鲜期内 localStorage 直出(切周期/刷新秒回);
 // 网络全挂时 24h 内旧数据降级,好过空图。
-async function cachedBars(symbol: string, range: string, interval: string): Promise<Bar[]> {
+async function cachedBars(symbol: string, range: string, interval: string, lang: Lang): Promise<Bar[]> {
   const key = barsKey(symbol, range, interval);
   const hit = readBarsCache(key);
   const now = Date.now();
   if (hit && now - hit.at <= barsFreshMs(interval) && hit.bars.length) return hit.bars;
   try {
-    const bars = await fetchBars(symbol, range, interval);
+    const bars = await fetchBars(symbol, range, interval, lang);
     if (bars.length) writeBarsCache(key, bars);
     return bars;
   } catch (e) {
@@ -36,11 +37,12 @@ async function cachedBars(symbol: string, range: string, interval: string): Prom
   }
 }
 
-export async function getOHLCV(symbol: string, range = "1y", interval = "1d"): Promise<Bar[]> {
-  return cachedBars(symbol.trim().toUpperCase(), range, interval);
+// lang 只决定出错信息的语言。
+export async function getOHLCV(symbol: string, range = "1y", interval = "1d", lang: Lang = getLang()): Promise<Bar[]> {
+  return cachedBars(symbol.trim().toUpperCase(), range, interval, lang);
 }
 
 // 分钟级 K 线(资金流向 / 主力资金估算用)。interval ∈ 1m/5m/15m/30m/1h。
-export async function getIntraday(symbol: string, interval = "5m", range = "1d"): Promise<Bar[]> {
-  return cachedBars(symbol.trim().toUpperCase(), range, interval);
+export async function getIntraday(symbol: string, interval = "5m", range = "1d", lang: Lang = getLang()): Promise<Bar[]> {
+  return cachedBars(symbol.trim().toUpperCase(), range, interval, lang);
 }

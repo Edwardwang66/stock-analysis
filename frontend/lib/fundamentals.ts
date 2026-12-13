@@ -3,6 +3,7 @@
 // 仅美国注册公司有 XBRL 申报(部分 ADR/外国私企无)。
 
 import { fetchViaProxy } from "./datasource";
+import { getLang, translate, type Key, type Lang } from "./i18n";
 
 // 常见美股 ticker→CIK(种子表);其余懒加载 SEC 全量映射(经代理,无 CORS)。
 const CIK_SEED: Record<string, number> = {
@@ -33,15 +34,15 @@ export interface FundRow { key: string; label: string; value: number | null; pre
 export interface Fundamentals { ticker: string; rows: FundRow[]; source: string }
 
 // 每个指标的候选 us-gaap 科目(按优先级回退)
-const METRICS: { key: string; label: string; tags: string[]; ns?: string; unit?: string }[] = [
-  { key: "revenue", label: "营业收入", tags: ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet"] },
-  { key: "netIncome", label: "净利润", tags: ["NetIncomeLoss"] },
-  { key: "grossProfit", label: "毛利", tags: ["GrossProfit"] },
-  { key: "opCashFlow", label: "经营现金流", tags: ["NetCashProvidedByUsedInOperatingActivities", "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"] },
-  { key: "assets", label: "总资产", tags: ["Assets"] },
-  { key: "liabilities", label: "总负债", tags: ["Liabilities"] },
-  { key: "equity", label: "股东权益", tags: ["StockholdersEquity"] },
-  { key: "eps", label: "摊薄EPS", tags: ["EarningsPerShareDiluted"], unit: "USD/shares" },
+const METRICS: { key: string; label: Key; tags: string[]; ns?: string; unit?: string }[] = [
+  { key: "revenue", label: "analysis.fundamentals.revenue", tags: ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet"] },
+  { key: "netIncome", label: "analysis.fundamentals.netIncome", tags: ["NetIncomeLoss"] },
+  { key: "grossProfit", label: "analysis.fundamentals.grossProfit", tags: ["GrossProfit"] },
+  { key: "opCashFlow", label: "analysis.fundamentals.opCashFlow", tags: ["NetCashProvidedByUsedInOperatingActivities", "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"] },
+  { key: "assets", label: "analysis.fundamentals.assets", tags: ["Assets"] },
+  { key: "liabilities", label: "analysis.fundamentals.liabilities", tags: ["Liabilities"] },
+  { key: "equity", label: "analysis.fundamentals.equity", tags: ["StockholdersEquity"] },
+  { key: "eps", label: "analysis.fundamentals.eps", tags: ["EarningsPerShareDiluted"], unit: "USD/shares" },
 ];
 
 async function concept(cik: number, ns: string, tag: string): Promise<any | null> {
@@ -68,7 +69,7 @@ function annual(units: any[]): { last: any; prev: any } | null {
   return { last: fy[fy.length - 1], prev: fy[fy.length - 2] ?? null };
 }
 
-export async function getFundamentals(ticker: string): Promise<Fundamentals | null> {
+export async function getFundamentals(ticker: string, lang: Lang = getLang()): Promise<Fundamentals | null> {
   const cik = await resolveCik(ticker);
   if (!cik) return null;
 
@@ -80,7 +81,7 @@ export async function getFundamentals(ticker: string): Promise<Fundamentals | nu
       if (data?.units?.[unitKey]) break;
       data = null;
     }
-    const row: FundRow = { key: m.key, label: m.label, value: null, prev: null, yoyPct: null, unit: unitKey, fy: "" };
+    const row: FundRow = { key: m.key, label: translate(lang, m.label), value: null, prev: null, yoyPct: null, unit: unitKey, fy: "" };
     const units = data?.units?.[unitKey];
     if (units) {
       const a = annual(units);

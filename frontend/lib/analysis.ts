@@ -3,6 +3,7 @@
 // v2:10 因子,强趋势+强动能+接近新高可拉开 50~90 区分度。口径见 docs/methodology.md。
 import { atr, bollinger, kdj, last, macd, pctReturn, rsi, sma, volumeRatio } from "./indicators";
 import type { Bar } from "./datasource";
+import { getLang, term, translate, type Lang, type T } from "./i18n";
 
 export interface Signal { name: string; verdict: string; detail: string }
 export interface Analysis {
@@ -14,7 +15,18 @@ export interface Analysis {
   indicators: Record<string, number | null>;
 }
 
-export function analyze(bars: Bar[]): Analysis {
+// verdict 是和 Python 侧、feed 数据共用的标识词,任何语言下都保持原值;展示时用 term() 换成当前语言。
+const BULL = "看多"; // i18n-ignore: 标识词,与 Python 侧一致
+const BEAR = "看空"; // i18n-ignore: 标识词,与 Python 侧一致
+const NEUTRAL = "中性"; // i18n-ignore: 标识词,与 Python 侧一致
+const OVERBOUGHT = "超买"; // i18n-ignore: 标识词,与 Python 侧一致
+const OVERSOLD = "超卖"; // i18n-ignore: 标识词,与 Python 侧一致
+const STRONG_BULL = "强烈看多"; // i18n-ignore: 标识词,与 Python 侧一致
+const STRONG_BEAR = "强烈看空"; // i18n-ignore: 标识词,与 Python 侧一致
+
+/** name、detail、summary 按 lang 生成;verdict 与评分不随语言变化。 */
+export function analyze(bars: Bar[], lang: Lang = getLang()): Analysis {
+  const t: T = (key, params) => translate(lang, key, params);
   const closes = bars.map((b) => b.close);
   const highs = bars.map((b) => b.high);
   const lows = bars.map((b) => b.low);
@@ -38,53 +50,62 @@ export function analyze(bars: Bar[]): Analysis {
 
   // 1) 趋势:价格 vs MA50(±20)
   if (price !== null && sma50 !== null) {
-    if (price > sma50) { signals.push({ name: "趋势(MA50)", verdict: "看多", detail: `价格 ${price.toFixed(2)} 在 50 日均线 ${sma50.toFixed(2)} 上方` }); score += 20; }
-    else { signals.push({ name: "趋势(MA50)", verdict: "看空", detail: `价格 ${price.toFixed(2)} 在 50 日均线 ${sma50.toFixed(2)} 下方` }); score -= 20; }
+    const name = t("analysis.signals.name.trend");
+    const params = { price: price.toFixed(2), ma: sma50.toFixed(2) };
+    if (price > sma50) { signals.push({ name, verdict: BULL, detail: t("analysis.signals.detail.trendAbove", params) }); score += 20; }
+    else { signals.push({ name, verdict: BEAR, detail: t("analysis.signals.detail.trendBelow", params) }); score -= 20; }
   }
   // 2) 长期排列:MA50 vs MA200(±15)
   if (sma50 !== null && sma200 !== null) {
-    if (sma50 > sma200) { signals.push({ name: "MA50/MA200", verdict: "看多", detail: "多头排列(50>200)" }); score += 15; }
-    else { signals.push({ name: "MA50/MA200", verdict: "看空", detail: "空头排列(50<200)" }); score -= 15; }
+    if (sma50 > sma200) { signals.push({ name: "MA50/MA200", verdict: BULL, detail: t("analysis.signals.detail.maLongBull") }); score += 15; }
+    else { signals.push({ name: "MA50/MA200", verdict: BEAR, detail: t("analysis.signals.detail.maLongBear") }); score -= 15; }
   }
   // 3) 短期动能:MA20 vs MA50(±10)
   if (sma20 !== null && sma50 !== null) {
-    if (sma20 > sma50) { signals.push({ name: "MA20/MA50", verdict: "看多", detail: "短期均线在中期均线上方(动能向上)" }); score += 10; }
-    else { signals.push({ name: "MA20/MA50", verdict: "看空", detail: "短期均线在中期均线下方(动能转弱)" }); score -= 10; }
+    if (sma20 > sma50) { signals.push({ name: "MA20/MA50", verdict: BULL, detail: t("analysis.signals.detail.maShortBull") }); score += 10; }
+    else { signals.push({ name: "MA20/MA50", verdict: BEAR, detail: t("analysis.signals.detail.maShortBear") }); score -= 10; }
   }
   // 4) RSI 分段
   if (rsi14 !== null) {
-    if (rsi14 >= 80) { signals.push({ name: "RSI(14)", verdict: "超买", detail: `RSI ${rsi14.toFixed(1)} ≥ 80,显著过热` }); score -= 15; }
-    else if (rsi14 >= 70) { signals.push({ name: "RSI(14)", verdict: "超买", detail: `RSI ${rsi14.toFixed(1)} ≥ 70` }); score -= 5; }
-    else if (rsi14 >= 55) { signals.push({ name: "RSI(14)", verdict: "看多", detail: `RSI ${rsi14.toFixed(1)} 处 55-70 强势区` }); score += 10; }
-    else if (rsi14 > 45) { signals.push({ name: "RSI(14)", verdict: "中性", detail: `RSI ${rsi14.toFixed(1)}` }); }
-    else if (rsi14 > 30) { signals.push({ name: "RSI(14)", verdict: "看空", detail: `RSI ${rsi14.toFixed(1)} 处 30-45 弱势区` }); score -= 5; }
-    else { signals.push({ name: "RSI(14)", verdict: "超卖", detail: `RSI ${rsi14.toFixed(1)} ≤ 30` }); score += 10; }
+    const name = "RSI(14)";
+    const v = rsi14.toFixed(1);
+    if (rsi14 >= 80) { signals.push({ name, verdict: OVERBOUGHT, detail: t("analysis.signals.detail.rsiHot", { rsi: v }) }); score -= 15; }
+    else if (rsi14 >= 70) { signals.push({ name, verdict: OVERBOUGHT, detail: `RSI ${v} ≥ 70` }); score -= 5; }
+    else if (rsi14 >= 55) { signals.push({ name, verdict: BULL, detail: t("analysis.signals.detail.rsiStrong", { rsi: v }) }); score += 10; }
+    else if (rsi14 > 45) { signals.push({ name, verdict: NEUTRAL, detail: `RSI ${v}` }); }
+    else if (rsi14 > 30) { signals.push({ name, verdict: BEAR, detail: t("analysis.signals.detail.rsiWeak", { rsi: v }) }); score -= 5; }
+    else { signals.push({ name, verdict: OVERSOLD, detail: `RSI ${v} ≤ 30` }); score += 10; }
   }
   // 5) MACD vs 信号线(±10)+ 6) 零轴(±5)
   if (macdV !== null && macdS !== null) {
-    if (macdV > macdS) { signals.push({ name: "MACD", verdict: "看多", detail: "MACD 在信号线上方" }); score += 10; }
-    else { signals.push({ name: "MACD", verdict: "看空", detail: "MACD 在信号线下方" }); score -= 10; }
-    if (macdV > 0) { signals.push({ name: "MACD零轴", verdict: "看多", detail: "DIF 在零轴上方(多头市场)" }); score += 5; }
-    else { signals.push({ name: "MACD零轴", verdict: "看空", detail: "DIF 在零轴下方" }); score -= 5; }
+    const zero = t("analysis.signals.name.macdZero");
+    if (macdV > macdS) { signals.push({ name: "MACD", verdict: BULL, detail: t("analysis.signals.detail.macdAbove") }); score += 10; }
+    else { signals.push({ name: "MACD", verdict: BEAR, detail: t("analysis.signals.detail.macdBelow") }); score -= 10; }
+    if (macdV > 0) { signals.push({ name: zero, verdict: BULL, detail: t("analysis.signals.detail.difAbove") }); score += 5; }
+    else { signals.push({ name: zero, verdict: BEAR, detail: t("analysis.signals.detail.difBelow") }); score -= 5; }
   }
   // 7) 布林带(±5)
   if (price !== null && bbUp !== null && bbLo !== null) {
-    if (price >= bbUp) { signals.push({ name: "布林带", verdict: "超买", detail: "触及上轨" }); score -= 5; }
-    else if (price <= bbLo) { signals.push({ name: "布林带", verdict: "超卖", detail: "触及下轨" }); score += 5; }
-    else signals.push({ name: "布林带", verdict: "中性", detail: "通道内" });
+    const name = t("analysis.signals.name.boll");
+    if (price >= bbUp) { signals.push({ name, verdict: OVERBOUGHT, detail: t("analysis.signals.detail.bollUpper") }); score -= 5; }
+    else if (price <= bbLo) { signals.push({ name, verdict: OVERSOLD, detail: t("analysis.signals.detail.bollLower") }); score += 5; }
+    else signals.push({ name, verdict: NEUTRAL, detail: t("analysis.signals.detail.bollInside") });
   }
   // 8) 52周接近度(需 ≥200 根)
   if (price !== null && hi52 !== null && closes.length >= 200 && hi52 > 0) {
+    const name = t("analysis.signals.name.pos52w");
     const near = price / hi52;
-    if (near >= 0.95) { signals.push({ name: "52周位置", verdict: "看多", detail: `距 52 周高 ${((near - 1) * 100).toFixed(1)}%,接近新高(动量偏强)` }); score += 10; }
-    else if (near >= 0.80) { signals.push({ name: "52周位置", verdict: "看多", detail: `区间上沿(距高点 ${((near - 1) * 100).toFixed(1)}%)` }); score += 5; }
-    else if (near <= 0.60) { signals.push({ name: "52周位置", verdict: "看空", detail: `距 52 周高回撤 ${((1 - near) * 100).toFixed(0)}%` }); score -= 5; }
-    else signals.push({ name: "52周位置", verdict: "中性", detail: `距 52 周高 ${((near - 1) * 100).toFixed(1)}%` });
+    const fromHigh = ((near - 1) * 100).toFixed(1);
+    if (near >= 0.95) { signals.push({ name, verdict: BULL, detail: t("analysis.signals.detail.nearHigh", { pct: fromHigh }) }); score += 10; }
+    else if (near >= 0.80) { signals.push({ name, verdict: BULL, detail: t("analysis.signals.detail.upperRange", { pct: fromHigh }) }); score += 5; }
+    else if (near <= 0.60) { signals.push({ name, verdict: BEAR, detail: t("analysis.signals.detail.drawdown", { pct: ((1 - near) * 100).toFixed(0) }) }); score -= 5; }
+    else signals.push({ name, verdict: NEUTRAL, detail: t("analysis.signals.detail.fromHigh", { pct: fromHigh }) });
   }
   // 9) 近1月动量(±5)
   if (ret1m !== null) {
-    if (ret1m >= 8) { signals.push({ name: "1月动量", verdict: "看多", detail: `近 21 交易日 +${ret1m.toFixed(1)}%` }); score += 5; }
-    else if (ret1m <= -8) { signals.push({ name: "1月动量", verdict: "看空", detail: `近 21 交易日 ${ret1m.toFixed(1)}%` }); score -= 5; }
+    const name = t("analysis.signals.name.mom1m");
+    if (ret1m >= 8) { signals.push({ name, verdict: BULL, detail: t("analysis.signals.detail.mom1m", { pct: `+${ret1m.toFixed(1)}` }) }); score += 5; }
+    else if (ret1m <= -8) { signals.push({ name, verdict: BEAR, detail: t("analysis.signals.detail.mom1m", { pct: ret1m.toFixed(1) }) }); score -= 5; }
   }
   // 10) 量价配合(±5):量比≥1.5(基期=前20根均量,与 backend 一致)
   if (volumes.length >= 21 && closes.length >= 2) {
@@ -92,17 +113,19 @@ export function analyze(bars: Bar[]): Analysis {
     if (baseVol > 0) {
       const vr = volumes[volumes.length - 1] / baseVol;
       if (vr >= 1.5) {
-        if (closes[closes.length - 1] >= closes[closes.length - 2]) { signals.push({ name: "量价", verdict: "看多", detail: `量比 ${vr.toFixed(1)} 放量上涨` }); score += 5; }
-        else { signals.push({ name: "量价", verdict: "看空", detail: `量比 ${vr.toFixed(1)} 放量下跌` }); score -= 5; }
+        const name = t("analysis.signals.name.volPrice");
+        const params = { ratio: vr.toFixed(1) };
+        if (closes[closes.length - 1] >= closes[closes.length - 2]) { signals.push({ name, verdict: BULL, detail: t("analysis.signals.detail.volUp", params) }); score += 5; }
+        else { signals.push({ name, verdict: BEAR, detail: t("analysis.signals.detail.volDown", params) }); score -= 5; }
       }
     }
   }
 
   score = Math.max(-100, Math.min(100, score));
-  const verdict = score >= 50 ? "强烈看多" : score >= 20 ? "看多" : score > -20 ? "中性" : score > -50 ? "看空" : "强烈看空";
-  const bull = signals.filter((s) => s.verdict === "看多" || s.verdict === "超卖").length;
-  const bear = signals.filter((s) => s.verdict === "看空" || s.verdict === "超买").length;
-  const summary = `综合技术面【${verdict}】(评分 ${score},v2 十因子)。看多 ${bull} 项、看空 ${bear} 项。仅供信息参考,非投资建议。`;
+  const verdict = score >= 50 ? STRONG_BULL : score >= 20 ? BULL : score > -20 ? NEUTRAL : score > -50 ? BEAR : STRONG_BEAR;
+  const bull = signals.filter((s) => s.verdict === BULL || s.verdict === OVERSOLD).length;
+  const bear = signals.filter((s) => s.verdict === BEAR || s.verdict === OVERBOUGHT).length;
+  const summary = t("analysis.signals.summary", { verdict: term(t, verdict), score, bull, bear });
 
   return {
     price, score, verdict, summary, signals,
