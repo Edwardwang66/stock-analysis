@@ -37,10 +37,15 @@ export function setLang(lang: Lang): void {
   window.dispatchEvent(new CustomEvent(EVT));
 }
 
-/** 响应式语言。服务端渲染与首帧用默认语言,挂载后换成用户保存的语言并监听切换。 */
+// 页面首次水合完成后为 true。之后才挂载的组件(数据加载完才出现的区块)可以直接用保存的语言,
+// 不必先按默认语言渲染一帧、再触发一次依赖语言的副作用。
+let hydrated = false;
+
+/** 响应式语言。服务端渲染与水合时用默认语言(与静态 HTML 一致),之后换成用户保存的语言并监听切换。 */
 export function useLang(): Lang {
-  const [lang, setLangState] = useState<Lang>(DEFAULT_LANG);
+  const [lang, setLangState] = useState<Lang>(() => (hydrated ? getLang() : DEFAULT_LANG));
   useEffect(() => {
+    hydrated = true;
     const sync = () => {
       const current = getLang();
       setLangState(current);
