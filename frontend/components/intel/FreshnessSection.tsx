@@ -12,7 +12,7 @@ const SOURCES: [string, Key][] = [
   ["screener", "intel.fresh.source.screener"], ["rs_ranks", "intel.fresh.source.rsRanks"],
   ["stock_notes", "intel.fresh.source.stockNotes"], ["intraday", "intel.fresh.source.intraday"],
   ["market_history", "intel.fresh.source.marketHistory"], ["funds_13f", "intel.fresh.source.funds13f"],
-  ["crypto_state", "intel.fresh.source.cryptoState"],
+  ["crypto_state", "intel.fresh.source.cryptoState"], ["research", "intel.fresh.source.research"],
 ];
 
 /** 新鲜度横幅:这个 repo 是否拿到了最新市场情况。 */

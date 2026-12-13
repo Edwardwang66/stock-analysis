@@ -11,6 +11,7 @@ import type {
   Candidate,
   ChanStatsDoc,
   CryptoState,
+  ResearchBrief,
   EventHeatDoc,
   FactoryStore,
   FeedHealth,
@@ -168,3 +169,6 @@ export const getHealth = () => fetchJson<FeedHealth>("health.json");
 
 // Hyperliquid 衍生品情报(stock_core/jobs/hyperliquid_monitor.py,2h 定时)
 export const getCryptoState = () => fetchJson<CryptoState>("crypto/state.json");
+
+// 研究简报(stock_core/research/deep_research.py,daily-digest 工作流每个交易日重算)
+export const getResearchBrief = () => fetchJson<ResearchBrief>("research/latest.json");

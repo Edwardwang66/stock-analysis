@@ -269,6 +269,7 @@ def _artifact_freshness() -> dict:
     _put("market_history", "market/history.json", "at", "date")
     _put("funds_13f", "funds/situational-awareness.json", "filed")
     _put("crypto_state", "crypto/state.json", "updated_at")
+    _put("research", "research/latest.json", "generated_at")
     return out
 
 

@@ -31,6 +31,7 @@
 | `intraday/` | 盘前要素包与盘中快照的每日副本 | premarket-pack | 首页、desk |
 | `crypto/`、`funds/` | Hyperliquid 状态与 Pre-IPO 历史、13F 持仓 | hyperliquid-monitor、funds-13f | intel 与报告页 |
 | `studies/` | 月度研究 Markdown 与 S&P600 成分股缓存 | monthly-studies | 研究索引 |
+| `research/latest.json` | 研究简报：对 feed 自身数据的交叉核对（引擎、持仓簿、因子账本、看板一致性），每条结论带证据，被驳回的保留原因 | daily digest（`stock_core/research/deep_research.py`） | intel 页面 |
 | `archive/index.json` | 已归档附件清单（月份、家族、Release 地址、SHA-256、文件数） | data-maintenance | 运维、intel 的归档计数 |
 
 ## 写入：只经过 `stock_core/feed/publish.py`

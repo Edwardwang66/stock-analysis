@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ResearchBrief",
+  "description": "深度研究简报:对 feed 里已有数据的交叉核对(stock_core/research/deep_research.py)。",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "method", "counts", "alerts", "results"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "method": {"type": "string"},
+    "counts": {"type": "object", "additionalProperties": {"type": "number"}},
+    "alerts": {"description": "需要关注的问题 id", "type": "array", "items": {"type": "string"}},
+    "results": {"type": "array", "items": {"$ref": "#/$defs/ResearchResult"}},
+    "note": {"type": "string"}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "ResearchEvidence": {
+      "type": "object",
+      "required": ["artifact", "field"],
+      "properties": {
+        "artifact": {"type": "string"},
+        "field": {"type": "string"},
+        "value": {},
+        "asof": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "ResearchResult": {
+      "type": "object",
+      "required": ["id", "question", "status"],
+      "properties": {
+        "id": {"type": "string"},
+        "question": {"type": "string"},
+        "status": {"type": "string", "enum": ["confirmed", "refuted", "open"]},
+        "claim": {"type": "string"},
+        "evidence": {"type": "array", "items": {"$ref": "#/$defs/ResearchEvidence"}},
+        "sample": {"type": ["number", "null"]},
+        "alert": {"type": "boolean"},
+        "refuted_by": {"type": "string"},
+        "missing": {"type": "string"}
+      },
+      "additionalProperties": true
+    }
+  }
+}
