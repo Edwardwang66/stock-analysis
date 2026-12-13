@@ -44,7 +44,7 @@
 
 ## 4. 当前进度与下一步（2026-12-13）
 
-阶段 0、2、3、4、5 已完成；陈旧分支清理按用户决定推迟。阶段 1 已切换，观察期到 2026-12-16，之后删除 `main` 上的旧 `feed/` 数据与切换期工具。阶段 6 只剩这一步之后的指标验收。
+阶段 0–6 全部完成；陈旧分支清理按用户决定推迟。剩下的只有需要用户处理的事项（下面三条）与模型试跑。
 
 | PR / 分支 | 内容 | 状态 |
 |---|---|---|
@@ -65,7 +65,8 @@
 | [#491](https://github.com/edwardwang66/stock-analysis/pull/491) | 阶段 3：研究简报（D5 的精简重做） | 2026-12-13 合并（`ff24badd`） |
 | [#493](https://github.com/edwardwang66/stock-analysis/pull/493) | 工作流合并为 6 个；报告发布失败不再静默；剩余英文文档改写为中文 | 2026-12-13 合并（`1e32a153`）；合并后时钟按任务名准点触发 |
 | [#494](https://github.com/edwardwang66/stock-analysis/pull/494) | feed 结构化字段，英文界面下方法论、盘中事件与指数名称按语言显示 | 2026-12-13 合并（`20d418df`） |
-| `claude/stage-1-cleanup` | 阶段 1 收尾：删除 `main` 上的旧 feed 数据与切换期工具 | 等 2026-12-16 观察期结束后合并 |
+| [#496](https://github.com/edwardwang66/stock-analysis/pull/496) | 修复：watchdog 审计因缺少 jsonschema 崩溃，`health.json` 自 12-10 起停更（#483 引入） | 2026-12-13 合并（`90225523`）；重跑后 critical=0，误开的 Issue #485 自动关闭 |
+| [#495](https://github.com/edwardwang66/stock-analysis/pull/495) | 阶段 1 收尾：删除 `main` 上的旧 feed 数据与切换期工具 | 2026-12-13 合并 |
 
 需要用户处理：
 1. 在 GitHub 设置里删除 Variable `API_BASE`，停掉 Render 服务。
@@ -73,7 +74,7 @@
 3. 陈旧分支：用户 2026-12-09 决定暂不清理；需要时按阶段 0 的命令执行。
 
 代理可以接着做：
-- 2026-12-16 观察期结束、确认 `main` 零机器人提交与 watchdog 无 critical 后，合并 `claude/stage-1-cleanup`（删除 `main` 上的旧 feed 数据与切换期工具）。
+- 用户加上 `ANTHROPIC_API_KEY` 后：看第一晚的 `model-usage.json` 与 `/intel` 研究简报，确认档位后放量；按研究简报的「需关注」项排查（熔断标的仍在簿里、dsr 全部低于 0.05、因子账本没有 PBO）。
 
 ## 5. 执行清单
 
@@ -125,7 +126,7 @@
   - Pages 从 `data` 快照构建部署成功；raw `data/feed/index.json` 正常更新。
   - 15:43 手动触发 alpha-routine（GitHub 定时调度对它延迟严重），报告、信号、市场状态与 `index.json` 经清单发布到 `data`；索引在归档后的基础上重建，归档计数保持不变。
   - 15:13 运行 `archive`：建立 `feed-archive-2026-06` 至 `-10` 共 5 个 Release、21 个附件，归档 1653 个文件（压缩后 2.5 MB）。`data` 上的报告从 1762 份降到 223 份，分支文件从 2480 个降到 831 个。
-- [x] 观察一周（到 2026-12-16）：`main` 零机器人提交、watchdog 无 critical。
+- [x] 观察期：原定一周（到 2026-12-16），2026-12-13 提前结束。依据：切换后 `main` 没有机器人提交；各类写入任务都已在 `data` 分支上运行过（含工作流合并之后）；修复审计崩溃（#496）后 watchdog 审计 critical=0。删除可以用一次 revert 恢复。
 - [x] 一周后从 `main` 删除 `feed/` 数据（2,480 个文件），只留 `schema/` 与说明（`inbox/` 由外部接入按需创建），`.gitignore` 挡住其余 feed 路径；同时删除切换期工具：`publication.py` 的 `stage` 子命令与暂存函数、`publish sync` 与 `data-sync-from-main` 任务，以及 CI 里针对 feed 数据的路径过滤。
 - [x] 工作流合并：13 个定时工作流合并为 `jobs.yml`（见阶段 2）。
 
