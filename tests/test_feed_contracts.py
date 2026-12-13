@@ -71,3 +71,25 @@ def test_unreadable_json_is_a_violation(tmp_path):
     (tmp_path / "health.json").write_text("{not json", encoding="utf-8")
     failed = [f for r in contracts.check_feed(str(tmp_path)) for f in r["failed"]]
     assert failed and failed[0]["errors"][0].startswith("无法读取")
+
+
+def test_audit_survives_without_jsonschema(monkeypatch, tmp_path):
+    """没有 jsonschema 时审计记一条 warn,不能崩:崩溃会让 health.json 停更,watchdog 还会误开 critical Issue。"""
+    import builtins
+    import sys
+
+    from stock_core.feed import audit
+
+    real_import = builtins.__import__
+
+    def fake_import(name, globals=None, locals=None, fromlist=(), level=0):
+        if (name == "contracts" or "contracts" in (fromlist or ())) and level == 1:
+            raise ModuleNotFoundError("No module named 'jsonschema'", name="jsonschema")
+        return real_import(name, globals, locals, fromlist, level)
+
+    monkeypatch.setattr(audit, "issues", [])
+    monkeypatch.delitem(sys.modules, "stock_core.feed.contracts", raising=False)
+    monkeypatch.setattr(builtins, "__import__", fake_import)
+    audit.check_contracts()
+    assert audit.issues == [{"level": "warn", "code": "schema-unavailable",
+                             "message": "无法做结构校验(缺少依赖: jsonschema),本轮跳过"}]

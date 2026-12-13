@@ -24,7 +24,6 @@ import os
 import sys
 from datetime import datetime, timezone
 
-from . import contracts
 from . import lib as fl  # noqa: E402
 
 ROOT = fl.REPO_ROOT
@@ -148,7 +147,16 @@ def check_stock_notes():
 
 
 def check_contracts():
-    """各家族文件是否符合 feed/schema 里的结构契约。前端按同一批 schema 生成类型,不符合就可能显示出错。"""
+    """各家族文件是否符合 feed/schema 里的结构契约。前端按同一批 schema 生成类型,不符合就可能显示出错。
+
+    结构校验依赖 jsonschema;环境里没有时记一条 warn 并跳过,不能让整个审计崩掉
+    (审计崩掉时 health.json 不更新,watchdog 还会把崩溃当成 critical 开 Issue)。
+    """
+    try:
+        from . import contracts
+    except ImportError as exc:
+        flag("warn", "schema-unavailable", f"无法做结构校验(缺少依赖: {exc.name}),本轮跳过")
+        return
     for result in contracts.check_feed():
         failed = result["failed"]
         if failed:
