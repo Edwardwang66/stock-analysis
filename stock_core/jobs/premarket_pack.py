@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""盘前隔夜要素包(premarket-pack.yml 每个交易日 12:40 UTC 自动生成)。
+"""盘前隔夜要素包(jobs.yml 的 premarket-pack 任务 每个交易日 12:40 UTC 自动生成)。
 
 给盘前简报(market_brief.py)与 /desk 供数:
   - 美股期货:ES=F(标普)/ NQ=F(纳指)/ YM=F(道指)实时

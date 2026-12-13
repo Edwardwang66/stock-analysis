@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """每日股票分析日报:选股入库追踪 + 表现回看 + 自选股异动 → GitHub Issue 推送。
 
-流程(由 .github/workflows/daily-digest.yml 在每个交易日美股收盘后运行):
+流程(由 jobs.yml 的 daily-digest 任务 在每个交易日美股收盘后运行):
   1. 把今天 feed/screener/latest.json 的 ≥阈值 选股(按分数取前 TRACK_TOP)追加到
      feed/screener/history.json(选股追踪看板 /tracker 的数据源,保留 60 个交易日)
   2. 取最近一个历史交易日的选股,拉实时报价算「第二天涨没涨」(命中率/平均涨幅)
@@ -261,7 +261,7 @@ def main() -> int:
         btc = m.get("btc", {})
         lines.append(f"- 加密情绪 FNG **{fng.get('value', '—')}**({fng.get('label', '—')}) · BTC {btc.get('price', '—')}({fmt_pct(btc.get('change_pct_24h'))})\n")
 
-    lines.append("---\n_由 daily-digest.yml 自动生成 · 追踪看板:https://edwardwang66.github.io/stock-analysis/tracker/ · 仅供信息参考,非投资建议。_")
+    lines.append("---\n_由 jobs.yml 的 daily-digest 任务 自动生成 · 追踪看板:https://edwardwang66.github.io/stock-analysis/tracker/ · 仅供信息参考,非投资建议。_")
     body = "\n".join(lines)
 
     # 5) 开 Issue(在 Actions 内;本地试跑只打印),并关闭被取代的旧日报 Issue

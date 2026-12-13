@@ -1,0 +1,25 @@
+name: Prepare job
+description: 安装 Python(可选装依赖),并把工作区的 feed/ 换成 data 分支的最新数据。调用前要先 actions/checkout。
+inputs:
+  deps:
+    description: "是否安装 requirements.txt(true / false)"
+    default: "true"
+  feed:
+    description: "是否执行 python -m stock_core.feed.publish checkout(true / false)"
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v7
+      with:
+        python-version-file: .python-version
+        cache: ${{ inputs.deps == 'true' && 'pip' || '' }}
+        cache-dependency-path: requirements.txt
+    - name: 安装依赖
+      if: inputs.deps == 'true'
+      shell: bash
+      run: python -m pip install --require-hashes -r requirements.txt
+    - name: 读取 data 分支最新数据
+      if: inputs.feed == 'true'
+      shell: bash
+      run: python -m stock_core.feed.publish checkout

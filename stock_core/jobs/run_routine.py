@@ -1,6 +1,6 @@
 """每日/每小时例行任务 —— 运行做多做空引擎 + 市场快照,产出一份情报报告写入 feed/。
 
-这就是「在 Claude 里生成一个 routine,不断 post 报告,静态网页不断接受」的本仓实现端:
+说明见 docs/operations/alpha-routine.md。步骤:
   1. 运行流 B 残差统计套利引擎(stock_core/research/statarb.py),得净·扣成本绩效 + 当前持仓簿。
   2. 计算市场状态快照(regime / 广度 / 拥挤代理)。
   3. (可选)调用 LLM 假设工厂产出可审计公式因子候选(默认关闭;见 docs/operations/alpha-routine.md)。

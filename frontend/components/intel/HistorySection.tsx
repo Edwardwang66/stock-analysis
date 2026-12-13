@@ -7,7 +7,7 @@ import Spark from "./Spark";
 
 const INDICES = ["^GSPC", "^IXIC", "000001.SS", "^HSI"];
 
-/** 每日快照历史(market-snapshot.yml 自动累积)。 */
+/** 每日快照历史(jobs.yml 的 market-snapshot 任务 自动累积)。 */
 export default function HistorySection({ hist }: { hist: MarketSnapshot[] }) {
   const t = useT();
   const lang = useLang();

@@ -1,0 +1,538 @@
+name: Scheduled jobs
+run-name: ${{ inputs.task }}
+
+# 全部定时任务。任务时钟(stock_core/jobs/clock.py,由心跳工作流每轮调用)按 .github/schedule.json
+# 用 workflow_dispatch 触发,传入 task;run-name 就是任务名,时钟靠它判断某个任务上次何时运行。
+# 不要在这里加 schedule:GitHub 自带的定时对本仓库延迟数小时,会和时钟重复触发。
+# 手动运行:在 Actions 页选 Scheduled jobs → Run workflow,选择任务。
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 要运行的任务
+        type: choice
+        options:
+          - premarket-pack
+          - brief-premarket
+          - brief-close
+          - alpha-routine
+          - daily-screener
+          - market-snapshot
+          - daily-digest
+          - stock-notes
+          - hyperliquid-monitor
+          - feed-watchdog
+          - funds-13f
+          - chan-stats
+          - monthly-studies
+          - data-archive
+          - data-sync-from-main
+      eod:
+        description: "alpha-routine:收盘后终版,加跑公式因子工厂"
+        type: boolean
+        default: false
+      fast:
+        description: "alpha-routine:fast 模式(缩短区间)"
+        type: boolean
+        default: false
+      threshold:
+        description: "daily-screener:技术评分阈值"
+        default: "80"
+      throttle:
+        description: "stock-notes:每只之间的间隔秒数"
+        default: "1.0"
+      model_limit:
+        description: "stock-notes:用模型撰写的只数上限(0 = 全池;留空用仓库变量 NOTES_MODEL_LIMIT,再没有就是 10)"
+        default: ""
+
+permissions: {}
+
+concurrency:
+  group: jobs-${{ inputs.task }}
+  cancel-in-progress: false
+
+jobs:
+  # 盘前隔夜要素包,并把 live 盘中快照存一份每日副本
+  premarket-pack:
+    if: inputs.task == 'premarket-pack'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/prepare
+        with:
+          deps: "false"
+      - name: 取 live 分支的盘中快照(main 上的 latest.json 是每日副本,真数据在 live)
+        run: |
+          git fetch origin live --depth 1 2>/dev/null \
+            && git checkout origin/live -- feed/intraday/latest.json 2>/dev/null \
+            || echo "live 分支不可用,回退 main 副本"
+      - name: 生成要素包
+        run: python -m stock_core.jobs.premarket_pack
+      - name: 发布到 data 分支
+        run: |
+          python -m stock_core.feed.publish publish --author "premarket-pack[bot]" -m "premarket: 盘前要素包 $(date -u +%F)" feed/intraday/overnight.json feed/intraday/latest.json
+
+  # 盘前简报(数据部分总是发布,有模型密钥时加解读)
+  brief-premarket:
+    if: inputs.task == 'brief-premarket'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      FEED_PUBLICATION_MANIFEST: /tmp/feed-publication-${{ github.run_id }}.json
+      KIND: premarket
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/prepare
+      - name: 生成简报
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          STOCK_MODEL: ${{ vars.STOCK_MODEL }}
+          STOCK_MODEL_EFFORT: ${{ vars.STOCK_MODEL_EFFORT }}
+        run: python -m stock_core.jobs.market_brief --kind "$KIND"
+      - name: 发布到 data 分支
+        run: |
+          python -m stock_core.feed.publish publish --author "market-brief[bot]" -m "brief: ${KIND} 简报 $(date -u +%F)"
+
+  # 收盘前简报
+  brief-close:
+    if: inputs.task == 'brief-close'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      FEED_PUBLICATION_MANIFEST: /tmp/feed-publication-${{ github.run_id }}.json
+      KIND: close
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/prepare
+      - name: 生成简报
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          STOCK_MODEL: ${{ vars.STOCK_MODEL }}
+          STOCK_MODEL_EFFORT: ${{ vars.STOCK_MODEL_EFFORT }}
+        run: python -m stock_core.jobs.market_brief --kind "$KIND"
+      - name: 发布到 data 分支
+        run: |
+          python -m stock_core.feed.publish publish --author "market-brief[bot]" -m "brief: ${KIND} 简报 $(date -u +%F)"
+
+  # 例行报告:做多做空引擎与市场状态;eod=true 时加跑公式因子工厂
+  alpha-routine:
+    if: inputs.task == 'alpha-routine'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      FEED_PUBLICATION_MANIFEST: /tmp/feed-publication-${{ github.run_id }}.json
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/prepare
+      - name: Cache 行情缓存(按天)
+        uses: actions/cache@v6
+        with:
+          path: stock_core/research/data_cache
+          key: data-cache-${{ github.run_id }}
+          restore-keys: |
+            data-cache-
+      - name: Smoke combined automation imports
+        run: python -c "import stock_core.research.factor_factory, stock_core.feed.lib, stock_core.jobs.run_routine, stock_core.research.statarb"
+      - name: 下载演示 universe 行情(SPY + 行业 ETF + 流动大盘)
+        run: |
+          python - <<'PY'
+          from stock_core.research import data as d, statarb as sa
+          tickers = sa.DEMO_UNIVERSE + sa.SECTOR_ETFS + ["SPY"]
+          res = d.fetch_universe(tickers, range_="10y", workers=12)
+          ok = sum(1 for v in res.values() if v > 0)
+          print(f"下载 {ok}/{len(set(tickers))} 成功")
+          PY
+      - name: 运行 routine,产出报告写入 feed/
+        env:
+          FEED_HMAC_SECRET: ${{ secrets.FEED_HMAC_SECRET }}
+          GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          FAST: ${{ inputs.fast }}
+        run: |
+          ARGS=""
+          if [ "$FAST" = "true" ]; then ARGS="--fast"; fi
+          python -m stock_core.jobs.run_routine $ARGS
+      - name: EOD 公式因子工厂(预算化搜索 + 六门控,仅收盘后那班跑)
+        if: inputs.eod
+        env:
+          FEED_HMAC_SECRET: ${{ secrets.FEED_HMAC_SECRET }}
+        run: python -m stock_core.research.factor_factory --publish
+      - name: 发布到 data 分支
+        run: |
+          python -m stock_core.feed.publish publish --author "alpha-routine[bot]" -m "routine: 更新情报馈送 ($(date -u +%Y-%m-%dT%H:%MZ))"
+
+  # 技术评分选股、RS 排名、当日 Issue
+  daily-screener:
+    if: inputs.task == 'daily-screener'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/prepare
+      - name: 扫描并生成清单
+        env:
+          THRESH: ${{ inputs.threshold || '80' }}
+        run: python -m stock_core.jobs.daily_screener --threshold "$THRESH" --concurrency 10
+
+      - name: 发布到 data 分支
+        run: |
+          python -m stock_core.feed.publish publish --author "daily-screener[bot]" -m "screener: 每日技术评分清单 $(date -u +%F)" feed/screener feed/watchlist.json feed/signals/rs-ranks.json feed/signals/rs-history.json
+
+      - name: 创建/更新当日 Issue(同日去重防刷屏,旧日自动关闭)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          THRESH: ${{ inputs.threshold || '80' }}
+        run: |
+          DATE=$(date -u +%F)
+          COUNT=$(python -c "import json;print(json.load(open('feed/screener/latest.json'))['count'])")
+          TITLE="📈 每日选股 技术评分≥$THRESH · $DATE($COUNT 只)"
+          gh label create daily-screener --color 0E8A16 --description "每日技术评分选股清单" 2>/dev/null || true
+          # push 路径触发/手动 dispatch 会让本工作流一天跑多次:已有当日 Issue 则更新,不再新开
+          EXIST=$(gh issue list --state open --search "in:title 每日选股 $DATE" \
+                    --json number --jq '.[0].number // empty')
+          if [ -n "$EXIST" ]; then
+            gh issue edit "$EXIST" --title "$TITLE" --body-file feed/screener/issue.md --add-label daily-screener
+            echo "已更新当日 Issue #$EXIST"
+          else
+            EXIST=$(gh issue create --title "$TITLE" --body-file feed/screener/issue.md \
+              --label daily-screener --assignee "${{ github.repository_owner }}" | grep -oE '[0-9]+$' || true)
+            [ -n "$EXIST" ] && echo "已创建当日 Issue #$EXIST" || echo "issue create failed"
+          fi
+          # 只保留当日一张:旧日的选股 Issue 已被 /screener 与 feed/screener/history.json 取代,自动关闭防止长期堆积
+          gh issue list --state open --limit 300 --search "in:title 每日选股" --json number,title \
+            --jq '.[] | select(.title | contains("每日选股")) | .number' \
+            | while read -r n; do
+                if [ -n "$EXIST" ] && [ "$n" = "$EXIST" ]; then continue; fi
+                gh issue close "$n" --comment "已被 $DATE 的清单取代(历史入库见 /tracker),自动关闭。" || echo "issue close failed: #$n"
+                sleep 2   # 每张 2 次写请求,限速在 GitHub 二级限流(80 次/分钟)之下
+              done
+
+  # 指数、恐惧贪婪指数、BTC 的每日快照
+  market-snapshot:
+    if: inputs.task == 'market-snapshot'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/prepare
+        with:
+          deps: "false"
+      - name: 抓取快照
+        run: python -m stock_core.jobs.market_snapshot
+      - name: 发布到 data 分支
+        run: |
+          python -m stock_core.feed.publish publish --author "market-snapshot[bot]" -m "market: 每日快照 $(date -u +%F)" feed/market/history.json
+
+  # 选股胜率、研究简报、选股追踪入库、日报 Issue
+  daily-digest:
+    if: inputs.task == 'daily-digest'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/prepare
+        with:
+          deps: "false"
+      - name: 重算选股前瞻胜率(持有 1/5/20 个交易日)
+        # 取价失败不影响日报:保留上一份 winrate.json
+        run: python -m stock_core.jobs.winrate || echo "::warning::胜率重算失败,沿用上一份"
+      - name: 研究简报(对 feed 自身数据的交叉核对)
+        run: python -m stock_core.research.deep_research || echo "::warning::研究简报失败,沿用上一份"
+      - name: 生成日报 + 开 Issue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m stock_core.jobs.daily_digest
+      - name: 发布到 data 分支
+        run: |
+          python -m stock_core.feed.publish publish --author "daily-digest[bot]" -m "screener: 选股追踪入库 $(date -u +%F)" feed/screener/history.json feed/screener/winrate.json feed/stock-notes/stance-history.json feed/research/latest.json
+
+  # 全池个股解读
+  stock-notes:
+    if: inputs.task == 'stock-notes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    env:
+      FEED_PUBLICATION_MANIFEST: /tmp/feed-publication-${{ github.run_id }}.json
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/prepare
+      - name: 全池个股解读(代码取数,模型撰写,规则兜底)
+        env:
+          NOTES_THROTTLE: ${{ inputs.throttle || '1.0' }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          STOCK_MODEL: ${{ vars.STOCK_MODEL }}
+          STOCK_MODEL_EFFORT: ${{ vars.STOCK_MODEL_EFFORT }}
+          NOTES_MODEL_LIMIT: ${{ inputs.model_limit || vars.NOTES_MODEL_LIMIT || '10' }}
+        run: python -m stock_core.jobs.stock_notes
+
+      - name: 发布到 data 分支
+        run: |
+          python -m stock_core.feed.publish publish --author "stock-notes[bot]" -m "notes: 每日个股解读 $(date -u +%F)"
+
+  # Hyperliquid 衍生品快照与 Pre-IPO 历史
+  hyperliquid-monitor:
+    if: inputs.task == 'hyperliquid-monitor'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      FEED_PUBLICATION_MANIFEST: /tmp/feed-publication-${{ github.run_id }}.json
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/prepare
+      - name: 运行监控
+        env:
+          FEED_HMAC_SECRET: ${{ secrets.FEED_HMAC_SECRET }}
+          GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python -m stock_core.jobs.hyperliquid_monitor --publish
+      - name: Pre-IPO/24-7 历史追加(幂等)
+        run: python -m stock_core.jobs.preipo_history
+      - name: 发布到 data 分支
+        run: |
+          python -m stock_core.feed.publish publish --author "hl-monitor[bot]" -m "hl: 衍生品情报快照 ($(date -u +%Y-%m-%dT%H:%MZ))"
+
+  # feed 审计;盘中快照断流时补跑;critical 时开 Issue
+  feed-watchdog:
+    if: inputs.task == 'feed-watchdog'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/prepare
+        with:
+          deps: "false"
+      - name: 三级备胎:live 盘中流 >30 分钟陈旧则就地补跑一轮
+        run: |
+          # 只在盘中流应当在岗的时段补跑(工作日 00-20 点 UTC,与 intraday-report.yml 的 cron 同窗,含 20:25 这一班);
+          # 周末/夜间 live 本来就静止,补跑只会产出无意义的重复快照。
+          H=$(date -u +%H); DOW=$(date -u +%u)
+          if [ "$DOW" -gt 5 ] || [ "$H" -gt 20 ]; then echo "非盘中流时段,跳过备胎检查"; exit 0; fi
+          git fetch origin live:live 2>/dev/null || true
+          AGE=99999
+          if git show live:feed/intraday/latest.json > /tmp/live_latest.json 2>/dev/null; then
+            AGE=$(python -c "import json,datetime as d; at=json.load(open('/tmp/live_latest.json')).get('at',''); print(int((d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(at)).total_seconds()) if at else 99999)" 2>/dev/null || echo 99999)
+          fi
+          echo "live 年龄 ${AGE}s"
+          if [ "$AGE" -lt 1800 ]; then echo "盘中流健康,跳过"; exit 0; fi
+          echo "⚠️ 盘中流断流(${AGE}s),三级备胎补跑"
+          git worktree add /tmp/live live 2>/dev/null || true
+          mkdir -p /tmp/live/feed/intraday
+          cp /tmp/live_latest.json /tmp/live/feed/intraday/latest.json 2>/dev/null || true
+          INTRADAY_OUT=/tmp/live/feed/intraday/latest.json INTRADAY_PRODUCER=watchdog python -m stock_core.jobs.intraday_report || exit 0
+          cd /tmp/live
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # -f:live 分支的 .gitignore 拦 feed/intraday/,裸 add 退出码 1 会让整个 job 失败(2026-09-11 起连续失败的根因)
+          git add -f feed/intraday/latest.json
+          git diff --cached --quiet || { git commit -m "intraday: $(date -u +%H:%M) (watchdog兜底)"; git push origin live || true; }
+      - name: 运行审计并写 health.json
+        id: audit
+        run: |
+          # 不经 tee 管道:exit_code 必须是 audit_feed.py 自己的退出码,而不是 tee 的
+          set +e
+          python -m stock_core.feed.audit --write > /tmp/audit.txt 2>&1
+          code=$?
+          cat /tmp/audit.txt
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          {
+            echo "report<<AUDIT_EOF"
+            cat /tmp/audit.txt
+            echo "AUDIT_EOF"
+          } >> "$GITHUB_OUTPUT"
+      - name: 发布到 data 分支
+        run: |
+          python -m stock_core.feed.publish publish --author "feed-watchdog[bot]" -m "watchdog: 更新 health.json" feed/health.json
+      - name: critical 时开 Issue(去重),恢复后自动关闭
+        # health.json 已在上一步提交;只要审计跑出了退出码就维护 Issue,即使 push 失败也不跳过
+        if: ${{ always() && steps.audit.outputs.exit_code != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT: ${{ steps.audit.outputs.report }}
+          EXIT_CODE: ${{ steps.audit.outputs.exit_code }}
+        run: |
+          # 查询失败(API 抖动/限流)时跳过本轮 Issue 维护:不误开重复 Issue,也不影响已提交的 health.json
+          if ! OPEN=$(gh issue list --label feed-stale --state open --json number --jq '.[].number'); then
+            echo "::warning::gh issue list 失败,本轮跳过 Issue 维护"; exit 0
+          fi
+          if [ "$EXIT_CODE" = "0" ]; then
+            for n in $OPEN; do
+              gh issue close "$n" --comment "$(printf '✅ %s 审计已无 critical 问题,自动关闭。\n```\n%s\n```' "$(date -u +%FT%H:%MZ)" "$REPORT")" \
+                || echo "issue close failed: #$n"
+            done
+            exit 0
+          fi
+          if [ -n "$OPEN" ]; then echo "已有未关闭告警,跳过"; exit 0; fi
+          gh label create feed-stale --color D93F0B --description "feed 数据陈旧/不连贯" 2>/dev/null || true
+          gh issue create \
+            --title "⚠️ feed 审计发现 critical 问题" \
+            --label feed-stale \
+            --assignee "${{ github.repository_owner }}" \
+            --body "$(printf '审计输出:\n```\n%s\n```\n看板: https://edwardwang66.github.io/stock-analysis/intel/' "$REPORT")" \
+            || echo "issue create failed"
+
+  # 13F 持仓;有新披露才开 Issue
+  funds-13f:
+    if: inputs.task == 'funds-13f'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/prepare
+        with:
+          deps: "false"
+      - name: 检查/解析 13F
+        run: python -m stock_core.jobs.funds_13f
+      - name: 发布到 data 分支
+        id: publish
+        run: |
+          python -m stock_core.feed.publish publish --author "funds-13f[bot]" -m "funds: 13F 持仓更新 $(date -u +%F)" feed/funds
+      - name: 新披露开 Issue
+        if: steps.publish.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ASOF=$(python -c "import json;print(json.load(open('feed/funds/situational-awareness.json'))['asof'])")
+          gh issue create --title "🦅 Situational Awareness LP 新 13F 披露(截至 $ASOF)" \
+            --assignee "${{ github.repository_owner }}" \
+            --body "新一期 13F 已解析入库 data 分支 feed/funds/situational-awareness.json,情报看板已自动更新。如需调整每日分析池,请更新 feed/watchlist.json。"
+
+  # 全宇宙缠论买卖点统计
+  chan-stats:
+    if: inputs.task == 'chan-stats'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/prepare
+      - name: 全宇宙统计
+        run: python -m stock_core.jobs.chan_stats
+      - name: 发布到 data 分支
+        run: |
+          python -m stock_core.feed.publish publish --author "chan-stats[bot]" -m "signals: 缠论买卖点统计 $(date -u +%F)" feed/signals/chan-stats.json
+
+  # 月度 PBO 与下沉对照研究
+  monthly-studies:
+    if: inputs.task == 'monthly-studies'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    env:
+      FEED_PUBLICATION_MANIFEST: /tmp/feed-publication-${{ github.run_id }}.json
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/prepare
+      - name: Smoke combined automation imports
+        run: python -c "import stock_core.feed.lib, stock_core.research.statarb, stock_core.research.study_downshift, stock_core.research.study_pbo"
+      - name: 下载行情(大盘 + 行业ETF + SPY)
+        run: |
+          python - <<'PY'
+          from stock_core.research import data as d, statarb as sa
+          res = d.fetch_universe(sa.DEMO_UNIVERSE + sa.SECTOR_ETFS + ["SPY"], range_="10y", workers=12)
+          print("ok:", sum(1 for v in res.values() if v > 0))
+          PY
+      - name: 取回 data 分支上的成分股缓存(保证跨月使用同一份 S&P600 成分)
+        run: |
+          if [ -f feed/studies/sp600_universe.json ]; then cp feed/studies/sp600_universe.json stock_core/research/sp600_universe.json; fi
+      - name: PBO 参数网格研究
+        env:
+          FEED_HMAC_SECRET: ${{ secrets.FEED_HMAC_SECRET }}
+        run: python -m stock_core.research.study_pbo --publish
+      - name: Universe 下沉对照
+        env:
+          FEED_HMAC_SECRET: ${{ secrets.FEED_HMAC_SECRET }}
+        run: python -m stock_core.research.study_downshift --publish
+      - name: 回写成分股缓存
+        run: |
+          mkdir -p feed/studies
+          cp stock_core/research/sp600_universe.json feed/studies/sp600_universe.json
+      - name: 发布到 data 分支
+        run: |
+          python -m stock_core.feed.publish publish --author "monthly-studies[bot]" -m "studies: 月度 PBO + 下沉对照 ($(date -u +%Y-%m))" feed/studies
+
+  # 归档超期 feed 文件到 GitHub Release
+  data-archive:
+    if: inputs.task == 'data-archive'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/prepare
+        with:
+          deps: "false"
+      - name: 打包超期文件
+        run: python -m stock_core.feed.archive pack --root . --out "$RUNNER_TEMP/archive"
+      - name: 上传到 Release 并下载回来核对
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/archive"
+          dl="$RUNNER_TEMP/archive-downloaded"
+          existing="$RUNNER_TEMP/archive-existing"
+          mkdir -p "$dl" "$existing"
+          python - "$out/pack.json" > "$RUNNER_TEMP/assets.tsv" <<'PY'
+          import json, sys
+          for e in json.load(open(sys.argv[1]))["entries"]:
+              print(f"{e['release_tag']}\t{e['asset']}\t{e['month']}")
+          PY
+          # Release 上已有同名附件时先取回并合并,避免上传时覆盖掉已归档的内容
+          while IFS=$'\t' read -r tag asset month; do
+            if gh release view "$tag" --json assets --jq '.assets[].name' 2>/dev/null | grep -qxF "$asset"; then
+              gh release download "$tag" --pattern "$asset" --dir "$existing" --clobber
+            fi
+          done < "$RUNNER_TEMP/assets.tsv"
+          python -m stock_core.feed.archive merge --manifest "$out/pack.json" --out "$out" --existing "$existing"
+          while IFS=$'\t' read -r tag asset month; do
+            if ! gh release view "$tag" >/dev/null 2>&1; then
+              gh release create "$tag" --title "feed 归档 $month" --latest=false \
+                --notes "data 分支 feed/ 中超出保留期的文件,按家族打包。索引见 data 分支 feed/archive/index.json。"
+            fi
+            gh release upload "$tag" "$out/$asset" --clobber
+            gh release download "$tag" --pattern "$asset" --dir "$dl" --clobber
+          done < "$RUNNER_TEMP/assets.tsv"
+      - name: 核对通过后删除并更新索引
+        run: |
+          python -m stock_core.feed.archive prune --root . --manifest "$RUNNER_TEMP/archive/pack.json" \
+            --downloaded "$RUNNER_TEMP/archive-downloaded" --touched "$RUNNER_TEMP/touched.txt"
+      - name: 发布到 data 分支
+        run: |
+          python -m stock_core.feed.publish publish --author "data-maintenance[bot]" -m "archive: 归档超期 feed 文件 ($(date -u +%Y-%m))" --paths-from "$RUNNER_TEMP/touched.txt"
+
+  # 切换期工具:把 main 的 feed/ 镜像到 data 分支(main 的 feed 数据删除后一并移除)
+  data-sync-from-main:
+    if: inputs.task == 'data-sync-from-main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/prepare
+        with:
+          deps: "false"
+          feed: "false"
+      - name: 把 main 的 feed/ 镜像到 data 分支
+        run: |
+          python -m stock_core.feed.publish sync --author "data-maintenance[bot]" -m "data: 从 main@${GITHUB_SHA::9} 同步 feed/"

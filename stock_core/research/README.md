@@ -1,7 +1,6 @@
 # 回测与研究
 
-> **Status:** Current
-> **Scope:** Python 研究子系统的安装、入口、输出与局限。
+Python 研究子系统的安装、入口、输出与局限。
 
 ## 范围
 
@@ -40,7 +39,7 @@ python3.11 -m venv .venv
 | [`crypto_pnl.py`](crypto_pnl.py) | Hyperliquid 因子组合与 Ridge 盈亏诊断 | 只读缓存；需要已跟踪的标的池和被忽略的 Hyperliquid 缓存 | 标准输出；历史页 [`backtest-crypto.md`](../../docs/research/history/backtest-crypto.md) | 同样有不随周期调整的 purge 边界，且不模拟交易成本。 |
 | [`cryptodata.py`](cryptodata.py) | Hyperliquid K 线与资金费率加载器 | 命令行每次运行都实时选标的池并重写已跟踪的标的池文件；已存在的被忽略缓存文件无限期复用，只有缺失的文件才访问实时 API。要刷新就删除文件，或调用 `fetch_candles(..., force=True)` 和 `fetch_funding(..., force=True)` | 缓存生产者；历史页 [`backtest-crypto.md`](../../docs/research/history/backtest-crypto.md) 和 [`backtest-crypto_pipeline.md`](../../docs/research/history/backtest-crypto_pipeline.md) | 实时选出的标的池可能配上过旧的逐品种缓存；历史短且会漂移，也无法逐字节复现旧快照。 |
 | [`data.py`](data.py) | Yahoo 日线 OHLCV 下载 | 访问 Yahoo 网络；写入被忽略的股票缓存 | 缓存生产者；使用方见下表各行 | 非官方数据源，只能取到当前仍可用的代码；默认的标的池下载不含 `statarb.py` 需要的行业 ETF。 |
-| [`deep_research.py`](deep_research.py) | 用 feed 自身数据对引擎、持仓簿、因子工厂与看板做确定性交叉核对，结论分 confirmed、refuted、open 三种 | 只读 `feed/` 文件，不访问网络、不调用模型；工作流里先运行 `python -m stock_core.feed.publish checkout`；`daily-digest.yml` 每个交易日运行一次 | 写 `feed/research/latest.json`（schema 为 `feed/schema/research-brief.schema.json`）；`--print` 只打印不写文件 | confirmed 只说明对已记录数据的计算可复现，不说明分析正确；样本少于 10 或依据的数据超过 7 天的结论会被驳回。 |
+| [`deep_research.py`](deep_research.py) | 用 feed 自身数据对引擎、持仓簿、因子工厂与看板做确定性交叉核对，结论分 confirmed、refuted、open 三种 | 只读 `feed/` 文件，不访问网络、不调用模型；工作流里先运行 `python -m stock_core.feed.publish checkout`；`jobs.yml` 的 `daily-digest` 任务 每个交易日运行一次 | 写 `feed/research/latest.json`（schema 为 `feed/schema/research-brief.schema.json`）；`--print` 只打印不写文件 | confirmed 只说明对已记录数据的计算可复现，不说明分析正确；样本少于 10 或依据的数据超过 7 天的结论会被驳回。 |
 | [`experiment_regime.py`](experiment_regime.py) | TQM regime 与阈值敏感性 | 只读缓存；需要股票与 SPY 缓存 | 标准输出；历史页 [`backtest-tqm.md`](../../docs/research/history/backtest-tqm.md) | 事后的敏感性演示，不是留出期上的策略估计。 |
 | [`factor_factory.py`](factor_factory.py) | 带统计与成本闸门的确定性公式候选因子工厂 | 只读缓存；工作流预取股票价格、SPY 基准和行业 ETF。PIT 读已跟踪的 `pit_sp500.json`，不会自动刷新；文件缺失或无效时打印警告后跳过过滤 | 标准输出；可选的 feed 报告；没有专门的 Markdown 结果 | 广度闸门明确未实现；切分是事后的；PIT 快照缺失或过旧会削弱成分过滤，但不会中止运行。 |
 | [`factor_pipeline.py`](factor_pipeline.py) | 中性化股票因子 IC、分层与滚动 holdout | 只读缓存；需要股票、行业映射与 SPY 缓存 | 标准输出；历史页 [`backtest-pipeline.md`](../../docs/research/history/backtest-pipeline.md) | 展示的滚动重建除最后滚动的那个月外，都与选因子的样本重叠；不是独立的多月 OOS 检验。 |

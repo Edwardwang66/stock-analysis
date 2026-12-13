@@ -1,7 +1,6 @@
 # 工作流运维
 
-> **Status:** Current
-> **Scope:** GitHub Actions 清单、写入目标、权限、手动操作与故障排查。
+GitHub Actions 清单、写入目标、权限、手动操作与故障排查。
 
 ## 运行模型
 
@@ -9,7 +8,7 @@ GitHub Actions 负责 CI、Pages 部署、生成 feed 数据、维护 `live` 分
 
 - **feed 写入**：所有写入任务都按「`publish_data.py checkout` → 运行生产者 → `publish_data.py publish`」三步，只写 `data` 分支（详见 [feed README](../../feed/README.md#写入只经过-stock_corefeedpublishpy)）。各任务的并发组互相独立；跨任务冲突由发布脚本处理：以 `data` 最新提交为基础重新叠加，必要时重建索引，最多重试 5 次，仍失败则任务失败。
 - **`main` 写入**：只有 `feed-validate` 在并入外部 push 投递后，删除 `main` 上对应的 inbox 文件。
-- **`live` 写入**：`intraday-report` 和 watchdog 的备胎补跑，写 `feed/intraday/latest.json`；心跳另外把每轮事件累计进 `feed/intraday/event-heat.json`（近 7 天事件热度榜）。
+- **`live` 写入**：心跳工作流 `intraday-report.yml` 与 `feed-watchdog` 任务的补跑，写 `feed/intraday/latest.json`；心跳另外把每轮事件累计进 `feed/intraday/event-heat.json`（近 7 天事件热度榜）。
 
 工作流策略测试会检查以上约束，见 `tests/test_workflow_policy.py`。
 
@@ -17,35 +16,47 @@ GitHub Actions 负责 CI、Pages 部署、生成 feed 数据、维护 `live` 分
 
 GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5 个工作流各 40 次：中位延迟 4.5–7.8 小时，200 次里只有 1 次在 30 分钟内启动），所以定时不靠它：
 
-- 时间表在 `.github/schedule.json`（UTC），每项是工作流、cron 表达式、宽限分钟数和可选的输入。
+- 所有定时任务都在一个工作流 `jobs.yml` 里，每个任务是一个 job，由输入 `task` 选择；`run-name` 就是任务名。
+- 时间表在 `.github/schedule.json`（UTC），每项是任务名、cron 表达式、宽限分钟数和可选的输入。
 - 心跳工作流 `intraday-report.yml` 是一条靠 `workflow_dispatch` 自续的链，全天运行，每轮约 5 分钟调用一次 `python -m stock_core.jobs.clock tick`。
-- `tick` 对每个工作流取最近一次已到点、且在宽限期内的计划时刻，查它最近一次运行的创建时间；运行早于计划时刻才用 `workflow_dispatch` 触发。所以任务最多晚约 6 分钟；心跳中断后恢复时，宽限期内错过的任务会补跑；重复执行不会重复触发。
-- 时间表里的工作流不能保留自己的 `schedule`，否则 GitHub 迟到的触发会让它多跑一次。`tests/test_clock.py` 会检查这一点，也会检查只有心跳工作流使用 GitHub `schedule`。
+- `tick` 对每个任务取最近一次已到点、且在宽限期内的计划时刻，查这个时刻之后有没有该任务的运行（按 `run-name` 识别）；没有才用 `workflow_dispatch` 触发。所以任务最多晚约 6 分钟；心跳中断后恢复时，宽限期内错过的任务会补跑；重复执行不会重复触发。
+- `jobs.yml` 不能有自己的 `schedule`，否则 GitHub 迟到的触发会让任务多跑一次。`tests/test_clock.py` 会检查这一点、时间表里的任务都有对应的 job，以及只有心跳工作流使用 GitHub `schedule`。
 - 改时间：只改 `.github/schedule.json`，合并后下一棒心跳生效。查看时间表：`python -m stock_core.jobs.clock list`；演练：`python -m stock_core.jobs.clock tick --dry-run`（需要 `GH_TOKEN` 和 `GITHUB_REPOSITORY`）。
 - 心跳断了怎么办：GitHub cron `*/15 * * * *` 会重新点火，但可能迟到数小时；也可以手动运行一次心跳工作流。
 
 ## 清单
+
+六个工作流：
 
 | 工作流 | 作用 | 触发 | 写入 | 权限 |
 |---|---|---|---|---|
 | `tests.yml`（CI） | 前端检查与构建冒烟；Python 测试；actionlint、zizmor、工作流策略、Markdown 链接；总闸门 | PR；push `main`（忽略生成数据路径）；手动 | 无 | `contents: read` |
 | `deploy-pages.yml` | 构建并部署静态站，feed 快照取自 `data` 分支 | push `main` 的 `frontend/**`、`feed/schema/**`、`.node-version`、本文件；手动；npm 依赖合并后由 Dependabot 合并任务触发 | Pages | 构建 `contents: read`；部署 `pages: write`、`id-token: write` |
 | `dependabot-merge.yml` | CI 通过后按 CI 验证的 SHA 合并 Dependabot PR | `CI` 完成（`workflow_run`） | `main`（squash 合并） | 顶层 `{}`；任务 `contents/pull-requests/actions: write` |
-| `alpha-routine.yml` | 例行报告；收盘后跑公式因子工厂 | 时钟 `20 14-21 * * 1-5`、`30 22 * * 1-5`；手动（`fast`） | `data`（清单记录的报告、信号、市场、索引） | `contents: write` |
-| `hyperliquid-monitor.yml` | Hyperliquid 衍生品快照与 Pre-IPO 历史 | 时钟 `10 */2 * * *`；手动 | `data` | `contents: write` |
-| `daily-screener.yml` | 技术评分选股、RS 排名、当日 Issue | 时钟 `30 22 * * 1-5`；相关脚本 push；手动（`threshold`） | `data`（`screener/`、`watchlist.json`、RS 文件）；Issue | `contents: write`、`issues: write` |
-| `daily-digest.yml` | 重算选股前瞻胜率（持有 1/5/20 个交易日）、研究简报、选股追踪入库、日报 Issue | 时钟 `30 23 * * 1-5`；手动 | `data`（`screener/history.json`、`screener/winrate.json`、`research/latest.json`、`stock-notes/stance-history.json`）；Issue | `contents: write`、`issues: write` |
-| `stock-notes.yml` | 个股解读：代码取数，模型撰写叙述字段，规则版兜底 | 时钟 `0 1 * * 2-6`；手动（`throttle`、`model_limit`） | `data`（`stock-notes/`、当日汇总 Markdown） | `contents: write`；Secret `ANTHROPIC_API_KEY`（可缺） |
-| `market-brief.yml` | 盘前与收盘前简报：代码整理数据，模型写解读（可缺） | 时钟 `55 12 * * 1-5`（盘前）、`45 19 * * 1-5`（收盘前）；手动（`kind`） | `data`（`screener/analysis-premarket-*.md`、`analysis-close-*.md`） | `contents: write`；Secret `ANTHROPIC_API_KEY`（可缺） |
-| `market-snapshot.yml` | 指数、FNG、BTC 历史 | 时钟 `30 7 * * 1-5`、`45 22 * * 1-5`；相关脚本 push；手动 | `data`（`market/history.json`） | `contents: write` |
-| `premarket-pack.yml` | 盘前要素包，并把 `live` 盘中快照存一份每日副本 | 时钟 `40 12 * * 1-5`；相关脚本 push；手动 | `data`（`intraday/overnight.json`、`intraday/latest.json`） | `contents: write` |
-| `chan-stats.yml` | 缠论买卖点统计 | 时钟 `30 0 * * 6`；相关脚本 push；手动 | `data`（`signals/chan-stats.json`） | `contents: write` |
-| `funds-13f.yml` | 13F 持仓；有新披露才开 Issue | 时钟 `0 10 * * 1,4`；手动 | `data`（`funds/`）；Issue | `contents: write`、`issues: write` |
-| `monthly-studies.yml` | 月度 PBO 与下沉对照研究 | 时钟 `0 23 1 * *`；手动 | `data`（研究报告、`studies/`） | `contents: write` |
 | `feed-validate.yml` | 校验外部签名报告并并入（[外部报告接入](../report-ingress.md)） | push `main` 的 `feed/inbox/**`；`pull_request_target`（只校验）；`repository_dispatch`（`openclaw-report`） | `data`（报告、索引）；`main`（删除已并入的 inbox 文件） | 校验 `contents: read`；发布 `contents: write` |
-| `feed-watchdog.yml` | 审计新鲜度与一致性；盘中流断流时补跑；critical 时开 Issue | 时钟 `0 9,21 * * *`、`25 0-20/1 * * 1-5`；手动 | `data`（`health.json`）；`live`；Issue | `contents: write`、`issues: write` |
-| `intraday-report.yml`（心跳） | 全天自续的链，每轮约 5 分钟：运行任务时钟；工作日 00:00–20:59 UTC 另做盘中快照备胎并累计事件热度榜 | 自续（`workflow_dispatch`）；GitHub cron `*/15 * * * *` 仅用于链断后重新点火；相关脚本 push；手动 | `live`；触发其他工作流 | `contents: write`、`actions: write` |
-| `data-maintenance.yml` | 每月归档超期 feed 文件；切换期从 `main` 同步 | 时钟 `17 3 1 * *`；手动（`archive` / `sync-from-main`） | `data`；Release `feed-archive-YYYY-MM` | `contents: write` |
+| `intraday-report.yml`（心跳） | 全天自续的链，每轮约 5 分钟：运行任务时钟；工作日 00:00–20:59 UTC 另做盘中快照并累计事件热度榜 | 自续（`workflow_dispatch`）；GitHub cron `*/15 * * * *` 仅用于链断后重新点火；相关脚本 push；手动 | `live`；触发 `jobs.yml` | `contents: write`、`actions: write` |
+| `jobs.yml` | 全部定时任务，见下表 | 任务时钟；手动（选 `task`） | 见下表 | 顶层 `{}`；每个任务单独声明 |
+
+`jobs.yml` 的任务（共用的准备步骤在 `.github/actions/prepare`：装 Python、按需装依赖、读取 `data` 分支）：
+
+| 任务 | 作用 | 时钟（UTC） | 写入 | 权限 |
+|---|---|---|---|---|
+| `premarket-pack` | 盘前要素包，并把 `live` 盘中快照存一份每日副本 | `40 12 * * 1-5` | `data`（`intraday/overnight.json`、`intraday/latest.json`） | `contents: write` |
+| `brief-premarket`、`brief-close` | 盘前与收盘前简报：代码整理数据，模型写解读（可缺） | `55 12 * * 1-5`、`45 19 * * 1-5` | `data`（`screener/analysis-premarket-*.md`、`analysis-close-*.md`） | `contents: write`；Secret `ANTHROPIC_API_KEY`（可缺） |
+| `alpha-routine` | 例行报告；`eod=true` 时加跑公式因子工厂（[例行报告](alpha-routine.md)） | `20 14-21 * * 1-5`、`30 22 * * 1-5`（eod） | `data`（报告、信号、市场、因子、索引） | `contents: write` |
+| `daily-screener` | 技术评分选股、RS 排名、当日 Issue；输入 `threshold` | `30 22 * * 1-5` | `data`（`screener/`、`watchlist.json`、RS 文件）；Issue | `contents: write`、`issues: write` |
+| `market-snapshot` | 指数、FNG、BTC 历史 | `30 7 * * 1-5`、`45 22 * * 1-5` | `data`（`market/history.json`） | `contents: write` |
+| `daily-digest` | 选股前瞻胜率、研究简报、选股追踪入库、日报 Issue | `30 23 * * 1-5` | `data`（`screener/history.json`、`screener/winrate.json`、`research/latest.json`、`stock-notes/stance-history.json`）；Issue | `contents: write`、`issues: write` |
+| `stock-notes` | 个股解读：代码取数，模型撰写叙述字段，规则版兜底；输入 `throttle`、`model_limit` | `0 1 * * 2-6` | `data`（`stock-notes/`、当日汇总 Markdown） | `contents: write`；Secret `ANTHROPIC_API_KEY`（可缺） |
+| `hyperliquid-monitor` | Hyperliquid 衍生品快照与 Pre-IPO 历史 | `10 */2 * * *` | `data` | `contents: write` |
+| `feed-watchdog` | 审计新鲜度与一致性；盘中快照断流时补跑；critical 时开 Issue | `0 9,21 * * *`、`25 0-20 * * 1-5` | `data`（`health.json`）；`live`；Issue | `contents: write`、`issues: write` |
+| `funds-13f` | 13F 持仓；有新披露才开 Issue | `0 10 * * 1,4` | `data`（`funds/`）；Issue | `contents: write`、`issues: write` |
+| `chan-stats` | 缠论买卖点统计 | `30 0 * * 6` | `data`（`signals/chan-stats.json`） | `contents: write` |
+| `monthly-studies` | 月度 PBO 与下沉对照研究 | `0 23 1 * *` | `data`（研究报告、`studies/`） | `contents: write` |
+| `data-archive` | 每月归档超期 feed 文件 | `17 3 1 * *` | `data`；Release `feed-archive-YYYY-MM` | `contents: write` |
+| `data-sync-from-main` | 切换期工具：把 `main` 的 `feed/` 镜像到 `data`（`main` 的 feed 数据删除后移除） | 只手动 | `data` | `contents: write` |
+
+合并前，选股、缠论统计、盘前要素包、市场快照会在相关脚本 push 到 `main` 时自动跑一次；合并后不再自动跑，改了这些脚本要手动运行对应任务确认。
 
 ## Variables 与 Secrets
 
@@ -59,33 +70,34 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 
 - 写入任务从 `main` 手动触发；发布脚本总是写 `data`，与触发分支无关。手动触发后，时钟会把这次运行算作已完成，不会在同一计划时刻再触发一次。
 - 重跑前先看上一次运行和 `data` 分支的最新提交。能重跑失败任务时，优先重跑失败任务。
+- 手动运行定时任务：Actions 页选 `Scheduled jobs` → Run workflow，选择 `task` 和需要的输入。
 - `feed-validate.yml` 声明了 `workflow_dispatch`，但两个任务都不接受这个事件，手动触发是空跑。
-- 切换写入目标或修复数据时，可以手动运行 `data-maintenance.yml` 的 `sync-from-main`；只有 `main` 的 `index.json` 比 `data` 新时才会执行。
+- 切换写入目标或修复数据时，可以手动运行 `data-sync-from-main` 任务；只有 `main` 的 `index.json` 比 `data` 新时才会执行。
 - 修正数据：向 `data` 提交新的提交，不要强推。
 
 ## 故障排查
 
-- **watchdog**：直接捕获 `audit_feed.py` 的退出码；即使审计报告 critical，也照常发布 `health.json`。盘中补跑失败时这一步仍退出 0，绿色运行不代表 `live` 快照是新的。
+- **feed-watchdog**：直接捕获 `audit_feed.py` 的退出码；即使审计报告 critical，也照常发布 `health.json`。盘中补跑失败时这一步仍退出 0，绿色运行不代表 `live` 快照是新的。
 - **funds-13f**：发布失败时任务失败、不开 Issue；没有新数据时也不开 Issue。
 - **stock-notes**：单个标的失败会重试一次，最后打印失败清单；可能以退出码 0 发布部分覆盖。模型调用失败、拒答、被截断或输出没通过校验时，该只保留规则版并在日志里说明原因；每次运行的调用次数、失败次数、token 与估算费用写在运行摘要和 `stock-notes/model-usage.json`。
 - **market-brief**：数据部分总是发布；模型不可用、拒答、输出含交易指令用词或有数字与数据对不上时，只发布数据部分并在日志里说明原因。收盘前简报读 `live` 分支的盘中快照，取不到时用 `data` 上的每日副本，快照超过 30 分钟会在简报里标明。
-- **Hyperliquid 与研究发布**：`publish_report()` 失败只打印、不让任务失败（计划随工作流合并修复）。
+- **Hyperliquid、研究与因子工厂的报告发布**：报告没通过校验时任务失败（退出码 1）。
 - **心跳与 watchdog 的 `live` 推送**：尽力而为；以 `live` 上的 `at` 和 `producer` 字段为准。
-- **任务没有按时运行**：先看心跳工作流最近一次运行的日志里「到点」和「时钟」两行；心跳本身停了就手动运行一次。
+- **任务没有按时运行**：先看心跳工作流最近一次运行的日志里「到点」和「时钟」两行；心跳本身停了就手动运行一次。Actions 页里 `Scheduled jobs` 的每次运行以任务名为标题。
 
 对任何写入任务，都要核对运行的检出 SHA、`data` 分支上的结果提交和预期路径。脚本有意吞掉失败时，绿色运行不能作为证据。
 
 ## 变更清单
 
-- 工作流的文件名、触发、权限、并发、命令或写入目标变了，同步更新上面的清单。
-- 新的定时任务：工作流只声明 `workflow_dispatch`，时间写进 `.github/schedule.json`。
+- 工作流或任务的触发、权限、并发、命令或写入目标变了，同步更新上面的清单。
+- 新的定时任务：在 `jobs.yml` 加一个 job（`if: inputs.task == '<任务名>'`，单独声明权限），把任务名加进 `task` 的选项，时间写进 `.github/schedule.json`。
 - 新的写入任务必须走 `publish_data.py`，并列出确切路径或子目录。
 - `tests/test_workflow_policy.py` 只加真正的安全不变量（权限、写入目标、不可信输入）；语法和常见陷阱交给 actionlint 和 zizmor。
 - 提交前运行：
 
 ```bash
 actionlint
-zizmor --offline --min-severity medium --config .github/zizmor.yml .github/workflows
+zizmor --offline --min-severity medium --config .github/zizmor.yml .github/workflows .github/actions
 python -m pytest tests/test_workflow_policy.py
 ```
 
@@ -94,4 +106,3 @@ python -m pytest tests/test_workflow_policy.py
 - 没有读取方可验证的跨文件快照清单，也没有回滚清单。
 - 生成数据只进 `data`，不会触发 CI；Pages 也不会因数据更新而重建。
 - 部分工作流有意或无意吞掉生产者、推送、自续链或 Issue 操作的失败。
-- 工作流尚未合并（目标约 7 个，见重构计划）。

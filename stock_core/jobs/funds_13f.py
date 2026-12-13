@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """跟踪基金 13F 持仓(免费、SEC 官方)→ feed/funds/<slug>.json。
 
-- 每周由 funds-13f.yml 运行:发现新 13F-HR 即解析并覆盖 JSON(accession 变了才算新)。
+- 每周由 jobs.yml 的 funds-13f 任务 运行:发现新 13F-HR 即解析并覆盖 JSON(accession 变了才算新)。
 - 13F 客观限制:季度披露 + ≤45 天延迟;仅美股多头与期权;无空头/现金明细。
 - 仅标准库。Ticker 映射:静态表(13F 只给 CUSIP/名称);映射不到保留 cusip。
 

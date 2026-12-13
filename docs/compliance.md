@@ -1,51 +1,45 @@
-# Compliance
+# 合规与使用边界
 
-> **Status:** Current
-> **Scope:** Personal research, self-hosting, disclosure, licensing, secret-handling, and use boundaries.
+本仓库用于个人市场研究、实验与自行部署。仓库公开、代码里实现了某个路由，都不代表可以据此运营公开的数据转发服务或受监管的金融产品。
 
-## Personal research and self-hosting
+## 上游许可与转发
 
-This repository is scoped to personal market research, experimentation, and self-hosting. Repository availability and implemented routes do not establish permission to operate a public data redistribution service or regulated financial product.
+行情、监管申报、新闻、基金持仓、模型输出、依赖库等上游内容，仍受各自提供方的条款与许可约束。代码或文档里写到的提供方信息只是描述，程序不会检查许可或转发限制。
 
-## Upstream licensing and redistribution
+仓库没有顶层的 `LICENSE`、`COPYING` 或 `NOTICE`，前端 `package.json` 也没有声明许可。不要因为源码公开就认为获得了开源或商业转发的授权。转发系统的任何部分或其输出之前，要分别核对本项目代码、每个依赖与每个上游数据源。
 
-Market data, filings, news, fund holdings, model outputs, libraries, and other upstream material remain subject to their providers' terms and licenses. Provider metadata in code or documentation is descriptive; the current router does not enforce licensing or redistribution policy.
+## 估算与延迟
 
-The repository has no tracked top-level `LICENSE`, `COPYING`, or `NOTICE`, and the frontend package declares no license field. Do not infer an open-source or commercial redistribution grant from source availability. Review the project code, every dependency, and every upstream data source independently before redistributing any part of the system or its outputs.
+页面上的数值可能是延迟的、估算的、缓存的、不完整的，或因数据源而异：
 
-## Estimation and latency disclosure
+- 报价请求出错时，会退回最多 10 分钟前的缓存值；K 线请求出错时，会退回最多 24 小时前的缓存序列；
+- 远端 feed 与随站点打包的 feed 快照可能来自不同批次；
+- 公共 CORS 代理与免费数据源可能失败、限流、变更接口或返回不完整的数据；
+- 资金流、筹码分布、因子、信号等派生字段是计算或近似值，不是交易所认证的观测值。
 
-Displayed values can be delayed, estimated, cached, incomplete, or provider-dependent:
+界面与导出的数据在能拿到时应保留来源、时间戳、数据日期、生成方与「估算」标记。健康检查或工作流显示成功，并不消除这些限制。
 
-- quote fallback can use a persisted value no older than ten minutes, only after a fetch throws;
-- OHLCV fallback can use a persisted series no older than 24 hours, only after a fetch throws;
-- raw and bundled feed artifacts can come from different generations;
-- public CORS proxies and free provider endpoints can fail, throttle, change, or return incomplete data;
-- money-flow, chip, factor, signal, and similar derived fields are calculations or proxies, not exchange-certified observations.
+## 模型生成内容的标注
 
-Interfaces and exported artifacts should retain source, timestamp, data-as-of, producer, and estimation labels when available. A green health check or workflow does not remove these limitations.
+由模型生成或实质改写的内容，应标明生成方、已知的模型或来源标记、可用时的运行链接、生成时间、数据日期与审阅状态。
 
-## AI artifact labeling
+不要把 `stock-notes/` 下的每个文件或每个工作流产出都标成 AI 生成。个股解读记录了生成方：`rule-notes` 由确定性规则撰写，`model-notes` 的叙述字段由 `model` 字段所写的模型撰写，其中的数字都与代码整理的数据核对过。盘前与收盘前简报在开头写明是否含模型解读。确定性指标与通过 schema 校验的报告，同样不代表经过人工审阅、分析被认可或适合投资。
 
-Artifacts produced or materially transformed by a model should identify the producer, model/provenance label when known, run link when available, generation time, data-as-of date, and any review status.
+## 密钥
 
-Do not label every file under `stock-notes/` or every workflow output as AI-generated. Stock notes record their producer: `rule-notes` notes are written by deterministic rules, `model-notes` notes have narrative fields written by the model named in `model`. Market briefs state in their header whether a model section is present. Deterministic indicators and schema-valid reports are also not evidence of human review, analytical approval, or investment suitability.
+运维者负责保护令牌、HMAC 密钥与模型 API 密钥。
 
-## Secret handling
+- `FEED_HMAC_SECRET`、`ANTHROPIC_API_KEY` 与仓库令牌放在 GitHub Secrets 或其他密钥管理服务里，不要贴进对话、Issue 或日志。
+- 任何凭据都不要放进 `NEXT_PUBLIC_*` 变量、提交到仓库的示例文件、Issue 正文或日志。
+- 根目录的 `.gitignore` 没有通用的 `.env` 排除规则，`frontend/.gitignore` 只覆盖前端本地的环境文件。创建任何凭据文件之前先确认路径不会被提交。
+- 有远程写权限的令牌只授予所选仓库与所需操作。
 
-Operators are responsible for protecting tokens, HMAC material, and database credentials.
+现有的两个 Edge HTTP 路由没有用户认证，也没有应用层限流；feed 接入的 HMAC 不保护这两个路由。
 
-- Use a secret manager or GitHub Secrets for `FEED_HMAC_SECRET`, repository tokens, and `WINTER_PG_DSN`.
-- Never place credentials in `NEXT_PUBLIC_*` variables, committed examples, issue bodies, or logs.
-- The root `.gitignore` does not provide a general `.env` exclusion. `frontend/.gitignore` covers only its local environment-file pattern. Check the exact path before creating any credential file.
-- Scope remote-write tokens to the selected repository and operation.
+## 非投资建议
 
-The current Edge HTTP routes have no user authentication or application rate limiting. Feed-ingress HMAC does not protect those routes.
+仓库里的代码、报告、解读、选股清单、提醒、回测与图表都是研究材料，不构成投资、法律、税务、会计或经纪建议。使用者自行负责独立核实、风险控制、交易决策，并在需要时寻求专业意见。
 
-## Non-investment-advice statement
+## 商业用途
 
-Repository code, reports, notes, screeners, alerts, backtests, and visualizations are research artifacts and not investment, legal, tax, accounting, or brokerage advice. Users remain responsible for independent verification, risk controls, execution decisions, and professional advice where appropriate.
-
-## Commercial use
-
-Commercial use requires independent legal review and independent review of project, dependency, market-data, filing, news, model, and redistribution licenses. This document does not make jurisdiction-specific legal conclusions or grant rights held by third parties.
+商业使用之前，需要独立的法律审查，并分别审查本项目、依赖、行情、申报、新闻、模型与转发相关的许可。本文不对任何司法辖区作出法律结论，也不授予属于第三方的权利。

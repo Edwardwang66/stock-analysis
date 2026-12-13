@@ -1,11 +1,9 @@
-# 平台统一方法论(界面、个股解读与简报共用同一口径)
-> **Status:** Current
-> **Scope:** Active analytical-method playbook; it does not prove cross-language implementation parity.
+# 方法论口径
 
-Implementation boundaries and known drift are documented in [Current Architecture](architecture.md). Use [Compliance](../docs/compliance.md) for estimation and non-investment-advice boundaries.
+界面、个股解读与简报共用的分析口径。TypeScript 与 Python 两份实现由对拍测试保证一致，见 [当前架构](architecture.md)；估算与非投资建议的边界见 [合规与使用边界](compliance.md)。
 
 > 2026-06-09 由方法论调研产出(原始报告含 13 种方法评分;此处为采纳的实施口径)。
-> 所有方法只依赖 OHLCV。改口径必须同时改这里和实现,否则前端展示与 AI note 会打架。
+> 所有方法只依赖 OHLCV。改口径必须同时改这里和实现,否则界面与个股解读会对不上。
 
 ## 1. TD9 神奇九转(只做 Setup 段,东方财富口径)
 - 买入计数:连续 `close[i] < close[i-4]`;卖出计数:连续 `close[i] > close[i-4]`;断则清零,数满 9 重新数。

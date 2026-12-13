@@ -1,70 +1,40 @@
-# Routine:每日/每小时做多做空模型优化与情报投递
-> **Status:** Current
-> **Scope:** Implemented alpha-routine playbook plus explicitly labeled planned LLM extension.
+# 例行报告
 
-Current runtime and publication authorities: [Workflow Operations](workflows.md) and [Feed Data Contracts](../../feed/README.md).
+`jobs.yml` 的 `alpha-routine` 任务 定时运行做多做空引擎，产出一份例行报告发布到 `data` 分支；`/intel` 直接读取，不需要重新部署。运行时机与故障处理见 [工作流运维](workflows.md)，报告与派生文件的契约见 [feed 数据](../../feed/README.md)。
 
-> 这是一份**可执行的 routine 说明**:既可由 GitHub Actions 自动跑(`.github/workflows/alpha-routine.yml`),
-> 也可由 **Claude Code** 当作 playbook 手动/定时执行(`/loop` 技能可定时重复)。
-> 目标:周期性地刷新做多做空模型、产出一份情报报告写入 `feed/`,让 `/intel` 看板与下游不断接受最新情况。
+设计上的几条红线：净·扣成本是唯一的计价口径；公式因子只是假设，是否采用由门控决定；结论要经过 holdout 终检；先证明基础策略能赚钱，再加复杂度。
 
-对齐设计文档红线:**净·扣成本是唯一货币(R4)**;**LLM 只生成假设、不决策(R6)**;
-**结论须经真 holdout 终检(R5)**;**先证明基础能赚钱再加复杂度(R10)**。
+## 运行时机
 
----
+| 时间（UTC，工作日） | 跑什么 |
+|---|---|
+| 14:20–21:20 每小时 | 引擎刷新与市场状态（`python -m stock_core.jobs.run_routine`） |
+| 22:30 | 同上，再加一轮公式因子工厂（`python -m stock_core.research.factor_factory --publish`，工作流输入 `eod=true`） |
 
-## 触发节奏
+时间写在 `.github/schedule.json`，由心跳工作流里的任务时钟触发。
 
-| 频率 | 跑什么 | 为何 |
-|---|---|---|
-| 盘中每小时 | 引擎刷新 + 市场快照(`run_routine.py`) | 拥挤/regime/协整断裂是时变的(§7.2/§7.3) |
-| 收盘后(EOD) | 引擎终版 + **Planned** LLM 因子工厂 | 当前工作流运行引擎和既有 factor-factory;外部 LLM 扩展未实现 |
-| 周末 | 不跑 | 无新行情 |
+## 每次运行做什么
 
----
+1. 准备数据：下载或复用 `statarb.DEMO_UNIVERSE`、行业 ETF 与 SPY 的日线（`stock_core/research/data.py`，缓存在被忽略的 `stock_core/research/data_cache/`，工作流按天缓存）。
+2. 运行引擎（`stock_core/research/statarb.py`，流 B 残差统计套利）：条件因子残差 → OU s-score → 滞回开平 → 协整断裂熔断 → aim 组合控换手 → 限额 → 容量地板。输出净·扣成本的 Sharpe、回撤、换手、deflated Sharpe、train/holdout 分段、当前持仓簿与裁决。
+3. 市场状态：regime（SPY 是否在 200 日均线上方与 20 日波动）、广度（50 日均线上方占比）、拥挤代理（两两收益相关的均值）。
+4. 风险告警：拥挤告警、协整断裂熔断名单（告警里的 `tickers` 只列前 10 只）。
+5. 组装成 `feed/schema/report.schema.json` 格式的报告，由 `stock_core.feed.lib.publish_report` 写入 `feed/reports/`，并刷新 `signals/latest.json`、`market/state.json`、`factory/candidates.json` 与索引；工作流最后用 `python -m stock_core.feed.publish publish` 发布到 `data`。设置了 `FEED_HMAC_SECRET` 时报告带签名。
 
-## 每次运行的步骤(Claude 执行版)
+收盘后那一班的因子工厂按预算搜索公式候选，并按门控（PBO、增量正交 IC、相依 FDR 后的 t 值、事前机制、扣成本 IR）判定；当前候选全部是 `reject`，没有一条带 PBO 字段（见 `/intel` 的研究简报）。
 
-> 自动版把以下步骤封装在 `stock_core/jobs/run_routine.py` 里;Claude 手动执行时按此清单走,
-> 并在最后用 `feed_lib.publish_report` 落盘(或直接调用脚本)。
-
-1. **拉取数据**(无未来函数):下载/复用 `DEMO_UNIVERSE + 行业 ETF + SPY` 的日线缓存。
-   ```bash
-   cd backtest && python -c "import data,statarb as sa; data.fetch_universe(sa.DEMO_UNIVERSE+sa.SECTOR_ETFS+['SPY'])"
-   ```
-2. **运行做多做空引擎**(流 B 残差统计套利,`stock_core/research/statarb.py`):
-   - 条件因子残差 → OU s-score → 滞回开/平 → 协整断裂熔断 → aim 组合(控换手)→ 限额 → 容量地板。
-   - 输出:**净·扣成本** Sharpe / 回撤 / 换手 / Deflated Sharpe / 当前持仓簿 + L6 裁决。
-3. **市场状态快照**:regime(SPY 200dma + 20d 波动)、广度(50dma 上占比)、**拥挤代理**(平均两两相关)。
-4. **Planned:LLM 假设工厂** —— 当前 `run_routine.py` 未实现这一扩展。未来实现须:
-   - 让 Claude 生成 N 条 **WorldQuant Alpha101 风格的可读公式因子**(非黑箱),每条附**事前经济假设**。
-   - 对每条跑**六门控**(PBO<0.1 / 增量正交 IC / 相依 FDR t≳3 / 特征值广度 / 事前机制 / 扣成本 IR);
-     **只在模型训练截止日之后的数据上评分(R6,防 Profit Mirage)**;锁定 `producer.model` 版本。
-   - 未过门控 → `decision=reject`;过 → `shadow`(进 60 日影子,R3),**绝不直接 accept 上线**。
-5. **风险告警**:拥挤告警(R7 先于人群减杠杆)、协整断裂数、回撤治理阈值(§7.4)。
-6. **组装 + 发布**:按 `feed/schema/report.schema.json` 组装报告,`publish_report` 写入 `feed/`
-   (刷新 `index/signals/market/factory`)。自动工作流负责受限 staging、commit 与 push;手动运行不会自动提交。
-
----
-
-## 命令速查
+## 命令
 
 ```bash
-# 全量(代表性,2021–今)
-python -m stock_core.jobs.run_routine
-# fast(缩短区间,几秒,CI/调试)
-python -m stock_core.jobs.run_routine --fast
-# 注入 1 条契约示例因子候选(演示看板⑥;明确标注未过门控)
-python -m stock_core.jobs.run_routine --demo-candidate
+python -m stock_core.jobs.run_routine                   # 全量
+python -m stock_core.jobs.run_routine --fast            # 缩短区间、复用缓存，几秒出结果
+python -m stock_core.jobs.run_routine --demo-candidate  # 注入一条明确标为未过门控的示例候选，用来演示看板
 ```
 
-在 Claude Code 里定时重复:`/loop 60m python -m stock_core.jobs.run_routine`(盘中每小时)。
+本地运行只写工作区的 `feed/`，不会提交或发布。
 
----
+## 还没有的部分
 
-## Planned LLM factor factory
+由模型生成公式因子候选的扩展没有实现，`run_routine.py` 里没有对应代码。要做的话，模型只负责提出带事前经济假设的可读公式，评分只用模型训练截止日之后的数据，过门控的候选进入影子期而不是直接采用；这些都要先写进 [重构计划](../refactor-plan.md)。
 
-There is no `propose_factory_candidates` implementation in the current routine. The future extension, including model execution, PIT inputs, validation, and kill-switch boundaries, belongs to the accepted [target architecture RFC](../refactor-plan.md). Until it is implemented and verified, use `--demo-candidate` only as the explicitly rejected contract/display example documented above.
-
-> 诚实提醒:在当前免费数据(含幸存者偏差的流动大盘)上,引擎净 alpha ≈0/为负。
-> routine 的价值不是制造圣杯,而是把「净·扣成本的真实增量」量化清楚,并把每次发现可审计地记录到看板。
+在当前的免费数据（流动性好的大盘股，含幸存者偏差）上，引擎扣成本后的 alpha 约为零或为负。例行报告的价值在于把扣成本后的真实增量量化清楚，并可审计地记录下来。

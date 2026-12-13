@@ -1,7 +1,6 @@
 # 研究索引
 
-> **Status:** Current
-> **Scope:** 仓库内研究方法、可执行入口、带日期的研究结论与方法局限的目录。
+仓库内研究方法、可执行入口、带日期的研究结论与方法局限的目录。
 
 ## 怎么看研究状态
 
@@ -71,19 +70,19 @@
 | 无日期；2026-07-24 归类 | 股票横截面因子与十分位组合 | [`xs_backtest.py`](../../stock_core/research/xs_backtest.py), [`xs_portfolio.py`](../../stock_core/research/xs_portfolio.py) | [`requirements.txt`](../../requirements.txt) | 股票与 SPY 缓存 | [`backtest-xs.md`](history/backtest-xs.md) | 全样本表格和不安全的换手、成交假设高估了独立性与可执行性。 |
 | 2026-06-10 | 标的池下沉 | [`study_downshift.py`](../../stock_core/research/study_downshift.py) | [`requirements.txt`](../../requirements.txt) | 已跟踪的样本加 Yahoo；大标的池缓存另行预取 | [`docs/study-downshift-2026-06-10.md`](../study-downshift-2026-06-10.md) | 单独运行的输入准备不完整；holdout 标签是事后的。 |
 | 2026-07-02 | 标的池下沉重跑 | [`study_downshift.py`](../../stock_core/research/study_downshift.py) | [`requirements.txt`](../../requirements.txt) | 与上一次相同的可变数据源与缓存 | [`docs/study-downshift-2026-07-02.md`](../study-downshift-2026-07-02.md) | 方法与输入边界的局限相同；同一天重跑会覆盖带日期的路径。 |
-| 2026-08-02 | 标的池下沉月度重跑 | [`study_downshift.py`](../../stock_core/research/study_downshift.py) | `monthly-studies.yml` 中的 [`requirements.txt`](../../requirements.txt) | 与之前各次相同的可变数据源与缓存 | [`docs/study-downshift-2026-08-02.md`](../study-downshift-2026-08-02.md) | 由定时工作流生成；方法边界与之前各次相同。 |
-| 2026-09-02 | 标的池下沉月度重跑 | [`study_downshift.py`](../../stock_core/research/study_downshift.py) | `monthly-studies.yml` 中的 [`requirements.txt`](../../requirements.txt) | 与之前各次相同的可变数据源与缓存 | [`docs/study-downshift-2026-09-02.md`](../study-downshift-2026-09-02.md) | 由定时工作流生成；方法边界与之前各次相同。 |
-| 2026-10-02 | 标的池下沉月度重跑 | [`study_downshift.py`](../../stock_core/research/study_downshift.py) | `monthly-studies.yml` 中的 [`requirements.txt`](../../requirements.txt) | 与之前各次相同的可变数据源与缓存 | [`docs/study-downshift-2026-10-02.md`](../study-downshift-2026-10-02.md) | 由定时工作流生成；方法边界与之前各次相同。 |
-| 2026-11-02 | 标的池下沉月度重跑 | [`study_downshift.py`](../../stock_core/research/study_downshift.py) | `monthly-studies.yml` 中的 [`requirements.txt`](../../requirements.txt) | 与之前各次相同的可变数据源与缓存 | [`docs/study-downshift-2026-11-02.md`](../study-downshift-2026-11-02.md) | 由定时工作流生成；方法边界与之前各次相同。 |
-| 2026-12-02 | 标的池下沉月度重跑 | [`study_downshift.py`](../../stock_core/research/study_downshift.py) | `monthly-studies.yml` 中的 [`requirements.txt`](../../requirements.txt) | 与之前各次相同的可变数据源与缓存 | [`docs/study-downshift-2026-12-02.md`](../study-downshift-2026-12-02.md) | 由定时工作流生成；方法边界与之前各次相同。 |
+| 2026-08-02 | 标的池下沉月度重跑 | [`study_downshift.py`](../../stock_core/research/study_downshift.py) | `jobs.yml` 的 `monthly-studies` 任务 中的 [`requirements.txt`](../../requirements.txt) | 与之前各次相同的可变数据源与缓存 | [`docs/study-downshift-2026-08-02.md`](../study-downshift-2026-08-02.md) | 由定时工作流生成；方法边界与之前各次相同。 |
+| 2026-09-02 | 标的池下沉月度重跑 | [`study_downshift.py`](../../stock_core/research/study_downshift.py) | `jobs.yml` 的 `monthly-studies` 任务 中的 [`requirements.txt`](../../requirements.txt) | 与之前各次相同的可变数据源与缓存 | [`docs/study-downshift-2026-09-02.md`](../study-downshift-2026-09-02.md) | 由定时工作流生成；方法边界与之前各次相同。 |
+| 2026-10-02 | 标的池下沉月度重跑 | [`study_downshift.py`](../../stock_core/research/study_downshift.py) | `jobs.yml` 的 `monthly-studies` 任务 中的 [`requirements.txt`](../../requirements.txt) | 与之前各次相同的可变数据源与缓存 | [`docs/study-downshift-2026-10-02.md`](../study-downshift-2026-10-02.md) | 由定时工作流生成；方法边界与之前各次相同。 |
+| 2026-11-02 | 标的池下沉月度重跑 | [`study_downshift.py`](../../stock_core/research/study_downshift.py) | `jobs.yml` 的 `monthly-studies` 任务 中的 [`requirements.txt`](../../requirements.txt) | 与之前各次相同的可变数据源与缓存 | [`docs/study-downshift-2026-11-02.md`](../study-downshift-2026-11-02.md) | 由定时工作流生成；方法边界与之前各次相同。 |
+| 2026-12-02 | 标的池下沉月度重跑 | [`study_downshift.py`](../../stock_core/research/study_downshift.py) | `jobs.yml` 的 `monthly-studies` 任务 中的 [`requirements.txt`](../../requirements.txt) | 与之前各次相同的可变数据源与缓存 | [`docs/study-downshift-2026-12-02.md`](../study-downshift-2026-12-02.md) | 由定时工作流生成；方法边界与之前各次相同。 |
 | 2026-06-10 | HIP-3 隔夜代理研究 | [`study_overnight_gap.py`](../../stock_core/research/study_overnight_gap.py) | [`requirements.txt`](../../requirements.txt) | 实时 Hyperliquid 与 Yahoo | [`docs/study-overnight-gap-2026-06-10.md`](../study-overnight-gap-2026-06-10.md) | 输入未冻结且会漂移；代理指标一致不能证明可交易的 alpha。 |
 | 2026-06-10 | CSCV-PBO 网格 | [`study_pbo.py`](../../stock_core/research/study_pbo.py) | [`requirements.txt`](../../requirements.txt) | 预取的 Yahoo 缓存 | [`docs/study-pbo-2026-06-10.md`](../study-pbo-2026-06-10.md) | 整段序列的 CSCV 包含事后指定的 holdout，且只覆盖声明的网格。 |
 | 2026-07-02 | CSCV-PBO 网格重跑 | [`study_pbo.py`](../../stock_core/research/study_pbo.py) | [`requirements.txt`](../../requirements.txt) | 与上一次相同的可变缓存与数据源 | [`docs/study-pbo-2026-07-02.md`](../study-pbo-2026-07-02.md) | 方法边界相同；同一天重跑会覆盖带日期的路径。 |
-| 2026-08-02 | CSCV-PBO 网格月度重跑 | [`study_pbo.py`](../../stock_core/research/study_pbo.py) | `monthly-studies.yml` 中的 [`requirements.txt`](../../requirements.txt) | 与之前各次相同的可变缓存与数据源 | [`docs/study-pbo-2026-08-02.md`](../study-pbo-2026-08-02.md) | 由定时工作流生成；整段序列的 CSCV 仍包含事后指定的 holdout。 |
-| 2026-09-02 | CSCV-PBO 网格月度重跑 | [`study_pbo.py`](../../stock_core/research/study_pbo.py) | `monthly-studies.yml` 中的 [`requirements.txt`](../../requirements.txt) | 与之前各次相同的可变缓存与数据源 | [`docs/study-pbo-2026-09-02.md`](../study-pbo-2026-09-02.md) | 由定时工作流生成；整段序列的 CSCV 仍包含事后指定的 holdout。 |
-| 2026-10-02 | CSCV-PBO 网格月度重跑 | [`study_pbo.py`](../../stock_core/research/study_pbo.py) | `monthly-studies.yml` 中的 [`requirements.txt`](../../requirements.txt) | 与之前各次相同的可变缓存与数据源 | [`docs/study-pbo-2026-10-02.md`](../study-pbo-2026-10-02.md) | 由定时工作流生成；整段序列的 CSCV 仍包含事后指定的 holdout。 |
-| 2026-11-02 | CSCV-PBO 网格月度重跑 | [`study_pbo.py`](../../stock_core/research/study_pbo.py) | `monthly-studies.yml` 中的 [`requirements.txt`](../../requirements.txt) | 与之前各次相同的可变缓存与数据源 | [`docs/study-pbo-2026-11-02.md`](../study-pbo-2026-11-02.md) | 由定时工作流生成；整段序列的 CSCV 仍包含事后指定的 holdout。 |
-| 2026-12-02 | CSCV-PBO 网格月度重跑 | [`study_pbo.py`](../../stock_core/research/study_pbo.py) | `monthly-studies.yml` 中的 [`requirements.txt`](../../requirements.txt) | 与之前各次相同的可变缓存与数据源 | [`docs/study-pbo-2026-12-02.md`](../study-pbo-2026-12-02.md) | 由定时工作流生成；整段序列的 CSCV 仍包含事后指定的 holdout。 |
+| 2026-08-02 | CSCV-PBO 网格月度重跑 | [`study_pbo.py`](../../stock_core/research/study_pbo.py) | `jobs.yml` 的 `monthly-studies` 任务 中的 [`requirements.txt`](../../requirements.txt) | 与之前各次相同的可变缓存与数据源 | [`docs/study-pbo-2026-08-02.md`](../study-pbo-2026-08-02.md) | 由定时工作流生成；整段序列的 CSCV 仍包含事后指定的 holdout。 |
+| 2026-09-02 | CSCV-PBO 网格月度重跑 | [`study_pbo.py`](../../stock_core/research/study_pbo.py) | `jobs.yml` 的 `monthly-studies` 任务 中的 [`requirements.txt`](../../requirements.txt) | 与之前各次相同的可变缓存与数据源 | [`docs/study-pbo-2026-09-02.md`](../study-pbo-2026-09-02.md) | 由定时工作流生成；整段序列的 CSCV 仍包含事后指定的 holdout。 |
+| 2026-10-02 | CSCV-PBO 网格月度重跑 | [`study_pbo.py`](../../stock_core/research/study_pbo.py) | `jobs.yml` 的 `monthly-studies` 任务 中的 [`requirements.txt`](../../requirements.txt) | 与之前各次相同的可变缓存与数据源 | [`docs/study-pbo-2026-10-02.md`](../study-pbo-2026-10-02.md) | 由定时工作流生成；整段序列的 CSCV 仍包含事后指定的 holdout。 |
+| 2026-11-02 | CSCV-PBO 网格月度重跑 | [`study_pbo.py`](../../stock_core/research/study_pbo.py) | `jobs.yml` 的 `monthly-studies` 任务 中的 [`requirements.txt`](../../requirements.txt) | 与之前各次相同的可变缓存与数据源 | [`docs/study-pbo-2026-11-02.md`](../study-pbo-2026-11-02.md) | 由定时工作流生成；整段序列的 CSCV 仍包含事后指定的 holdout。 |
+| 2026-12-02 | CSCV-PBO 网格月度重跑 | [`study_pbo.py`](../../stock_core/research/study_pbo.py) | `jobs.yml` 的 `monthly-studies` 任务 中的 [`requirements.txt`](../../requirements.txt) | 与之前各次相同的可变缓存与数据源 | [`docs/study-pbo-2026-12-02.md`](../study-pbo-2026-12-02.md) | 由定时工作流生成；整段序列的 CSCV 仍包含事后指定的 holdout。 |
 | 2026-06-10 | PIT 因子工厂对照 | [`study_pit_bite.py`](../../stock_core/research/study_pit_bite.py) | [`requirements.txt`](../../requirements.txt) | 已跟踪的 PIT 输入与 Yahoo | [`docs/study-pit-bite-2026-06-10.md`](../study-pit-bite-2026-06-10.md) | 把 S&P 成分套用到并集上，也剔除了只属于 NDX 的股票。 |
 | 2026-06-10 | PIT 成分重建 | [`pit_membership.py`](../../stock_core/research/pit_membership.py) | [`requirements.txt`](../../requirements.txt) | 已跟踪的 2026-06-10 前后的快照；刷新用 Wikipedia/Yahoo | [`docs/study-pit-membership-2026-06-10.md`](../study-pit-membership-2026-06-10.md) | 网络错误与代码不可得混为一类；已退市股票的价格仍然缺失。 |
 | 2026-06-10 | Hyperliquid 接口与监控对照 | [`cryptodata.py`](../../stock_core/research/cryptodata.py), [`hyperliquid_monitor.py`](../../stock_core/jobs/hyperliquid_monitor.py) | 研究用 [`requirements.txt`](../../requirements.txt)；监控用 [`requirements.txt`](../../requirements.txt) | 实时 Hyperliquid 与 feed 状态/历史 | [`hyperliquid-integration.md`](history/hyperliquid-integration.md) | 带日期的接口观察会过时；保留的旧分段可能与刷新后的外层时间戳并存。 |
@@ -91,7 +90,7 @@
 | 2026-06 | AI agent 与 skill 市场扫描 | 不适用（仅文档的调研） | 不适用（仅文档） | 报告日观察到的外部网页来源 | [`ai-agents-skills-market-scan.md`](history/ai-agents-skills-market-scan.md) | 产品可用性、star 数、价格和集成说法都会变化，需要用当前一手来源核实。 |
 | 2026-06-06 | 量化因子方法论调研 | 不适用（仅文档的调研） | 不适用（仅文档） | 外部论文与网页来源；没有冻结的来源包 | [`quant-factor-deep-research.md`](history/quant-factor-deep-research.md) | 这是方法论综述，不是本仓库里可执行或经独立复现的结果。 |
 
-带日期的研究脚本现在把结果写到 `feed/studies/`；`monthly-studies.yml` 把其中的月度 PBO 与下沉结果发布到 `data` 分支。之后的新结果不再进 `docs/`，也不在本表里。
+带日期的研究脚本现在把结果写到 `feed/studies/`；`jobs.yml` 的 `monthly-studies` 任务 把其中的月度 PBO 与下沉结果发布到 `data` 分支。之后的新结果不再进 `docs/`，也不在本表里。
 
 ## 外部市场扫描
 

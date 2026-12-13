@@ -6,7 +6,7 @@
   - 加密恐惧贪婪指数:alternative.me
   - BTC 24h:Binance data-api
 
-由 .github/workflows/market-snapshot.yml 定时运行;前端用该序列画历史曲线。
+由 jobs.yml 的 market-snapshot 任务 定时运行;前端用该序列画历史曲线。
 任何单项失败不影响其他项(字段缺失即为 null)。
 """
 from __future__ import annotations

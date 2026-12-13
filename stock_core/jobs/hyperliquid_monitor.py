@@ -243,6 +243,9 @@ def main():
         }
         res = fl.publish_report(report, secret=os.environ.get("FEED_HMAC_SECRET"))
         print("[hl] feed 发布:", "OK" if res["ok"] else res["errors"])
+        if not res["ok"]:
+            # 报告没通过校验就不能让任务显示成功,否则数据缺失没人发现
+            raise SystemExit(1)
 
 
 if __name__ == "__main__":

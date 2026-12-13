@@ -1,7 +1,6 @@
 # feed 数据
 
-> **Status:** Current
-> **Scope:** feed 数据契约：存放位置、数据家族与生产者/消费者、写入与读取方式、外部报告接入的安全边界。
+feed 数据契约：存放位置、数据家族与生产者/消费者、写入与读取方式、外部报告接入的安全边界。
 
 ## 存放位置
 
@@ -32,7 +31,7 @@
 | `crypto/`、`funds/` | Hyperliquid 状态与 Pre-IPO 历史、13F 持仓 | hyperliquid-monitor、funds-13f | intel 与报告页 |
 | `studies/` | 月度研究 Markdown 与 S&P600 成分股缓存 | monthly-studies | 研究索引 |
 | `research/latest.json` | 研究简报：对 feed 自身数据的交叉核对（引擎、持仓簿、因子账本、看板一致性），每条结论带证据，被驳回的保留原因 | daily digest（`stock_core/research/deep_research.py`） | intel 页面 |
-| `archive/index.json` | 已归档附件清单（月份、家族、Release 地址、SHA-256、文件数） | data-maintenance | 运维、intel 的归档计数 |
+| `archive/index.json` | 已归档附件清单（月份、家族、Release 地址、SHA-256、文件数） | `jobs.yml` 的 `data-archive` 任务 | 运维、intel 的归档计数 |
 
 ## 写入：只经过 `stock_core/feed/publish.py`
 
@@ -49,7 +48,7 @@
 
 ## 保留与归档
 
-`.github/workflows/data-maintenance.yml` 每月 1 号运行 `stock_core/feed/archive.py`：
+`jobs.yml` 的 `data-archive` 任务每月 1 号运行 `stock_core/feed/archive.py`：
 
 | 家族 | 至少保留 |
 |---|---|

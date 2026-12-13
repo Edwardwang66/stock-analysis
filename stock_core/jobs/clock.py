@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""任务时钟:按 .github/schedule.json 准点触发各定时工作流。
+"""任务时钟:按 .github/schedule.json 准点触发定时任务。
 
 为什么需要:GitHub 自带的 schedule 触发对本仓库延迟数小时(2026-12 实测 5 个工作流各 40 次,
 中位延迟 4.5–7.8 小时,200 次里只有 1 次在 30 分钟内启动)。心跳工作流 intraday-report.yml
 靠 workflow_dispatch 自续,约每 5 分钟执行一轮,是仓库里唯一准时的东西,所以由它每轮调用
 `clock.py tick`,用 workflow_dispatch 触发到点的任务。
 
-判定(无状态,可重复执行):对每个工作流,取时间表里最近一次已到点、且仍在宽限期内的计划时刻 S;
-查询该工作流最近一次运行的创建时间 R;R 早于 S(或没有运行)才触发。心跳中断后恢复时,
-宽限期内错过的任务会被补上;重复执行 tick 不会重复触发。
+所有定时任务都在同一个工作流(时间表里的 workflow,即 jobs.yml)里,按输入 task 选择要跑的 job;
+工作流的 run-name 就是任务名,所以能从运行列表里分辨每个任务的运行。
 
-时间表里的工作流不能再保留自己的 schedule 触发,否则 GitHub 迟到的触发会让任务多跑一次
+判定(无状态,可重复执行):对每个任务,取时间表里最近一次已到点、且仍在宽限期内的计划时刻 S;
+查询 S 之后有没有该任务的运行;没有才触发。心跳中断后恢复时,宽限期内错过的任务会被补上;
+重复执行 tick 不会重复触发。
+
+这个工作流不能再保留自己的 schedule 触发,否则 GitHub 迟到的触发会让任务多跑一次
 (tests/test_clock.py 会检查)。全部时间为 UTC。
 """
 from __future__ import annotations
@@ -82,28 +85,35 @@ def latest_occurrence(cron: str, now: datetime, grace_minutes: int) -> datetime 
     return None
 
 
+def load_workflow(path: Path = SCHEDULE) -> str:
+    workflow = json.loads(path.read_text(encoding="utf-8"))["workflow"]
+    if not str(workflow).endswith(".yml") or "/" in workflow:
+        raise ValueError(f"workflow 必须是工作流文件名: {workflow!r}")
+    return workflow
+
+
 def load_schedule(path: Path = SCHEDULE) -> list[dict]:
     jobs = json.loads(path.read_text(encoding="utf-8"))["jobs"]
     for job in jobs:
         parse_cron(job["cron"])
-        if not str(job["workflow"]).endswith(".yml") or "/" in job["workflow"]:
-            raise ValueError(f"workflow 必须是工作流文件名: {job['workflow']!r}")
+        if not str(job.get("task", "")).replace("-", "").isalnum():
+            raise ValueError(f"task 只能由字母、数字和连字符组成: {job.get('task')!r}")
     return jobs
 
 
 def due(jobs: list[dict], now: datetime) -> dict[str, tuple[datetime, dict]]:
-    """每个工作流最近一次到点的计划:{workflow: (S, job)}。"""
+    """每个任务最近一次到点的计划:{task: (S, job)}。"""
     out: dict[str, tuple[datetime, dict]] = {}
     for job in jobs:
         s = latest_occurrence(job["cron"], now, int(job.get("grace_minutes", DEFAULT_GRACE_MINUTES)))
-        if s is not None and (job["workflow"] not in out or s > out[job["workflow"]][0]):
-            out[job["workflow"]] = (s, job)
+        if s is not None and (job["task"] not in out or s > out[job["task"]][0]):
+            out[job["task"]] = (s, job)
     return out
 
 
 class GitHub:
-    def __init__(self, repo: str, token: str, api: str = "https://api.github.com") -> None:
-        self.repo, self.token, self.api = repo, token, api.rstrip("/")
+    def __init__(self, repo: str, token: str, workflow: str, api: str = "https://api.github.com") -> None:
+        self.repo, self.token, self.workflow, self.api = repo, token, workflow, api.rstrip("/")
 
     def _request(self, method: str, path: str, body: dict | None = None):
         req = urllib.request.Request(
@@ -121,31 +131,38 @@ class GitHub:
             raw = resp.read()
         return json.loads(raw) if raw else None
 
-    def last_run_at(self, workflow: str) -> datetime | None:
-        data = self._request("GET", f"/actions/workflows/{workflow}/runs?per_page=1")
-        runs = data.get("workflow_runs") or []
-        return datetime.fromisoformat(runs[0]["created_at"].replace("Z", "+00:00")) if runs else None
+    def ran_since(self, task: str, since: datetime) -> bool:
+        """since 之后是否已有这个任务的运行(按 run-name 识别)。"""
+        created = since.strftime("%Y-%m-%dT%H:%M:%SZ")
+        page = 1
+        while True:
+            data = self._request("GET", f"/actions/workflows/{self.workflow}/runs?created=%3E%3D{created}&per_page=100&page={page}")
+            runs = data.get("workflow_runs") or []
+            if any(run.get("display_title") == task for run in runs):
+                return True
+            if len(runs) < 100:
+                return False
+            page += 1
 
-    def dispatch(self, workflow: str, ref: str, inputs: dict) -> None:
-        self._request("POST", f"/actions/workflows/{workflow}/dispatches", {"ref": ref, "inputs": inputs})
+    def dispatch(self, task: str, ref: str, inputs: dict) -> None:
+        body = {"ref": ref, "inputs": {"task": task, **inputs}}
+        self._request("POST", f"/actions/workflows/{self.workflow}/dispatches", body)
 
 
 def tick(jobs: list[dict], now: datetime, gh, ref: str = "main", dry_run: bool = False) -> list[str]:
-    """触发到点且尚未运行的任务,返回被触发的工作流。单个任务出错不影响其他任务。"""
+    """触发到点且尚未运行的任务,返回被触发的任务。单个任务出错不影响其他任务。"""
     fired: list[str] = []
-    for workflow, (s, job) in sorted(due(jobs, now).items()):
+    for task, (s, job) in sorted(due(jobs, now).items()):
         try:
-            last = gh.last_run_at(workflow)
-            if last is not None and last >= s:
+            if gh.ran_since(task, s):
                 continue
             late = int((now - s).total_seconds() // 60)
-            print(f"到点: {workflow} 计划 {s:%m-%d %H:%M} UTC,晚 {late} 分钟,上次运行 {last:%m-%d %H:%M}" if last
-                  else f"到点: {workflow} 计划 {s:%m-%d %H:%M} UTC,晚 {late} 分钟,此前无运行")
+            print(f"到点: {task} 计划 {s:%m-%d %H:%M} UTC,晚 {late} 分钟,此后还没有运行")
             if not dry_run:
-                gh.dispatch(workflow, ref, dict(job.get("inputs") or {}))
-            fired.append(workflow)
+                gh.dispatch(task, ref, dict(job.get("inputs") or {}))
+            fired.append(task)
         except (urllib.error.URLError, OSError, ValueError, KeyError) as exc:
-            print(f"::warning::时钟处理 {workflow} 失败: {exc}")
+            print(f"::warning::时钟处理 {task} 失败: {exc}")
     return fired
 
 
@@ -159,8 +176,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     jobs = load_schedule()
     if args.command == "list":
-        for job in sorted(jobs, key=lambda j: (j["workflow"], j["cron"])):
-            print(f"{job['cron']:<20} {job['workflow']:<26} 宽限 {job.get('grace_minutes', DEFAULT_GRACE_MINUTES)} 分钟 {job.get('inputs') or ''}")
+        for job in sorted(jobs, key=lambda j: (j["task"], j["cron"])):
+            print(f"{job['cron']:<20} {job['task']:<22} 宽限 {job.get('grace_minutes', DEFAULT_GRACE_MINUTES)} 分钟 {job.get('inputs') or ''}")
         return 0
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     repo = os.environ.get("GITHUB_REPOSITORY")
@@ -170,7 +187,7 @@ def main(argv: list[str] | None = None) -> int:
     now = datetime.fromisoformat(args.now.replace("Z", "+00:00")) if args.now else datetime.now(timezone.utc)
     if now.tzinfo is None:
         now = now.replace(tzinfo=timezone.utc)
-    gh = GitHub(repo, token, os.environ.get("GITHUB_API_URL", "https://api.github.com"))
+    gh = GitHub(repo, token, load_workflow(), os.environ.get("GITHUB_API_URL", "https://api.github.com"))
     fired = tick(jobs, now, gh, dry_run=args.dry_run)
     print(f"时钟 {now:%Y-%m-%d %H:%M} UTC:触发 {len(fired)} 个任务 {fired or ''}")
     return 0

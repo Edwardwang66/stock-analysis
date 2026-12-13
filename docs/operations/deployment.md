@@ -1,7 +1,6 @@
 # 部署与配置
 
-> **Status:** Current
-> **Scope:** 前端两种构建、GitHub Pages 与 Vercel 部署、环境变量与 Secrets、回滚。
+前端两种构建、GitHub Pages 与 Vercel 部署、环境变量与 Secrets、回滚。
 
 ## 两种构建
 
@@ -61,7 +60,7 @@ Python 任务：
 | `GH_TOKEN`、`GITHUB_REPOSITORY` | 任务时钟、Issue 维护与工作流内的 `gh` 调用 |
 | `GITHUB_RUN_URL` | 写进报告的来源链接，由工作流拼出 |
 | `INTRADAY_OUT`、`INTRADAY_PRODUCER` | 盘中快照的输出路径与来源标记 |
-| `ANTHROPIC_API_KEY`（Secret） | 模型分析层的凭据，`stock-notes.yml` 与 `market-brief.yml` 使用；没有时个股解读保持规则版，简报只发布数据部分 |
+| `ANTHROPIC_API_KEY`（Secret） | 模型分析层的凭据，`jobs.yml` 的 `stock-notes` 任务 与 `jobs.yml` 的 `brief-*` 任务 使用；没有时个股解读保持规则版，简报只发布数据部分 |
 | `STOCK_MODEL`、`STOCK_MODEL_EFFORT`（Variable，可选） | 模型 ID 与 effort，默认 `claude-opus-5-5`、`medium` |
 | `NOTES_MODEL_LIMIT`（Variable，可选） | 每晚用模型撰写的个股只数上限，按自选池顺序取前 N 只；工作流默认 10（试跑），`0` 为全池 |
 | `NOTES_THROTTLE`、`NOTES_WATCHLIST` | 个股解读每只之间的间隔秒数；额外的本地自选文件 |
