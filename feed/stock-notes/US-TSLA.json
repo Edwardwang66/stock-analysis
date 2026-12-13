@@ -1,14 +1,14 @@
 {
   "symbol": "US:TSLA",
-  "date": "2026-12-12",
-  "model": "OpenClaw notes (Actions)",
-  "producer": "openclaw-agent:stock-analyst",
+  "date": "2026-12-13",
+  "model": "rules",
+  "producer": "rule-notes",
   "stance": "中性",
-  "thesis": "多头: TSLA 属于 Consumer Cyclical/Auto Manufacturers，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 349.17，20/50/200日均线约 386.48/382.13/380.11；TD9 下行5；52周位置 距高 -30.0%、26分位；SuperTrend(10,3) 空头·约 2 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -10.7%/-2.5%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: TSLA 属于 Consumer Cyclical/Auto Manufacturers，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 349.17，20/50/200日均线约 384.07/382.03/379.81；TD9 下行6；52周位置 距高 -30.0%、26分位；SuperTrend(10,3) 空头·约 5 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -12.1%/-4.7%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Zero To Sixty: Tesla And SpaceX Call Off Merger, Rivian Unveils Uber Robotaxi With Lost-Item Cameras And Lucid Details Sub-$50,000 Platform(Stocktwits)；Elon Musk says U.S. debt crisis is \"already here.\" Bitcoin miners feel the heat(TheStreet)；Who Will Win the Robotaxi Race?(Motley Fool)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: Elon Musk’s Tesla Nears Major Europe Breakthrough as EU Prepares Crucial FSD Vote Next Week: German Transport Minister Reportedly Expects Decision in Coming Days(Benzinga)；Tesla and SpaceX Already Work Together. Does the Failed Merger Really Matter?(Motley Fool)；Musk: AI Has Been in “Recursive Self-Improvement for a While.” That Keeps Nvidia’s Biggest Customers Spending(TIKR)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行5；52周位置 距高 -30.0%、26分位；SuperTrend(10,3) 空头·约 2 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "中性: TD9 下行6；52周位置 距高 -30.0%、26分位；SuperTrend(10,3) 空头·约 5 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: TSLA",
@@ -19,18 +19,18 @@
       "url": "https://finance.yahoo.com/quote/TSLA/news/"
     },
     {
-      "title": "Zero To Sixty: Tesla And SpaceX Call Off Merger, Rivian Unveils Uber Robotaxi With Lost-Item Cameras And Lucid Details Sub-$50,000 Platform",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/zero-sixty-tesla-spacex-call-000958605.html"
+      "title": "Elon Musk’s Tesla Nears Major Europe Breakthrough as EU Prepares Crucial FSD Vote Next Week: German Transport Minister Reportedly Expects Decision in Coming Days",
+      "url": "https://finance.yahoo.com/technology/ai/articles/elon-musk-tesla-nears-major-033004600.html"
     },
     {
-      "title": "Elon Musk says U.S. debt crisis is \"already here.\" Bitcoin miners feel the heat",
-      "url": "https://finance.yahoo.com/economy/policy/articles/elon-musk-says-u-debt-233433332.html"
+      "title": "Tesla and SpaceX Already Work Together. Does the Failed Merger Really Matter?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-spacex-already-together-does-012002484.html"
     }
   ],
   "methodology": {
-    "td9": "下行5",
+    "td9": "下行6",
     "week52": "距高 -30.0% · 26分位",
-    "supertrend": "空头·约 2 个交易日前翻转",
+    "supertrend": "空头·约 5 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰",
     "rs": 21
   }

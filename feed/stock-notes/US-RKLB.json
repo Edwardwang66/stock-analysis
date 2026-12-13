@@ -1,14 +1,14 @@
 {
   "symbol": "US:RKLB",
-  "date": "2026-12-12",
-  "model": "OpenClaw notes (Actions)",
-  "producer": "openclaw-agent:stock-analyst",
+  "date": "2026-12-13",
+  "model": "rules",
+  "producer": "rule-notes",
   "stance": "中性",
-  "thesis": "多头: RKLB 属于 Industrials/Aerospace & Defense，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 55.84，20/50/200日均线约 54.72/57.61/76.62；TD9 上行1；52周位置 距高 -63.0%、13分位；SuperTrend(10,3) 多头·约 21 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -15.6%/-12.3%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: RKLB 属于 Industrials/Aerospace & Defense，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 55.84，20/50/200日均线约 54.31/57.32/76.54；TD9 上行2；52周位置 距高 -63.0%、13分位；SuperTrend(10,3) 空头·约 15 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -12.8%/-17.7%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Stock Market Today, Dec. 11: SpaceX Stock Jumps 4% as Tesla Merger Talks End and Launch Ambitions Accelerate(Motley Fool)；AST SpaceMobile Is Down 28% in a Month and 67% This Year as Launch Delays Weigh. What Will It Take to Get ASTS Stock Back to $30?(24/7 Wall St.)；Planet Labs Stock Plunges 17% Despite Beating Estimates(24/7 Wall St.)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: Rocket Lab (RKLB) Set To Launch A HASTE Missile Defense Mission(Simply Wall St.)；MarketBeat Week in Review - 12/7 - 12/11(MarketBeat)；Stock Market Today, Dec. 11: SpaceX Stock Jumps 4% as Tesla Merger Talks End and Launch Ambitions Accelerate(Motley Fool)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 上行1；52周位置 距高 -63.0%、13分位；SuperTrend(10,3) 多头·约 21 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "中性: TD9 上行2；52周位置 距高 -63.0%、13分位；SuperTrend(10,3) 空头·约 15 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: RKLB",
@@ -19,18 +19,18 @@
       "url": "https://finance.yahoo.com/quote/RKLB/news/"
     },
     {
-      "title": "Stock Market Today, Dec. 11: SpaceX Stock Jumps 4% as Tesla Merger Talks End and Launch Ambitions Accelerate",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-11-220315363.html"
+      "title": "Rocket Lab (RKLB) Set To Launch A HASTE Missile Defense Mission",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/rocket-lab-rklb-set-launch-161151288.html"
     },
     {
-      "title": "AST SpaceMobile Is Down 28% in a Month and 67% This Year as Launch Delays Weigh. What Will It Take to Get ASTS Stock Back to $30?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/ast-spacemobile-down-28-month-190607140.html"
+      "title": "MarketBeat Week in Review - 12/7 - 12/11",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/marketbeat-week-review-12-7-120000018.html"
     }
   ],
   "methodology": {
-    "td9": "上行1",
+    "td9": "上行2",
     "week52": "距高 -63.0% · 13分位",
-    "supertrend": "多头·约 21 个交易日前翻转",
-    "chan": "下行笔，位于中枢内部，有背驰迹象"
+    "supertrend": "空头·约 15 个交易日前翻转",
+    "chan": "下行笔，位于中枢内部，暂未见明显 MACD 面积背驰"
   }
 }

@@ -1,14 +1,14 @@
 {
   "symbol": "US:NVDA",
-  "date": "2026-12-12",
-  "model": "OpenClaw notes (Actions)",
-  "producer": "openclaw-agent:stock-analyst",
+  "date": "2026-12-13",
+  "model": "rules",
+  "producer": "rule-notes",
   "stance": "中性",
-  "thesis": "多头: NVDA 属于 Technology/Semiconductors，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 127.53，20/50/200日均线约 147.64/186.90/200.52；TD9 下行5；52周位置 距高 -47.6%、3分位；SuperTrend(10,3) 空头·约 40 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -26.6%/-40.4%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: NVDA 属于 Technology/Semiconductors，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 127.53，20/50/200日均线约 145.71/184.84/200.23；TD9 下行6；52周位置 距高 -47.6%、3分位；SuperTrend(10,3) 空头·约 42 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -23.3%/-41.9%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Brad Gerstner Says Nvidia Is Trading at Under 10 Times Earnings After Its Latest Selloff(24/7 Wall St.)；Nvidia Faces Lawmaker Criticism Despite New Chip-Security Measures(MT Newswires)；A Nvidia-backed firm's stalled $1.65B deal to save a data center site(TheStreet)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: These 4 Stocks Have Risen Since the Sell-Off Began. Here's What They Have in Common.(Motley Fool)；Behind Xi’s Purge of Shanghai Boss: Clashes Over AI Policy(The Wall Street Journal)；Could Nvidia Be the Most Undervalued Stock in AI Right Now and Ready to Surge in 2027?(Motley Fool)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行5；52周位置 距高 -47.6%、3分位；SuperTrend(10,3) 空头·约 40 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "中性: TD9 下行6；52周位置 距高 -47.6%、3分位；SuperTrend(10,3) 空头·约 42 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: NVDA",
@@ -19,18 +19,18 @@
       "url": "https://finance.yahoo.com/quote/NVDA/news/"
     },
     {
-      "title": "Brad Gerstner Says Nvidia Is Trading at Under 10 Times Earnings After Its Latest Selloff",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/brad-gerstner-says-nvidia-trading-000759028.html"
+      "title": "These 4 Stocks Have Risen Since the Sell-Off Began. Here's What They Have in Common.",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/4-stocks-risen-since-sell-031202417.html"
     },
     {
-      "title": "Nvidia Faces Lawmaker Criticism Despite New Chip-Security Measures",
-      "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-faces-lawmaker-criticism-despite-000506114.html"
+      "title": "Behind Xi’s Purge of Shanghai Boss: Clashes Over AI Policy",
+      "url": "https://finance.yahoo.com/m/19bbae34-9e81-39e9-a4b4-2e75977e976f/behind-xi%E2%80%99s-purge-of-shanghai.html"
     }
   ],
   "methodology": {
-    "td9": "下行5",
+    "td9": "下行6",
     "week52": "距高 -47.6% · 3分位",
-    "supertrend": "空头·约 40 个交易日前翻转",
+    "supertrend": "空头·约 42 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，有背驰迹象",
     "rs": 3
   }
