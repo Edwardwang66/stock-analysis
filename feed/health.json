@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-14T13:30:12Z",
+  "checked_at": "2026-12-14T14:29:37Z",
   "ok": true,
   "critical": 0,
   "warn": 4,
@@ -7,12 +7,12 @@
     {
       "level": "warn",
       "code": "aging",
-      "message": "signals_book 已 4.6 天未更新(SLA 3d)"
+      "message": "signals_book 已 3.6 天未更新(SLA 3d)"
     },
     {
       "level": "warn",
       "code": "aging",
-      "message": "market_state 已 4.6 天未更新(SLA 3d)"
+      "message": "market_state 已 3.6 天未更新(SLA 3d)"
     },
     {
       "level": "warn",
@@ -33,53 +33,53 @@
   "sources": {
     "signals_book": {
       "exists": true,
-      "asof": "2026-12-10",
-      "age_days": 4.56
+      "asof": "2026-12-11",
+      "age_days": 3.6
     },
     "market_state": {
       "exists": true,
-      "asof": "2026-12-10",
-      "age_days": 4.56
+      "asof": "2026-12-11",
+      "age_days": 3.6
     },
     "screener": {
       "exists": true,
       "asof": "2026-12-11",
-      "age_days": 3.56
+      "age_days": 3.6
     },
     "rs_ranks": {
       "exists": true,
       "asof": "2026-12-11",
-      "age_days": 3.56
+      "age_days": 3.6
     },
     "stock_notes": {
       "exists": true,
       "asof": "2026-12-14T07:25:17Z",
-      "age_days": 0.25
+      "age_days": 0.29
     },
     "intraday": {
       "exists": true,
       "asof": "2026-12-14T12:41:16+00:00",
-      "age_days": 0.03
+      "age_days": 0.08
     },
     "market_history": {
       "exists": true,
       "asof": "2026-12-14T07:33:48+00:00",
-      "age_days": 0.25
+      "age_days": 0.29
     },
     "funds_13f": {
       "exists": true,
       "asof": "2026-11-16",
-      "age_days": 28.56
+      "age_days": 28.6
     },
     "crypto_state": {
       "exists": true,
-      "asof": "2026-12-14T12:14:32Z",
-      "age_days": 0.05
+      "asof": "2026-12-14T14:13:16Z",
+      "age_days": 0.01
     },
     "research": {
       "exists": true,
       "asof": "2026-12-13T05:53:55+00:00",
-      "age_days": 1.32
+      "age_days": 1.36
     }
   }
 }
