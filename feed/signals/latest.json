@@ -1,22 +1,12 @@
 {
-  "updated_at": "2026-12-14T18:21:52Z",
-  "source_report": "routine-2026-12-14T1821Z",
+  "updated_at": "2026-12-14T19:21:49Z",
+  "source_report": "routine-2026-12-14T1921Z",
   "asof": "2026-12-11",
   "n_long": 29,
   "n_short": 30,
   "gross_leverage": 0.476,
   "net_exposure": 0.0108,
   "positions": [
-    {
-      "ticker": "IBM",
-      "side": "SHORT",
-      "weight": -0.0223,
-      "s_score": 1.398,
-      "halflife_days": 8.2,
-      "kappa": 21.32,
-      "hurst": 0.42,
-      "sector": "Information Technology"
-    },
     {
       "ticker": "CSCO",
       "side": "SHORT",
@@ -25,6 +15,16 @@
       "halflife_days": 12.7,
       "kappa": 13.75,
       "hurst": 0.44,
+      "sector": "Information Technology"
+    },
+    {
+      "ticker": "IBM",
+      "side": "SHORT",
+      "weight": -0.0223,
+      "s_score": 1.398,
+      "halflife_days": 8.2,
+      "kappa": 21.32,
+      "hurst": 0.42,
       "sector": "Information Technology"
     },
     {
@@ -88,16 +88,6 @@
       "sector": "Information Technology"
     },
     {
-      "ticker": "AVGO",
-      "side": "SHORT",
-      "weight": -0.0099,
-      "s_score": 1.898,
-      "halflife_days": 3.4,
-      "kappa": 51.4,
-      "hurst": 0.235,
-      "sector": "Information Technology"
-    },
-    {
       "ticker": "TSLA",
       "side": "SHORT",
       "weight": -0.0099,
@@ -106,6 +96,16 @@
       "kappa": 32.57,
       "hurst": 0.199,
       "sector": "Consumer Discretionary"
+    },
+    {
+      "ticker": "AVGO",
+      "side": "SHORT",
+      "weight": -0.0099,
+      "s_score": 1.898,
+      "halflife_days": 3.4,
+      "kappa": 51.4,
+      "hurst": 0.235,
+      "sector": "Information Technology"
     },
     {
       "ticker": "AMGN",
@@ -218,16 +218,6 @@
       "sector": "Industrials"
     },
     {
-      "ticker": "TXN",
-      "side": "SHORT",
-      "weight": -0.0025,
-      "s_score": -0.385,
-      "halflife_days": 7.0,
-      "kappa": 25.02,
-      "hurst": 0.566,
-      "sector": "Information Technology"
-    },
-    {
       "ticker": "VZ",
       "side": "SHORT",
       "weight": -0.0025,
@@ -236,6 +226,16 @@
       "kappa": 38.09,
       "hurst": 0.345,
       "sector": "Communication Services"
+    },
+    {
+      "ticker": "TXN",
+      "side": "SHORT",
+      "weight": -0.0025,
+      "s_score": -0.385,
+      "halflife_days": 7.0,
+      "kappa": 25.02,
+      "hurst": 0.566,
+      "sector": "Information Technology"
     },
     {
       "ticker": "AMAT",
@@ -308,6 +308,16 @@
       "sector": "Health Care"
     },
     {
+      "ticker": "SCHW",
+      "side": "LONG",
+      "weight": 0.0009,
+      "s_score": 1.329,
+      "halflife_days": 10.6,
+      "kappa": 16.49,
+      "hurst": 0.614,
+      "sector": "Financials"
+    },
+    {
       "ticker": "GILD",
       "side": "LONG",
       "weight": 0.0009,
@@ -326,16 +336,6 @@
       "kappa": 16.81,
       "hurst": 0.448,
       "sector": "Materials"
-    },
-    {
-      "ticker": "SCHW",
-      "side": "LONG",
-      "weight": 0.0009,
-      "s_score": 1.329,
-      "halflife_days": 10.6,
-      "kappa": 16.49,
-      "hurst": 0.614,
-      "sector": "Financials"
     },
     {
       "ticker": "MO",
@@ -418,16 +418,6 @@
       "sector": "Information Technology"
     },
     {
-      "ticker": "AMT",
-      "side": "LONG",
-      "weight": 0.0025,
-      "s_score": -0.595,
-      "halflife_days": 7.5,
-      "kappa": 23.36,
-      "hurst": 0.536,
-      "sector": "Real Estate"
-    },
-    {
       "ticker": "PSX",
       "side": "LONG",
       "weight": 0.0025,
@@ -446,6 +436,16 @@
       "kappa": 20.67,
       "hurst": 0.414,
       "sector": "Health Care"
+    },
+    {
+      "ticker": "AMT",
+      "side": "LONG",
+      "weight": 0.0025,
+      "s_score": -0.595,
+      "halflife_days": 7.5,
+      "kappa": 23.36,
+      "hurst": 0.536,
+      "sector": "Real Estate"
     },
     {
       "ticker": "ISRG",
