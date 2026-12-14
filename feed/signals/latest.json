@@ -1,22 +1,12 @@
 {
-  "updated_at": "2026-12-14T16:23:24Z",
-  "source_report": "routine-2026-12-14T1623Z",
+  "updated_at": "2026-12-14T17:22:26Z",
+  "source_report": "routine-2026-12-14T1722Z",
   "asof": "2026-12-11",
   "n_long": 29,
   "n_short": 30,
   "gross_leverage": 0.476,
   "net_exposure": 0.0108,
   "positions": [
-    {
-      "ticker": "CSCO",
-      "side": "SHORT",
-      "weight": -0.0223,
-      "s_score": 1.71,
-      "halflife_days": 12.7,
-      "kappa": 13.75,
-      "hurst": 0.44,
-      "sector": "Information Technology"
-    },
     {
       "ticker": "IBM",
       "side": "SHORT",
@@ -25,6 +15,16 @@
       "halflife_days": 8.2,
       "kappa": 21.32,
       "hurst": 0.42,
+      "sector": "Information Technology"
+    },
+    {
+      "ticker": "CSCO",
+      "side": "SHORT",
+      "weight": -0.0223,
+      "s_score": 1.71,
+      "halflife_days": 12.7,
+      "kappa": 13.75,
+      "hurst": 0.44,
       "sector": "Information Technology"
     },
     {
@@ -218,16 +218,6 @@
       "sector": "Industrials"
     },
     {
-      "ticker": "VZ",
-      "side": "SHORT",
-      "weight": -0.0025,
-      "s_score": 0.259,
-      "halflife_days": 4.6,
-      "kappa": 38.09,
-      "hurst": 0.345,
-      "sector": "Communication Services"
-    },
-    {
       "ticker": "TXN",
       "side": "SHORT",
       "weight": -0.0025,
@@ -236,6 +226,16 @@
       "kappa": 25.02,
       "hurst": 0.566,
       "sector": "Information Technology"
+    },
+    {
+      "ticker": "VZ",
+      "side": "SHORT",
+      "weight": -0.0025,
+      "s_score": 0.259,
+      "halflife_days": 4.6,
+      "kappa": 38.09,
+      "hurst": 0.345,
+      "sector": "Communication Services"
     },
     {
       "ticker": "AMAT",
@@ -418,6 +418,16 @@
       "sector": "Information Technology"
     },
     {
+      "ticker": "PSX",
+      "side": "LONG",
+      "weight": 0.0025,
+      "s_score": 1.013,
+      "halflife_days": 3.5,
+      "kappa": 50.34,
+      "hurst": 0.29,
+      "sector": "Energy"
+    },
+    {
       "ticker": "UNH",
       "side": "LONG",
       "weight": 0.0025,
@@ -436,16 +446,6 @@
       "kappa": 23.36,
       "hurst": 0.536,
       "sector": "Real Estate"
-    },
-    {
-      "ticker": "PSX",
-      "side": "LONG",
-      "weight": 0.0025,
-      "s_score": 1.013,
-      "halflife_days": 3.5,
-      "kappa": 50.34,
-      "hurst": 0.29,
-      "sector": "Energy"
     },
     {
       "ticker": "ISRG",
