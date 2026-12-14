@@ -1,6 +1,6 @@
 {
   "symbol": "US:HAS",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "看多",
@@ -32,6 +32,25 @@
     "week52": "距高 -4.6% · 88分位",
     "supertrend": "多头·约 3 个交易日前翻转",
     "chan": "震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "rs": 96
+    "rs": 96,
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 8
+      },
+      "week52": {
+        "from_high_pct": -4.6,
+        "percentile": 88
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 3
+      },
+      "chan": {
+        "stroke": "range",
+        "zone": "upper",
+        "divergence": false
+      }
+    }
   }
 }

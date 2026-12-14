@@ -1,6 +1,6 @@
 {
   "symbol": "US:DIS",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
@@ -32,6 +32,25 @@
     "week52": "距高 -1.6% · 95分位",
     "supertrend": "多头·约 44 个交易日前翻转",
     "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "rs": 91
+    "rs": 91,
+    "data": {
+      "td9": {
+        "dir": "down",
+        "count": 1
+      },
+      "week52": {
+        "from_high_pct": -1.6,
+        "percentile": 95
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 44
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "upper",
+        "divergence": false
+      }
+    }
   }
 }

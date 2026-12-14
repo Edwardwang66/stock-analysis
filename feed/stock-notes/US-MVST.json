@@ -1,6 +1,6 @@
 {
   "symbol": "US:MVST",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
@@ -31,6 +31,25 @@
     "td9": "下行4",
     "week52": "距高 -93.3% · 1分位",
     "supertrend": "空头·约 1 个交易日前翻转",
-    "chan": "震荡笔，接近中枢下沿，暂未见明显 MACD 面积背驰"
+    "chan": "震荡笔，接近中枢下沿，暂未见明显 MACD 面积背驰",
+    "data": {
+      "td9": {
+        "dir": "down",
+        "count": 4
+      },
+      "week52": {
+        "from_high_pct": -93.3,
+        "percentile": 1
+      },
+      "supertrend": {
+        "dir": "down",
+        "flip_bars": 1
+      },
+      "chan": {
+        "stroke": "range",
+        "zone": "lower",
+        "divergence": false
+      }
+    }
   }
 }

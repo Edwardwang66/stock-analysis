@@ -1,6 +1,6 @@
 {
   "symbol": "US:EBS",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
@@ -31,6 +31,25 @@
     "td9": "下行4",
     "week52": "距高 -64.4% · 7分位",
     "supertrend": "空头·约 27 个交易日前翻转",
-    "chan": "下行笔，接近中枢下沿，有背驰迹象"
+    "chan": "下行笔，接近中枢下沿，有背驰迹象",
+    "data": {
+      "td9": {
+        "dir": "down",
+        "count": 4
+      },
+      "week52": {
+        "from_high_pct": -64.4,
+        "percentile": 7
+      },
+      "supertrend": {
+        "dir": "down",
+        "flip_bars": 27
+      },
+      "chan": {
+        "stroke": "down",
+        "zone": "lower",
+        "divergence": true
+      }
+    }
   }
 }

@@ -1,6 +1,6 @@
 {
   "symbol": "US:SVRN",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
@@ -31,6 +31,25 @@
     "td9": "下行3",
     "week52": "距高 -82.3% · 14分位",
     "supertrend": "空头·约 51 个交易日前翻转",
-    "chan": "下行笔，位于中枢内部，暂未见明显 MACD 面积背驰"
+    "chan": "下行笔，位于中枢内部，暂未见明显 MACD 面积背驰",
+    "data": {
+      "td9": {
+        "dir": "down",
+        "count": 3
+      },
+      "week52": {
+        "from_high_pct": -82.3,
+        "percentile": 14
+      },
+      "supertrend": {
+        "dir": "down",
+        "flip_bars": 51
+      },
+      "chan": {
+        "stroke": "down",
+        "zone": "inside",
+        "divergence": false
+      }
+    }
   }
 }

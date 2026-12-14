@@ -1,6 +1,6 @@
 {
   "symbol": "US:SQQQ",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "看多",
@@ -31,6 +31,25 @@
     "td9": "上行6",
     "week52": "距高 -47.7% · 27分位",
     "supertrend": "空头·约 9 个交易日前翻转",
-    "chan": "上行笔，位于中枢内部，暂未见明显 MACD 面积背驰"
+    "chan": "上行笔，位于中枢内部，暂未见明显 MACD 面积背驰",
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 6
+      },
+      "week52": {
+        "from_high_pct": -47.7,
+        "percentile": 27
+      },
+      "supertrend": {
+        "dir": "down",
+        "flip_bars": 9
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "inside",
+        "divergence": false
+      }
+    }
   }
 }

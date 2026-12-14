@@ -1,6 +1,6 @@
 {
   "symbol": "US:NDAQ",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "看多",
@@ -32,6 +32,25 @@
     "week52": "距高 -5.6% · 84分位",
     "supertrend": "多头·约 57 个交易日前翻转",
     "chan": "上行笔，位于中枢内部，有背驰迹象",
-    "rs": 90
+    "rs": 90,
+    "data": {
+      "td9": {
+        "dir": "down",
+        "count": 1
+      },
+      "week52": {
+        "from_high_pct": -5.6,
+        "percentile": 84
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 57
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "inside",
+        "divergence": true
+      }
+    }
   }
 }

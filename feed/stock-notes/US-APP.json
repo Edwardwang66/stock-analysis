@@ -1,6 +1,6 @@
 {
   "symbol": "US:APP",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "看多",
@@ -32,6 +32,25 @@
     "week52": "距高 -39.2% · 44分位",
     "supertrend": "多头·约 27 个交易日前翻转",
     "chan": "上行笔，接近中枢上沿，有背驰迹象",
-    "rs": 54
+    "rs": 54,
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 4
+      },
+      "week52": {
+        "from_high_pct": -39.2,
+        "percentile": 44
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 27
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "upper",
+        "divergence": true
+      }
+    }
   }
 }

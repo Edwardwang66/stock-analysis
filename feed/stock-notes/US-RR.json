@@ -1,6 +1,6 @@
 {
   "symbol": "US:RR",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
@@ -31,6 +31,25 @@
     "td9": "下行6",
     "week52": "距高 -90.0% · 1分位",
     "supertrend": "空头·约 43 个交易日前翻转",
-    "chan": "下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰"
+    "chan": "下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰",
+    "data": {
+      "td9": {
+        "dir": "down",
+        "count": 6
+      },
+      "week52": {
+        "from_high_pct": -90.0,
+        "percentile": 1
+      },
+      "supertrend": {
+        "dir": "down",
+        "flip_bars": 43
+      },
+      "chan": {
+        "stroke": "down",
+        "zone": "lower",
+        "divergence": false
+      }
+    }
   }
 }

@@ -1,6 +1,6 @@
 {
   "symbol": "US:HUM",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
@@ -32,6 +32,25 @@
     "week52": "距高 -10.4% · 84分位",
     "supertrend": "空头·约 17 个交易日前翻转",
     "chan": "下行笔，位于中枢内部，有背驰迹象",
-    "rs": 97
+    "rs": 97,
+    "data": {
+      "td9": {
+        "dir": "down",
+        "count": 4
+      },
+      "week52": {
+        "from_high_pct": -10.4,
+        "percentile": 84
+      },
+      "supertrend": {
+        "dir": "down",
+        "flip_bars": 17
+      },
+      "chan": {
+        "stroke": "down",
+        "zone": "inside",
+        "divergence": true
+      }
+    }
   }
 }

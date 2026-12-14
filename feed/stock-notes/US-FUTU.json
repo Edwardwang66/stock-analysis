@@ -1,6 +1,6 @@
 {
   "symbol": "US:FUTU",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
@@ -31,6 +31,25 @@
     "td9": "上行1",
     "week52": "距高 -52.8% · 8分位",
     "supertrend": "空头·约 63 个交易日前翻转",
-    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰"
+    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 1
+      },
+      "week52": {
+        "from_high_pct": -52.8,
+        "percentile": 8
+      },
+      "supertrend": {
+        "dir": "down",
+        "flip_bars": 63
+      },
+      "chan": {
+        "stroke": "range",
+        "zone": "inside",
+        "divergence": false
+      }
+    }
   }
 }

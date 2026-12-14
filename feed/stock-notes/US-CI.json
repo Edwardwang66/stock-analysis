@@ -1,6 +1,6 @@
 {
   "symbol": "US:CI",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
@@ -32,6 +32,25 @@
     "week52": "距高 -18.6% · 2分位",
     "supertrend": "空头·约 17 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，有背驰迹象",
-    "rs": 26
+    "rs": 26,
+    "data": {
+      "td9": {
+        "dir": "down",
+        "count": 4
+      },
+      "week52": {
+        "from_high_pct": -18.6,
+        "percentile": 2
+      },
+      "supertrend": {
+        "dir": "down",
+        "flip_bars": 17
+      },
+      "chan": {
+        "stroke": "down",
+        "zone": "lower",
+        "divergence": true
+      }
+    }
   }
 }

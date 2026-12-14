@@ -1,6 +1,6 @@
 {
   "symbol": "US:DJD",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
@@ -31,6 +31,25 @@
     "td9": "下行2",
     "week52": "距高 -5.3% · 73分位",
     "supertrend": "多头·约 7 个交易日前翻转",
-    "chan": "下行笔，位于中枢内部，有背驰迹象"
+    "chan": "下行笔，位于中枢内部，有背驰迹象",
+    "data": {
+      "td9": {
+        "dir": "down",
+        "count": 2
+      },
+      "week52": {
+        "from_high_pct": -5.3,
+        "percentile": 73
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 7
+      },
+      "chan": {
+        "stroke": "down",
+        "zone": "inside",
+        "divergence": true
+      }
+    }
   }
 }

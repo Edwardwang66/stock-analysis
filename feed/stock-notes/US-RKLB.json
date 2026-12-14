@@ -1,12 +1,12 @@
 {
   "symbol": "US:RKLB",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
   "thesis": "多头: RKLB 属于 Industrials/Aerospace & Defense，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 55.84，20/50/200日均线约 54.31/57.32/76.54；TD9 上行2；52周位置 距高 -63.0%、13分位；SuperTrend(10,3) 空头·约 15 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -12.8%/-17.7%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Rocket Lab (RKLB) Set To Launch A HASTE Missile Defense Mission(Simply Wall St.)；MarketBeat Week in Review - 12/7 - 12/11(MarketBeat)；Stock Market Today, Dec. 11: SpaceX Stock Jumps 4% as Tesla Merger Talks End and Launch Ambitions Accelerate(Motley Fool)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: Jefferies Rates SpaceX a Buy With a $210 Target. Is SpaceX’s Selloff Overdone?(TIKR)；Sitting on a Big Loss in Rocket Lab, AST SpaceMobile, or Archer Aviation? Here's the Tax Move to Make Before Dec. 31 -- and the 30-Day Rule That Can Ruin It.(Motley Fool)；The FCC Just Approved 1 Million SpaceX AI Satellites. Here's What It Means for Rocket Lab and AST SpaceMobile.(Motley Fool)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
   "view": "中性: TD9 上行2；52周位置 距高 -63.0%、13分位；SuperTrend(10,3) 空头·约 15 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
@@ -19,18 +19,37 @@
       "url": "https://finance.yahoo.com/quote/RKLB/news/"
     },
     {
-      "title": "Rocket Lab (RKLB) Set To Launch A HASTE Missile Defense Mission",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/rocket-lab-rklb-set-launch-161151288.html"
+      "title": "Jefferies Rates SpaceX a Buy With a $210 Target. Is SpaceX’s Selloff Overdone?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/jefferies-rates-spacex-buy-210-160558153.html"
     },
     {
-      "title": "MarketBeat Week in Review - 12/7 - 12/11",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/marketbeat-week-review-12-7-120000018.html"
+      "title": "Sitting on a Big Loss in Rocket Lab, AST SpaceMobile, or Archer Aviation? Here's the Tax Move to Make Before Dec. 31 -- and the 30-Day Rule That Can Ruin It.",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/sitting-big-loss-rocket-lab-152003901.html"
     }
   ],
   "methodology": {
     "td9": "上行2",
     "week52": "距高 -63.0% · 13分位",
     "supertrend": "空头·约 15 个交易日前翻转",
-    "chan": "下行笔，位于中枢内部，暂未见明显 MACD 面积背驰"
+    "chan": "下行笔，位于中枢内部，暂未见明显 MACD 面积背驰",
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 2
+      },
+      "week52": {
+        "from_high_pct": -63.0,
+        "percentile": 13
+      },
+      "supertrend": {
+        "dir": "down",
+        "flip_bars": 15
+      },
+      "chan": {
+        "stroke": "down",
+        "zone": "inside",
+        "divergence": false
+      }
+    }
   }
 }

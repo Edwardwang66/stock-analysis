@@ -1,6 +1,6 @@
 {
   "symbol": "US:CSCO",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "看多",
@@ -32,6 +32,25 @@
     "week52": "距高 -9.8% · 78分位",
     "supertrend": "多头·约 7 个交易日前翻转",
     "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "rs": 88
+    "rs": 88,
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 9
+      },
+      "week52": {
+        "from_high_pct": -9.8,
+        "percentile": 78
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 7
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "upper",
+        "divergence": false
+      }
+    }
   }
 }

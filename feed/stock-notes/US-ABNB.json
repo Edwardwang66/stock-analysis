@@ -1,6 +1,6 @@
 {
   "symbol": "US:ABNB",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "看多",
@@ -32,6 +32,25 @@
     "week52": "距高 -4.2% · 90分位",
     "supertrend": "空头·约 15 个交易日前翻转",
     "chan": "上行笔，接近中枢上沿，有背驰迹象",
-    "rs": 95
+    "rs": 95,
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 4
+      },
+      "week52": {
+        "from_high_pct": -4.2,
+        "percentile": 90
+      },
+      "supertrend": {
+        "dir": "down",
+        "flip_bars": 15
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "upper",
+        "divergence": true
+      }
+    }
   }
 }

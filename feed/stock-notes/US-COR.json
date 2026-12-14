@@ -1,6 +1,6 @@
 {
   "symbol": "US:COR",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "看多",
@@ -32,6 +32,25 @@
     "week52": "距高 -4.0% · 88分位",
     "supertrend": "多头·约 44 个交易日前翻转",
     "chan": "上行笔，接近中枢上沿，有背驰迹象",
-    "rs": 73
+    "rs": 73,
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 1
+      },
+      "week52": {
+        "from_high_pct": -4.0,
+        "percentile": 88
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 44
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "upper",
+        "divergence": true
+      }
+    }
   }
 }

@@ -1,6 +1,6 @@
 {
   "symbol": "US:LILMF",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
@@ -27,6 +27,22 @@
     "td9": "中断0",
     "week52": "距高 -99.7% · 0分位",
     "supertrend": "空头·约 57 个交易日前翻转",
-    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰"
+    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
+    "data": {
+      "td9": null,
+      "week52": {
+        "from_high_pct": -99.7,
+        "percentile": 0
+      },
+      "supertrend": {
+        "dir": "down",
+        "flip_bars": 57
+      },
+      "chan": {
+        "stroke": "range",
+        "zone": "inside",
+        "divergence": false
+      }
+    }
   }
 }

@@ -1,6 +1,6 @@
 {
   "symbol": "US:BSIN",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
@@ -31,6 +31,25 @@
     "td9": "下行1",
     "week52": "距高 -33.5% · 45分位",
     "supertrend": "多头·约 8 个交易日前翻转",
-    "chan": "下行笔，位于中枢内部，暂未见明显 MACD 面积背驰"
+    "chan": "下行笔，位于中枢内部，暂未见明显 MACD 面积背驰",
+    "data": {
+      "td9": {
+        "dir": "down",
+        "count": 1
+      },
+      "week52": {
+        "from_high_pct": -33.5,
+        "percentile": 45
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 8
+      },
+      "chan": {
+        "stroke": "down",
+        "zone": "inside",
+        "divergence": false
+      }
+    }
   }
 }

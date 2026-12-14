@@ -1,6 +1,6 @@
 {
   "symbol": "US:RVSN",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
@@ -31,6 +31,25 @@
     "td9": "下行5",
     "week52": "距高 -99.6% · 0分位",
     "supertrend": "空头·约 69 个交易日前翻转",
-    "chan": "下行笔，接近中枢下沿，有背驰迹象"
+    "chan": "下行笔，接近中枢下沿，有背驰迹象",
+    "data": {
+      "td9": {
+        "dir": "down",
+        "count": 5
+      },
+      "week52": {
+        "from_high_pct": -99.6,
+        "percentile": 0
+      },
+      "supertrend": {
+        "dir": "down",
+        "flip_bars": 69
+      },
+      "chan": {
+        "stroke": "down",
+        "zone": "lower",
+        "divergence": true
+      }
+    }
   }
 }

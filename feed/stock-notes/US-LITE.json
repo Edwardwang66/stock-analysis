@@ -1,6 +1,6 @@
 {
   "symbol": "US:LITE",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
@@ -32,6 +32,25 @@
     "week52": "距高 -49.7% · 32分位",
     "supertrend": "空头·约 42 个交易日前翻转",
     "chan": "下行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "rs": 22
+    "rs": 22,
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 1
+      },
+      "week52": {
+        "from_high_pct": -49.7,
+        "percentile": 32
+      },
+      "supertrend": {
+        "dir": "down",
+        "flip_bars": 42
+      },
+      "chan": {
+        "stroke": "down",
+        "zone": "upper",
+        "divergence": false
+      }
+    }
   }
 }
