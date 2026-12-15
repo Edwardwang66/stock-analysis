@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "id": "hl-monitor-2026-12-15T1015Z",
+  "kind": "routine",
+  "produced_at": "2026-12-15T10:15:11Z",
+  "asof_data": "2026-12-15",
+  "producer": {
+    "name": "hyperliquid-monitor",
+    "agent_role": "crowding-monitor",
+    "run_url": "https://github.com/Edwardwang66/stock-analysis/actions/runs/49516373555"
+  },
+  "alerts": [
+    {
+      "level": "info",
+      "code": "funding-extreme",
+      "message": "LIT 资金费年化 -91%(OI $50M)——挤压/单边持仓信号。",
+      "tickers": [
+        "LIT"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "funding-extreme",
+      "message": "TRUMP 资金费年化 -84%(OI $9M)——挤压/单边持仓信号。",
+      "tickers": [
+        "TRUMP"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "afterhours-proxy",
+      "message": "24/7 美股代理:SP500 永续 24h -1.12% (mark 7015.3,$423M/日)——盘后/周末缺口参考。",
+      "tickers": []
+    }
+  ],
+  "contribution": {
+    "type": "regime_update",
+    "summary": "HL 衍生品情报:26 流动永续持仓面,跨所错位 57,HIP-3 24/7 资产 126。"
+  },
+  "notes": "数据源 Hyperliquid 公开 info 接口;HIP-3 永续价为 mark 价,仅作参考,非证券报价。",
+  "signature": {
+    "alg": "HMAC-SHA256",
+    "key_id": "default",
+    "value": "0fd74352efac1d97d12d213858956f36b3ac9e0c151cb017b6f561b19917fad6"
+  }
+}
