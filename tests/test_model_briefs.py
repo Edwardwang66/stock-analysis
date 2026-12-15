@@ -25,6 +25,11 @@ class GroundingTests(unittest.TestCase):
         text = "2026-12-10 15:47 的快照,2026 年,12 月 10 日,第 9 根,5 日,前 15 只,200 日均线。"
         self.assertEqual(ungrounded_numbers(text, {}), [])
 
+    def test_comma_separated_parameters_are_not_read_as_one_number(self) -> None:
+        # 系统提示里就写着「SuperTrend(10,3)」,模型照抄时不能被当成 103 而整份作废
+        text = "SuperTrend(10,3) 空头,MACD(12,26,9) 走弱;合计 1,234,另有 35,082,000,000。"
+        self.assertEqual(ungrounded_numbers(text, self.FACTS), ["1,234"])
+
     def test_more_precision_than_the_fact_is_not_grounded(self) -> None:
         self.assertEqual(ungrounded_numbers("价格 181.2399", self.FACTS), ["181.2399"])
 
