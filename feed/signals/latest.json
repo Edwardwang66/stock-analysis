@@ -1,12 +1,22 @@
 {
-  "updated_at": "2026-12-15T20:26:00Z",
-  "source_report": "routine-2026-12-15T2026Z",
+  "updated_at": "2026-12-15T21:25:07Z",
+  "source_report": "routine-2026-12-15T2125Z",
   "asof": "2026-12-14",
   "n_long": 28,
   "n_short": 29,
   "gross_leverage": 0.446,
   "net_exposure": 0.0118,
   "positions": [
+    {
+      "ticker": "IBM",
+      "side": "SHORT",
+      "weight": -0.0223,
+      "s_score": 1.141,
+      "halflife_days": 6.6,
+      "kappa": 26.46,
+      "hurst": 0.423,
+      "sector": "Information Technology"
+    },
     {
       "ticker": "CSCO",
       "side": "SHORT",
@@ -26,16 +36,6 @@
       "kappa": 14.38,
       "hurst": 0.4,
       "sector": "Communication Services"
-    },
-    {
-      "ticker": "IBM",
-      "side": "SHORT",
-      "weight": -0.0223,
-      "s_score": 1.141,
-      "halflife_days": 6.6,
-      "kappa": 26.46,
-      "hurst": 0.423,
-      "sector": "Information Technology"
     },
     {
       "ticker": "GE",
@@ -78,22 +78,22 @@
       "sector": "Materials"
     },
     {
-      "ticker": "KLAC",
-      "side": "SHORT",
-      "weight": -0.0096,
-      "s_score": 0.411,
-      "halflife_days": 7.9,
-      "kappa": 22.25,
-      "hurst": 0.474,
-      "sector": "Information Technology"
-    },
-    {
       "ticker": "LRCX",
       "side": "SHORT",
       "weight": -0.0096,
       "s_score": -0.293,
       "halflife_days": 7.6,
       "kappa": 23.03,
+      "hurst": 0.474,
+      "sector": "Information Technology"
+    },
+    {
+      "ticker": "KLAC",
+      "side": "SHORT",
+      "weight": -0.0096,
+      "s_score": 0.411,
+      "halflife_days": 7.9,
+      "kappa": 22.25,
       "hurst": 0.474,
       "sector": "Information Technology"
     },
@@ -208,16 +208,6 @@
       "sector": "Industrials"
     },
     {
-      "ticker": "VZ",
-      "side": "SHORT",
-      "weight": -0.0021,
-      "s_score": 0.581,
-      "halflife_days": 3.8,
-      "kappa": 45.71,
-      "hurst": 0.308,
-      "sector": "Communication Services"
-    },
-    {
       "ticker": "TXN",
       "side": "SHORT",
       "weight": -0.0021,
@@ -226,6 +216,16 @@
       "kappa": 19.92,
       "hurst": 0.601,
       "sector": "Information Technology"
+    },
+    {
+      "ticker": "VZ",
+      "side": "SHORT",
+      "weight": -0.0021,
+      "s_score": 0.581,
+      "halflife_days": 3.8,
+      "kappa": 45.71,
+      "hurst": 0.308,
+      "sector": "Communication Services"
     },
     {
       "ticker": "AMAT",
@@ -298,16 +298,6 @@
       "sector": "Health Care"
     },
     {
-      "ticker": "DE",
-      "side": "LONG",
-      "weight": 0.001,
-      "s_score": 0.008,
-      "halflife_days": 3.2,
-      "kappa": 53.75,
-      "hurst": 0.312,
-      "sector": "Industrials"
-    },
-    {
       "ticker": "MO",
       "side": "LONG",
       "weight": 0.001,
@@ -316,6 +306,16 @@
       "kappa": 58.05,
       "hurst": 0.186,
       "sector": "Consumer Staples"
+    },
+    {
+      "ticker": "DE",
+      "side": "LONG",
+      "weight": 0.001,
+      "s_score": 0.008,
+      "halflife_days": 3.2,
+      "kappa": 53.75,
+      "hurst": 0.312,
+      "sector": "Industrials"
     },
     {
       "ticker": "NKE",
@@ -368,16 +368,6 @@
       "sector": "Consumer Staples"
     },
     {
-      "ticker": "WFC",
-      "side": "LONG",
-      "weight": 0.0019,
-      "s_score": -0.48,
-      "halflife_days": 2.1,
-      "kappa": 85.19,
-      "hurst": 0.055,
-      "sector": "Financials"
-    },
-    {
       "ticker": "NVDA",
       "side": "LONG",
       "weight": 0.0019,
@@ -386,6 +376,16 @@
       "kappa": 53.5,
       "hurst": 0.171,
       "sector": "Information Technology"
+    },
+    {
+      "ticker": "WFC",
+      "side": "LONG",
+      "weight": 0.0019,
+      "s_score": -0.48,
+      "halflife_days": 2.1,
+      "kappa": 85.19,
+      "hurst": 0.055,
+      "sector": "Financials"
     },
     {
       "ticker": "PSX",
