@@ -1,12 +1,22 @@
 {
-  "updated_at": "2026-12-15T18:21:28Z",
-  "source_report": "routine-2026-12-15T1821Z",
+  "updated_at": "2026-12-15T19:21:11Z",
+  "source_report": "routine-2026-12-15T1921Z",
   "asof": "2026-12-14",
   "n_long": 28,
   "n_short": 29,
   "gross_leverage": 0.446,
   "net_exposure": 0.0118,
   "positions": [
+    {
+      "ticker": "IBM",
+      "side": "SHORT",
+      "weight": -0.0223,
+      "s_score": 1.141,
+      "halflife_days": 6.6,
+      "kappa": 26.46,
+      "hurst": 0.423,
+      "sector": "Information Technology"
+    },
     {
       "ticker": "CHTR",
       "side": "SHORT",
@@ -25,16 +35,6 @@
       "halflife_days": 13.5,
       "kappa": 12.94,
       "hurst": 0.512,
-      "sector": "Information Technology"
-    },
-    {
-      "ticker": "IBM",
-      "side": "SHORT",
-      "weight": -0.0223,
-      "s_score": 1.141,
-      "halflife_days": 6.6,
-      "kappa": 26.46,
-      "hurst": 0.423,
       "sector": "Information Technology"
     },
     {
@@ -78,22 +78,22 @@
       "sector": "Materials"
     },
     {
-      "ticker": "KLAC",
-      "side": "SHORT",
-      "weight": -0.0096,
-      "s_score": 0.411,
-      "halflife_days": 7.9,
-      "kappa": 22.25,
-      "hurst": 0.474,
-      "sector": "Information Technology"
-    },
-    {
       "ticker": "LRCX",
       "side": "SHORT",
       "weight": -0.0096,
       "s_score": -0.293,
       "halflife_days": 7.6,
       "kappa": 23.03,
+      "hurst": 0.474,
+      "sector": "Information Technology"
+    },
+    {
+      "ticker": "KLAC",
+      "side": "SHORT",
+      "weight": -0.0096,
+      "s_score": 0.411,
+      "halflife_days": 7.9,
+      "kappa": 22.25,
       "hurst": 0.474,
       "sector": "Information Technology"
     },
@@ -338,16 +338,6 @@
       "sector": "Health Care"
     },
     {
-      "ticker": "INTC",
-      "side": "LONG",
-      "weight": 0.0015,
-      "s_score": 0.511,
-      "halflife_days": 5.9,
-      "kappa": 29.65,
-      "hurst": 0.408,
-      "sector": "Information Technology"
-    },
-    {
       "ticker": "GOOGL",
       "side": "LONG",
       "weight": 0.0015,
@@ -356,6 +346,16 @@
       "kappa": 65.55,
       "hurst": 0.394,
       "sector": "Communication Services"
+    },
+    {
+      "ticker": "INTC",
+      "side": "LONG",
+      "weight": 0.0015,
+      "s_score": 0.511,
+      "halflife_days": 5.9,
+      "kappa": 29.65,
+      "hurst": 0.408,
+      "sector": "Information Technology"
     },
     {
       "ticker": "COST",
@@ -388,16 +388,6 @@
       "sector": "Information Technology"
     },
     {
-      "ticker": "UNH",
-      "side": "LONG",
-      "weight": 0.0021,
-      "s_score": -0.474,
-      "halflife_days": 8.0,
-      "kappa": 21.94,
-      "hurst": 0.414,
-      "sector": "Health Care"
-    },
-    {
       "ticker": "PSX",
       "side": "LONG",
       "weight": 0.0021,
@@ -406,6 +396,16 @@
       "kappa": 43.86,
       "hurst": 0.303,
       "sector": "Energy"
+    },
+    {
+      "ticker": "UNH",
+      "side": "LONG",
+      "weight": 0.0021,
+      "s_score": -0.474,
+      "halflife_days": 8.0,
+      "kappa": 21.94,
+      "hurst": 0.414,
+      "sector": "Health Care"
     },
     {
       "ticker": "AMT",
