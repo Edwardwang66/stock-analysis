@@ -1,14 +1,14 @@
 {
   "symbol": "US:MU",
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
-  "thesis": "多头: MU 属于 Technology/Semiconductors，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 756.75，20/50/200日均线约 698.21/818.99/792.68；TD9 上行1；52周位置 距高 -39.7%、52分位；SuperTrend(10,3) 空头·约 43 个交易日前翻转；缠论近似: 当前震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -5.2%/-22.6%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: MU 属于 Technology/Semiconductors，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 739.65，20/50/200日均线约 698.21/818.99/792.68；TD9 上行1；52周位置 距高 -41.1%、50分位；SuperTrend(10,3) 空头·约 42 个交易日前翻转；缠论近似: 当前震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -7.4%/-24.3%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Asia stocks rally into rate decisions, Nvidia test(Reuters)；Caris Life Sciences And 2 Other AI Stocks To Watch(Simply Wall St.)；Dow Jones Futures Rise In Battered Market. Oracle, Micron Earnings Ahead.(Investor's Business Daily)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: Dow Jones Futures: S&P 500, Nasdaq, Nvidia Sell Off But Anthropic, SpaceX, Tesla Rally; Oracle Climbs On Earnings(Investor's Business Daily)；Susquehanna Cut Its Sandisk Target to $275. It Still Sees 221% Upside(TIKR)；AI Is at “the Cusp of Recursive Self-Improvement,” Says Micron’s CEO. He Needs That to Keep Demand Running Hot(TIKR)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 上行1；52周位置 距高 -39.7%、52分位；SuperTrend(10,3) 空头·约 43 个交易日前翻转；缠论近似: 当前震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "中性: TD9 上行1；52周位置 距高 -41.1%、50分位；SuperTrend(10,3) 空头·约 42 个交易日前翻转；缠论近似: 当前震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: MU",
@@ -19,18 +19,18 @@
       "url": "https://finance.yahoo.com/quote/MU/news/"
     },
     {
-      "title": "Asia stocks rally into rate decisions, Nvidia test",
-      "url": "https://finance.yahoo.com/markets/world-indices/articles/asia-stocks-bounce-eyes-central-004224633.html"
+      "title": "Dow Jones Futures: S&P 500, Nasdaq, Nvidia Sell Off But Anthropic, SpaceX, Tesla Rally; Oracle Climbs On Earnings",
+      "url": "https://finance.yahoo.com/m/168e3edf-639c-3715-b2fe-d64f7a61200e/dow-jones-futures%3A-s%26p-500%2C.html"
     },
     {
-      "title": "Caris Life Sciences And 2 Other AI Stocks To Watch",
-      "url": "https://finance.yahoo.com/technology/ai/articles/caris-life-sciences-2-other-042335233.html"
+      "title": "Susquehanna Cut Its Sandisk Target to $275. It Still Sees 221% Upside",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/susquehanna-cut-sandisk-target-275-000640959.html"
     }
   ],
   "methodology": {
     "td9": "上行1",
-    "week52": "距高 -39.7% · 52分位",
-    "supertrend": "空头·约 43 个交易日前翻转",
+    "week52": "距高 -41.1% · 50分位",
+    "supertrend": "空头·约 42 个交易日前翻转",
     "chan": "震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
     "rs": 97,
     "data": {
@@ -39,12 +39,12 @@
         "count": 1
       },
       "week52": {
-        "from_high_pct": -39.7,
-        "percentile": 52
+        "from_high_pct": -41.1,
+        "percentile": 50
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 43
+        "flip_bars": 42
       },
       "chan": {
         "stroke": "range",

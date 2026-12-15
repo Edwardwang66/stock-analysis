@@ -1,14 +1,14 @@
 {
   "symbol": "US:MSTR",
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
-  "thesis": "多头: MSTR 属于 Technology/Software—Application，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 60.16，20/50/200日均线约 79.86/117.10/127.81；TD9 下行7，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -69.5%、0分位；SuperTrend(10,3) 空头·约 40 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -47.4%/-54.5%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: MSTR 属于 Technology/Software—Application，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 59.05，20/50/200日均线约 79.86/117.10/127.81；TD9 下行7，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -70.0%、0分位；SuperTrend(10,3) 空头·约 30 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -48.4%/-55.3%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Vitalik Could Lose 90% in an AI ‘Apocalypse,' but Takes a Hard Stance Like Michael Saylor(BeInCrypto)；Michael Saylor Fires Back At Bitcoin Quantum Alarmists: ‘Panic’ Will Make BTC Stronger(Stocktwits)；Strategy's 853,000 Bitcoins Are Worth 37% Less Than What It Paid for Them(Motley Fool)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: “Fire, Ready, Aim”: Bitmine Just Dropped 34% in a Month. Is It Time to Sell, or Load Up?(TIKR)；BitMine Adds 7,578 ETH, Buys Back $121M in Shares as Tom Lee Sees Selloff Nearing End(CryptoProwl)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行7，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -69.5%、0分位；SuperTrend(10,3) 空头·约 40 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "中性: TD9 下行7，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -70.0%、0分位；SuperTrend(10,3) 空头·约 30 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: MSTR",
@@ -19,18 +19,18 @@
       "url": "https://finance.yahoo.com/quote/MSTR/news/"
     },
     {
-      "title": "Vitalik Could Lose 90% in an AI ‘Apocalypse,' but Takes a Hard Stance Like Michael Saylor",
-      "url": "https://finance.yahoo.com/markets/crypto/articles/vitalik-could-lose-90-ai-213225218.html"
+      "title": "“Fire, Ready, Aim”: Bitmine Just Dropped 34% in a Month. Is It Time to Sell, or Load Up?",
+      "url": "https://finance.yahoo.com/markets/crypto/articles/fire-ready-aim-bitmine-just-191855663.html"
     },
     {
-      "title": "Michael Saylor Fires Back At Bitcoin Quantum Alarmists: ‘Panic’ Will Make BTC Stronger",
-      "url": "https://finance.yahoo.com/markets/crypto/articles/michael-saylor-fires-back-bitcoin-042252968.html"
+      "title": "BitMine Adds 7,578 ETH, Buys Back $121M in Shares as Tom Lee Sees Selloff Nearing End",
+      "url": "https://finance.yahoo.com/markets/crypto/articles/bitmine-adds-7-578-eth-190500080.html"
     }
   ],
   "methodology": {
     "td9": "下行7(防衰竭)",
-    "week52": "距高 -69.5% · 0分位",
-    "supertrend": "空头·约 40 个交易日前翻转",
+    "week52": "距高 -70.0% · 0分位",
+    "supertrend": "空头·约 30 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，有背驰迹象",
     "rs": 1,
     "data": {
@@ -39,12 +39,12 @@
         "count": 7
       },
       "week52": {
-        "from_high_pct": -69.5,
+        "from_high_pct": -70.0,
         "percentile": 0
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 40
+        "flip_bars": 30
       },
       "chan": {
         "stroke": "down",

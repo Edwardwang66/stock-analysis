@@ -1,14 +1,14 @@
 {
   "symbol": "US:AAPL",
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
-  "thesis": "多头: AAPL 属于 Technology/Consumer Electronics，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 338.65，20/50/200日均线约 350.36/345.97/308.96；TD9 下行2；52周位置 距高 -6.1%、81分位；SuperTrend(10,3) 多头·约 70 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -4.6%/0.5%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: AAPL 属于 Technology/Consumer Electronics，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 332.67，20/50/200日均线约 350.36/345.97/308.96；TD9 下行2；52周位置 距高 -7.8%、76分位；SuperTrend(10,3) 多头·约 61 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -6.3%/-1.3%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Beth Kindig Flags A ‘Buying Spree’ At NVDA’s 13-Year Valuation Low — Nomura Sees 52% AI Chip Supply Surge In 2027(Stocktwits)；Apple Isn’t Taking a ‘Passive Role’ in AI, Says John Ternus, but Is Siri Really ‘Uniquely’ Capable?(Benzinga)；This Technology Stock Has Been A Big Winner In 2026 Even As The Sector Struggles To Keep Up(Stocktwits)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: Michael Burry Says US Firms ‘Very Much In Bed’ With China But Pay No Valuation Penalty; Shorts CRBG On AI Data Center Exposure(Stocktwits)；Dow's Rebound Fails as JPMorgan, Goldman Sachs Slump: Stock Market Today(Kiplinger)；Sector Update: Tech Stocks Fall Late Afternoon(MT Newswires)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行2；52周位置 距高 -6.1%、81分位；SuperTrend(10,3) 多头·约 70 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "中性: TD9 下行2；52周位置 距高 -7.8%、76分位；SuperTrend(10,3) 多头·约 61 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: AAPL",
@@ -19,32 +19,32 @@
       "url": "https://finance.yahoo.com/quote/AAPL/news/"
     },
     {
-      "title": "Beth Kindig Flags A ‘Buying Spree’ At NVDA’s 13-Year Valuation Low — Nomura Sees 52% AI Chip Supply Surge In 2027",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/beth-kindig-flags-buying-spree-062640555.html"
+      "title": "Michael Burry Says US Firms ‘Very Much In Bed’ With China But Pay No Valuation Penalty; Shorts CRBG On AI Data Center Exposure",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-says-us-firms-224453521.html"
     },
     {
-      "title": "Apple Isn’t Taking a ‘Passive Role’ in AI, Says John Ternus, but Is Siri Really ‘Uniquely’ Capable?",
-      "url": "https://finance.yahoo.com/technology/ai/articles/apple-isn-t-taking-passive-052733055.html"
+      "title": "Dow's Rebound Fails as JPMorgan, Goldman Sachs Slump: Stock Market Today",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/dows-rebound-fails-jpmorgan-goldman-210924916.html"
     }
   ],
   "methodology": {
     "td9": "下行2",
-    "week52": "距高 -6.1% · 81分位",
-    "supertrend": "多头·约 70 个交易日前翻转",
+    "week52": "距高 -7.8% · 76分位",
+    "supertrend": "多头·约 61 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰",
-    "rs": 79,
+    "rs": 77,
     "data": {
       "td9": {
         "dir": "down",
         "count": 2
       },
       "week52": {
-        "from_high_pct": -6.1,
-        "percentile": 81
+        "from_high_pct": -7.8,
+        "percentile": 76
       },
       "supertrend": {
         "dir": "up",
-        "flip_bars": 70
+        "flip_bars": 61
       },
       "chan": {
         "stroke": "down",

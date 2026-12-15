@@ -1,14 +1,14 @@
 {
   "symbol": "US:DIS",
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "model": "rules",
   "producer": "rule-notes",
-  "stance": "中性",
-  "thesis": "多头: Walt Disney Company (The) 属于 Communication Services/Entertainment，当前进入看多清单，技术评分 85、RSI14 69.4；最新价约 131.70，20/50/200日均线约 126.25/117.37/105.68；TD9 下行1；52周位置 距高 -1.6%、95分位；SuperTrend(10,3) 多头·约 44 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰。；feed/watchlist.json 必析池；同时属于当日 >=80 v2 看多清单。；近20/60交易日收益约 11.4%/25.0%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "stance": "看多",
+  "thesis": "多头: DIS 属于 Communication Services/Entertainment，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 132.21，20/50/200日均线约 126.25/117.37/105.68；TD9 下行1；52周位置 距高 -1.3%、96分位；SuperTrend(10,3) 多头·约 91 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 11.8%/25.5%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Disney Is Up 21% in a Year. Morgan Stanley Sees More Upside(TIKR)；Netflix’s World Cup Deal Is an Expensive Way to Fix Its Engagement Problem(Barrons.com)；Market Chatter: Walt Disney Executives Looking to Cut Costs on Jimmy Kimmel's Show(MT Newswires)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: ‘DunesDay’ Hype Builds as AMC and Skydance Brace for Double Debut(Barrons.com)；Disney's New CEO Is Outrunning Eisner and Iger. Is It Real?(Motley Fool)；Jefferies Adjusts Price Target on Walt Disney to $155 From $140(MT Newswires)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行1；52周位置 距高 -1.6%、95分位；SuperTrend(10,3) 多头·约 44 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "看多: TD9 下行1；52周位置 距高 -1.3%、96分位；SuperTrend(10,3) 多头·约 91 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: DIS",
@@ -19,32 +19,32 @@
       "url": "https://finance.yahoo.com/quote/DIS/news/"
     },
     {
-      "title": "Disney Is Up 21% in a Year. Morgan Stanley Sees More Upside",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/disney-21-morgan-stanley-sees-173629498.html"
+      "title": "‘DunesDay’ Hype Builds as AMC and Skydance Brace for Double Debut",
+      "url": "https://finance.yahoo.com/m/0ec86839-bb5b-38cb-a9b2-5ca6ce49de59/%E2%80%98dunesday%E2%80%99-hype-builds-as-amc.html"
     },
     {
-      "title": "Netflix’s World Cup Deal Is an Expensive Way to Fix Its Engagement Problem",
-      "url": "https://finance.yahoo.com/m/ac8887aa-c068-3ba7-a3c0-9625149f9d82/netflix%E2%80%99s-world-cup-deal-is.html"
+      "title": "Disney's New CEO Is Outrunning Eisner and Iger. Is It Real?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/disneys-ceo-outrunning-eisner-iger-170701802.html"
     }
   ],
   "methodology": {
     "td9": "下行1",
-    "week52": "距高 -1.6% · 95分位",
-    "supertrend": "多头·约 44 个交易日前翻转",
+    "week52": "距高 -1.3% · 96分位",
+    "supertrend": "多头·约 91 个交易日前翻转",
     "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "rs": 91,
+    "rs": 94,
     "data": {
       "td9": {
         "dir": "down",
         "count": 1
       },
       "week52": {
-        "from_high_pct": -1.6,
-        "percentile": 95
+        "from_high_pct": -1.3,
+        "percentile": 96
       },
       "supertrend": {
         "dir": "up",
-        "flip_bars": 44
+        "flip_bars": 91
       },
       "chan": {
         "stroke": "up",

@@ -1,14 +1,14 @@
 {
   "symbol": "US:CI",
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
-  "thesis": "多头: CI 属于 Healthcare/Healthcare Plans，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 258.95，20/50/200日均线约 274.53/286.42/281.74；TD9 下行4；52周位置 距高 -18.6%、2分位；SuperTrend(10,3) 空头·约 17 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -12.6%/-6.2%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: CI 属于 Healthcare/Healthcare Plans，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 255.42，20/50/200日均线约 274.53/286.42/281.74；TD9 下行4；52周位置 距高 -19.7%、1分位；SuperTrend(10,3) 空头·约 16 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -13.8%/-7.5%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
   "news": "近端公开新闻标题: 3 Dividend Stocks Investors Are Watching As The Fed Pushes Money Toward Value(Simply Wall St.)；Cigna Expects to Reaffirm Full-Year 2026 Adjusted Earnings Guidance of at Least $30.60 per Share(InvestorsHub)；Cigna Group Reaffirms 2026 Adjusted Earnings Guidance(MT Newswires)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行4；52周位置 距高 -18.6%、2分位；SuperTrend(10,3) 空头·约 17 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "中性: TD9 下行4；52周位置 距高 -19.7%、1分位；SuperTrend(10,3) 空头·约 16 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: CI",
@@ -29,22 +29,22 @@
   ],
   "methodology": {
     "td9": "下行4",
-    "week52": "距高 -18.6% · 2分位",
-    "supertrend": "空头·约 17 个交易日前翻转",
+    "week52": "距高 -19.7% · 1分位",
+    "supertrend": "空头·约 16 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，有背驰迹象",
-    "rs": 26,
+    "rs": 24,
     "data": {
       "td9": {
         "dir": "down",
         "count": 4
       },
       "week52": {
-        "from_high_pct": -18.6,
-        "percentile": 2
+        "from_high_pct": -19.7,
+        "percentile": 1
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 17
+        "flip_bars": 16
       },
       "chan": {
         "stroke": "down",

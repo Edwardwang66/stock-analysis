@@ -1,14 +1,14 @@
 {
   "symbol": "US:INTC",
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
-  "thesis": "多头: INTC 属于 Technology/Semiconductors，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 54.65，20/50/200日均线约 56.93/74.28/88.33；TD9 下行6；52周位置 距高 -61.6%、18分位；SuperTrend(10,3) 空头·约 45 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -10.7%/-49.8%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: INTC 属于 Technology/Semiconductors，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 51.86，20/50/200日均线约 56.93/74.28/88.33；TD9 下行6；52周位置 距高 -63.6%、16分位；SuperTrend(10,3) 空头·约 42 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -15.3%/-52.3%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: What Is Intel (INTC) Telling Investors About Alleged Government Pressure?(Simply Wall St.)；Apple vs. Intel: Here's What Revenue Trends Tell Investors About These Tech Giants(Motley Fool)；Jim Cramer sends a strong signal to Intel stock investors(TheStreet)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: Oracle, Nvidia, Anthropic, Bristol Myers, Boeing, Meta, DJT, and More Stocks That Explain Today’s Market(Barrons.com)；Cathie Wood’s ARK Bought $11 Million of AMD Last Week While Selling NVIDIA. AMD Stock Has Sunk 25% in a Month Despite a 94% Gain This Year(24/7 Wall St.)；Intel Is Down 4% Today and 16% Over the Past Month, Erasing Part of Its Big 2026 Rally. What Will It Take to Get INTC Stock Back to $60?(24/7 Wall St.)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行6；52周位置 距高 -61.6%、18分位；SuperTrend(10,3) 空头·约 45 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "中性: TD9 下行6；52周位置 距高 -63.6%、16分位；SuperTrend(10,3) 空头·约 42 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: INTC",
@@ -19,32 +19,32 @@
       "url": "https://finance.yahoo.com/quote/INTC/news/"
     },
     {
-      "title": "What Is Intel (INTC) Telling Investors About Alleged Government Pressure?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/intel-intc-telling-investors-alleged-042245318.html"
+      "title": "Oracle, Nvidia, Anthropic, Bristol Myers, Boeing, Meta, DJT, and More Stocks That Explain Today’s Market",
+      "url": "https://finance.yahoo.com/m/4f18590b-0020-3c3e-aabf-26722aee419a/oracle%2C-nvidia%2C-anthropic%2C.html"
     },
     {
-      "title": "Apple vs. Intel: Here's What Revenue Trends Tell Investors About These Tech Giants",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/apple-vs-intel-heres-revenue-020630035.html"
+      "title": "Cathie Wood’s ARK Bought $11 Million of AMD Last Week While Selling NVIDIA. AMD Stock Has Sunk 25% in a Month Despite a 94% Gain This Year",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-ark-bought-11-195706657.html"
     }
   ],
   "methodology": {
     "td9": "下行6",
-    "week52": "距高 -61.6% · 18分位",
-    "supertrend": "空头·约 45 个交易日前翻转",
+    "week52": "距高 -63.6% · 16分位",
+    "supertrend": "空头·约 42 个交易日前翻转",
     "chan": "下行笔，位于中枢内部，暂未见明显 MACD 面积背驰",
-    "rs": 10,
+    "rs": 8,
     "data": {
       "td9": {
         "dir": "down",
         "count": 6
       },
       "week52": {
-        "from_high_pct": -61.6,
-        "percentile": 18
+        "from_high_pct": -63.6,
+        "percentile": 16
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 45
+        "flip_bars": 42
       },
       "chan": {
         "stroke": "down",

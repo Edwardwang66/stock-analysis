@@ -1,14 +1,14 @@
 {
   "symbol": "US:QQQ",
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
-  "thesis": "多头: QQQ 属于 unknown sector/unknown industry，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 640.57，20/50/200日均线约 651.37/688.70/686.11；TD9 下行6；52周位置 距高 -16.0%、41分位；SuperTrend(10,3) 空头·约 42 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -6.9%/-10.6%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: QQQ 属于 unknown sector/unknown industry，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 631.80，20/50/200日均线约 651.37/688.70/686.11；TD9 下行6；52周位置 距高 -17.2%、37分位；SuperTrend(10,3) 空头·约 40 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -8.2%/-11.9%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: CoreWeave Stock Gets Kicked Out of the Nasdaq-100 Just Six Months After Joining(24/7 Wall St.)；Anthropic to Enter Nasdaq 100, CoreWeave Exit in Index Reshuffle(Bloomberg)；Here's Where Wall Street Analysts Think QQQ Is Headed Next Year(Motley Fool)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: Exchange-Traded Funds Fall as US Equities Decline After Midday(MT Newswires)；HSBC Drops Bold S&P 500 Forecast for 2027(GuruFocus.com)；Buy Anthropic Near $121 (With a $95 Dip-Buy Zone): A 3-Year Plan for Wall Street’s Biggest IPO(24/7 Wall St.)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行6；52周位置 距高 -16.0%、41分位；SuperTrend(10,3) 空头·约 42 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "中性: TD9 下行6；52周位置 距高 -17.2%、37分位；SuperTrend(10,3) 空头·约 40 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: QQQ",
@@ -19,18 +19,18 @@
       "url": "https://finance.yahoo.com/quote/QQQ/news/"
     },
     {
-      "title": "CoreWeave Stock Gets Kicked Out of the Nasdaq-100 Just Six Months After Joining",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/coreweave-stock-gets-kicked-nasdaq-142240421.html"
+      "title": "Exchange-Traded Funds Fall as US Equities Decline After Midday",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-fall-us-181356998.html"
     },
     {
-      "title": "Anthropic to Enter Nasdaq 100, CoreWeave Exit in Index Reshuffle",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/anthropic-enter-nasdaq-100-coreweave-014333648.html"
+      "title": "HSBC Drops Bold S&P 500 Forecast for 2027",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/hsbc-drops-bold-p-500-174722631.html"
     }
   ],
   "methodology": {
     "td9": "下行6",
-    "week52": "距高 -16.0% · 41分位",
-    "supertrend": "空头·约 42 个交易日前翻转",
+    "week52": "距高 -17.2% · 37分位",
+    "supertrend": "空头·约 40 个交易日前翻转",
     "chan": "下行笔，位于中枢内部，暂未见明显 MACD 面积背驰",
     "data": {
       "td9": {
@@ -38,12 +38,12 @@
         "count": 6
       },
       "week52": {
-        "from_high_pct": -16.0,
-        "percentile": 41
+        "from_high_pct": -17.2,
+        "percentile": 37
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 42
+        "flip_bars": 40
       },
       "chan": {
         "stroke": "down",

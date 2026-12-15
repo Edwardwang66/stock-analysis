@@ -1,14 +1,14 @@
 {
   "symbol": "US:SNDK",
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
-  "thesis": "多头: SANDISK CORP 属于 Technology/Computer Hardware，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 85.59，20/50/200日均线约 91.45/133.17/161.57；TD9 下行5；52周位置 距高 -70.9%、23分位；SuperTrend(10,3) 空头·约 44 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，暂未见明显 MACD 面积背驰。；SA LP 持仓背景: Call，主题 n/a，13F asof 2026-09-30。；近20/60交易日收益约 -27.0%/-57.6%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: SANDISK CORP 属于 Technology/Computer Hardware，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 86.20，20/50/200日均线约 91.45/133.17/161.57；TD9 下行5；52周位置 距高 -70.7%、23分位；SuperTrend(10,3) 空头·约 41 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，暂未见明显 MACD 面积背驰。；SA LP 持仓背景: Call，主题 n/a，13F asof 2026-09-30。；近20/60交易日收益约 -26.4%/-57.3%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: NAND Contracts Could Be A Game Changer For Sandisk Stock (SNDK)(Simply Wall St.)；MU, SNDK, SKHY In Focus: Memory Stocks Could Rally 40% Even As Chip Prices Cool, JPMorgan Reportedly Says – BofA Sees $2 Trillion Market(Stocktwits)；A Korean Memory Maker Will “Reduce NAND Equipment Orders”, per FundaAI. Less Supply Helps Sandisk. The Reason Doesn’t(TIKR)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: Susquehanna Cut Its Sandisk Target to $275. It Still Sees 221% Upside(TIKR)；Prediction: NXP Semiconductors Will Be One of the S&P 500's Best Stocks of 2027. Here's Why It's a Buy Before the End of the Year.(Motley Fool)；Why Is Sandisk (SNDK) Banking On $94 Billion Of Supply Contracts?(Simply Wall St.)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行5；52周位置 距高 -70.9%、23分位；SuperTrend(10,3) 空头·约 44 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "中性: TD9 下行5；52周位置 距高 -70.7%、23分位；SuperTrend(10,3) 空头·约 41 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: SNDK",
@@ -19,32 +19,32 @@
       "url": "https://finance.yahoo.com/quote/SNDK/news/"
     },
     {
-      "title": "NAND Contracts Could Be A Game Changer For Sandisk Stock (SNDK)",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/nand-contracts-could-game-changer-042339956.html"
+      "title": "Susquehanna Cut Its Sandisk Target to $275. It Still Sees 221% Upside",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/susquehanna-cut-sandisk-target-275-000640959.html"
     },
     {
-      "title": "MU, SNDK, SKHY In Focus: Memory Stocks Could Rally 40% Even As Chip Prices Cool, JPMorgan Reportedly Says – BofA Sees $2 Trillion Market",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/mu-sndk-skhy-focus-memory-035445774.html"
+      "title": "Prediction: NXP Semiconductors Will Be One of the S&P 500's Best Stocks of 2027. Here's Why It's a Buy Before the End of the Year.",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/prediction-nxp-semiconductors-one-p-233001980.html"
     }
   ],
   "methodology": {
     "td9": "下行5",
-    "week52": "距高 -70.9% · 23分位",
-    "supertrend": "空头·约 44 个交易日前翻转",
+    "week52": "距高 -70.7% · 23分位",
+    "supertrend": "空头·约 41 个交易日前翻转",
     "chan": "下行笔，位于中枢内部，暂未见明显 MACD 面积背驰",
-    "rs": 54,
+    "rs": 48,
     "data": {
       "td9": {
         "dir": "down",
         "count": 5
       },
       "week52": {
-        "from_high_pct": -70.9,
+        "from_high_pct": -70.7,
         "percentile": 23
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 44
+        "flip_bars": 41
       },
       "chan": {
         "stroke": "down",
