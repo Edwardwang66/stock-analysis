@@ -87,9 +87,16 @@ def build_alerts(rep: dict, ms: dict) -> list[dict]:
                                   f"按 R7 应先于人群减杠杆。", "tickers": []})
     br = rep.get("latest_breaker", [])
     if len(br) >= max(3, int(0.4 * rep.get("universe_size", 1))):
+        # 熔断只把目标仓位置零,存量按 trade_rate 逐日退出,所以当天的簿里可能还有它们:如实写出来
+        held = {pos["ticker"]: abs(pos["weight"]) for pos in (rep.get("latest_book") or {}).get("positions") or []}
+        names = [b["ticker"] for b in br]
+        still = [t for t in names if t in held]
+        tail = (f"其中 {len(still)} 只的存量仍在簿里(合计毛权重 {sum(held[t] for t in still):.4f}),按交易速率逐日退出。"
+                if still else "这些标的都已不在簿里。")
         alerts.append({"level": "info", "code": "cointegration_breaker",
-                       "message": f"{len(br)} 只标的触发协整断裂熔断(Hurst/半衰期/极端 s),已自动排除。",
-                       "tickers": [b["ticker"] for b in br[:10]]})
+                       "message": f"{len(br)} 只标的触发协整断裂熔断(Hurst/半衰期/极端 s),目标仓位已置零。{tail}",
+                       "tickers": (still + [t for t in names if t not in held])[:10],  # 看板只展示前 10 只,仍在簿里的排前面
+                       "all_tickers": names, "still_held": still})
     net = (rep.get("net") or {})
     if net.get("max_drawdown", 0) <= -0.12:
         alerts.append({"level": "critical", "code": "drawdown",

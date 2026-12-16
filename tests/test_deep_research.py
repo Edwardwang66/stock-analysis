@@ -53,7 +53,21 @@ def test_breaker_names_still_in_book_are_reported(feed):
     feed("signals/latest.json", book())
     feed("reports/routine-2026-12-12T2232Z.json", routine(0))
     out = dr.q_book_vs_breaker()
-    assert out["alert"] and "['AAA']" in out["claim"] and "0.2000" in out["claim"]
+    assert out["alert"] and "['AAA']" in out["claim"] and "0.2000" in out["claim"] and "没有披露" in out["claim"]
+
+
+def test_breaker_disclosure_is_checked_against_the_book(feed):
+    """新报告披露了仍在簿里的熔断标的:与簿一致就不告警,不一致才告警。"""
+    feed("signals/latest.json", book())
+    rep = routine(0)
+    rep["alerts"][0].update(all_tickers=["AAA", "CCC", "DDD", "EEE"], still_held=["AAA"])
+    feed("reports/routine-2026-12-12T2232Z.json", rep)
+    out = dr.q_book_vs_breaker()
+    assert not out["alert"] and "列出 4 只" in out["claim"] and "与报告披露的一致" in out["claim"]
+    rep["alerts"][0]["still_held"] = []
+    feed("reports/routine-2026-12-12T2232Z.json", rep)
+    out = dr.q_book_vs_breaker()
+    assert out["alert"] and "与簿不一致" in out["claim"]
 
 
 def test_mean_reversion_share_is_by_gross_weight(feed):
@@ -80,7 +94,12 @@ def test_factory_and_score_vs_rs(feed):
     feed("factory/candidates.json", {"updated_at": "2026-12-12", "candidates": [
         {"expr": "a", "hypothesis": "h", "decision": "reject", "t_stat": -2.4}, {"expr": "b", "hypothesis": "h", "decision": "reject"}]})
     fac = dr.q_factory_gates()
-    assert "带 pbo 字段的 0 条" in fac["claim"] and "|t| 最大 2.40" in fac["claim"] and fac["alert"]
+    assert "|t| 最大 2.40" in fac["claim"] and "pbo" not in fac["claim"] and not fac["alert"]  # 全部 reject:没有证据对不上的放行
+    feed("factory/candidates.json", {"updated_at": "2026-12-12", "candidates": [
+        {"expr": "a", "hypothesis": "h", "decision": "shadow", "t_stat": 3.4, "passed_gates": True},
+        {"expr": "weak", "hypothesis": "h", "decision": "shadow", "t_stat": 1.2, "passed_gates": True, "note": "广度门未实现"}]})
+    fac = dr.q_factory_gates()
+    assert fac["alert"] and "['weak']" in fac["claim"] and "1 条的备注写明广度门控尚未实现" in fac["claim"]
     feed("screener/scores.json", {"date": "2026-12-12", "scores": {f"S{i}": i for i in range(20)}})
     feed("signals/rs-ranks.json", {"date": "2026-12-11", "ranks": {f"S{i}": {"rs": 99 - i} for i in range(20)}})
     rs = dr.q_score_vs_rs()
@@ -131,3 +150,19 @@ def test_full_brief_matches_schema(feed, tmp_path):
     assert results["research-brief"] == {"family": "research-brief", "checked": 1, "failed": []}
     assert set(doc["counts"]) == {"confirmed", "refuted", "open"} and sum(doc["counts"].values()) == len(dr.QUESTIONS)
     assert os.path.basename(dr.OUT_REL) == "latest.json"
+
+
+def test_routine_breaker_alert_discloses_names_still_in_book():
+    """熔断告警不再写「已自动排除」:仍在簿里的标的要写进文案、排在数组前面,并给出完整名单。"""
+    from stock_core.jobs.run_routine import build_alerts
+
+    names = [f"T{i:02d}" for i in range(12)]
+    rep = {"universe_size": 20, "latest_breaker": [{"ticker": t, "reason": "hurst"} for t in names],
+           "latest_book": {"positions": [{"ticker": "T11", "weight": -0.02}, {"ticker": "ZZZ", "weight": 0.05}]}}
+    alert = next(a for a in build_alerts(rep, {}) if a["code"] == "cointegration_breaker")
+    assert "已自动排除" not in alert["message"] and "其中 1 只的存量仍在簿里(合计毛权重 0.0200)" in alert["message"]
+    assert alert["tickers"][0] == "T11" and len(alert["tickers"]) == 10
+    assert alert["all_tickers"] == names and alert["still_held"] == ["T11"]
+    rep["latest_book"] = {"positions": []}
+    alert = next(a for a in build_alerts(rep, {}) if a["code"] == "cointegration_breaker")
+    assert "这些标的都已不在簿里" in alert["message"] and alert["still_held"] == []
