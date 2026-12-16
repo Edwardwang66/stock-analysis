@@ -44,7 +44,7 @@
 
 ## 4. 当前进度与下一步（2026-12-13）
 
-阶段 0–6 全部完成；陈旧分支清理按用户决定推迟。模型的本地试跑已完成；剩下的只有需要用户处理的事项（下面四条），其中放量要等密钥。
+阶段 0–6 全部完成；陈旧分支清理按用户决定推迟。模型的本地试跑已完成；剩下的只有需要用户处理的事项（下面前三条），其中放量要等密钥。
 
 | PR / 分支 | 内容 | 状态 |
 |---|---|---|
@@ -72,7 +72,7 @@
 1. 在 GitHub 设置里删除 Variable `API_BASE`，停掉 Render 服务。
 2. 模型放量：本地试跑已做完（见下面「本地试跑结果」）。要让定时任务真的用模型，仍需在仓库 Settings → Secrets and variables → Actions 里新增 Secret `ANTHROPIC_API_KEY`（不要发到对话或写进仓库）；没有这个 Secret 时个股解读保持规则版，其他任务不受影响。加上后第一晚只跑前 10 只，看 `feed/stock-notes/model-usage.json` 的真实用量确认档位（Variable `STOCK_MODEL`），再把 Variable `NOTES_MODEL_LIMIT` 设为 `0` 放到全池。
 3. 陈旧分支：用户 2026-12-09 决定暂不清理；需要时按阶段 0 的命令执行。
-4. SEC 财报数字取不到：`stock_core/jobs/stock_notes.py` 请求 `sec.gov` 时被 403 拦下（返回页标题 Request Rate Threshold Exceeded），所以美股解读的 earnings 一直是「本轮未取得」，线上 2026-12-15 的 AAPL、NVDA、MSFT、TSLA 都是这样。SEC 要求 User-Agent 里带可联系的邮箱，现在的 `SEC_UA` 没有。用哪个邮箱要你定（它会进公开仓库），定了以后改一行即可。
+4. SEC 财报数字（2026-12-16 已修）：`stock_notes.py` 请求 `sec.gov` 时原来的 User-Agent 不带邮箱，被 403 拦下，美股解读的 earnings 一直是「本轮未取得」。按你的决定改成与 `funds_13f.py` 相同的占位写法（`admin@example.com`），实测 AAPL、NVDA 的营收、净利润、EPS 都能取到；GitHub noreply 地址实测仍被 403。占位地址不是真实联系方式，SEC 以后可能拦；要换真实邮箱时两个文件一起改。另外 `_latest_sec_fact` 取的是最新一份 10-Q/10-K 里的数，10-Q 可能是年初至今的累计值，解读里按「事实摘录」对待。
 
 本地试跑结果（2026-12-15，没有 API 密钥，由本会话驱动 Opus 5.5 子代理、effort high 代替一次 Messages API 调用，输出再走仓库的 `model_note` 校验）：
 - 范围：自选池前 10 只（AAPL、NVDA、TSLA、600519、300750、BE、CRWV、INTC、LITE、CORZ），事实包由 `gather_facts` 当天实取。
