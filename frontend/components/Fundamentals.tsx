@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { getFundamentals, type Fundamentals } from "@/lib/fundamentals";
 import { useLang, useT } from "@/lib/i18n";
 
-const UP = "#26a69a", DOWN = "#ef5350";
+const UP = "var(--up)", DOWN = "var(--down)";
 
 function money(v: number | null, unit: string): string {
   if (v == null) return "—";

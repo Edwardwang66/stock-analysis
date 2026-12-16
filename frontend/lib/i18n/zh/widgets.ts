@@ -174,9 +174,6 @@ const zh: Shape<typeof widgets> = {
     loading: "新闻加载中…",
     note: "新闻为英文源(Yahoo Finance),链接跳转外站;免费源仅供参考。",
   },
-  search: {
-    placeholder: "搜索:苹果 / AAPL / 茅台 / 0700 / BTC …(按 / 聚焦)",
-  },
   heatmap: {
     loading: "热力图加载中…",
     modePct: "涨跌",

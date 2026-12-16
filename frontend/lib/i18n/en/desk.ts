@@ -17,6 +17,7 @@ const desk = {
     copy: "Copy",
     copyHeader: "[{date} Desk highlights]",
     copied: "Copied. Ready to paste and share.",
+    copyFailed: "Could not copy. Your browser blocked clipboard access.",
     futures: "Futures {list}",
     asiaTop: "biggest Asia move {name} {pct}",
     nightMovers: "Watchlist overnight moves: {list}",

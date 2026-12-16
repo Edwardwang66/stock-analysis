@@ -37,7 +37,7 @@ export default function OpenRepair({ ovn, quotes }: { ovn: OvernightDoc; quotes:
             <span className="down"> {t("desk.repair.night", { pct: r.nightPct.toFixed(1) })}</span>
             <span className={r.openPct! >= 0 ? "up" : "down"}> → {t("desk.repair.open", { pct: `${r.openPct! >= 0 ? "+" : ""}${r.openPct!.toFixed(1)}` })}</span>
             {r.repair != null && r.nightPct < 0 && (
-              <span style={{ marginLeft: 4, color: r.repair >= 0.7 ? "#26a69a" : r.repair >= 0.3 ? "#f7b500" : "#ef5350" }}>
+              <span style={{ marginLeft: 4, color: r.repair >= 0.7 ? "var(--up)" : r.repair >= 0.3 ? "var(--warn)" : "var(--down)" }}>
                 {t("desk.repair.repaired", { pct: (r.repair * 100).toFixed(0) })}
               </span>
             )}

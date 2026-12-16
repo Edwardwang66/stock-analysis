@@ -7,7 +7,6 @@ import ChanPanel from "@/components/ChanPanel";
 import Chips from "@/components/Chips";
 import Fundamentals from "@/components/Fundamentals";
 import MoneyFlow from "@/components/MoneyFlow";
-import Nav from "@/components/Nav";
 import News from "@/components/News";
 import AlertBar from "@/components/symbol/AlertBar";
 import AnalysisVerdict from "@/components/symbol/AnalysisVerdict";
@@ -22,11 +21,14 @@ import SymbolHeader from "@/components/symbol/SymbolHeader";
 import { useSymbolData } from "@/components/symbol/useSymbolData";
 import { useCompareBars, useExtendedQuote, usePriceAlerts, useSymbolTitle } from "@/components/symbol/useSymbolExtras";
 import { useT } from "@/lib/i18n";
+import { normalizeSymbol } from "@/lib/symbols";
 
 function SymbolView() {
   const t = useT();
   const params = useSearchParams();
-  const symbol = (params.get("s") || "US:AAPL").toUpperCase();
+  // 地址里不带市场前缀的代码(?s=AAPL)也能打开:按代码形态补上市场
+  const raw = params.get("s") || "US:AAPL";
+  const symbol = normalizeSymbol(raw) ?? raw.toUpperCase();
   const [range, setRange] = useState("2y");
   const [interval, setInterval] = useState("1d");
   const [compareSym, setCompareSym] = useState("");
@@ -43,7 +45,6 @@ function SymbolView() {
   return (
     <div className="container">
       <SymbolHeader symbol={symbol} quote={quote} />
-      <Nav />
 
       {ext && <ExtQuoteBar ext={ext} />}
 

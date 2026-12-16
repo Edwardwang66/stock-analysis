@@ -4,6 +4,8 @@ import { resolvePublicSiteUrl } from "@/lib/public-site-url.mjs";
 import "./globals.css";
 import HotKeys from "@/components/HotKeys";
 import ErrorCollector from "@/components/ErrorCollector";
+import AppShell from "@/components/shell/AppShell";
+import { PREFS_BOOT_SCRIPT } from "@/lib/prefs";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const PUBLIC_SITE_URL = resolvePublicSiteUrl();
@@ -43,18 +45,25 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0e14",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#faf9f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#1f1e1c" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    // 主题、涨跌配色和语言由内联脚本在首次绘制前写到 <html> 上,所以这里的属性允许与服务端输出不同
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: PREFS_BOOT_SCRIPT }} />
+      </head>
       <body>
         <HotKeys />
         <ErrorCollector />
-        {children}
+        <AppShell>{children}</AppShell>
         <Analytics />
       </body>
     </html>

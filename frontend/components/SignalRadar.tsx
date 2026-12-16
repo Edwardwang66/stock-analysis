@@ -10,7 +10,7 @@ import { useLang, useT } from "@/lib/i18n";
 import { useNightQuotes } from "@/lib/nightquotes";
 import { marketStatus } from "@/lib/marketstatus";
 
-const UP = "#26a69a", DOWN = "#ef5350", WARN = "#f7b500", MUT = "#787b86";
+const UP = "var(--up)", DOWN = "var(--down)", WARN = "var(--warn)", MUT = "var(--muted)";
 
 interface Chip { label: string; tone: "up" | "down" | "warn" | "mut"; title: string; vote: -1 | 0 | 1 }
 

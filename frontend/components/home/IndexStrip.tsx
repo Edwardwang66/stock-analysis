@@ -17,7 +17,7 @@ function Spark({ vals }: { vals: number[] }) {
   const up = vals[vals.length - 1] >= vals[0];
   return (
     <svg width={w} height={h} style={{ opacity: 0.85, flexShrink: 0 }} aria-hidden>
-      <polyline points={pts} fill="none" stroke={up ? "#26a69a" : "#ef5350"} strokeWidth="1.5" />
+      <polyline points={pts} fill="none" stroke={up ? "var(--up)" : "var(--down)"} strokeWidth="1.5" />
     </svg>
   );
 }

@@ -99,7 +99,7 @@ export default function DeskTable({ view, quotes, rs, rsHist, night, localWl, no
                 }}>
                 <td>
                   <button className="linklike" title={localWl.has(r.symbol) ? t("desk.table.removeLocal") : t("desk.table.addLocal")}
-                    style={{ marginRight: 4, color: localWl.has(r.symbol) ? "#f7b500" : MUT, fontSize: 13 }}
+                    style={{ marginRight: 4, color: localWl.has(r.symbol) ? "var(--warn)" : MUT, fontSize: 13 }}
                     onClick={() => { toggleWatchlist(r.symbol); }}>
                     {localWl.has(r.symbol) ? "★" : "☆"}
                   </button>
@@ -120,7 +120,7 @@ export default function DeskTable({ view, quotes, rs, rsHist, night, localWl, no
                 <td>{fmt(q?.price)}</td>
                 <td className={pc == null ? "muted" : pc >= 0 ? "up" : "down"}>
                   {pc == null ? "…" : `${pc >= 0 ? "+" : ""}${pc.toFixed(2)}%`}
-                  {lt ? <span style={{ marginLeft: 4, fontSize: 10, color: "#f7b500" }}>{term(t, lt)}</span> : null}
+                  {lt ? <span style={{ marginLeft: 4, fontSize: 10, color: "var(--warn)" }}>{term(t, lt)}</span> : null}
                 </td>
                 {showNight && nightCell(night.map[r.symbol], q?.price, t)}
                 <td>{noteCell(noteMap.get(r.symbol), scrDate, t)}</td>

@@ -11,12 +11,22 @@ import { marketStatus } from "@/lib/marketstatus";
 // 纯展示组件:与行情卡片共用同一份 quotes(父级单一数据源),保证看板各区数值一致。
 interface Tile { symbol: string; pct: number | null; price: number | null }
 
-// 涨跌幅 -> 颜色(绿涨红跌,强度随幅度)
-function color(pct: number | null): string {
-  if (pct == null) return "#2a2e39";
+// 强度(0–1)→ 瓦片配色:涨跌色按强度与面板底色混合;颜色够深时文字换成反色保证可读。
+function tileStyle(direction: "up" | "down" | null, strength: number): { background: string; color: string } {
+  if (!direction) return { background: "var(--panel-2)", color: "var(--muted)" };
+  const share = Math.round(Math.max(0, Math.min(1, strength)) * 100);
+  return { background: `color-mix(in srgb, var(--${direction}) ${share}%, var(--panel))`, color: share >= 58 ? "var(--on-strong)" : "var(--text)" };
+}
+// 涨跌幅 → 瓦片配色(±5% 封顶)
+function pctStyle(pct: number | null) {
+  if (pct == null) return tileStyle(null, 0);
   const x = Math.max(-5, Math.min(5, pct)) / 5; // [-1,1]
-  if (x >= 0) return `rgba(38,166,154,${0.25 + 0.6 * x})`;
-  return `rgba(239,83,80,${0.25 + 0.6 * -x})`;
+  return tileStyle(x >= 0 ? "up" : "down", 0.22 + 0.63 * Math.abs(x));
+}
+// 相对强度(1–99)→ 瓦片配色(50 为分界)
+function rsStyle(rs: number | null | undefined) {
+  if (rs == null) return tileStyle(null, 0);
+  return tileStyle(rs >= 50 ? "up" : "down", 0.2 + (Math.abs(rs - 50) / 49) * 0.65);
 }
 
 let _rsCache: RsTable | null = null;
@@ -45,10 +55,8 @@ function Tiles({ symbols, quotes, mode }: { symbols: string[]; quotes: Record<st
         <Link key={tile.symbol} href={`/symbol/?s=${encodeURIComponent(tile.symbol)}`}>
           <div
             className="tile"
-            style={{ background: mode === "rs"
-              ? (() => { const v = rsT?.ranks?.[tile.symbol.replace(/^US:/, "")]?.rs; return v == null ? "#2a2e39" : v >= 50 ? `rgba(38,166,154,${0.2 + (v - 50) / 49 * 0.65})` : `rgba(239,83,80,${0.2 + (50 - v) / 49 * 0.65})`; })()
-              : color(tile.pct),
-              ...(cnLimitTag(tile.symbol, tile.pct) ? { border: "1.5px solid #f7b500", boxShadow: "0 0 6px rgba(247,181,0,.4)" } : {}) }}
+            style={{ ...(mode === "rs" ? rsStyle(rsT?.ranks?.[tile.symbol.replace(/^US:/, "")]?.rs) : pctStyle(tile.pct)),
+              ...(cnLimitTag(tile.symbol, tile.pct) ? { border: "1.5px solid var(--warn)", boxShadow: "0 0 6px color-mix(in srgb, var(--warn) 40%, transparent)" } : {}) }}
             title={`${nameOf(tile.symbol, lang)} ${tile.price ?? "—"} · ${tile.pct == null ? "—" : `${tile.pct >= 0 ? "+" : ""}${tile.pct.toFixed(2)}%`}${tile.night ? t("widgets.heatmap.tagNight") : marketOf(tile.symbol) === "CRYPTO" ? "(24h)" : t("widgets.heatmap.tagToday")}`}
           >
             <div className="tile-name">{tile.night ? "🌙" : ""}{nameOf(tile.symbol, lang)}</div>

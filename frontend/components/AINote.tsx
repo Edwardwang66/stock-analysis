@@ -4,7 +4,7 @@ import { getRepoWatchlist, getStanceHistory, getStockNote, type StockNote } from
 import { methodText } from "@/lib/feedText";
 import { term, useT } from "@/lib/i18n";
 
-const STANCE: Record<string, string> = { "看多": "#26a69a", "看空": "#ef5350", "中性": "#f7b500" }; // i18n-ignore: feed 里的态度标识
+const STANCE: Record<string, string> = { "看多": "var(--up)", "看空": "var(--down)", "中性": "var(--warn)" }; // i18n-ignore: feed 里的态度标识
 const TRAIL_GLYPH: Record<string, string> = { "看多": "▲", "看空": "▼", "中性": "●" }; // i18n-ignore: feed 里的态度标识
 
 // 每日个股解读 —— 由 stock-notes 工作流(stock_core/jobs/stock_notes.py)生成,存在 feed/stock-notes/。
@@ -51,7 +51,7 @@ export default function AINote({ symbol }: { symbol: string }) {
           {term(t, note.stance)}
         </span>
         {note._placeholder && <span className="badge" style={{ marginLeft: 8, fontSize: 11 }}>{t("widgets.aiNote.sample")}</span>}
-        {note.intraday_update && <span className="badge" style={{ marginLeft: 8, fontSize: 11, borderColor: "#f7b500", color: "#f7b500" }}>{t("widgets.aiNote.intraday")}</span>}
+        {note.intraday_update && <span className="badge" style={{ marginLeft: 8, fontSize: 11, borderColor: "var(--warn)", color: "var(--warn)" }}>{t("widgets.aiNote.intraday")}</span>}
       </h2>
       {method && (
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap", margin: "2px 0 10px" }}>
@@ -59,11 +59,11 @@ export default function AINote({ symbol }: { symbol: string }) {
           {method.week52 && <span className="badge" style={{ fontSize: 11 }}>{t("widgets.aiNote.method.week52")} {method.week52}</span>}
           {method.supertrend && <span className="badge" style={{ fontSize: 11 }}>ST {method.supertrend}</span>}
           {method.chan && <span className="badge" style={{ fontSize: 11 }}>{t("widgets.aiNote.method.chan")} {method.chan}</span>}
-          {note.methodology?.rs != null && <span className="badge" style={{ fontSize: 11, color: note.methodology.rs >= 80 ? "#26a69a" : undefined }}>RS {note.methodology.rs}</span>}
+          {note.methodology?.rs != null && <span className="badge" style={{ fontSize: 11, color: note.methodology.rs >= 80 ? "var(--up)" : undefined }}>RS {note.methodology.rs}</span>}
         </div>
       )}
       {note.intraday_update && (
-        <p className="src" style={{ color: "#f7b500", marginTop: 0 }}>⚡ {note.intraday_update.at}:{note.intraday_update.note}</p>
+        <p className="src" style={{ color: "var(--warn)", marginTop: 0 }}>⚡ {note.intraday_update.at}:{note.intraday_update.note}</p>
       )}
       {trail.length >= 2 && (
         <p className="src" style={{ margin: "0 0 8px", letterSpacing: 2 }}>
@@ -74,7 +74,7 @@ export default function AINote({ symbol }: { symbol: string }) {
             </span>
           ))}
           {trail.length >= 2 && trail[trail.length - 2].stance !== trail[trail.length - 1].stance && (
-            <span style={{ marginLeft: 8, color: "#f7b500", letterSpacing: 0 }}>
+            <span style={{ marginLeft: 8, color: "var(--warn)", letterSpacing: 0 }}>
               {t("widgets.aiNote.trailChange", { prev: term(t, trail[trail.length - 2].stance), now: term(t, trail[trail.length - 1].stance) })}
             </span>
           )}

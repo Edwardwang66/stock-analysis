@@ -18,7 +18,7 @@ export default function ScoreBuckets({ rows }: { rows: Row[] }) {
       {b.map((c, i) => (
         <span key={i} style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
           <span style={{ display: "block", width: 22, height: 4 + (c / (mx || 1)) * 22,
-            background: i >= 2 ? "#26a69a" : "#787b86", borderRadius: 2, opacity: 0.5 + (i * 0.12) }} />
+            background: i >= 2 ? "var(--up)" : "var(--muted)", borderRadius: 2, opacity: 0.5 + (i * 0.12) }} />
           <span>{lbl[i]}·{c}</span>
         </span>
       ))}

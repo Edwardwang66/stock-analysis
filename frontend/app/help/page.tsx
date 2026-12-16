@@ -1,8 +1,6 @@
 "use client";
 // ❓ 功能地图:全站能力一页说明(给 Edward 和新用户的导览;口径细节见 docs/methodology.md)。
 import Link from "next/link";
-import Nav from "@/components/Nav";
-import LangSelect from "@/components/LangSelect";
 import { useT, type Key } from "@/lib/i18n";
 
 // 条目写成词典键的前缀:"help.home.tickers" 对应 help.home.tickers.name(左栏)与 .desc(右栏)。
@@ -57,9 +55,7 @@ export default function HelpPage() {
         <h1>{t("help.page.heading")}</h1>
         <span className="tag">{t("help.page.tagline")}</span>
         <span style={{ marginLeft: "auto" }} />
-        <LangSelect />
       </div>
-      <Nav />
 
       {SECTIONS.map((sec) => (
         <div className="section" key={sec.title}>

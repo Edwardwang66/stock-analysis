@@ -29,12 +29,12 @@ const help = {
       desc: "The pool in feed/watchlist.json (covered by the daily stock notes); collapsed by default, ▼ expands it into a heatmap",
     },
     lang: {
-      name: "Language switch",
-      desc: "EN / Chinese toggle at top right; 330 bilingual names; the search box suggests by Chinese name, English name or ticker",
+      name: "Settings",
+      desc: "One panel for language, time zone, light or dark appearance and price colours (green up or red up). Open it from the sidebar, or the top bar on a phone",
     },
     nav: {
-      name: "Navigation & shortcuts",
-      desc: "The same set of links at the top of every page (current page highlighted); press g, then h/d/s/t/i/r/p/a/o/? to jump to a page",
+      name: "Navigation, search & shortcuts",
+      desc: "Sidebar on desktop, tab bar on a phone. Search from any page with Cmd+K, Ctrl+K or /: symbols (Chinese name, English name or ticker; AAPL works without US:), pages and actions. Press g, then h/d/s/t/i/r/p/a/o/? to jump to a page",
     },
   },
   desk: {

@@ -1,12 +1,10 @@
 "use client";
 import Link from "next/link";
-import Nav from "@/components/Nav";
 import { useEffect, useMemo, useState } from "react";
 import { getQuotes, type Quote } from "@/lib/datasource";
 import { getScreener, type ScreenerList } from "@/lib/feed";
 import { getRsHistory, getRsRanks, type RsHistoryDay, type RsTable } from "@/lib/feed";
 import { fmtDateTime, fmtTime, useTz } from "@/lib/timefmt";
-import LangSelect from "@/components/LangSelect";
 import { term, useT, type Key } from "@/lib/i18n";
 
 // 指数代码(feed 里的数据值)对应的词典键
@@ -76,11 +74,9 @@ export default function ScreenerPage() {
   return (
     <div className="container">
       <div className="header">
-        <h1>📈 {t("screener.header.title", { n: data?.threshold ?? 50 })}</h1>
-        <LangSelect />
+        <h1>{t("screener.header.title", { n: data?.threshold ?? 50 })}</h1>
         <span className="tag">{t("screener.header.tag")}</span>
       </div>
-      <Nav />
 
       {rsH.length >= 3 && (() => {
         const a0 = rsH[Math.max(0, rsH.length - 8)].rs, b0 = rsH[rsH.length - 1].rs;
@@ -95,13 +91,13 @@ export default function ScreenerPage() {
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
               {moves.slice(0, 10).map((x) => (
                 <Link key={x.sym} href={`/symbol/?s=US:${x.sym}`} className="badge"
-                  style={{ fontSize: 12, padding: "5px 10px", color: x.d > 0 ? "#26a69a" : "#ef5350" }}>
+                  style={{ fontSize: 12, padding: "5px 10px", color: x.d > 0 ? "var(--up)" : "var(--down)" }}>
                   {x.sym} {x.d > 0 ? "↗" : "↘"}{Math.abs(x.d)} → RS{x.rs}
                 </Link>
               ))}
               {moves.length > 10 && moves.slice(-4).map((x) => (
                 <Link key={x.sym} href={`/symbol/?s=US:${x.sym}`} className="badge"
-                  style={{ fontSize: 12, padding: "5px 10px", color: "#ef5350" }}>
+                  style={{ fontSize: 12, padding: "5px 10px", color: "var(--down)" }}>
                   {x.sym} ↘{Math.abs(x.d)} → RS{x.rs}
                 </Link>
               ))}
@@ -118,8 +114,8 @@ export default function ScreenerPage() {
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             {near52.map((x) => (
               <Link key={x.sym} href={`/symbol/?s=${encodeURIComponent("US:" + x.sym)}`} className="badge"
-                style={{ fontSize: 12, padding: "5px 10px", color: x.dd >= 0 ? "#69f0ae" : "var(--text)" }}>
-                {x.sym} {x.dd >= 0 ? t("screener.newHigh") : `${x.dd}%`}{x.rs != null && <span style={{ color: x.rs >= 80 ? "#26a69a" : "#787b86" }}> RS{x.rs}</span>}
+                style={{ fontSize: 12, padding: "5px 10px", color: x.dd >= 0 ? "var(--up)" : "var(--text)" }}>
+                {x.sym} {x.dd >= 0 ? t("screener.newHigh") : `${x.dd}%`}{x.rs != null && <span style={{ color: x.rs >= 80 ? "var(--up)" : "var(--muted)" }}> RS{x.rs}</span>}
               </Link>
             ))}
           </div>
@@ -127,7 +123,7 @@ export default function ScreenerPage() {
       )}
 
       {data?.date && (
-        <div className="hint" style={{ background: "rgba(76,141,255,.08)", borderColor: "rgba(76,141,255,.35)" }}>
+        <div className="hint" style={{ background: "var(--accent-soft)", borderColor: "color-mix(in srgb, var(--accent) 35%, transparent)" }}>
           🤖 {t("screener.report.label")}
           <a href={`https://github.com/Edwardwang66/stock-analysis/blob/data/feed/screener/analysis-${data.date}.md`}
             target="_blank" rel="noreferrer" style={{ color: "var(--accent)", marginLeft: 6 }}>

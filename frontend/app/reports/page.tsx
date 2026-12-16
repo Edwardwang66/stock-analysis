@@ -2,10 +2,8 @@
 // 📜 报告中心:盘前与收盘前简报、当日个股汇总(以及 6 月以前的盘中滚动报告)站内阅读。
 // 数据 = feed/screener/analysis-*.md(raw GitHub 即时可见);最近 N 个交易日探测存在性。
 import Link from "next/link";
-import Nav from "@/components/Nav";
 import { useEffect, useState } from "react";
 import { getAnalysisMd } from "@/lib/feed";
-import LangSelect from "@/components/LangSelect";
 import { useT, type Key } from "@/lib/i18n";
 
 const DAYS = 5;
@@ -60,12 +58,10 @@ export default function ReportsPage() {
   return (
     <div className="container">
       <div className="header">
-        <h1>📜 {t("reports.header.title")}</h1>
+        <h1>{t("reports.header.title")}</h1>
         <span className="tag">{t("reports.header.tag", { n: DAYS })}</span>
         <span style={{ marginLeft: "auto" }} />
-        <LangSelect />
       </div>
-      <Nav />
 
       {loading && items.length === 0 && <div className="loading">{t("reports.list.scanning")}</div>}
       {!loading && items.length === 0 && (

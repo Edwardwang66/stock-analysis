@@ -38,17 +38,17 @@ export default function RrgChart({ items }: { items: RrgItem[] }) {
     <div style={{ overflowX: "auto" }}>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: 880, display: "block" }}>
         {/* 象限底色 */}
-        <rect x={midX} y={PAD} width={W - PAD - midX} height={midY - PAD} fill="rgba(38,166,154,0.07)" />
-        <rect x={midX} y={midY} width={W - PAD - midX} height={H - PAD - midY} fill="rgba(247,181,0,0.06)" />
-        <rect x={PAD} y={midY} width={midX - PAD} height={H - PAD - midY} fill="rgba(239,83,80,0.07)" />
-        <rect x={PAD} y={PAD} width={midX - PAD} height={midY - PAD} fill="rgba(76,141,255,0.06)" />
+        <rect x={midX} y={PAD} width={W - PAD - midX} height={midY - PAD} fill="var(--up-soft)" />
+        <rect x={midX} y={midY} width={W - PAD - midX} height={H - PAD - midY} fill="var(--warn-soft)" />
+        <rect x={PAD} y={midY} width={midX - PAD} height={H - PAD - midY} fill="var(--down-soft)" />
+        <rect x={PAD} y={PAD} width={midX - PAD} height={midY - PAD} fill="var(--accent-soft)" />
         {/* 轴与中线 */}
         <line x1={PAD} y1={midY} x2={W - PAD} y2={midY} stroke="var(--border)" strokeDasharray="4 4" />
         <line x1={midX} y1={PAD} x2={midX} y2={H - PAD} stroke="var(--border)" strokeDasharray="4 4" />
-        <text x={W - PAD - 4} y={PAD + 14} textAnchor="end" fontSize={12} fill="#26a69a">{t("widgets.rrg.leading")}</text>
-        <text x={W - PAD - 4} y={H - PAD - 6} textAnchor="end" fontSize={12} fill="#f7b500">{t("widgets.rrg.weakening")}</text>
-        <text x={PAD + 4} y={H - PAD - 6} fontSize={12} fill="#ef5350">{t("widgets.rrg.lagging")}</text>
-        <text x={PAD + 4} y={PAD + 14} fontSize={12} fill="#4c8dff">{t("widgets.rrg.improving")}</text>
+        <text x={W - PAD - 4} y={PAD + 14} textAnchor="end" fontSize={12} fill="var(--up)">{t("widgets.rrg.leading")}</text>
+        <text x={W - PAD - 4} y={H - PAD - 6} textAnchor="end" fontSize={12} fill="var(--warn)">{t("widgets.rrg.weakening")}</text>
+        <text x={PAD + 4} y={H - PAD - 6} fontSize={12} fill="var(--down)">{t("widgets.rrg.lagging")}</text>
+        <text x={PAD + 4} y={PAD + 14} fontSize={12} fill="var(--accent)">{t("widgets.rrg.improving")}</text>
         <text x={W / 2} y={H - 8} textAnchor="middle" fontSize={11} fill="var(--muted)">{t("widgets.rrg.xAxis")}</text>
         <text x={12} y={H / 2} fontSize={11} fill="var(--muted)" transform={`rotate(-90 12 ${H / 2})`} textAnchor="middle">{t("widgets.rrg.yAxis")}</text>
         {/* 散点 */}
@@ -67,7 +67,7 @@ export default function RrgChart({ items }: { items: RrgItem[] }) {
                   <path d={accel > 0
                     ? `M ${p.x - 3} ${p.y - 7} L ${p.x + 3} ${p.y - 7} L ${p.x} ${p.y - 12} Z`
                     : `M ${p.x - 3} ${p.y + 7} L ${p.x + 3} ${p.y + 7} L ${p.x} ${p.y + 12} Z`}
-                    fill={accel > 0 ? "#26a69a" : "#ef5350"} fillOpacity={0.9} />
+                    fill={accel > 0 ? "var(--up)" : "var(--down)"} fillOpacity={0.9} />
                 )}
                 <title>{tip}</title>
               </g>

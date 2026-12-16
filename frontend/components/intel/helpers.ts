@@ -3,7 +3,8 @@ import { createElement, Fragment, type ReactNode } from "react";
 
 import type { Key, T } from "@/lib/i18n";
 
-export const UP = "#26a69a", DOWN = "#ef5350", WARN = "#f7b500", MUT = "#787b86";
+// 情报页的红绿表示状态(正常 / 异常),不是涨跌,所以用固定的状态色,不随涨跌配色对调
+export const UP = "var(--green)", DOWN = "var(--red)", WARN = "var(--warn)", MUT = "var(--muted)";
 
 export const pct = (x?: number | null, d = 1) => (x == null ? "—" : `${(x * 100).toFixed(d)}%`);
 export const num = (x?: number | null, d = 2) => (x == null ? "—" : x.toFixed(d));

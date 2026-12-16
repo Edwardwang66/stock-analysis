@@ -1,13 +1,9 @@
 "use client";
 import Link from "next/link";
-import Nav from "@/components/Nav";
 import { useEffect, useMemo, useState } from "react";
 import { getQuotes, type Quote } from "@/lib/datasource";
 import { getChanStats, getRsRanks, getScreenerHistory, getWinrate, type ChanStatsDoc, type RsTable, type TrackedDay, type WinrateCell, type WinrateDoc } from "@/lib/feed";
-import TzSelect from "@/components/TzSelect";
-import LangSelect from "@/components/LangSelect";
 import { useT, type Key } from "@/lib/i18n";
-import LiveClock from "@/components/LiveClock";
 import { agoShort, fmtTime, useNow, useTz } from "@/lib/timefmt";
 
 const AUTO_DAYS = 2;    // 最近 N 个交易日自动实时估值;更早的按需点击估值(控代理压力)
@@ -88,14 +84,10 @@ export default function TrackerPage() {
   return (
     <div className="container">
       <div className="header">
-        <h1>🎯 {t("tracker.header.title")}</h1>
+        <h1>{t("tracker.header.title")}</h1>
         <span className="tag">{t("tracker.header.tag")}</span>
-        <span style={{ marginLeft: "auto" }}><LiveClock /></span>
-        <LangSelect />
-        <TzSelect />
         {updatedAt && <span className="src">{t("tracker.header.valuedAt", { time: fmtTime(updatedAt, tzKey), ago: agoShort(updatedAt, nowTick) })}</span>}
       </div>
-      <Nav />
 
       {overall && (
         <div className="toolbar">
@@ -175,7 +167,7 @@ export default function TrackerPage() {
                   const rt = (x: number | null) => x == null ? "—" : `${x >= 0 ? "+" : ""}${x.toFixed(2)}%`;
                   return [(
                     <tr key={k}>
-                      <td style={{ color: isB ? "#26a69a" : "#ef5350" }}>
+                      <td style={{ color: isB ? "var(--up)" : "var(--down)" }}>
                         {t(CHAN_KIND_KEYS[k])}
                       </td>
                       <td>{v.d5.n}</td>
@@ -193,7 +185,7 @@ export default function TrackerPage() {
             <p className="src" style={{ marginTop: 8 }}>
               ⚡ {t("tracker.chan.active")}{cs.active.slice(0, 15).map((a, i) => (
                 <span key={i}>{i > 0 && " · "}
-                  <Link href={`/symbol/?s=${encodeURIComponent("US:" + a.symbol)}`} style={{ color: a.kind.endsWith("B") ? "#26a69a" : "#ef5350" }}>
+                  <Link href={`/symbol/?s=${encodeURIComponent("US:" + a.symbol)}`} style={{ color: a.kind.endsWith("B") ? "var(--up)" : "var(--down)" }}>
                     {a.symbol} {a.kind}
                   </Link>
                 </span>

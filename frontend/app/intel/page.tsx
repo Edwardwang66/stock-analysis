@@ -14,8 +14,6 @@ import MarketStateSection from "@/components/intel/MarketStateSection";
 import ReportBrowser from "@/components/intel/ReportBrowser";
 import { useIntelData } from "@/components/intel/useIntelData";
 import VolumeSection from "@/components/intel/VolumeSection";
-import LangSelect from "@/components/LangSelect";
-import Nav from "@/components/Nav";
 import { useT } from "@/lib/i18n";
 import { useTz } from "@/lib/timefmt";
 
@@ -27,12 +25,10 @@ export default function IntelDashboard() {
   return (
     <div className="container">
       <div className="header">
-        <h1>🛰️ {t("intel.header.title")}</h1>
-        <LangSelect />
+        <h1>{t("intel.header.title")}</h1>
         <span className="tag">{t("intel.header.tagline")}</span>
         <button className="btn" style={{ marginLeft: "auto" }} onClick={load}>↻ {t("intel.header.refresh")}</button>
       </div>
-      <Nav />
 
       {failed && <div className="err">{t("intel.loadFailed")}</div>}
 

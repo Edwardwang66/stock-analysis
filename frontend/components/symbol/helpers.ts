@@ -49,7 +49,8 @@ export function patchLastBar(prev: Bar[], price: number): Bar[] {
   return next;
 }
 
-export interface PivotLevel { price: number; label: string; color: string }
+/** tone 是 components/Chart.tsx 调色板里的键:图表画在 canvas 上,只能在那里换成当前主题的具体色值。 */
+export interface PivotLevel { price: number; label: string; tone: "up" | "upFade" | "down" | "downFade" | "muted" }
 
 /** 周 Pivot 支撑压力(日线才有意义;上一完整周 HLC),有上月数据时再加月 Pivot。 */
 export function pivotLevels(bars: Bar[], interval: string, t: T): PivotLevel[] | null {
@@ -60,19 +61,19 @@ export function pivotLevels(bars: Bar[], interval: string, t: T): PivotLevel[] |
   const week = (level: string) => t("symbol.chart.weekPivot", { level });
   const month = (level: string) => t("symbol.chart.monthPivot", { level });
   const out: PivotLevel[] = [
-    { price: p.R2, label: week("R2"), color: "#ef5350" },
-    { price: p.R1, label: week("R1"), color: "#ef9a9a" },
-    { price: p.P, label: week("P"), color: "#9aa0aa" },
-    { price: p.S1, label: week("S1"), color: "#80cbc4" },
-    { price: p.S2, label: week("S2"), color: "#26a69a" },
+    { price: p.R2, label: week("R2"), tone: "down" },
+    { price: p.R1, label: week("R1"), tone: "downFade" },
+    { price: p.P, label: week("P"), tone: "muted" },
+    { price: p.S1, label: week("S1"), tone: "upFade" },
+    { price: p.S2, label: week("S2"), tone: "up" },
   ];
   const mo = prevMonthHLC(bars);
   if (mo) {
     const mp = pivotPoints(mo.H, mo.L, mo.C);
     out.push(
-      { price: mp.R1, label: month("R1"), color: "#b71c1c" },
-      { price: mp.P, label: month("P"), color: "#6b7280" },
-      { price: mp.S1, label: month("S1"), color: "#0b8043" },
+      { price: mp.R1, label: month("R1"), tone: "down" },
+      { price: mp.P, label: month("P"), tone: "muted" },
+      { price: mp.S1, label: month("S1"), tone: "up" },
     );
   }
   return out;

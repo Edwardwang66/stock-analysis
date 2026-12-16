@@ -24,12 +24,11 @@ function mapYahoo(sym: string): string | null {
   return null;
 }
 
-export async function searchSymbols(q: string): Promise<SymInfo[]> {
+/** 只查本地双语库,同步返回(代码/中文/英文三路;前缀命中排前)。命令面板先显示这一批,不必等网络。 */
+export function searchLocal(q: string): SymInfo[] {
   const ql = q.trim().toLowerCase();
   if (!ql) return [];
-
-  // 双语库 + 本地常用表(代码/中文/英文三路;前缀命中排前)
-  const local = SEARCHABLE
+  return SEARCHABLE
     .filter((s) => s.symbol.toLowerCase().includes(ql) || s.name.toLowerCase().includes(ql))
     .sort((a, b) => {
       const ap = a.symbol.toLowerCase().split(":")[1]?.startsWith(ql) || a.name.toLowerCase().startsWith(ql) ? 0 : 1;
@@ -37,6 +36,13 @@ export async function searchSymbols(q: string): Promise<SymInfo[]> {
       return ap - bp;
     })
     .slice(0, 8);
+}
+
+export async function searchSymbols(q: string): Promise<SymInfo[]> {
+  const ql = q.trim().toLowerCase();
+  if (!ql) return [];
+
+  const local = searchLocal(q);
   // Yahoo 搜索(尽力而为)。走 datasource 的多代理回退链(allorigins 优先);
   // 曾经写死 corsproxy.io——它已改为落地页,导致联想静默全挂、只剩本地双语库。
   let yahoo: SymInfo[] = [];

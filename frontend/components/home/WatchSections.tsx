@@ -1,4 +1,5 @@
 "use client";
+import { toast } from "@/lib/toast";
 // 首页自选区:云端跟踪池(热力图,可折叠)和本地自选(报价卡片,带导出/导入)。
 import Link from "next/link";
 
@@ -57,8 +58,8 @@ export function Watchlist({ watch, cloudWatch, quotes, errors, loading, onRetry 
               if (!f) return;
               try {
                 const n = importUserData(await f.text());
-                alert(t("home.watchlist.imported", { n }));
-              } catch (err: any) { alert(t("home.watchlist.importFailed", { message: err?.message || err })); }
+                toast(t("home.watchlist.imported", { n }), { tone: "success" });
+              } catch (err: any) { toast(t("home.watchlist.importFailed", { message: err?.message || err }), { tone: "error" }); }
               e.target.value = "";
             }} />
         </label>

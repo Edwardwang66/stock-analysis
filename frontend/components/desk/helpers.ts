@@ -4,7 +4,7 @@ import type { FundHoldings, RsTable, ScoreTable, ScreenerList } from "@/lib/feed
 import type { Key, T } from "@/lib/i18n";
 import { sectorOf } from "@/lib/sectors";
 
-export const UP = "#26a69a", DOWN = "#ef5350", MUT = "#787b86";
+export const UP = "var(--up)", DOWN = "var(--down)", MUT = "var(--muted)";
 export const fmt = (n: number | null | undefined, d = 2) =>
   n == null || !isFinite(n as number) ? "—" : (n as number).toLocaleString(undefined, { maximumFractionDigits: d });
 export const today = () => new Date().toISOString().slice(0, 10);
@@ -26,8 +26,8 @@ export const POOL_KEYS: PoolKey[] = ["watch", "salp", "s90", "s80", "s70"];
 const POOL_ICON: Record<PoolKey, string> = { watch: "⭐", salp: "🦅", s90: "📈", s80: "📈", s70: "📈" };
 export const poolLabel = (t: T, k: PoolKey) => `${POOL_ICON[k]} ${t(`desk.pools.${k}`)}`;
 export const TAG_STYLE: Record<PoolKey, { color: string }> = {
-  watch: { color: "#f7b500" }, salp: { color: "#26c6da" },
-  s90: { color: "#69f0ae" }, s80: { color: UP }, s70: { color: "#9ccc65" },
+  watch: { color: "var(--warn)" }, salp: { color: "var(--cyan)" },
+  s90: { color: UP }, s80: { color: UP }, s70: { color: "color-mix(in srgb, var(--up) 55%, var(--warn))" },
 };
 
 // 行业筛选里表示"不过滤"的取值,和 localStorage 里已保存的 desk:filters 一致。

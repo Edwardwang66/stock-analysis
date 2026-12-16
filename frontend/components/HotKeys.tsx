@@ -1,10 +1,13 @@
 "use client";
-// ⌨️ 全站快捷键:g+键 跳页(映射表即 components/Nav.tsx 的 NAV_ITEMS:g h 首页 / g d 总览 / g s 选股 / g t 追踪 /
-// g i 情报 / g r 报告 / g p 持仓 / g a 告警 / g o 数据源 / g ? 帮助;g / 也是帮助)。
-// 输入框聚焦时不触发;800ms 内按第二键生效。
+// 全站快捷键。
+//   ⌘K / Ctrl+K、/  打开命令面板(搜标的、跳页面、执行动作)
+//   g + 键          跳页(映射表即 components/Nav.tsx 的 NAV_ITEMS;g / 也是帮助),800ms 内按第二键生效
+// 在输入框里打字时不触发(⌘K 除外)。
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
+
 import { NAV_ITEMS } from "@/components/Nav";
+import { openPalette } from "@/lib/shellBus";
 
 const MAP: Record<string, string> = Object.fromEntries(NAV_ITEMS.map((it) => [it.key, it.href]));
 MAP["/"] = "/help/";
@@ -14,16 +17,23 @@ export default function HotKeys() {
   const armed = useRef<number>(0);
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        openPalette();
+        return;
+      }
       const el = e.target as HTMLElement | null;
-      if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable)) return;
+      if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable)) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const now = Date.now();
-      if (e.key.toLowerCase() === "g") { armed.current = now; return; }
+      const key = e.key.toLowerCase();
       if (now - armed.current < 800) {
-        const to = MAP[e.key.toLowerCase()];
-        if (to) { e.preventDefault(); router.push(to); }
+        const to = MAP[key];
         armed.current = 0;
+        if (to) { e.preventDefault(); router.push(to); return; }
       }
+      if (key === "g") { armed.current = now; return; }
+      if (key === "/") { e.preventDefault(); openPalette(); }
     };
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
