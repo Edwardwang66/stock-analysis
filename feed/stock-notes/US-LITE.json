@@ -1,14 +1,14 @@
 {
   "symbol": "US:LITE",
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
-  "thesis": "多头: LITE 属于 Technology/Communication Equipment，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 575.05，20/50/200日均线约 550.02/720.33/811.43；TD9 上行1；52周位置 距高 -49.7%、32分位；SuperTrend(10,3) 空头·约 41 个交易日前翻转；缠论近似: 当前下行笔，接近中枢上沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -7.9%/-35.6%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: LITE 属于 Technology/Communication Equipment，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 585.28，20/50/200日均线约 548.95/710.12/810.80；TD9 上行2；52周位置 距高 -48.8%、33分位；SuperTrend(10,3) 空头·约 42 个交易日前翻转；缠论近似: 当前震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -1.9%/-37.1%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Why BofA Loves Marvell Technology Stock After a 41% Slide(Barrons.com)；PicoJool Names Ajit Barve Vice President of Engineering(Business Wire)；Coherent Is the Real Loser in Nvidia’s Filing Saga. Nvidia Paid $2 Billion for Its Stock(TIKR)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: Stock Market Today: Dow Wipes Out 2026 Gains As Nvidia Shares Drop On More China Chip News(Investor's Business Daily)；Marvell’s (MRVL) Growth Has More Room to Run(TipRanks)；AXT Is Up 95% in 2026 but 78% Below Its May High. With Demand “Outpacing Supply,” Is It Time to Buy?(TIKR)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 上行1；52周位置 距高 -49.7%、32分位；SuperTrend(10,3) 空头·约 41 个交易日前翻转；缠论近似: 当前下行笔，接近中枢上沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "中性: TD9 上行2；52周位置 距高 -48.8%、33分位；SuperTrend(10,3) 空头·约 42 个交易日前翻转；缠论近似: 当前震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: LITE",
@@ -19,35 +19,35 @@
       "url": "https://finance.yahoo.com/quote/LITE/news/"
     },
     {
-      "title": "Why BofA Loves Marvell Technology Stock After a 41% Slide",
-      "url": "https://finance.yahoo.com/m/fcefbf2c-c26c-3cdd-aa4a-d9cd2024fcb5/why-bofa-loves-marvell.html"
+      "title": "Stock Market Today: Dow Wipes Out 2026 Gains As Nvidia Shares Drop On More China Chip News",
+      "url": "https://finance.yahoo.com/m/01175a71-c07d-3d2c-a49f-db8f8b48aa0d/stock-market-today%3A-dow-wipes.html"
     },
     {
-      "title": "PicoJool Names Ajit Barve Vice President of Engineering",
-      "url": "https://finance.yahoo.com/technology/ai/articles/picojool-names-ajit-barve-vice-160000334.html"
+      "title": "Marvell’s (MRVL) Growth Has More Room to Run",
+      "url": "https://finance.yahoo.com/technology/articles/marvell-mrvl-growth-more-room-211000245.html"
     }
   ],
   "methodology": {
-    "td9": "上行1",
-    "week52": "距高 -49.7% · 32分位",
-    "supertrend": "空头·约 41 个交易日前翻转",
-    "chan": "下行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "rs": 21,
+    "td9": "上行2",
+    "week52": "距高 -48.8% · 33分位",
+    "supertrend": "空头·约 42 个交易日前翻转",
+    "chan": "震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
+    "rs": 30,
     "data": {
       "td9": {
         "dir": "up",
-        "count": 1
+        "count": 2
       },
       "week52": {
-        "from_high_pct": -49.7,
-        "percentile": 32
+        "from_high_pct": -48.8,
+        "percentile": 33
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 41
+        "flip_bars": 42
       },
       "chan": {
-        "stroke": "down",
+        "stroke": "range",
         "zone": "upper",
         "divergence": false
       }

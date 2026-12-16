@@ -1,14 +1,14 @@
 {
   "symbol": "US:NOW",
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
-  "thesis": "多头: NOW 属于 Technology/Software—Application，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 77.99，20/50/200日均线约 89.13/113.90/112.03；TD9 下行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -51.8%、3分位；SuperTrend(10,3) 空头·约 31 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -22.5%/-43.7%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: NOW 属于 Technology/Software—Application，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 77.27，20/50/200日均线约 87.92/112.77/111.88；TD9 下行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -52.3%、2分位；SuperTrend(10,3) 空头·约 32 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -24.4%/-43.0%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Class Action Lawsuit Could Be A Big Test For ServiceNow Stock (NOW)(Simply Wall St.)；ServiceNow (NOW) Launches Open Protocols For Agentic AI Workflows(Simply Wall St.)；Snowflake (SNOW) Is One of AI’s Clearest Software Winners(TipRanks)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: AI-Enabled Managed Service Desk Market Forecast to Grow from $8.17 Billion (2027) to $18.62 Billion by 2032, Profiling ServiceNow, Microsoft, Freshworks & 26 Other Key Players(GlobeNewswire)；AvePoint's Platform Expansion Set to Drive Growth, Oppenheimer Says(MT Newswires)；5 AI Stocks to Buy on the Dip(Insider Monkey)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -51.8%、3分位；SuperTrend(10,3) 空头·约 31 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "中性: TD9 下行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -52.3%、2分位；SuperTrend(10,3) 空头·约 32 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: NOW",
@@ -19,18 +19,18 @@
       "url": "https://finance.yahoo.com/quote/NOW/news/"
     },
     {
-      "title": "Class Action Lawsuit Could Be A Big Test For ServiceNow Stock (NOW)",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/class-action-lawsuit-could-big-231445817.html"
+      "title": "AI-Enabled Managed Service Desk Market Forecast to Grow from $8.17 Billion (2027) to $18.62 Billion by 2032, Profiling ServiceNow, Microsoft, Freshworks & 26 Other Key Players",
+      "url": "https://finance.yahoo.com/technology/ai/articles/ai-enabled-managed-desk-market-194100162.html"
     },
     {
-      "title": "ServiceNow (NOW) Launches Open Protocols For Agentic AI Workflows",
-      "url": "https://finance.yahoo.com/technology/ai/articles/servicenow-now-launches-open-protocols-220919545.html"
+      "title": "AvePoint's Platform Expansion Set to Drive Growth, Oppenheimer Says",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/avepoint-apos-platform-expansion-set-175924939.html"
     }
   ],
   "methodology": {
     "td9": "下行9(防衰竭)",
-    "week52": "距高 -51.8% · 3分位",
-    "supertrend": "空头·约 31 个交易日前翻转",
+    "week52": "距高 -52.3% · 2分位",
+    "supertrend": "空头·约 32 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，有背驰迹象",
     "rs": 1,
     "data": {
@@ -39,12 +39,12 @@
         "count": 9
       },
       "week52": {
-        "from_high_pct": -51.8,
-        "percentile": 3
+        "from_high_pct": -52.3,
+        "percentile": 2
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 31
+        "flip_bars": 32
       },
       "chan": {
         "stroke": "down",

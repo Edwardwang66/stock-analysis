@@ -1,14 +1,14 @@
 {
   "symbol": "US:CORZ",
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
-  "thesis": "多头: CORZ 属于 Technology/Software—Infrastructure，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 10.26，20/50/200日均线约 12.21/13.37/18.86；TD9 下行6；52周位置 距高 -66.3%、1分位；SuperTrend(10,3) 空头·约 114 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -28.7%/-40.1%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: CORZ 属于 Technology/Software—Infrastructure，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 10.41，20/50/200日均线约 11.99/13.25/18.83；TD9 下行7，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -65.8%、2分位；SuperTrend(10,3) 空头·约 115 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -28.3%/-42.1%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Stock Market Today, Dec. 14: IREN Falls Amid Sector-Wide Sell-Off and a $6 Billion Funding Gap(Motley Fool)；Applied Digital, Core Scientific, Hut 8's Business Model Transition Creating More Value Than Market Ascribes, KeyBanc Says(MT Newswires)；TeraWulf Is Down 32% in a Month Despite Its Pivot From Bitcoin Mining to AI Data Centers. Can WULF Stock Hit KeyBanc’s $14 Target by 2028?(24/7 Wall St.)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: 3 AI Stocks With Revenue Growth Up To 35%(Simply Wall St.)；Demand “Continues to Outstrip Supply,” Says CoreWeave’s CFO. Nvidia Just Flagged a Bigger Problem for Neoclouds(TIKR)；Stock Market Today, Dec. 14: IREN Falls Amid Sector-Wide Sell-Off and a $6 Billion Funding Gap(Motley Fool)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行6；52周位置 距高 -66.3%、1分位；SuperTrend(10,3) 空头·约 114 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "中性: TD9 下行7，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -65.8%、2分位；SuperTrend(10,3) 空头·约 115 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: CORZ",
@@ -19,31 +19,31 @@
       "url": "https://finance.yahoo.com/quote/CORZ/news/"
     },
     {
-      "title": "Stock Market Today, Dec. 14: IREN Falls Amid Sector-Wide Sell-Off and a $6 Billion Funding Gap",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-14-230543502.html"
+      "title": "3 AI Stocks With Revenue Growth Up To 35%",
+      "url": "https://finance.yahoo.com/technology/ai/articles/3-ai-stocks-revenue-growth-001547647.html"
     },
     {
-      "title": "Applied Digital, Core Scientific, Hut 8's Business Model Transition Creating More Value Than Market Ascribes, KeyBanc Says",
-      "url": "https://finance.yahoo.com/technology/ai/articles/applied-digital-core-scientific-hut-173732025.html"
+      "title": "Demand “Continues to Outstrip Supply,” Says CoreWeave’s CFO. Nvidia Just Flagged a Bigger Problem for Neoclouds",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/demand-continues-outstrip-supply-says-140715578.html"
     }
   ],
   "methodology": {
-    "td9": "下行6",
-    "week52": "距高 -66.3% · 1分位",
-    "supertrend": "空头·约 114 个交易日前翻转",
+    "td9": "下行7(防衰竭)",
+    "week52": "距高 -65.8% · 2分位",
+    "supertrend": "空头·约 115 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，有背驰迹象",
     "data": {
       "td9": {
         "dir": "down",
-        "count": 6
+        "count": 7
       },
       "week52": {
-        "from_high_pct": -66.3,
-        "percentile": 1
+        "from_high_pct": -65.8,
+        "percentile": 2
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 114
+        "flip_bars": 115
       },
       "chan": {
         "stroke": "down",

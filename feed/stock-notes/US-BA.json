@@ -1,14 +1,14 @@
 {
   "symbol": "US:BA",
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
-  "thesis": "多头: BA 属于 Industrials/Aerospace & Defense，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 151.17，20/50/200日均线约 165.37/175.42/206.54；TD9 下行6；52周位置 距高 -40.6%、1分位；SuperTrend(10,3) 空头·约 73 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -11.9%/-23.3%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: BA 属于 Industrials/Aerospace & Defense，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 150.17，20/50/200日均线约 164.36/174.57/206.16；TD9 下行7，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -41.0%、1分位；SuperTrend(10,3) 空头·约 74 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -12.4%/-24.2%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: 'I'm not involved': Trump denies conflict of interest in Vietnam trade deal after Trump Tower in Hanoi gets green light(Yahoo Finance)；Uzbekistan lines up $33bn of US deals on G20 debut in Miami(IntelliNews)；Why Nvidia Stock Will Be Nursing Its Scandal Hangover for a Long Time(Barrons.com)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: Heico Earnings Didn’t Calm Investors Worried About ‘Peak Aftermarket’(Barrons.com)；Boeing (BA) Is Having Its Best Delivery Year Since 2018. So Why the Sell-Off?(Insider Monkey)；Archer Aviation Sinks 8%, Joby Down 7% as Air Taxi Selloff Deepens(TIKR)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行6；52周位置 距高 -40.6%、1分位；SuperTrend(10,3) 空头·约 73 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "中性: TD9 下行7，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -41.0%、1分位；SuperTrend(10,3) 空头·约 74 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: BA",
@@ -19,32 +19,32 @@
       "url": "https://finance.yahoo.com/quote/BA/news/"
     },
     {
-      "title": "'I'm not involved': Trump denies conflict of interest in Vietnam trade deal after Trump Tower in Hanoi gets green light",
-      "url": "https://finance.yahoo.com/markets/article/im-not-involved-trump-denies-conflict-of-interest-in-vietnam-trade-deal-after-trump-tower-in-hanoi-gets-green-light-232107326.html"
+      "title": "Heico Earnings Didn’t Calm Investors Worried About ‘Peak Aftermarket’",
+      "url": "https://finance.yahoo.com/m/81e1730e-b42a-3292-8ce5-68193a0f334b/heico-earnings-didn%E2%80%99t-calm.html"
     },
     {
-      "title": "Uzbekistan lines up $33bn of US deals on G20 debut in Miami",
-      "url": "https://finance.yahoo.com/economy/policy/articles/uzbekistan-lines-33bn-us-deals-230624238.html"
+      "title": "Boeing (BA) Is Having Its Best Delivery Year Since 2018. So Why the Sell-Off?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/boeing-ba-having-best-delivery-211844070.html"
     }
   ],
   "methodology": {
-    "td9": "下行6",
-    "week52": "距高 -40.6% · 1分位",
-    "supertrend": "空头·约 73 个交易日前翻转",
+    "td9": "下行7(防衰竭)",
+    "week52": "距高 -41.0% · 1分位",
+    "supertrend": "空头·约 74 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰",
     "rs": 3,
     "data": {
       "td9": {
         "dir": "down",
-        "count": 6
+        "count": 7
       },
       "week52": {
-        "from_high_pct": -40.6,
+        "from_high_pct": -41.0,
         "percentile": 1
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 73
+        "flip_bars": 74
       },
       "chan": {
         "stroke": "down",

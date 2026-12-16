@@ -1,14 +1,14 @@
 {
   "symbol": "US:CRCL",
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
-  "thesis": "多头: CRCL 属于 Financial Services/Capital Markets，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 43.35，20/50/200日均线约 49.66/67.09/84.64；TD9 下行1；52周位置 距高 -69.0%、0分位；SuperTrend(10,3) 空头·约 30 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -32.1%/-49.1%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: CRCL 属于 Financial Services/Capital Markets，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 40.77，20/50/200日均线约 48.71/66.33/84.44；TD9 下行2；52周位置 距高 -70.9%、1分位；SuperTrend(10,3) 空头·约 31 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -34.5%/-55.6%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Could Coinbase Actually Climb 65%? Or Is Goldman Sachs Totally Wrong?(TIKR)；Crypto Acquisitions Set to Rise in 2027 as IPOs Struggle(CryptoProwl)；Here’s What Happened the Last Time Cathie Wood Bought the Crypto Crash(24/7 Wall St.)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: Circle Stocks Fall 6.57% as Crypto Selloff Deepens and USDC Supply Shrinks(GuruFocus.com)；Circle Sinks 7%, Coinbase Down 6% as Bitcoin Slides on Rate-Rise Expectations(TIKR)；Circle Sets March 31, 2027 Target for Post-Quantum Keys Behind USDC Minting and Custody(Unchained)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行1；52周位置 距高 -69.0%、0分位；SuperTrend(10,3) 空头·约 30 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "中性: TD9 下行2；52周位置 距高 -70.9%、1分位；SuperTrend(10,3) 空头·约 31 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: CRCL",
@@ -19,31 +19,31 @@
       "url": "https://finance.yahoo.com/quote/CRCL/news/"
     },
     {
-      "title": "Could Coinbase Actually Climb 65%? Or Is Goldman Sachs Totally Wrong?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/could-coinbase-actually-climb-65-002115542.html"
+      "title": "Circle Stocks Fall 6.57% as Crypto Selloff Deepens and USDC Supply Shrinks",
+      "url": "https://finance.yahoo.com/markets/crypto/articles/circle-stocks-fall-6-57-195122968.html"
     },
     {
-      "title": "Crypto Acquisitions Set to Rise in 2027 as IPOs Struggle",
-      "url": "https://finance.yahoo.com/markets/crypto/articles/crypto-acquisitions-set-rise-2027-160400169.html"
+      "title": "Circle Sinks 7%, Coinbase Down 6% as Bitcoin Slides on Rate-Rise Expectations",
+      "url": "https://finance.yahoo.com/markets/crypto/articles/circle-sinks-7-coinbase-down-165716377.html"
     }
   ],
   "methodology": {
-    "td9": "下行1",
-    "week52": "距高 -69.0% · 0分位",
-    "supertrend": "空头·约 30 个交易日前翻转",
+    "td9": "下行2",
+    "week52": "距高 -70.9% · 1分位",
+    "supertrend": "空头·约 31 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，有背驰迹象",
     "data": {
       "td9": {
         "dir": "down",
-        "count": 1
+        "count": 2
       },
       "week52": {
-        "from_high_pct": -69.0,
-        "percentile": 0
+        "from_high_pct": -70.9,
+        "percentile": 1
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 30
+        "flip_bars": 31
       },
       "chan": {
         "stroke": "down",
