@@ -41,7 +41,7 @@ on:
         description: "stock-notes:每只之间的间隔秒数"
         default: "1.0"
       model_limit:
-        description: "stock-notes:用模型撰写的只数上限(0 = 全池;留空用仓库变量 NOTES_MODEL_LIMIT,再没有就是 10)"
+        description: "stock-notes:用模型撰写的只数上限(0 = 全池;留空用仓库变量 NOTES_MODEL_LIMIT,再没有就是全池)"
         default: ""
 
 permissions: {}
@@ -274,7 +274,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           STOCK_MODEL: ${{ vars.STOCK_MODEL }}
           STOCK_MODEL_EFFORT: ${{ vars.STOCK_MODEL_EFFORT }}
-          NOTES_MODEL_LIMIT: ${{ inputs.model_limit || vars.NOTES_MODEL_LIMIT || '10' }}
+          NOTES_MODEL_LIMIT: ${{ inputs.model_limit || vars.NOTES_MODEL_LIMIT || '0' }}
         run: python -m stock_core.jobs.stock_notes
 
       - name: 发布到 data 分支
