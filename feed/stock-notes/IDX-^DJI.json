@@ -4,11 +4,11 @@
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
-  "thesis": "多头: ^DJI 属于 unknown sector/unknown industry，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 47713.51，20/50/200日均线约 50192.63/51308.94/50828.28；TD9 下行7，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -12.8%、27分位；SuperTrend(10,3) 空头·约 19 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -8.9%/-7.7%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: ^DJI 属于 unknown sector/unknown industry，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 47705.95，20/50/200日均线约 49845.23/51161.55/50818.34；TD9 下行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -12.9%、27分位；SuperTrend(10,3) 空头·约 21 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -6.0%/-8.0%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "本轮未从 IDX 交易所/公司公告源 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Stock market today: Dow, S&P 500, Nasdaq futures drift higher, Nvidia stock rises(Yahoo Finance)；The Nasdaq Is in Correction Territory, While the S&P 500 and Dow Are Bordering on It -- and History Says None of These Stock Indexes Is Close to a Bottom(Motley Fool)；The Dow Plunged 3,000 Points in 4 Days. JPMorgan Warns the Fed Could Make It Worse. Here's What to Do Now.(Motley Fool)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: Stock market today: Dow sinks, S&P 500 and Nasdaq drift higher as Nvidia stock rebounds(Yahoo Finance)；Nvidia, Micron lead stocks' bid to claw back $4 trillion December wipeout: Chart of the Day(Yahoo Finance)；Dow Jones Today: What Investors Should Watch Ahead of the Opening Bell(24/7 Wall St.)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行7，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -12.8%、27分位；SuperTrend(10,3) 空头·约 19 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "中性: TD9 下行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -12.9%、27分位；SuperTrend(10,3) 空头·约 21 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: ^DJI",
@@ -19,31 +19,31 @@
       "url": "https://finance.yahoo.com/quote/^DJI/news/"
     },
     {
-      "title": "Stock market today: Dow, S&P 500, Nasdaq futures drift higher, Nvidia stock rises",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-16-dow-sp-500-nasdaq-093640971.html"
+      "title": "Stock market today: Dow sinks, S&P 500 and Nasdaq drift higher as Nvidia stock rebounds",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sinks-sp-500-and-nasdaq-drift-higher-as-nvidia-stock-rebounds-144013819.html"
     },
     {
-      "title": "The Nasdaq Is in Correction Territory, While the S&P 500 and Dow Are Bordering on It -- and History Says None of These Stock Indexes Is Close to a Bottom",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-correction-territory-while-p-092501312.html"
+      "title": "Nvidia, Micron lead stocks' bid to claw back $4 trillion December wipeout: Chart of the Day",
+      "url": "https://finance.yahoo.com/markets/article/nvidia-micron-lead-stocks-bid-to-claw-back-4-trillion-december-wipeout-chart-of-the-day-130225048.html"
     }
   ],
   "methodology": {
-    "td9": "下行7(防衰竭)",
-    "week52": "距高 -12.8% · 27分位",
-    "supertrend": "空头·约 19 个交易日前翻转",
+    "td9": "下行9(防衰竭)",
+    "week52": "距高 -12.9% · 27分位",
+    "supertrend": "空头·约 21 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，有背驰迹象",
     "data": {
       "td9": {
         "dir": "down",
-        "count": 7
+        "count": 9
       },
       "week52": {
-        "from_high_pct": -12.8,
+        "from_high_pct": -12.9,
         "percentile": 27
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 19
+        "flip_bars": 21
       },
       "chan": {
         "stroke": "down",

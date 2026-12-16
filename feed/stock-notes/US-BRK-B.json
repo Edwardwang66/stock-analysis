@@ -4,11 +4,11 @@
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
-  "thesis": "多头: BRK-B 属于 Financial Services/Insurance—Diversified，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 554.25，20/50/200日均线约 574.85/556.87/508.11；TD9 下行4；52周位置 距高 -7.1%、68分位；SuperTrend(10,3) 多头·约 44 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -6.5%/8.7%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: BRK-B 属于 Financial Services/Insurance—Diversified，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 551.80，20/50/200日均线约 571.17/558.80/508.84；TD9 下行6；52周位置 距高 -7.6%、66分位；SuperTrend(10,3) 空头·约 4 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -6.0%/9.6%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "最近 SEC 10-Q(2026-09-30) revenue=207.57B；net income=57.88B；diluted/basic EPS=3035.00。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: A Bear Market Is Coming Eventually. This Is the Smartest Move Investors Can Make Right Now, According to Warren Buffett.(2026-12-16)；A Rocket Maker, a Conglomerate, and a Snack Giant: The Best 3 Stocks to Buy for 2027 Outside of Tech(2026-12-16)；The Buffett Indicator Is Near Its Highest Level in History. Does That Mean a Stock Market Crash Is Coming in 2027?(2026-12-15)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: VistaShares Launches the VistaShares Berkshire Select ETF (BERK), Offering One Year of Zero Fees(2026-12-16)；Is Berkshire Hathaway Still a Better Buy Than an S&P 500 Index Fund for 2027?(2026-12-16)；Berkshire Hathaway Held These Energy and Materials Dividend Stocks. How Safe Are the Checks?(2026-12-16)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行4；52周位置 距高 -7.1%、68分位；SuperTrend(10,3) 多头·约 44 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "中性: TD9 下行6；52周位置 距高 -7.6%、66分位；SuperTrend(10,3) 空头·约 4 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: BRK-B",
@@ -23,32 +23,32 @@
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001067983.json"
     },
     {
-      "title": "A Bear Market Is Coming Eventually. This Is the Smartest Move Investors Can Make Right Now, According to Warren Buffett.",
-      "url": "https://www.fool.com/investing/2026/12/15/a-bear-market-is-coming-eventually-this-is-the-smartest-move-investors-can-make-right-now-according-to-warren-buffett/?.tsrc=rss"
+      "title": "VistaShares Launches the VistaShares Berkshire Select ETF (BERK), Offering One Year of Zero Fees",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/vistashares-launches-vistashares-berkshire-select-140000233.html?.tsrc=rss"
     },
     {
-      "title": "A Rocket Maker, a Conglomerate, and a Snack Giant: The Best 3 Stocks to Buy for 2027 Outside of Tech",
-      "url": "https://www.fool.com/investing/2026/12/15/a-rocket-maker-a-conglomerate-and-a-snack-giant-the-best-3-stocks-to-buy-for-2027-outside-of-tech/?.tsrc=rss"
+      "title": "Is Berkshire Hathaway Still a Better Buy Than an S&P 500 Index Fund for 2027?",
+      "url": "https://www.fool.com/investing/2026/12/16/is-berkshire-hathaway-still-a-better-buy-than-an-s-and-p-500-index-fund-for-2027/?.tsrc=rss"
     }
   ],
   "methodology": {
-    "td9": "下行4",
-    "week52": "距高 -7.1% · 68分位",
-    "supertrend": "多头·约 44 个交易日前翻转",
+    "td9": "下行6",
+    "week52": "距高 -7.6% · 66分位",
+    "supertrend": "空头·约 4 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰",
     "rs": 73,
     "data": {
       "td9": {
         "dir": "down",
-        "count": 4
+        "count": 6
       },
       "week52": {
-        "from_high_pct": -7.1,
-        "percentile": 68
+        "from_high_pct": -7.6,
+        "percentile": 66
       },
       "supertrend": {
-        "dir": "up",
-        "flip_bars": 44
+        "dir": "down",
+        "flip_bars": 4
       },
       "chan": {
         "stroke": "down",

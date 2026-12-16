@@ -4,11 +4,11 @@
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
-  "thesis": "多头: OSCR 属于 Healthcare/Healthcare Plans，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 22.78，20/50/200日均线约 26.03/29.87/25.71；TD9 下行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -40.8%、43分位；SuperTrend(10,3) 空头·约 18 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -26.6%/-29.1%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: OSCR 属于 Healthcare/Healthcare Plans，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 22.95，20/50/200日均线约 25.26/29.49/25.80；TD9 下行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -40.4%、44分位；SuperTrend(10,3) 空头·约 20 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -23.1%/-25.2%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "最近 SEC 10-Q(2026-09-30) revenue=18.11M；net income=1.21B；diluted/basic EPS=3.59。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: Here's Why You Should Add RenaissanceRe Stock to Your Portfolio Now(Zacks)；Here's Why Investors Should Retain MetLife Stock for Now(Zacks)；Best Growth Stocks to Buy for December 15th(Zacks)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: Best Growth Stocks to Buy for December 16th(Zacks)；Here's Why You Should Add RenaissanceRe Stock to Your Portfolio Now(Zacks)；Here's Why Investors Should Retain MetLife Stock for Now(Zacks)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -40.8%、43分位；SuperTrend(10,3) 空头·约 18 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "中性: TD9 下行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -40.4%、44分位；SuperTrend(10,3) 空头·约 20 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: OSCR",
@@ -23,18 +23,18 @@
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001568651.json"
     },
     {
-      "title": "Here's Why You Should Add RenaissanceRe Stock to Your Portfolio Now",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/heres-why-add-renaissancere-stock-151600151.html"
+      "title": "Best Growth Stocks to Buy for December 16th",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/best-growth-stocks-buy-december-095000424.html"
     },
     {
-      "title": "Here's Why Investors Should Retain MetLife Stock for Now",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/heres-why-investors-retain-metlife-150900181.html"
+      "title": "Here's Why You Should Add RenaissanceRe Stock to Your Portfolio Now",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/heres-why-add-renaissancere-stock-151600151.html"
     }
   ],
   "methodology": {
     "td9": "下行9(防衰竭)",
-    "week52": "距高 -40.8% · 43分位",
-    "supertrend": "空头·约 18 个交易日前翻转",
+    "week52": "距高 -40.4% · 44分位",
+    "supertrend": "空头·约 20 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，有背驰迹象",
     "data": {
       "td9": {
@@ -42,12 +42,12 @@
         "count": 9
       },
       "week52": {
-        "from_high_pct": -40.8,
-        "percentile": 43
+        "from_high_pct": -40.4,
+        "percentile": 44
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 18
+        "flip_bars": 20
       },
       "chan": {
         "stroke": "down",

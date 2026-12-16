@@ -4,11 +4,11 @@
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
-  "thesis": "多头: BABA 属于 Consumer Cyclical/Internet Retail，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 82.90，20/50/200日均线约 86.46/97.43/115.64；TD9 下行1；52周位置 距高 -54.2%、2分位；SuperTrend(10,3) 空头·约 22 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -12.2%/-26.8%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: BABA 属于 Consumer Cyclical/Internet Retail，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 83.39，20/50/200日均线约 85.91/96.35/115.08；TD9 下行3；52周位置 距高 -54.0%、2分位；SuperTrend(10,3) 空头·约 24 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -3.8%/-28.3%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Nvidia freeze hands China's AI chip market to Huawei, local rivals(IntelliNews)；Nvidia Suspends China Shipments of Four Chips Still Cleared for Export(CryptoProwl)；Beyond Record IPOs: IFR’s US Editor Stephen Lacey, Live at NYSE(IPO-Edge.com)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: AliExpress vows to tackle spread of illegal items, EU says(AFP)；Sector Update: Consumer Stocks Mixed Pre-Bell Wednesday(MT Newswires)；Nvidia Stock Caught Between Trump's China Chip Offer and Its Own Shipment Halt(BeInCrypto)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行1；52周位置 距高 -54.2%、2分位；SuperTrend(10,3) 空头·约 22 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "中性: TD9 下行3；52周位置 距高 -54.0%、2分位；SuperTrend(10,3) 空头·约 24 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: BABA",
@@ -19,31 +19,31 @@
       "url": "https://finance.yahoo.com/quote/BABA/news/"
     },
     {
-      "title": "Nvidia freeze hands China's AI chip market to Huawei, local rivals",
-      "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-freeze-hands-chinas-ai-042126919.html"
+      "title": "AliExpress vows to tackle spread of illegal items, EU says",
+      "url": "https://finance.yahoo.com/technology/articles/aliexpress-vows-tackle-spread-illegal-121737423.html"
     },
     {
-      "title": "Nvidia Suspends China Shipments of Four Chips Still Cleared for Export",
-      "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-suspends-china-shipments-four-224600706.html"
+      "title": "Sector Update: Consumer Stocks Mixed Pre-Bell Wednesday",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/sector-consumer-stocks-mixed-pre-140627451.html"
     }
   ],
   "methodology": {
-    "td9": "下行1",
-    "week52": "距高 -54.2% · 2分位",
-    "supertrend": "空头·约 22 个交易日前翻转",
+    "td9": "下行3",
+    "week52": "距高 -54.0% · 2分位",
+    "supertrend": "空头·约 24 个交易日前翻转",
     "chan": "下行笔，位于中枢内部，有背驰迹象",
     "data": {
       "td9": {
         "dir": "down",
-        "count": 1
+        "count": 3
       },
       "week52": {
-        "from_high_pct": -54.2,
+        "from_high_pct": -54.0,
         "percentile": 2
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 22
+        "flip_bars": 24
       },
       "chan": {
         "stroke": "down",

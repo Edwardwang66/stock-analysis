@@ -4,11 +4,11 @@
   "model": "rules",
   "producer": "rule-notes",
   "stance": "看多",
-  "thesis": "多头: Welltower 属于 Real Estate/REIT—Healthcare Facilities，当前进入看多清单，技术评分 80、RSI14 56.7；最新价约 251.38，20/50/200日均线约 247.89/240.65/226.03；TD9 下行3；52周位置 距高 -2.7%、91分位；SuperTrend(10,3) 多头·约 35 个交易日前翻转；缠论近似: 当前震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰。；feed/watchlist.json 必析池；同时属于当日 >=80 v2 看多清单。；近20/60交易日收益约 2.8%/9.8%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: Welltower 属于 Real Estate/REIT—Healthcare Facilities，当前进入看多清单，技术评分 80、RSI14 56.7；最新价约 250.12，20/50/200日均线约 248.44/241.68/226.44；TD9 下行5；52周位置 距高 -3.2%、89分位；SuperTrend(10,3) 多头·约 41 个交易日前翻转；缠论近似: 当前震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰。；feed/watchlist.json 必析池；同时属于当日 >=80 v2 看多清单。；近20/60交易日收益约 1.8%/8.6%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "最近 SEC 10-Q(2026-09-30) revenue=8.89B；net income=136.21M；diluted/basic EPS=2.16。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: Vinson & Elkins Advises Chiron Real Estate on $1.2B Portfolio Sale(Exec Edge)；Jefferies Adjusts Welltower Price Target to $300 From $270(MT Newswires)；2 Surging Healthcare Stocks Riding America’s Senior Housing Boom(MarketBeat)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: Scotiabank Adjusts Welltower Price Target to $278 From $251(MT Newswires)；Vinson & Elkins Advises Chiron Real Estate on $1.2B Portfolio Sale(Exec Edge)；Jefferies Adjusts Welltower Price Target to $300 From $270(MT Newswires)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "看多: TD9 下行3；52周位置 距高 -2.7%、91分位；SuperTrend(10,3) 多头·约 35 个交易日前翻转；缠论近似: 当前震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "看多: TD9 下行5；52周位置 距高 -3.2%、89分位；SuperTrend(10,3) 多头·约 41 个交易日前翻转；缠论近似: 当前震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: WELL",
@@ -23,36 +23,36 @@
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000766704.json"
     },
     {
-      "title": "Vinson & Elkins Advises Chiron Real Estate on $1.2B Portfolio Sale",
-      "url": "https://finance.yahoo.com/real-estate/articles/vinson-elkins-advises-chiron-real-210443782.html"
+      "title": "Scotiabank Adjusts Welltower Price Target to $278 From $251",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/scotiabank-adjusts-welltower-price-target-123326719.html"
     },
     {
-      "title": "Jefferies Adjusts Welltower Price Target to $300 From $270",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/jefferies-adjusts-welltower-price-target-143357899.html"
+      "title": "Vinson & Elkins Advises Chiron Real Estate on $1.2B Portfolio Sale",
+      "url": "https://finance.yahoo.com/real-estate/articles/vinson-elkins-advises-chiron-real-210443782.html"
     }
   ],
   "methodology": {
-    "td9": "下行3",
-    "week52": "距高 -2.7% · 91分位",
-    "supertrend": "多头·约 35 个交易日前翻转",
-    "chan": "震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
+    "td9": "下行5",
+    "week52": "距高 -3.2% · 89分位",
+    "supertrend": "多头·约 41 个交易日前翻转",
+    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
     "rs": 84,
     "data": {
       "td9": {
         "dir": "down",
-        "count": 3
+        "count": 5
       },
       "week52": {
-        "from_high_pct": -2.7,
-        "percentile": 91
+        "from_high_pct": -3.2,
+        "percentile": 89
       },
       "supertrend": {
         "dir": "up",
-        "flip_bars": 35
+        "flip_bars": 41
       },
       "chan": {
         "stroke": "range",
-        "zone": "upper",
+        "zone": "inside",
         "divergence": false
       }
     }

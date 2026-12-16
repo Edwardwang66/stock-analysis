@@ -4,11 +4,11 @@
   "model": "rules",
   "producer": "rule-notes",
   "stance": "看多",
-  "thesis": "多头: AVGO 属于 Technology/Semiconductors，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 349.95，20/50/200日均线约 326.80/334.46/367.20；TD9 上行3；52周位置 距高 -29.3%、33分位；SuperTrend(10,3) 多头·约 22 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 0.8%/-2.1%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: AVGO 属于 Technology/Semiconductors，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 361.30，20/50/200日均线约 328.61/333.92/367.60；TD9 上行5；52周位置 距高 -27.0%、38分位；SuperTrend(10,3) 多头·约 1 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 5.8%/-0.9%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "最近 SEC 10-Q(2026-08-02) revenue=71.09B；net income=5.89B；diluted/basic EPS=6.09。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: Why Broadcom Is a Top AI Stock for 2027(Motley Fool)；NVDA, AVGO, MU, AMD Jump Overnight: China Reportedly Says Trump Is Open To More Chip Exports — Nvidia Misses BofA’s Top 5 For 2027(Stocktwits)；Stock Market Today, Dec. 15: Oracle's Gains Aren't Enough to Overcome Sticky Inflation Data(Motley Fool)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: Nvidia, Micron lead stocks' bid to claw back $4 trillion December wipeout: Chart of the Day(Yahoo Finance)；Semiconductor stocks rise after China says Trump vowed to 'cooperate' in chip sector(Yahoo Finance)；Coherent Climbs 4% as Trump’s Chip Talks With Xi Add Fuel to a Rally Sparked by Bank of America’s Upgrade and $325 Price Target(24/7 Wall St.)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "看多: TD9 上行3；52周位置 距高 -29.3%、33分位；SuperTrend(10,3) 多头·约 22 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "看多: TD9 上行5；52周位置 距高 -27.0%、38分位；SuperTrend(10,3) 多头·约 1 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: AVGO",
@@ -23,37 +23,37 @@
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001730168.json"
     },
     {
-      "title": "Why Broadcom Is a Top AI Stock for 2027",
-      "url": "https://finance.yahoo.com/technology/ai/articles/why-broadcom-top-ai-stock-092601987.html"
+      "title": "Nvidia, Micron lead stocks' bid to claw back $4 trillion December wipeout: Chart of the Day",
+      "url": "https://finance.yahoo.com/markets/article/nvidia-micron-lead-stocks-bid-to-claw-back-4-trillion-december-wipeout-chart-of-the-day-130225048.html"
     },
     {
-      "title": "NVDA, AVGO, MU, AMD Jump Overnight: China Reportedly Says Trump Is Open To More Chip Exports — Nvidia Misses BofA’s Top 5 For 2027",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/nvda-avgo-mu-amd-jump-074436172.html"
+      "title": "Semiconductor stocks rise after China says Trump vowed to 'cooperate' in chip sector",
+      "url": "https://finance.yahoo.com/markets/article/semiconductor-stocks-rise-after-china-says-trump-vows-to-cooperate-in-chip-sector-134537489.html"
     }
   ],
   "methodology": {
-    "td9": "上行3",
-    "week52": "距高 -29.3% · 33分位",
-    "supertrend": "多头·约 22 个交易日前翻转",
-    "chan": "上行笔，接近中枢上沿，有背驰迹象",
+    "td9": "上行5",
+    "week52": "距高 -27.0% · 38分位",
+    "supertrend": "多头·约 1 个交易日前翻转",
+    "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
     "rs": 50,
     "data": {
       "td9": {
         "dir": "up",
-        "count": 3
+        "count": 5
       },
       "week52": {
-        "from_high_pct": -29.3,
-        "percentile": 33
+        "from_high_pct": -27.0,
+        "percentile": 38
       },
       "supertrend": {
         "dir": "up",
-        "flip_bars": 22
+        "flip_bars": 1
       },
       "chan": {
         "stroke": "up",
         "zone": "upper",
-        "divergence": true
+        "divergence": false
       }
     }
   }

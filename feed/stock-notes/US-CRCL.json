@@ -4,11 +4,11 @@
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
-  "thesis": "多头: CRCL 属于 Financial Services/Capital Markets，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 40.77，20/50/200日均线约 48.71/66.33/84.44；TD9 下行2；52周位置 距高 -70.9%、1分位；SuperTrend(10,3) 空头·约 31 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -34.5%/-55.6%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: CRCL 属于 Financial Services/Capital Markets，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 40.37，20/50/200日均线约 47.16/64.60/83.86；TD9 下行4；52周位置 距高 -71.2%、0分位；SuperTrend(10,3) 空头·约 33 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -26.1%/-57.3%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "最近 SEC 10-Q(2026-09-30) revenue=282.47M；net income=329.50M；diluted/basic EPS=1.23。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: COIN And CRCL Stocks Hit 52-Week Lows: Cathie Wood's Ark Doubles Down On Coinbase And Circle(Stocktwits)；Circle Stocks Fall 6.57% as Crypto Selloff Deepens and USDC Supply Shrinks(GuruFocus.com)；Circle Sinks 7%, Coinbase Down 6% as Bitcoin Slides on Rate-Rise Expectations(TIKR)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: Cathie Wood Dumps $42M in Nvidia as She Buys the Crypto Crash(CCN)；Circle Internet Group (CRCL) Stock Looks Expensive Even After A 51% Fall(Simply Wall St.)；Opinion: “Crypto Is Done,” per Steve Eisman. Coinbase and Strategy Have the Most to Lose(TIKR)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行2；52周位置 距高 -70.9%、1分位；SuperTrend(10,3) 空头·约 31 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "中性: TD9 下行4；52周位置 距高 -71.2%、0分位；SuperTrend(10,3) 空头·约 33 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: CRCL",
@@ -23,31 +23,31 @@
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001876042.json"
     },
     {
-      "title": "COIN And CRCL Stocks Hit 52-Week Lows: Cathie Wood's Ark Doubles Down On Coinbase And Circle",
-      "url": "https://finance.yahoo.com/markets/crypto/articles/coin-crcl-stocks-hit-52-045219007.html"
+      "title": "Cathie Wood Dumps $42M in Nvidia as She Buys the Crypto Crash",
+      "url": "https://finance.yahoo.com/markets/crypto/articles/cathie-wood-dumps-42m-nvidia-124510163.html"
     },
     {
-      "title": "Circle Stocks Fall 6.57% as Crypto Selloff Deepens and USDC Supply Shrinks",
-      "url": "https://finance.yahoo.com/markets/crypto/articles/circle-stocks-fall-6-57-195122968.html"
+      "title": "Circle Internet Group (CRCL) Stock Looks Expensive Even After A 51% Fall",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/circle-internet-group-crcl-stock-110914877.html"
     }
   ],
   "methodology": {
-    "td9": "下行2",
-    "week52": "距高 -70.9% · 1分位",
-    "supertrend": "空头·约 31 个交易日前翻转",
+    "td9": "下行4",
+    "week52": "距高 -71.2% · 0分位",
+    "supertrend": "空头·约 33 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，有背驰迹象",
     "data": {
       "td9": {
         "dir": "down",
-        "count": 2
+        "count": 4
       },
       "week52": {
-        "from_high_pct": -70.9,
-        "percentile": 1
+        "from_high_pct": -71.2,
+        "percentile": 0
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 31
+        "flip_bars": 33
       },
       "chan": {
         "stroke": "down",

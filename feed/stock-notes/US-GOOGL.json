@@ -4,11 +4,11 @@
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
-  "thesis": "多头: GOOGL 属于 Communication Services/Internet Content & Information，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 262.57，20/50/200日均线约 280.98/303.53/334.80；TD9 下行7，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -35.7%、0分位；SuperTrend(10,3) 空头·约 37 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -11.2%/-24.9%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: GOOGL 属于 Communication Services/Internet Content & Information，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 262.17，20/50/200日均线约 279.02/300.14/334.38；TD9 下行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -35.8%、1分位；SuperTrend(10,3) 空头·约 39 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -6.4%/-25.3%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "最近 SEC 10-Q(2026-09-30) revenue=357.27B；net income=201.24B；diluted/basic EPS=16.33。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: Google Unveils New Flow Agent to Expand AI Video Creation(GuruFocus.com)；AMZN, GOOGL, ORCL, Other Cloud Stocks In Focus As Pentagon Reportedly Seeks $50B Infusion To Expand Compute Capacity(Stocktwits)；Uber Is “One of the Most Misunderstood and Mispriced Names,” per Eric Sheridan. At a Mid-Teens P/E, Time to Buy?(TIKR)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: Nvidia, Micron lead stocks' bid to claw back $4 trillion December wipeout: Chart of the Day(Yahoo Finance)；Alphabet, SpaceX, Anthropic Among AI Firms Sued by States Over Safety Concerns(MT Newswires)；Ellaworx AI Introduces Ellanet - Secure, Private Network For AI Agents Using Post Quantum Cryptography.(CNW Group)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行7，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -35.7%、0分位；SuperTrend(10,3) 空头·约 37 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "中性: TD9 下行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -35.8%、1分位；SuperTrend(10,3) 空头·约 39 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: GOOGL",
@@ -23,32 +23,32 @@
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json"
     },
     {
-      "title": "Google Unveils New Flow Agent to Expand AI Video Creation",
-      "url": "https://finance.yahoo.com/technology/ai/articles/google-unveils-flow-agent-expand-090126699.html"
+      "title": "Nvidia, Micron lead stocks' bid to claw back $4 trillion December wipeout: Chart of the Day",
+      "url": "https://finance.yahoo.com/markets/article/nvidia-micron-lead-stocks-bid-to-claw-back-4-trillion-december-wipeout-chart-of-the-day-130225048.html"
     },
     {
-      "title": "AMZN, GOOGL, ORCL, Other Cloud Stocks In Focus As Pentagon Reportedly Seeks $50B Infusion To Expand Compute Capacity",
-      "url": "https://finance.yahoo.com/technology/ai/articles/amzn-googl-orcl-other-cloud-085614922.html"
+      "title": "Alphabet, SpaceX, Anthropic Among AI Firms Sued by States Over Safety Concerns",
+      "url": "https://finance.yahoo.com/technology/ai/articles/alphabet-spacex-anthropic-among-ai-140953339.html"
     }
   ],
   "methodology": {
-    "td9": "下行7(防衰竭)",
-    "week52": "距高 -35.7% · 0分位",
-    "supertrend": "空头·约 37 个交易日前翻转",
+    "td9": "下行9(防衰竭)",
+    "week52": "距高 -35.8% · 1分位",
+    "supertrend": "空头·约 39 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰",
     "rs": 9,
     "data": {
       "td9": {
         "dir": "down",
-        "count": 7
+        "count": 9
       },
       "week52": {
-        "from_high_pct": -35.7,
-        "percentile": 0
+        "from_high_pct": -35.8,
+        "percentile": 1
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 37
+        "flip_bars": 39
       },
       "chan": {
         "stroke": "down",

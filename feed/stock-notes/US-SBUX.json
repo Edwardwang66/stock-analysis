@@ -4,11 +4,11 @@
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
-  "thesis": "多头: SBUX 属于 Consumer Cyclical/Restaurants，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 102.90，20/50/200日均线约 107.35/103.55/101.57；TD9 下行6；52周位置 距高 -8.2%、68分位；SuperTrend(10,3) 多头·约 37 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -3.3%/7.4%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: SBUX 属于 Consumer Cyclical/Restaurants，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 101.58，20/50/200日均线约 106.76/103.83/101.62；TD9 下行8，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -9.4%、64分位；SuperTrend(10,3) 空头·约 1 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -5.5%/6.8%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "最近 SEC 10-K(2026-09-27) revenue=37.91B；net income=2.53B；diluted/basic EPS=2.21。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: Market Chatter: Starbucks CEO Says 'Back to Starbucks' Is Now a Growth Plan(2026-12-16)；What Starbucks Doubters Overlooked(2026-12-16)；Starbucks Stock Up 20% in a Year: Should Investors Buy, Hold or Sell?(2026-12-15)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: XLY ETF: How Much Rides On Amazon And Tesla?(Trefis)；Chipotle vs. Starbucks: Chipotle's Revenue Is Growing, but Profits Are Falling. Is Starbucks the Smarter Buy for 2027?(Motley Fool)；Opinion: Walmart, Costco and Starbucks Multiples Are “Frankly Indefensible,” per Ed Elson. Who Falls First?(TIKR)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行6；52周位置 距高 -8.2%、68分位；SuperTrend(10,3) 多头·约 37 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "中性: TD9 下行8，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -9.4%、64分位；SuperTrend(10,3) 空头·约 1 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: SBUX",
@@ -23,32 +23,32 @@
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000829224.json"
     },
     {
-      "title": "Market Chatter: Starbucks CEO Says 'Back to Starbucks' Is Now a Growth Plan",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/market-chatter-starbucks-ceo-says-005655376.html?.tsrc=rss"
+      "title": "XLY ETF: How Much Rides On Amazon And Tesla?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/xly-etf-much-rides-amazon-131122219.html"
     },
     {
-      "title": "What Starbucks Doubters Overlooked",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/starbucks-doubters-overlooked-001443017.html?.tsrc=rss"
+      "title": "Chipotle vs. Starbucks: Chipotle's Revenue Is Growing, but Profits Are Falling. Is Starbucks the Smarter Buy for 2027?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/chipotle-vs-starbucks-chipotles-revenue-105002693.html"
     }
   ],
   "methodology": {
-    "td9": "下行6",
-    "week52": "距高 -8.2% · 68分位",
-    "supertrend": "多头·约 37 个交易日前翻转",
+    "td9": "下行8(防衰竭)",
+    "week52": "距高 -9.4% · 64分位",
+    "supertrend": "空头·约 1 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰",
     "rs": 69,
     "data": {
       "td9": {
         "dir": "down",
-        "count": 6
+        "count": 8
       },
       "week52": {
-        "from_high_pct": -8.2,
-        "percentile": 68
+        "from_high_pct": -9.4,
+        "percentile": 64
       },
       "supertrend": {
-        "dir": "up",
-        "flip_bars": 37
+        "dir": "down",
+        "flip_bars": 1
       },
       "chan": {
         "stroke": "down",

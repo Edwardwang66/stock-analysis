@@ -1,14 +1,14 @@
 {
   "symbol": "US:CRWV",
   "date": "2026-12-16",
-  "model": "rules",
-  "producer": "rule-notes",
-  "stance": "中性",
-  "thesis": "多头: CRWV 属于 Technology/Software—Infrastructure，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 41.24，20/50/200日均线约 46.23/56.21/84.43；TD9 下行7，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -70.2%、4分位；SuperTrend(10,3) 空头·约 43 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -22.4%/-49.3%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "最近 SEC 10-Q(2026-09-30) revenue=8.31B；net income=-2.08B；diluted/basic EPS=-3.80。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: Coreweave Insider Sold Shares Worth $2,741,272, According to a Recent SEC Filing(MT Newswires)；CoreWeave Is About to Be Dropped From the Nasdaq-100. Here's Where I Stand on the Stock.(Motley Fool)；KeyBanc’s $27 Target Says Applied Digital’s Selloff Went Too Far(TIKR)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行7，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -70.2%、4分位；SuperTrend(10,3) 空头·约 43 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
+  "stance": "看空",
+  "thesis": "空方逻辑占主导:最新价44.345低于20日均线45.521、50日均线54.3403和200日均线84.0979,呈空头排列;近20日收益-11.11%,近60日-48.89%。52周位置为距高-67.9%、处于7分位,接近区间底部。SuperTrend为空头,约46个交易日前翻转,趋势尚未修复。多方的看点有限但存在:缠论近似显示当前为下行笔、位于中枢内部且有背驰迹象,说明下跌动能可能在减弱;TD9为上行1,刚开始计数,没有短线衰竭信号,也不构成反转确认。另外,本次事实包未提供技术评分,无法据此排序。",
+  "earnings": "最近一期SEC数据来自截至2026-09-30的10-Q:营收8314000000美元,净利润-2075000000美元,每股收益-3.8美元。公司收入体量已不小,但仍处于明显亏损状态。亏损的具体原因,例如折旧、利息或扩张投入,在事实包中没有拆分。按一般认识,这类重资产算力租赁业务前期投入大,盈利兑现节奏是市场关注焦点,但这一点不来自当日数据。本次未取得同比增速、指引或估值倍数。",
+  "news": "近端新闻有三条线索。其一,TIKR标题称CoreWeave在2026年下跌42%,讨论其是长期低迷还是有望反弹,反映市场对其是否触底存在分歧。其二,MT Newswires标题称有内部人士出售价值2,741,272美元的股份(据SEC文件),属于内部人减持信号,但金额与持股比例的背景未知,不宜过度解读。其三,Trefis关于英伟达的标题提到其股价回吐31%的涨幅、回款需要等待64天,可能间接指向AI算力产业链的应收账款周期与需求情绪,与CRWV的关联属于推测。以上均为标题线索,未经核实。",
+  "risks": "一是持续亏损:最近一期净利润-2075000000美元,每股收益-3.8美元,若融资或资本开支压力加大,市场可能继续压低估值。二是趋势风险:股价远低于200日均线84.0979,SuperTrend空头已持续约46个交易日,背驰迹象尚未得到价格确认。三是内部人减持可能持续压制情绪。四是AI算力链情绪的联动风险,上游回款周期或需求预期一旦转弱,这类高贝塔标的往往受冲击更大。 本文仅信息参考,非投资建议。",
+  "view": "看空:价格位于全部均线之下、SuperTrend空头、52周7分位且仍深度亏损,趋势面和基本面都偏弱;缠论背驰迹象只提示下跌可能放缓,需等待价格站回20日均线等确认,目前不足以改变偏空判断。",
   "sources": [
     {
       "title": "Yahoo Finance chart: CRWV",
@@ -23,37 +23,42 @@
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001769628.json"
     },
     {
-      "title": "Coreweave Insider Sold Shares Worth $2,741,272, According to a Recent SEC Filing",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/coreweave-insider-sold-shares-worth-090607998.html"
+      "title": "Nvidia Stock Gave Back Its 31% Huang Jump. It Now Waits 64 Days To Get Paid",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-gave-back-31-141453200.html"
     },
     {
-      "title": "CoreWeave Is About to Be Dropped From the Nasdaq-100. Here's Where I Stand on the Stock.",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/coreweave-dropped-nasdaq-100-heres-035701918.html"
+      "title": "CoreWeave Is Down 42% in 2026: Dead Money, or Due for a Bounce?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/coreweave-down-42-2026-dead-094636679.html"
     }
   ],
   "methodology": {
-    "td9": "下行7(防衰竭)",
-    "week52": "距高 -70.2% · 4分位",
-    "supertrend": "空头·约 43 个交易日前翻转",
-    "chan": "下行笔，接近中枢下沿，有背驰迹象",
+    "td9": "上行1",
+    "week52": "距高 -67.9% · 7分位",
+    "supertrend": "空头·约 46 个交易日前翻转",
+    "chan": "下行笔，位于中枢内部，有背驰迹象",
     "data": {
       "td9": {
-        "dir": "down",
-        "count": 7
+        "dir": "up",
+        "count": 1
       },
       "week52": {
-        "from_high_pct": -70.2,
-        "percentile": 4
+        "from_high_pct": -67.9,
+        "percentile": 7
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 43
+        "flip_bars": 46
       },
       "chan": {
         "stroke": "down",
-        "zone": "lower",
+        "zone": "inside",
         "divergence": true
       }
     }
+  },
+  "fundamentals": {
+    "quality": "截至2026-09-30的10-Q显示,营收8314000000美元,净利润-2075000000美元,每股收益-3.8美元,盈利质量偏弱,仍处于以亏损换规模的阶段;现金流与负债数据本次未取得。",
+    "catalysts": "潜在催化剂包括后续财报中亏损能否收窄,以及AI算力需求情绪的变化;内部人减持动向也值得跟踪。具体时间表事实包中没有提供。",
+    "verdict": "收入规模可观但亏损较深,在缺少现金流、负债和估值数据的情况下,基本面暂不足以支撑看多,偏谨慎。"
   }
 }

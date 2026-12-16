@@ -4,11 +4,11 @@
   "model": "rules",
   "producer": "rule-notes",
   "stance": "看多",
-  "thesis": "多头: DIS 属于 Communication Services/Entertainment，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 129.72，20/50/200日均线约 126.91/117.97/105.81；TD9 下行2；52周位置 距高 -3.4%、89分位；SuperTrend(10,3) 多头·约 92 个交易日前翻转；缠论近似: 当前震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 9.0%/26.3%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: DIS 属于 Communication Services/Entertainment，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 124.27，20/50/200日均线约 127.83/118.90/106.05；TD9 下行4；52周位置 距高 -7.5%、76分位；SuperTrend(10,3) 空头·约 1 个交易日前翻转；缠论近似: 当前震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 6.3%/19.7%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "最近 SEC 10-K(2026-10-03) revenue=102.34B；net income=9.90B；diluted/basic EPS=5.63。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: Walt Disney (DIS) Falls More Steeply Than Broader Market: What Investors Need to Know(Zacks)；Disney Stock In Profit-Taking Zone After Two Bull Calls On Wall Street(Investor's Business Daily)；JPMorgan Says Comcast Investors Miss the Bigger Story(GuruFocus.com)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: Netflix, Amazon and Disney Face Tougher UK Streaming Rules(GuruFocus.com)；Disney Is Near Its High. Bank of America Sees Another 50%(TIKR)；Walt Disney (DIS) Falls More Steeply Than Broader Market: What Investors Need to Know(Zacks)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "看多: TD9 下行2；52周位置 距高 -3.4%、89分位；SuperTrend(10,3) 多头·约 92 个交易日前翻转；缠论近似: 当前震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "看多: TD9 下行4；52周位置 距高 -7.5%、76分位；SuperTrend(10,3) 空头·约 1 个交易日前翻转；缠论近似: 当前震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: DIS",
@@ -23,36 +23,36 @@
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001744489.json"
     },
     {
-      "title": "Walt Disney (DIS) Falls More Steeply Than Broader Market: What Investors Need to Know",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/walt-disney-dis-falls-more-214505600.html"
+      "title": "Netflix, Amazon and Disney Face Tougher UK Streaming Rules",
+      "url": "https://finance.yahoo.com/media-advertising/articles/netflix-amazon-disney-face-tougher-135306554.html"
     },
     {
-      "title": "Disney Stock In Profit-Taking Zone After Two Bull Calls On Wall Street",
-      "url": "https://finance.yahoo.com/m/53e4c52e-c75c-3233-8ec4-240dd96b9e53/disney-stock-in-profit-taking.html"
+      "title": "Disney Is Near Its High. Bank of America Sees Another 50%",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/disney-near-high-bank-america-102049790.html"
     }
   ],
   "methodology": {
-    "td9": "下行2",
-    "week52": "距高 -3.4% · 89分位",
-    "supertrend": "多头·约 92 个交易日前翻转",
-    "chan": "震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
+    "td9": "下行4",
+    "week52": "距高 -7.5% · 76分位",
+    "supertrend": "空头·约 1 个交易日前翻转",
+    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
     "rs": 91,
     "data": {
       "td9": {
         "dir": "down",
-        "count": 2
+        "count": 4
       },
       "week52": {
-        "from_high_pct": -3.4,
-        "percentile": 89
+        "from_high_pct": -7.5,
+        "percentile": 76
       },
       "supertrend": {
-        "dir": "up",
-        "flip_bars": 92
+        "dir": "down",
+        "flip_bars": 1
       },
       "chan": {
         "stroke": "range",
-        "zone": "upper",
+        "zone": "inside",
         "divergence": false
       }
     }

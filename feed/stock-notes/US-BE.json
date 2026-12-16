@@ -1,14 +1,14 @@
 {
   "symbol": "US:BE",
   "date": "2026-12-16",
-  "model": "rules",
-  "producer": "rule-notes",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "中性",
-  "thesis": "多头: BLOOM ENERGY CORP 属于 Industrials/Electrical Equipment & Parts，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 178.16，20/50/200日均线约 183.57/208.59/226.51；TD9 下行6；52周位置 距高 -49.3%、37分位；SuperTrend(10,3) 多头·约 10 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，暂未见明显 MACD 面积背驰。；SA LP 持仓背景: Call，主题 n/a，13F asof 2026-09-30。；近20/60交易日收益约 -7.2%/-32.9%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "最近 SEC 10-Q(2026-09-30) revenue=3.04B；net income=-302.12M；diluted/basic EPS=1.64。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: Bloom Energy Is Up 107% This Year but Has Tumbled 8% in the Past Week. What Will It Take to Get BE Stock Back to $190?(24/7 Wall St.)；5 Best 10x Stocks to Buy Now(Insider Monkey)；AI Data Centers Have Another Bottleneck. This Stock Could Be a Beneficiary(24/7 Wall St.)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行6；52周位置 距高 -49.3%、37分位；SuperTrend(10,3) 多头·约 10 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "偏多的一面是短线有企稳迹象:近20日上涨7.26%,最新价186.06已站上20日均线184.2395,SuperTrend(10,3)约12个交易日前翻为多头;TD9仅为上行1,远未到7以上的短线衰竭区。新闻线索显示公司与Oracle的AI数据中心建设存在约1.2 GW的关联敞口,AI供电叙事仍在。最近一期10-Q的EPS为1.64,看起来已转为盈利。偏空的一面是中期趋势仍未修复:近60日下跌32.72%,价格仍低于50日均线204.2274和200日均线226.7326,均线呈空头排列。52周位置距高点回撤-47.0%,处于40分位。缠论近似为震荡笔,位于中枢内部,暂未见明显MACD面积背驰,方向未定。RS为45,处于偏弱区间。多空力量大致相当,反弹能否延续要看能否收复50日均线。",
+  "earnings": "事实包中的SEC数字来自不同期次,需要分开看。截至2026-09-30的10-Q显示营收3038175000美元、EPS为1.64。净利润一项只取得了截至2023-12-31的10-K数据,为-302116000美元,时间已较久远,不能代表当前盈利状况。由于本次没有同期的净利润,也没有增速、毛利率或指引数据,只能大致判断公司已由过去的亏损走向盈利,无法评估盈利质量与持续性。另需说明,该10-Q营收是单季还是年初至今累计,事实包未注明。",
+  "news": "近端有三条标题线索。第一条来自TIKR,称Bloom Energy有1.2 GW项目押在Oracle所谓「资金充足」的AI建设上,意味着订单与单一大客户的AI资本开支高度绑定。第二条来自Trefis,探讨该股早期的积极信号是否仍在,反映市场对此前强势逻辑能否延续存在疑问。第三条关于同业GE Vernova:其股价较7月高点低41%,董事长自掏腰包增持股票,可作为电力设备板块整体回调、内部人看好后市的旁证。以上均为标题,内容未经核实。",
+  "risks": "一是客户集中与AI资本开支周期风险:1.2 GW与Oracle的建设挂钩,一旦大型云厂商放缓或调整数据中心投入节奏,订单兑现可能受影响。二是技术面上价格仍处于50日和200日均线下方,且距52周高点回撤47.0%,本轮反弹可能只是中枢内的震荡,若跌回20日均线下方,SuperTrend有再度翻空的风险。三是盈利可持续性难以验证:事实包缺少同期净利润,历史上有-302116000美元的年度亏损记录。四是板块情绪风险:同业GE Vernova也大幅回撤,说明电力设备与AI电力主题整体估值在消化,该股弹性大,波动可能放大。此外,看板背景显示SA LP持有的是Call期权(13F截至2026-09-30),期权类持仓对价格波动更敏感。 本文仅信息参考,非投资建议。",
+  "view": "中性:短线SuperTrend翻多、站上20日均线,TD9仅上行1,尚无衰竭压力,但中期均线空头排列,52周位置处于40分位,缠论笔仍在中枢内震荡,AI订单叙事与盈利改善有待更多数据确认,暂以观察能否收复50日均线为主。",
   "sources": [
     {
       "title": "Yahoo Finance chart: BE",
@@ -23,38 +23,43 @@
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001664703.json"
     },
     {
-      "title": "Bloom Energy Is Up 107% This Year but Has Tumbled 8% in the Past Week. What Will It Take to Get BE Stock Back to $190?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/bloom-energy-107-tumbled-8-180337231.html"
+      "title": "Bloom Energy Has 1.2 GW Riding on Oracle’s “Fully Funded” AI Build-Out",
+      "url": "https://finance.yahoo.com/technology/ai/articles/bloom-energy-1-2-gw-134224283.html"
     },
     {
-      "title": "5 Best 10x Stocks to Buy Now",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/5-best-10x-stocks-buy-171356951.html"
+      "title": "Are Bloom Energy Stock's Early Signs Still There?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/bloom-energy-stocks-early-signs-121408456.html"
     }
   ],
   "methodology": {
-    "td9": "下行6",
-    "week52": "距高 -49.3% · 37分位",
-    "supertrend": "多头·约 10 个交易日前翻转",
-    "chan": "下行笔，位于中枢内部，暂未见明显 MACD 面积背驰",
+    "td9": "上行1",
+    "week52": "距高 -47.0% · 40分位",
+    "supertrend": "多头·约 12 个交易日前翻转",
+    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
     "rs": 45,
     "data": {
       "td9": {
-        "dir": "down",
-        "count": 6
+        "dir": "up",
+        "count": 1
       },
       "week52": {
-        "from_high_pct": -49.3,
-        "percentile": 37
+        "from_high_pct": -47.0,
+        "percentile": 40
       },
       "supertrend": {
         "dir": "up",
-        "flip_bars": 10
+        "flip_bars": 12
       },
       "chan": {
-        "stroke": "down",
+        "stroke": "range",
         "zone": "inside",
         "divergence": false
       }
     }
+  },
+  "fundamentals": {
+    "quality": "最近一期10-Q的EPS为1.64、营收3038175000美元,显示公司已实现盈利。但净利润只有2023年10-K的-302116000美元,口径与期次不一致,盈利质量、现金流和负债情况本次均无数据支持判断。",
+    "catalysts": "潜在催化来自新闻线索:与Oracle AI建设相关的1.2 GW项目推进情况,以及电力设备板块内部人增持带来的情绪修复。下一期财报能否延续正EPS也是关键验证点。",
+    "verdict": "仅凭现有SEC数字可以看到盈利改善的迹象,但缺乏同期净利润、估值与可比数据,基本面结论暂定为改善中、待验证。"
   }
 }

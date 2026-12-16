@@ -1,14 +1,14 @@
 {
   "symbol": "US:AAPL",
   "date": "2026-12-16",
-  "model": "rules",
-  "producer": "rule-notes",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "中性",
-  "thesis": "多头: AAPL 属于 Technology/Consumer Electronics，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 327.68，20/50/200日均线约 349.18/345.95/309.30；TD9 下行3；52周位置 距高 -9.2%、72分位；SuperTrend(10,3) 多头·约 62 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -8.0%/-2.5%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "最近 SEC 10-K(2026-09-26) revenue=478.83B；net income=132.18B；diluted/basic EPS=8.98。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: Nvidia Stock Must Double, and Retail Investors Expect a Long Wait(BeInCrypto)；The AI Boom Has an Unexpected Casualty: Affordable Smartphones(Benzinga)；World Brand Lab Releases '2026 World's 500 Most Influential Brands'(ACCESS Newswire)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行3；52周位置 距高 -9.2%、72分位；SuperTrend(10,3) 多头·约 62 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "偏多的一面在于中长期结构尚未破坏。最新价 324.49 仍高于 200 日均线 309.9199,52 周位置为距高 -10.1%、处于 69分位,属于从高位回调而非深度破位。RS 为 75,相对强度仍不弱。最近一期 10-K 显示公司盈利规模庞大,基本面底子较厚。偏空的一面在于短中期趋势已经转弱。价格跌破 20 日均线 346.5525 和 50 日均线 345.6628,近 20 日收益 -7.79%、近 60 日收益 -4.49%。SuperTrend 约 3 个交易日前翻为空头,缠论近似显示为下行笔、接近中枢下沿,暂未见明显的 MACD 面积背驰,说明下跌动能尚无衰竭迹象。TD9 为下行5,尚未进入 7–9 的短线衰竭区间,短期内还谈不上超卖信号。",
+  "earnings": "最近一期 SEC 数据来自截至 2026-09-26 的 10-K:营收 478834000000 美元,净利润 132175000000 美元,EPS 为 8.98。这说明公司年度营收与利润体量都非常大,盈利能力扎实。不过事实包里没有上年同期数据、季度拆分或管理层指引,所以无法判断增速和趋势变化,这些数字只能说明规模和盈利水平。",
+  "news": "近端有三条标题线索。第一条来自 Yahoo Finance,讲以 Nvidia、Micron 为首的科技股试图收复 12 月的大幅回撤,反映的是板块层面的情绪修复,并不直接针对苹果。第二条来自 MarketBeat,称苹果的服务业务面临压力,股价面临新的考验,这与近期价格走弱在方向上一致,但标题本身未经核实,具体压力来源需要另行查证。第三条来自 MT Newswires,称苹果与 Micron 合作为自研 5G 基带开发存储芯片,若属实,属于供应链自主化进展的中长期线索,对短期股价影响有限。",
+  "risks": "一是服务业务承压。服务一般被视为苹果利润率较高、估值支撑较强的部分,若标题所述压力坐实,可能影响市场对其盈利质量的定价(这是一般性认识,不来自当日数据)。二是技术面刚转空。SuperTrend 翻空仅约 3 个交易日,下行笔尚无背驰信号,价格距 200 日均线 309.9199 还有一段空间,存在继续向长期均线回落的可能。三是如果科技板块的反弹主要由半导体主导,苹果可能在相对强度上被拉开差距。 本文仅信息参考,非投资建议。",
+  "view": "中性:基本面体量与长期均线支撑仍在,但短中期均线失守、SuperTrend 刚翻空且下行笔未见背驰,TD9 下行5 也未到衰竭区,短线更宜观察下跌是否在中枢下沿或 200 日均线附近企稳,再判断方向。",
   "sources": [
     {
       "title": "Yahoo Finance chart: AAPL",
@@ -23,32 +23,32 @@
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json"
     },
     {
-      "title": "Nvidia Stock Must Double, and Retail Investors Expect a Long Wait",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-must-double-retail-070000237.html"
+      "title": "Nvidia, Micron lead stocks' bid to claw back $4 trillion December wipeout: Chart of the Day",
+      "url": "https://finance.yahoo.com/markets/article/nvidia-micron-lead-stocks-bid-to-claw-back-4-trillion-december-wipeout-chart-of-the-day-130225048.html"
     },
     {
-      "title": "The AI Boom Has an Unexpected Casualty: Affordable Smartphones",
-      "url": "https://finance.yahoo.com/technology/articles/ai-boom-unexpected-casualty-affordable-013004652.html"
+      "title": "Apple Stock Faces a New Test as Its $123 Billion Services Business Comes Under Pressure",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/apple-stock-faces-test-123-143500206.html"
     }
   ],
   "methodology": {
-    "td9": "下行3",
-    "week52": "距高 -9.2% · 72分位",
-    "supertrend": "多头·约 62 个交易日前翻转",
+    "td9": "下行5",
+    "week52": "距高 -10.1% · 69分位",
+    "supertrend": "空头·约 3 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰",
     "rs": 75,
     "data": {
       "td9": {
         "dir": "down",
-        "count": 3
+        "count": 5
       },
       "week52": {
-        "from_high_pct": -9.2,
-        "percentile": 72
+        "from_high_pct": -10.1,
+        "percentile": 69
       },
       "supertrend": {
-        "dir": "up",
-        "flip_bars": 62
+        "dir": "down",
+        "flip_bars": 3
       },
       "chan": {
         "stroke": "down",
@@ -56,5 +56,10 @@
         "divergence": false
       }
     }
+  },
+  "fundamentals": {
+    "quality": "截至 2026-09-26 的 10-K 显示,营收 478834000000 美元、净利润 132175000000 美元、EPS 8.98,盈利规模和利润转化能力突出。由于缺少历史对比数据,无法评估增速与趋势。",
+    "catalysts": "潜在催化来自新闻线索:一是与 Micron 合作开发自研 5G 基带存储芯片的进展,二是服务业务压力的后续演变。两者都仅为标题线索,尚待核实。",
+    "verdict": "财报显示盈利底子扎实,但缺乏增速与估值数据,基本面只能作为中长期支撑的参考,不足以抵消当前偏弱的技术面。"
   }
 }

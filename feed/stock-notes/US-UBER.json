@@ -4,11 +4,11 @@
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
-  "thesis": "多头: UBER 属于 Technology/Software—Application，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 57.61，20/50/200日均线约 64.76/67.19/71.75；TD9 下行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -34.7%、0分位；SuperTrend(10,3) 空头·约 16 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -17.3%/-18.3%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: UBER 属于 Technology/Software—Application，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 57.45，20/50/200日均线约 63.57/66.72/71.56；TD9 下行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -34.9%、1分位；SuperTrend(10,3) 空头·约 18 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -16.5%/-17.8%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "最近 SEC 10-Q(2026-09-30) revenue=42.16B；net income=3.17B；diluted/basic EPS=1.54。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: Uber Is “One of the Most Misunderstood and Mispriced Names,” per Eric Sheridan. At a Mid-Teens P/E, Time to Buy?(TIKR)；Uber Technologies Shows Unusual Put Options Activity - Is UBER Too Cheap Here?(Barchart)；50,000 Reasons to Bet on Rivian and Uber Stocks Here(Barchart)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: Uber Stock Is Down 42% From Its Record. Is It Time to Buy the Dip?(24/7 Wall St.)；Billionaire Bill Ackman Says Some Of His Best Businesses Haven’t Been This Cheap Since March 2020. Here Are His Biggest Bets(24/7 Wall St.)；Uber Is “One of the Most Misunderstood and Mispriced Names,” per Eric Sheridan. At a Mid-Teens P/E, Time to Buy?(TIKR)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -34.7%、0分位；SuperTrend(10,3) 空头·约 16 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "中性: TD9 下行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -34.9%、1分位；SuperTrend(10,3) 空头·约 18 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: UBER",
@@ -23,18 +23,18 @@
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001543151.json"
     },
     {
-      "title": "Uber Is “One of the Most Misunderstood and Mispriced Names,” per Eric Sheridan. At a Mid-Teens P/E, Time to Buy?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/uber-one-most-misunderstood-mispriced-083019252.html"
+      "title": "Uber Stock Is Down 42% From Its Record. Is It Time to Buy the Dip?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/uber-stock-down-42-record-133305656.html"
     },
     {
-      "title": "Uber Technologies Shows Unusual Put Options Activity - Is UBER Too Cheap Here?",
-      "url": "https://finance.yahoo.com/markets/options/articles/uber-technologies-shows-unusual-put-183003274.html"
+      "title": "Billionaire Bill Ackman Says Some Of His Best Businesses Haven’t Been This Cheap Since March 2020. Here Are His Biggest Bets",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/billionaire-bill-ackman-says-best-114814549.html"
     }
   ],
   "methodology": {
     "td9": "下行9(防衰竭)",
-    "week52": "距高 -34.7% · 0分位",
-    "supertrend": "空头·约 16 个交易日前翻转",
+    "week52": "距高 -34.9% · 1分位",
+    "supertrend": "空头·约 18 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰",
     "rs": 6,
     "data": {
@@ -43,12 +43,12 @@
         "count": 9
       },
       "week52": {
-        "from_high_pct": -34.7,
-        "percentile": 0
+        "from_high_pct": -34.9,
+        "percentile": 1
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 16
+        "flip_bars": 18
       },
       "chan": {
         "stroke": "down",
