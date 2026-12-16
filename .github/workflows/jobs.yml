@@ -272,6 +272,7 @@ jobs:
         env:
           NOTES_THROTTLE: ${{ inputs.throttle || '1.0' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
           STOCK_MODEL: ${{ vars.STOCK_MODEL }}
           STOCK_MODEL_EFFORT: ${{ vars.STOCK_MODEL_EFFORT }}
           NOTES_MODEL_LIMIT: ${{ inputs.model_limit || vars.NOTES_MODEL_LIMIT || '0' }}
@@ -397,6 +398,8 @@ jobs:
         with:
           deps: "false"
       - name: 检查/解析 13F
+        env:
+          SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
         run: python -m stock_core.jobs.funds_13f
       - name: 发布到 data 分支
         id: publish

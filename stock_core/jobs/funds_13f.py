@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+from stock_core import sec
 from stock_core.paths import REPO_ROOT
 import json
 import sys
@@ -18,7 +19,7 @@ from pathlib import Path
 
 ROOT = REPO_ROOT
 OUT_DIR = ROOT / "feed" / "funds"
-UA = {"User-Agent": "stock-analysis-dashboard admin@example.com"}  # SEC 要求带 UA
+UA = sec.user_agent()
 
 FUNDS = [
     {"slug": "situational-awareness", "name": "Situational Awareness LP",

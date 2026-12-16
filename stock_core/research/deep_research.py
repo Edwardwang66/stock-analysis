@@ -107,15 +107,22 @@ def q_book_vs_breaker() -> dict:
     breaker = next((a for a in report.get("alerts") or [] if a.get("code") == "cointegration_breaker"), None)
     if not breaker:
         return {"open": "来源报告没有 cointegration_breaker 告警"}
-    named = set(breaker.get("tickers") or [])
+    disclosed = breaker.get("still_held")
+    named = set(breaker.get("all_tickers") or breaker.get("tickers") or [])
     held = {p["ticker"]: abs(p["weight"]) for p in book.get("positions") or [] if p["ticker"] in named}
-    claim = (f"熔断告警文案「{breaker.get('message', '')[:60]}」,tickers 数组列出 {len(named)} 只;"
-             + (f"其中 {len(held)} 只仍在持仓簿里 {sorted(held)},合计毛权重 {sum(held.values()):.4f}。"
-                "簿是平滑收敛出来的,被熔断的标的不会当天清零,读簿时不能当成「已排除熔断标的」。" if held
-                else "这些标的都不在持仓簿里。")
-             + ("告警文案里的只数多于数组,数组被截断,这项核对只覆盖数组里的标的。" if str(len(named)) not in breaker.get("message", "") else ""))
-    return {"claim": claim, "alert": bool(held),
-            "evidence": [ev(rel, "alerts[code=cointegration_breaker].tickers", sorted(named), report.get("asof_data")),
+    claim = f"来源报告列出 {len(named)} 只被熔断的标的;" + (
+        f"其中 {len(held)} 只的存量仍在持仓簿里 {sorted(held)},合计毛权重 {sum(held.values()):.4f}。"
+        "熔断只把目标仓位置零,存量按交易速率逐日退出,不会当天清零。" if held else "这些标的都不在持仓簿里。")
+    if disclosed is None:
+        # 旧报告的文案写「已自动排除」,数组也只列前 10 只:簿里还有就提示
+        claim += "这份报告没有披露仍在簿里的标的,告警文案与簿不一致。" if held else ""
+        alert = bool(held)
+    else:
+        alert = set(disclosed) != set(held)
+        claim += ("与报告披露的一致。" if not alert else
+                  f"报告披露的是 {sorted(disclosed)},与簿不一致。")
+    return {"claim": claim, "alert": alert,
+            "evidence": [ev(rel, "alerts[code=cointegration_breaker].all_tickers", sorted(named), report.get("asof_data")),
                          ev("signals/latest.json", "positions[].ticker", sorted(held), book.get("asof"))]}
 
 
@@ -164,7 +171,8 @@ def q_deflated_sharpe() -> dict:
     last = reps[-1]["engine"]["deflated_sharpe"]
     claim = (f"最近 {len(reps)} 份报告里 {len(weak)} 份 dsr < 0.05(最新 {last['dsr']:.5f}),"
              "即这些期的 Sharpe 与「零真实技巧」不可区分。"
-             f"n_trials 只出现过 {trials}:试验次数是固定值,不随实际搜索规模变化。")
+             + (f"最新一份扣成本后的年化 Sharpe 是 {last['sr_annual']:+.2f}。" if last.get("sr_annual") is not None else "")
+             + f"n_trials 只出现过 {trials}:试验次数是固定值,不随实际搜索规模变化。")
     return {"claim": claim, "sample": len(reps), "asof": reps[-1].get("asof_data"), "alert": len(weak) > len(reps) / 2,
             "evidence": [ev(reps[-1]["_path"], "engine.deflated_sharpe.dsr", last["dsr"], reps[-1].get("asof_data")),
                          ev(reps[-1]["_path"], "engine.deflated_sharpe.n_trials", trials, reps[-1].get("asof_data"))]}
@@ -191,21 +199,26 @@ def q_holdout_gap() -> dict:
 
 
 def q_factory_gates() -> dict:
-    """因子候选账本里有没有过门控的候选,门控证据(PBO、t 值)在 feed 里能不能查到。"""
+    """因子候选账本里有没有过门控的候选,被放行的候选有没有对得上的 t 值证据。"""
     store = _feed("factory/candidates.json")
     cands = (store or {}).get("candidates") or []
     if not cands:
         return {"open": "factory/candidates.json 缺失或为空"}
     decisions = {d: sum(1 for c in cands if c.get("decision") == d) for d in ("accept", "shadow", "reject")}
     passed = sum(1 for c in cands if c.get("passed_gates"))
-    with_pbo = sum(1 for c in cands if c.get("pbo") is not None)
     ts = [abs(c["t_stat"]) for c in cands if c.get("t_stat") is not None]
+    # 账本的门控是相依 FDR + |t|≥3 + 净成本;被放行却没有 t 值、或 |t| 不到 3 的候选才是证据对不上
+    unsupported = [c.get("expr") for c in cands if c.get("decision") in ("accept", "shadow")
+                   and (c.get("t_stat") is None or abs(c["t_stat"]) < 3)]
+    no_breadth = sum(1 for c in cands if "广度门未实现" in (c.get("note") or ""))
     claim = (f"账本 {len(cands)} 条候选:accept {decisions['accept']}、shadow {decisions['shadow']}、reject {decisions['reject']},"
-             f"passed_gates 为真 {passed} 条;带 pbo 字段的 {with_pbo} 条。"
-             + (f"|t| 最大 {max(ts):.2f},相依 FDR 后的门槛约为 3。" if ts else ""))
-    return {"claim": claim, "sample": len(cands), "asof": (store or {}).get("updated_at"), "alert": with_pbo == 0,
+             f"passed_gates 为真 {passed} 条。"
+             + (f"|t| 最大 {max(ts):.2f},门槛是相依 FDR 加 |t|≥3。" if ts else "")
+             + (f"被放行但 t 值不足的有 {len(unsupported)} 条:{unsupported[:5]}。" if unsupported else "")
+             + (f"{no_breadth} 条的备注写明广度门控尚未实现。" if no_breadth else ""))
+    return {"claim": claim, "sample": len(cands), "asof": (store or {}).get("updated_at"), "alert": bool(unsupported),
             "evidence": [ev("factory/candidates.json", "candidates[].decision", decisions, (store or {}).get("updated_at")),
-                         ev("factory/candidates.json", "candidates[].pbo", f"{with_pbo}/{len(cands)} 有值", (store or {}).get("updated_at"))]}
+                         ev("factory/candidates.json", "candidates[].t_stat", f"{len(ts)}/{len(cands)} 有值", (store or {}).get("updated_at"))]}
 
 
 def q_score_vs_rs() -> dict:

@@ -70,9 +70,9 @@
 
 需要用户处理：
 1. Variable `API_BASE` 与 Render 服务：用户 2026-12-16 确认已删除、已停掉（代理拦了变量接口，代理一侧无法复核）。
-2. 模型费用：个股解读已放到全池（`jobs.yml` 里 `NOTES_MODEL_LIMIT` 的默认值由 10 改为 0），用计划的默认档位 Opus 5.5，按实测外推每月约 96 美元。想省钱：把 Variable `STOCK_MODEL` 设为 `claude-sonnet-5-5`（约一半），或把 Variable `NOTES_MODEL_LIMIT` 设回 `10`（每月约 10 美元）；删掉 Secret `ANTHROPIC_API_KEY` 则全部回到规则版。
-3. 陈旧分支：用户 2026-12-09 决定暂不清理；需要时按阶段 0 的命令执行。
-4. SEC 财报数字（2026-12-16 已修）：`stock_notes.py` 请求 `sec.gov` 时原来的 User-Agent 不带邮箱，被 403 拦下，美股解读的 earnings 一直是「本轮未取得」。按你的决定改成与 `funds_13f.py` 相同的占位写法（`admin@example.com`），实测 AAPL、NVDA 的营收、净利润、EPS 都能取到；GitHub noreply 地址实测仍被 403。占位地址不是真实联系方式，SEC 以后可能拦；要换真实邮箱时两个文件一起改。另外 `_latest_sec_fact` 取的是最新一份 10-Q/10-K 里的数，10-Q 可能是年初至今的累计值，解读里按「事实摘录」对待。
+2. 模型费用：个股解读已放到全池（`jobs.yml` 里 `NOTES_MODEL_LIMIT` 的默认值由 10 改为 0），档位由用户在 2026-12-16 确定为 Opus 5.5。放量后的第一次全量运行（数据提交 `fa2c39c0f`）：94 次调用全部成功，92 份通过校验，2 份（RKLB、ROKU）因数字对不上保留规则版，实际 3.56 美元；按每月约 22 次算约 78 美元。想省钱：把 Variable `STOCK_MODEL` 设为 `claude-sonnet-5-5`（约一半，未实测），或把 Variable `NOTES_MODEL_LIMIT` 设为 `10`；删掉 Secret `ANTHROPIC_API_KEY` 则全部回到规则版。
+3. 陈旧分支：用户 2026-12-16 要求清理；本会话没有删除分支的权限，需要在本地执行阶段 0 里的命令。
+4. SEC 财报数字（2026-12-16 已修）：`stock_notes.py` 请求 `sec.gov` 时原来的 User-Agent 不带邮箱，被 403 拦下，美股解读的 earnings 一直是「本轮未取得」。按你的决定改成与 `funds_13f.py` 相同的占位写法（`admin@example.com`），实测 AAPL、NVDA 的营收、净利润、EPS 都能取到；GitHub noreply 地址实测仍被 403。占位地址不是真实联系方式，SEC 以后可能拦；要换真实邮箱时在仓库 Secret `SEC_CONTACT_EMAIL` 里填上即可（`stock_core/sec.py` 读取，邮箱不进公开仓库）。另外 `_latest_sec_fact` 取的是最新一份 10-Q/10-K 里的数，10-Q 可能是年初至今的累计值，解读里按「事实摘录」对待。
 
 真实试跑结果（2026-12-16，`jobs.yml` 的 `stock-notes` 任务，Messages API，`claude-opus-5-5`，effort `medium`，数据提交 `b6f3b2da8`）：
 - 前 10 只各调用 1 次，10 次全部成功，10 份解读全部通过校验并以 `model-notes` 发布；没有回退到别的模型。
@@ -88,7 +88,10 @@
 - 没量到的：真实 token 用量与费用、结构化输出和服务端回退在 API 上的表现。按文字长度粗估，每只输入约 1,100–1,650 token（其中系统提示约 850–1,260）、可见输出约 850–1,250 token，思考 token 不可见；折合 Opus 5.5 每只约 0.03–0.08 美元，全池 100 只每个交易日约 3–8 美元。这只是估算，以第一晚的 `model-usage.json` 为准。
 
 代理可以接着做：
-- 按研究简报的「需关注」项排查（熔断标的仍在簿里、dsr 全部低于 0.05、因子账本没有 PBO）；放量后看几天 `model-usage.json`，确认实际费用与外推一致。
+- 研究简报的三项「需关注」已在 2026-12-16 排查：
+  - 熔断标的仍在簿里：引擎行为符合设计（熔断把目标仓位置零，存量按 `trade_rate` 每日 15% 退出），问题在告警文案写「已自动排除」且只列前 10 只。告警改为如实披露仍在簿里的标的并附完整名单，简报改为核对披露与簿是否一致。
+  - dsr 全部低于 0.05：这是真实结论，不是计算错误。统计套利引擎扣成本后的年化 Sharpe 为负（全样本约 −0.32，holdout 约 −0.51），毛 Sharpe 约 0.04，成本吃掉了全部收益；报告自己的结论是按 R4/R5 应淘汰。是否停掉这个引擎由用户决定，简报会继续提示。
+  - 因子账本没有 PBO：简报核对了一个账本从不写的字段。因子工厂的门控是相依 FDR、|t|≥3 与净成本，不含 PBO；简报改为核对被放行的候选有没有对得上的 t 值。当前 120 条全部被拒，|t| 最大 1.92，广度门控账本自述未实现。
 
 ## 5. 执行清单
 
@@ -100,7 +103,7 @@
 - [x] 关闭 #164（Vercel 草稿）、#177（D5）、#186/#187（Dependabot，阶段 2 重配后重新生成）。
 - [x] 关闭 #305：它的 4 个提交已原样并入 #466，2026-12-09 以「被 #466 取代」关闭。
 - [x] 清理积压 Issue：#466 于 2026-12-09 合入 `main`。同日把 405 张积压机器人 Issue 批量关闭，0 失败；每类只保留最新一张（日报、选股、盘前缺投、收盘前缺投、13F），之后由已合并的工作流按「每类一张滚动 Issue」维护。
-- [推迟] 删除陈旧分支：用户 2026-12-09 决定暂不清理。需要时由用户执行，因为本会话的 git 代理只允许推送指定分支，标签与其他分支的写入被策略拒绝（HTTP 403）。2026-12-09 核对结果如下：
+- [待用户执行] 删除陈旧分支：2026-12-16 用户要求清理。本会话的 git 代理不允许删除分支和推送标签（HTTP 403，12-16 再次确认），所以需要在本地仓库执行下面的命令。2026-12-09 的核对结果如下，另加本轮重构已合并的 22 个 `claude/*` 分支（对应 #466–#504，全部已合并）：
 
   | 分支 | 独有提交 | 备份 | 处理 |
   |---|---|---|---|
@@ -110,7 +113,8 @@
   | `claude/wizardly-lovelace-ui2osp` | 4 | 已并入 #466；PR #305 保存 | 直接删除 |
   | `claude/bold-hawking-y8txah`、`claude/framework-refactor-prep-noh5g3`、`claude/investment-system-agents-x17liw` | 4、1、44 | 无 | 先打 `archive/*` 标签再删除 |
   | `claude/brave-bardeen-g1v4rl` | 1 | 代码已并入 #470；审计报告只在该分支 | 先打 `archive/*` 标签再删除 |
-  | `claude/deep-research-automation-dxfu36` | 131 | 已关闭 PR #177 保存 | 保留，供阶段 3 参考 |
+  | `claude/deep-research-automation-dxfu36` | 131 | 已关闭 PR #177 保存 | 阶段 3 已完成，直接删除 |
+  | 本轮重构的 22 个 `claude/*` 分支（见命令） | — | 均已 squash 合并进 `main` | 直接删除 |
 
   在本地仓库执行：
 
@@ -118,8 +122,11 @@
   git fetch origin
   for b in claude/bold-hawking-y8txah claude/framework-refactor-prep-noh5g3 claude/investment-system-agents-x17liw claude/brave-bardeen-g1v4rl; do git tag -a "archive/${b//\//-}" "origin/$b" -m "归档陈旧分支 $b"; done
   git push origin 'refs/tags/archive/*'
-  git push origin --delete claude/ecstatic-heisenberg-u1votq claude/upbeat-albattani-taFAm codex/stage-1-refactor claude/stock-platform-research-V6KoP dependabot/pip/backend/uvicorn-0.52.0 vercel/install-and-configure-vercel-w-emckba claude/wizardly-lovelace-ui2osp claude/bold-hawking-y8txah claude/framework-refactor-prep-noh5g3 claude/investment-system-agents-x17liw claude/brave-bardeen-g1v4rl
+  git push origin --delete claude/ecstatic-heisenberg-u1votq claude/upbeat-albattani-taFAm codex/stage-1-refactor claude/stock-platform-research-V6KoP dependabot/pip/backend/uvicorn-0.52.0 vercel/install-and-configure-vercel-w-emckba claude/wizardly-lovelace-ui2osp claude/bold-hawking-y8txah claude/framework-refactor-prep-noh5g3 claude/investment-system-agents-x17liw claude/brave-bardeen-g1v4rl claude/deep-research-automation-dxfu36
+  git push origin --delete claude/chan-point-in-time claude/deep-research claude/feed-schemas claude/feed-structured claude/fix-checkout-mirror claude/fix-watchdog-audit claude/job-clock claude/keen-hopper-gjt2w4 claude/model-briefs claude/model-layer claude/notes-rollout-179743251125663 claude/pilot-grounding-179732779412086 claude/pilot-result-17974322992468 claude/sec-user-agent-179741419125329 claude/stage-1-cleanup claude/stage-1-data-branch claude/stage-4-parity claude/stage-5-frontend claude/stage-5-i18n claude/stage-6-docs claude/stock-core claude/winrate-heat
   ```
+
+  以后可以在仓库 Settings → General 勾选「Automatically delete head branches」，PR 合并后分支会自动删除。
 - [x] 评审未合并分支 `claude/brave-bardeen-g1v4rl`（2026-09-22）：12 项审计修复全部仍然有效，已原样拣选进 #470（含开盘时段股价冻结、跨币种夜盘、screener 日期口径等）；缠论笔缺陷在两份 Python 实现里同样存在，一并修复并加回归测试。审计报告留在原分支。
 - [x] 冻结新功能直到阶段 3 完成：已写入 `CLAUDE.md` 的「必须遵守」，后续会话只做计划内的工作和缺陷修复。
 
@@ -186,7 +193,7 @@
 - [x] 个股解读（第 2 步）的代码：`stock_core/model/client.py` 封装 Messages API（结构化输出、系统提示缓存、服务端模型回退、用量与估算费用统计），`stock_core/model/notes.py` 定义提示词、输出 schema 与校验。`openclaw_daily.py` 拆成取数（`gather_facts`）与规则版（`rule_note`）：数字、方法论字段、来源链接始终由代码给出，模型只写叙述字段；输出含交易指令用词、字段为空、被截断或拒答时整份作废，该只保留规则版。没有 `ANTHROPIC_API_KEY` 时行为与之前完全一致。
 - [x] 个股解读本地试跑（2026-12-15）：前 10 只由 Opus 5.5 子代理代替 API 调用，输出走仓库校验；补提示词后 10 只全部通过，修复 `SuperTrend(10,3)` 被当成 103 的校验缺陷。结果见第 4 节。
 - [x] 个股解读真实试跑（2026-12-16）：用户加上密钥后，定时任务对前 10 只调用 Messages API，10 份全部通过校验；实测每只约 0.044 美元（Opus 5.5，effort medium）。结果见第 4 节。
-- [x] 个股解读放量（2026-12-16）：`NOTES_MODEL_LIMIT` 的默认值改为 0，全池约 100 只都由模型撰写，档位用计划的默认值 Opus 5.5（按实测外推每月约 96 美元，低于放量前估算的 140–255 美元）。提示词允许把大额数字写成「亿」「万」。调整方式见第 4 节。收盘后的全量解读以后可改走批量接口（五折，24 小时内返回，无时效保证）。
+- [x] 个股解读放量（2026-12-16）：`NOTES_MODEL_LIMIT` 的默认值改为 0，全池约 100 只都由模型撰写，档位 Opus 5.5 由用户确定（首次全量运行实测 3.56 美元，折合每月约 78 美元，低于放量前估算的 140–255 美元）。提示词允许把大额数字写成「亿」「万」。调整方式见第 4 节。收盘后的全量解读以后可改走批量接口（五折，24 小时内返回，无时效保证）。
 - [x] 盘前与收盘前报告（第 3 步）：`stock_core/jobs/market_brief.py` 与 `market-brief.yml`（12:55、19:45 UTC）。数据部分由代码整理，总是发布：隔夜期货与亚欧指数、加密、夜盘永续与昨日异动、看多清单、相对强度、缠论信号；收盘前另有盘中结构、当日事件、清单的拥挤与广度、对大盘的残差偏离；涉及的个股附方法论字段。有模型凭据时在最前面加一段解读。
 - [x] 模型输出的数字核对（`stock_core/model/grounding.py`）：个股解读与简报里每个带小数或三位以上的数字，都必须能在事实包里找到（允许四舍五入、百分数与小数互换、换成万或亿为单位），否则整份作废、退回规则版或只发布数据。
 - [x] 量化 5 角色报告不再生成：原来的「角色」是固定文案加几个统计量，五份里三份固定写 reject，没有分析内容；其中有用的统计（拥挤代理、广度、残差偏离）并入收盘前简报。盘中一句话解读不做：盘中事件已在 `/desk` 与热度榜展示。
