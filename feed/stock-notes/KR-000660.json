@@ -4,11 +4,11 @@
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
-  "thesis": "多头: 000660 属于 Technology/Semiconductors，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 1.13M，20/50/200日均线约 1.19M/1.27M/1.56M；TD9 下行4；52周位置 距高 -62.3%、24分位；SuperTrend(10,3) 空头·约 29 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -1.5%/-35.4%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: 000660 属于 Technology/Semiconductors，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 1.18M，20/50/200日均线约 1.19M/1.27M/1.56M；TD9 下行4；52周位置 距高 -60.6%、26分位；SuperTrend(10,3) 空头·约 29 个交易日前翻转；缠论近似: 当前震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 2.8%/-32.6%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "本轮未从 KR 交易所/公司公告源 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Chip stocks attempt comeback as Oracle earnings beat lifts AI trade(2026-12-15)；SK hynix Stocks Fall 3.02% as Japan Packaging Plant Report Meets Seoul Chip Selloff(2026-12-15)；Memory Prices Backing “90% Gross Margins” Aren’t Sustainable, per SemiAnalysis. Micron and Sandisk Owners Should Plan for Less(2026-12-15)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: MU, SKHY, SNDK Rise Overnight Ahead Of Micron Earnings: Sam Altman Says AI Could Make ‘Lots Of Cheap RAM’(2026-12-16)；World stocks fall after losses in major technology stocks deepen on Wall St(2026-12-16)；Chip stocks attempt comeback as Oracle earnings beat lifts AI trade(2026-12-15)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行4；52周位置 距高 -62.3%、24分位；SuperTrend(10,3) 空头·约 29 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "中性: TD9 下行4；52周位置 距高 -60.6%、26分位；SuperTrend(10,3) 空头·约 29 个交易日前翻转；缠论近似: 当前震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: 000660.KS",
@@ -19,34 +19,34 @@
       "url": "https://finance.yahoo.com/quote/000660.KS/news/"
     },
     {
-      "title": "Chip stocks attempt comeback as Oracle earnings beat lifts AI trade",
-      "url": "https://finance.yahoo.com/markets/article/nvidia-edges-higher-as-chip-stocks-attempt-comeback-141649141.html?.tsrc=rss"
+      "title": "MU, SKHY, SNDK Rise Overnight Ahead Of Micron Earnings: Sam Altman Says AI Could Make ‘Lots Of Cheap RAM’",
+      "url": "https://stocktwits.com/news-articles/markets/equity/mu-skhy-sndk-micron-earnings-sam-altman-ai-cheap-ram/cN56yuvRaRL?.tsrc=rss"
     },
     {
-      "title": "SK hynix Stocks Fall 3.02% as Japan Packaging Plant Report Meets Seoul Chip Selloff",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/sk-hynix-stocks-fall-3-174746916.html?.tsrc=rss"
+      "title": "World stocks fall after losses in major technology stocks deepen on Wall St",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-mixed-losses-major-042800009.html?.tsrc=rss"
     }
   ],
   "methodology": {
     "td9": "下行4",
-    "week52": "距高 -62.3% · 24分位",
+    "week52": "距高 -60.6% · 26分位",
     "supertrend": "空头·约 29 个交易日前翻转",
-    "chan": "下行笔，位于中枢内部，暂未见明显 MACD 面积背驰",
+    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
     "data": {
       "td9": {
         "dir": "down",
         "count": 4
       },
       "week52": {
-        "from_high_pct": -62.3,
-        "percentile": 24
+        "from_high_pct": -60.6,
+        "percentile": 26
       },
       "supertrend": {
         "dir": "down",
         "flip_bars": 29
       },
       "chan": {
-        "stroke": "down",
+        "stroke": "range",
         "zone": "inside",
         "divergence": false
       }

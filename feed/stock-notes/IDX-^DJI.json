@@ -4,11 +4,11 @@
   "model": "rules",
   "producer": "rule-notes",
   "stance": "中性",
-  "thesis": "多头: ^DJI 属于 unknown sector/unknown industry，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 47713.51，20/50/200日均线约 49997.90/51237.86/50822.32；TD9 下行8，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -12.8%、27分位；SuperTrend(10,3) 空头·约 20 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -7.5%/-8.3%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "thesis": "多头: ^DJI 属于 unknown sector/unknown industry，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 47713.51，20/50/200日均线约 50192.63/51308.94/50828.28；TD9 下行7，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -12.8%、27分位；SuperTrend(10,3) 空头·约 19 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -8.9%/-7.7%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
   "earnings": "本轮未从 IDX 交易所/公司公告源 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Dow Jones Futures Fall After Dow, Nvidia Hit New Lows; Anthropic, SpaceX, Cloudflare Rise(Investor's Business Daily)；Stock Market Today, Dec. 15: Oracle's Gains Aren't Enough to Overcome Sticky Inflation Data(Motley Fool)；Dow Turns Red for 2026 as Fed Fears Drag Stocks(The Wall Street Journal)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "news": "近端公开新闻标题: Stock market today: Dow, S&P 500, Nasdaq futures drift higher, Nvidia stock rises(Yahoo Finance)；The Nasdaq Is in Correction Territory, While the S&P 500 and Dow Are Bordering on It -- and History Says None of These Stock Indexes Is Close to a Bottom(Motley Fool)；The Dow Plunged 3,000 Points in 4 Days. JPMorgan Warns the Fed Could Make It Worse. Here's What to Do Now.(Motley Fool)。标题只作事件线索，未把新闻当方向性 alpha。",
   "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行8，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -12.8%、27分位；SuperTrend(10,3) 空头·约 20 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "view": "中性: TD9 下行7，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -12.8%、27分位；SuperTrend(10,3) 空头·约 19 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: ^DJI",
@@ -19,23 +19,23 @@
       "url": "https://finance.yahoo.com/quote/^DJI/news/"
     },
     {
-      "title": "Dow Jones Futures Fall After Dow, Nvidia Hit New Lows; Anthropic, SpaceX, Cloudflare Rise",
-      "url": "https://finance.yahoo.com/m/b6d32695-5725-3fdd-affc-b5d61500670b/dow-jones-futures-fall-after.html"
+      "title": "Stock market today: Dow, S&P 500, Nasdaq futures drift higher, Nvidia stock rises",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-16-dow-sp-500-nasdaq-093640971.html"
     },
     {
-      "title": "Stock Market Today, Dec. 15: Oracle's Gains Aren't Enough to Overcome Sticky Inflation Data",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-15-223817737.html"
+      "title": "The Nasdaq Is in Correction Territory, While the S&P 500 and Dow Are Bordering on It -- and History Says None of These Stock Indexes Is Close to a Bottom",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-correction-territory-while-p-092501312.html"
     }
   ],
   "methodology": {
-    "td9": "下行8(防衰竭)",
+    "td9": "下行7(防衰竭)",
     "week52": "距高 -12.8% · 27分位",
-    "supertrend": "空头·约 20 个交易日前翻转",
+    "supertrend": "空头·约 19 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，有背驰迹象",
     "data": {
       "td9": {
         "dir": "down",
-        "count": 8
+        "count": 7
       },
       "week52": {
         "from_high_pct": -12.8,
@@ -43,7 +43,7 @@
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 20
+        "flip_bars": 19
       },
       "chan": {
         "stroke": "down",
