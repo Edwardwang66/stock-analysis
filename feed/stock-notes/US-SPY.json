@@ -1,14 +1,14 @@
 {
   "symbol": "US:SPY",
   "date": "2026-12-16",
-  "model": "rules",
-  "producer": "rule-notes",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "中性",
-  "thesis": "多头: SPY 属于 unknown sector/unknown industry，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 691.55，20/50/200日均线约 717.83/744.00/735.46；TD9 下行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -11.5%、41分位；SuperTrend(10,3) 空头·约 33 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -5.6%/-10.6%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Nasdaq Composite Today: What Investors Need to Know Before the Opening Bell(24/7 Wall St.)；Exchange-Traded Funds, Equity Futures Higher Pre-Bell Wednesday Amid Retail Data Release(MT Newswires)；Why Is SCHD Up 24% In A Flat Market?(Trefis)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -11.5%、41分位；SuperTrend(10,3) 空头·约 33 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "看空的一面在于中期趋势已明显转弱:最新价 688.5 同时低于 20 日均线 717.68、50 日均线 743.9378 和 200 日均线 735.4458,近 20 日下跌 6.0%,近 60 日下跌 10.98%;SuperTrend(10,3) 处于空头,约 33 个交易日前翻转,下行状态已持续一段时间。看多(或至少不宜追空)的一面在于短线超跌信号较集中:TD9 已走出下行 9 的 Setup 计数,提示这一轮下跌短线可能衰竭;缠论近似显示当前为下行笔、接近中枢下沿且有背驰迹象。52 周位置为距高点 -11.9%、区间 39 分位,属于中等偏下的回撤,还不算极端。需要强调的是,TD9 计数到 9 和背驰迹象只说明下跌动能可能减弱,并不代表趋势已经反转。另外,本次事实包没有提供技术评分。",
+  "earnings": "SPY 是跟踪美国大盘的交易所交易基金(ETF),不是单一公司,本次事实包没有可用的 SEC 财报数字,因此无法做财报层面的摘录与解读。",
+  "news": "近端新闻有三条:一条是 MT Newswires 报道周三盘前交易所交易基金和股指期货走高,背景是零售数据发布,说明宏观数据可能是短线情绪的触发点,但标题本身没有给出数据内容,也不能说明盘前上涨能否延续;一条是 24/7 Wall St. 关于纳斯达克综合指数开盘前须知的常规市场前瞻;另一条是 24/7 Wall St. 关于 T. Rowe Price 作为高股息「股息贵族」的十年回报文章,与 SPY 的直接关联有限。整体来看,新闻面没有指向明确的趋势性事件,以上都只是线索,内容未经核实。",
+  "risks": "对 SPY 而言,当前最相关的风险首先是趋势风险:价格已经跌破 200 日均线 735.4458,而 50 日均线 743.9378 仍在其上方,如果中期均线继续拐头向下,这一轮回撤可能从调整演变为更长时间的弱势,SuperTrend 空头格局也会延续。其次,零售数据这类宏观数据发布可能放大指数波动,盘前走高不等于趋势改善。第三,反向的风险在于短线超跌:TD9 下行 9 加上接近中枢下沿的背驰迹象,意味着在当前位置追空容易遭遇技术性反弹。 本文仅信息参考,非投资建议。",
+  "view": "中性:SPY 价格位于三条均线之下,SuperTrend 为空头,中期趋势偏弱;但 TD9 下行 9 和缠论下行笔接近中枢下沿、出现背驰迹象,提示短线下跌可能衰竭,在价格重新站回 20 日均线 717.68 之前,更适合把它看作弱势中的超跌观察,而不是趋势转多。",
   "sources": [
     {
       "title": "Yahoo Finance chart: SPY",
@@ -19,17 +19,17 @@
       "url": "https://finance.yahoo.com/quote/SPY/news/"
     },
     {
-      "title": "Nasdaq Composite Today: What Investors Need to Know Before the Opening Bell",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-composite-today-investors-know-141549243.html"
+      "title": "T. Rowe Price Is One of the Highest-Yielding Dividend Aristocrats: Here’s How Much $5,000 Has Grown in 10 Years",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/t-rowe-price-one-highest-143208781.html"
     },
     {
-      "title": "Exchange-Traded Funds, Equity Futures Higher Pre-Bell Wednesday Amid Retail Data Release",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-equity-futures-132937368.html"
+      "title": "Nasdaq Composite Today: What Investors Need to Know Before the Opening Bell",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-composite-today-investors-know-141549243.html"
     }
   ],
   "methodology": {
     "td9": "下行9(防衰竭)",
-    "week52": "距高 -11.5% · 41分位",
+    "week52": "距高 -11.9% · 39分位",
     "supertrend": "空头·约 33 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，有背驰迹象",
     "data": {
@@ -38,8 +38,8 @@
         "count": 9
       },
       "week52": {
-        "from_high_pct": -11.5,
-        "percentile": 41
+        "from_high_pct": -11.9,
+        "percentile": 39
       },
       "supertrend": {
         "dir": "down",

@@ -1,14 +1,14 @@
 {
   "symbol": "US:NFLX",
   "date": "2026-12-16",
-  "model": "rules",
-  "producer": "rule-notes",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "中性",
-  "thesis": "多头: NFLX 属于 Communication Services/Entertainment，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 58.88，20/50/200日均线约 59.50/63.27/78.01；TD9 下行3；52周位置 距高 -46.0%、4分位；SuperTrend(10,3) 空头·约 40 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -1.3%/-18.4%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "最近 SEC 10-Q(2026-09-30) revenue=37.68B；net income=12.35B；diluted/basic EPS=2.90。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: ScribeUp Finds More Than 1 in 3 Streaming Subscribers Dropped a Service in 2026; Netflix Had the Lowest Drop Rate(ACCESS Newswire)；Netflix, Amazon and Disney Face Tougher UK Streaming Rules(GuruFocus.com)；Is Netflix Still a Subscription Stock Worth Buying in December and Holding Until 2030?(Motley Fool)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行3；52周位置 距高 -46.0%、4分位；SuperTrend(10,3) 空头·约 40 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "偏空的一面在于趋势。最新价 58.805 低于 20 日均线 59.4962、50 日均线 63.2687 和 200 日均线 78.0072,均线呈空头排列。近 60 日回报 -18.51%,近 20 日 -1.47%。SuperTrend 处于空头,约 40 个交易日前翻转。52 周位置为距高点 -46.0%、区间 4 分位,仍处深度回撤区。缠论近似为下行笔,位于中枢内部,暂未见明显 MACD 面积背驰,也就是还看不到下跌动能衰减的迹象。TD9 当前为下行 3,远未到 7–9 的短线衰竭区间,短期内难以凭计数判断止跌。偏多的一面在于基本面:最近一期 10-Q 的营收和净利润规模可观,近端新闻提到 Netflix 在流媒体退订率上表现最好,用户黏性是支撑。事实包中 rs 字段为 3,其具体口径未说明,这里不作展开。",
+  "earnings": "最近一期 SEC 财报为 10-Q,期末日为 2026-09-30。营收 376.84 亿美元,净利润 123.48 亿美元,EPS 为 2.9。仅从这几项看,净利润在营收中占比相当高,盈利能力较强。需要说明两点:10-Q 中的数值可能是单季,也可能是年初至今累计,事实包未注明;本次也没有取得同比数据或公司指引,无法判断增速和趋势变化。",
+  "news": "第一条是 ACCESS Newswire 发布的 ScribeUp 调研标题,称 2026 年超过三分之一的流媒体订阅者退订过至少一项服务,而 Netflix 的退订率最低,可视为用户留存相对占优的线索。第二条是 GuruFocus 的标题,称 Netflix、Amazon 与 Disney 在英国面临更严格的流媒体监管规则,这意味着合规成本或内容义务可能增加,具体条款尚待核实。第三条是 Motley Fool 的讨论性标题,探讨 Netflix 是否仍是值得在 12 月布局并持有至 2030 年的订阅类股票,属于观点文章,不构成事实信息。",
+  "risks": "技术面上,股价处于 SuperTrend 空头、所有主要均线之下,且下行笔尚无背驰,下跌趋势可能延续。距 52 周高点仍有 -46.0% 的回撤,上方 50 日和 200 日均线都可能形成压力。监管方面,英国等市场收紧流媒体规则,可能影响内容投入与当地运营成本。基本面方面,本次缺少增速数据,如果后续订阅增长或盈利能力放缓,强劲的利润数字可能难以扭转市场的趋势判断。 本文仅信息参考,非投资建议。",
+  "view": "中性:最近一期财报盈利规模扎实,用户留存线索偏正面,但股价处于空头趋势与深度回撤之中,TD9 下行 3、缠论下行笔未见背驰,技术面尚无止跌信号,宜观察趋势是否企稳。",
   "sources": [
     {
       "title": "Yahoo Finance chart: NFLX",
@@ -56,5 +56,10 @@
         "divergence": false
       }
     }
+  },
+  "fundamentals": {
+    "quality": "最近一期 10-Q 显示营收 376.84 亿美元、净利润 123.48 亿美元、EPS 2.9,净利润相对营收的比例较高,反映较强的盈利质量。但缺少同比和现金流数据,无法进一步评估可持续性。",
+    "catalysts": "新闻线索中,Netflix 退订率在同业中最低,对留存和定价能力是潜在正面因素;英国流媒体新规则是潜在负面变量,具体影响需待细则明确。",
+    "verdict": "基本面盈利数据稳健,与疲弱的股价走势形成反差,但事实包缺少估值和增速信息,不足以单凭基本面扭转当前偏弱的技术判断。"
   }
 }

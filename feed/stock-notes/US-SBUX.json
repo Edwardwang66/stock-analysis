@@ -1,14 +1,14 @@
 {
   "symbol": "US:SBUX",
   "date": "2026-12-16",
-  "model": "rules",
-  "producer": "rule-notes",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "中性",
-  "thesis": "多头: SBUX 属于 Consumer Cyclical/Restaurants，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 101.58，20/50/200日均线约 106.76/103.83/101.62；TD9 下行8，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -9.4%、64分位；SuperTrend(10,3) 空头·约 1 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -5.5%/6.8%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "最近 SEC 10-K(2026-09-27) revenue=37.91B；net income=2.53B；diluted/basic EPS=2.21。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: XLY ETF: How Much Rides On Amazon And Tesla?(Trefis)；Chipotle vs. Starbucks: Chipotle's Revenue Is Growing, but Profits Are Falling. Is Starbucks the Smarter Buy for 2027?(Motley Fool)；Opinion: Walmart, Costco and Starbucks Multiples Are “Frankly Indefensible,” per Ed Elson. Who Falls First?(TIKR)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行8，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -9.4%、64分位；SuperTrend(10,3) 空头·约 1 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "偏空的一面在于短期趋势已经转弱:最新价 101.1 低于 20 日均线 106.7375 和 50 日均线 103.82,也略低于 200 日均线 101.6222。近 20 日收益为 -5.94%,SuperTrend 约 1 个交易日前刚翻转为空头,缠论近似显示当前处于下行笔。偏多或至少不宜追空的一面也有几点:TD9 下行计数已到 8,属于 7 及以上的区间,提示下跌在短线上可能衰竭,但这不代表趋势反转。缠论近似显示价格接近中枢下沿,暂未见明显的 MACD 面积背驰。52 周位置为距高点 -9.8%、处于 62 分位,仍在区间中上部;近 60 日收益 6.3%,RS 为 69,中期相对强度尚可。综合来看,空头翻转与下行衰竭信号同时出现,多空暂时僵持。",
+  "earnings": "最近一期 SEC 数据来自 10-K,期末日为 2026-09-27。营收 379.11 亿美元,净利润 25.27 亿美元,EPS 2.21。事实包只给了这一期的数字,没有同比数据或指引,因此无法判断增长或利润率的变化方向,只能确认公司在该财年保持盈利。",
+  "news": "近端有三条标题。第一条是 Trefis 讨论 XLY 可选消费 ETF 对亚马逊和特斯拉的依赖程度,与星巴克只是行业层面的间接关联。第二条是 Motley Fool 拿 Chipotle 与星巴克作对比,标题称 Chipotle 营收增长但利润下滑,并设问星巴克是否更值得在 2027 年布局,属于偏正面的观点文章。第三条是 TIKR 转述 Ed Elson 的观点,称沃尔玛、Costco 和星巴克的估值倍数难以自圆其说,属于偏负面的估值质疑。这些都是评论性文本,不是已核实的事实,但说明市场上围绕星巴克估值是否偏高存在分歧。",
+  "risks": "技术面上,SuperTrend 刚翻空,价格已跌破 20 日和 50 日均线,并贴近 200 日均线 101.6222;若有效失守,中期趋势可能进一步转弱。缠论近似显示价格接近中枢下沿,若跌破而又没有背驰确认,下行笔可能延续。基本面与情绪上,有评论直接质疑其估值倍数,一旦市场对高估值消费股的容忍度下降,股价可能承压。此外,事实包缺少增速与指引数据,无法排除增长放缓带来的风险。 本文仅信息参考,非投资建议。",
+  "view": "中性:SuperTrend 刚翻空、价格跌破短中期均线,趋势偏弱;但 TD9 下行计数已到 8、价格接近中枢下沿,短线有衰竭可能,宜观察 200 日均线附近能否企稳。",
   "sources": [
     {
       "title": "Yahoo Finance chart: SBUX",
@@ -33,7 +33,7 @@
   ],
   "methodology": {
     "td9": "下行8(防衰竭)",
-    "week52": "距高 -9.4% · 64分位",
+    "week52": "距高 -9.8% · 62分位",
     "supertrend": "空头·约 1 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰",
     "rs": 69,
@@ -43,8 +43,8 @@
         "count": 8
       },
       "week52": {
-        "from_high_pct": -9.4,
-        "percentile": 64
+        "from_high_pct": -9.8,
+        "percentile": 62
       },
       "supertrend": {
         "dir": "down",
@@ -56,5 +56,10 @@
         "divergence": false
       }
     }
+  },
+  "fundamentals": {
+    "quality": "最近一期 10-K(期末 2026-09-27)显示,营收 379.11 亿美元,净利润 25.27 亿美元,EPS 2.21,公司保持盈利。由于缺少历史对比数据,无法评估盈利质量的趋势。",
+    "catalysts": "新闻层面存在关于估值合理性的正反两方观点讨论,可能影响市场情绪;事实包中没有具体的公司事件或业绩日期。",
+    "verdict": "仅凭单期数据只能确认公司处于盈利状态,增长与估值无法从当日数据中判断,基本面结论暂定中性。"
   }
 }

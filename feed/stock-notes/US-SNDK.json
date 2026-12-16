@@ -1,14 +1,14 @@
 {
   "symbol": "US:SNDK",
   "date": "2026-12-16",
-  "model": "rules",
-  "producer": "rule-notes",
-  "stance": "中性",
-  "thesis": "多头: SANDISK CORP 属于 Technology/Computer Hardware，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 89.15，20/50/200日均线约 88.76/125.61/161.72；TD9 上行1；52周位置 距高 -69.7%、24分位；SuperTrend(10,3) 空头·约 47 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，暂未见明显 MACD 面积背驰。；SA LP 持仓背景: Call，主题 n/a，13F asof 2026-09-30。；近20/60交易日收益约 -10.5%/-62.2%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "最近 SEC 10-Q(2026-10-02) revenue=11.03B；net income=8.10B；diluted/basic EPS=52.60。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: Semiconductor stocks rise after China says Trump vowed to 'cooperate' in chip sector(Yahoo Finance)；Bernstein Adjusts Price Target on Sandisk Corporation to $160 From $375(MT Newswires)；Micron’s AI Memory Prices Could Double in 2027. Can MU Stock Do the Same?(24/7 Wall St.)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 上行1；52周位置 距高 -69.7%、24分位；SuperTrend(10,3) 空头·约 47 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
+  "stance": "看空",
+  "thesis": "空头一面占上风:最新价 88.403 远低于 50 日均线 125.5977 和 200 日均线 161.7125,近 60 日跌幅 -62.52%,近 20 日跌幅 -11.29%。52 周位置距高点 -70.0%,处在 24 分位。SuperTrend 约 47 个交易日前翻为空头,缠论近似为下行笔、位于中枢内部,暂未见明显的 MACD 面积背驰,说明下跌动能尚无衰竭迹象。多头一面的依据是基本面与短线迹象:最近一期 10-Q 营收 110.31 亿美元、净利润 81.01 亿美元,盈利规模可观;价格已贴近 20 日均线 88.7183,TD9 仅为上行 1,刚出现反弹苗头,远未到衰竭区;RS 读数为 65,近端新闻也提到存储板块反弹。总体看,趋势结构仍偏空,基本面与情绪修复能否扭转走势尚待验证。",
+  "earnings": "最近一期 SEC 财报为截至 2026-10-02 的 10-Q:营收 110.31 亿美元,净利润 81.01 亿美元,EPS 为 52.6。净利润占营收的比重异常高,可能反映存储周期高景气下的强劲盈利,也可能含有非经常性项目,单凭这三个数字无法区分。事实包未提供同比数据、毛利率或指引,无法判断盈利趋势是在加速还是见顶。股价在财报期前后大幅回落,说明市场更关注周期拐点,而不是当期利润。",
+  "news": "近端有三条新闻线索。第一,TIKR 标题称美光财报前存储股反弹,Sandisk 上涨 4%、SK Hynix 上涨 5%,显示板块情绪与美光业绩预期高度联动。第二,Yahoo Finance 标题称中方表示特朗普承诺在芯片领域「合作」,半导体股随之走高,属于宏观与政策层面的情绪利好。第三,MT Newswires 标题称 Bernstein 将对 Sandisk 的预期价位从 375 美元下调至 160 美元,幅度很大,反映卖方对周期前景或估值的预期明显降温。以上均为标题线索,具体内容未经核实。",
+  "risks": "最直接的风险是存储周期拐点:股价较 52 周高点回撤 70.0%,且卖方大幅下调预期价位,市场可能在提前交易 NAND 价格与需求见顶,当期高利润未必能延续。其次是事件风险:美光财报会直接影响存储板块定价,若不及预期,刚出现的反弹可能夭折。第三,中美芯片政策表态反复,情绪性上涨容易回吐。技术上,SuperTrend 空头与下行笔未见背驰,价格仍受 20 日均线压制,下行趋势可能延续。另外,看板背景显示 SA LP 持有该股 Call 期权(13F 截至 2026-09-30),属于杠杆性多头敞口,该持仓可能已因股价大跌受到明显影响。 本文仅信息参考,非投资建议。",
+  "view": "看空:最近一期财报盈利强劲,但股价处于 SuperTrend 空头、缠论下行笔且未见背驰,距 52 周高点 -70.0%,TD9 仅上行 1、尚无短线衰竭信号,趋势修复需等待美光财报等催化剂及价格站稳均线后再确认。",
   "sources": [
     {
       "title": "Yahoo Finance chart: SNDK",
@@ -23,17 +23,17 @@
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002023554.json"
     },
     {
-      "title": "Semiconductor stocks rise after China says Trump vowed to 'cooperate' in chip sector",
-      "url": "https://finance.yahoo.com/markets/article/semiconductor-stocks-rise-after-china-says-trump-vows-to-cooperate-in-chip-sector-134537489.html"
+      "title": "Sandisk Up 4%, SK Hynix Up 5% as Memory Stocks Rebound Ahead of Micron Earnings",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/sandisk-4-sk-hynix-5-143858952.html"
     },
     {
-      "title": "Bernstein Adjusts Price Target on Sandisk Corporation to $160 From $375",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/bernstein-adjusts-price-target-sandisk-130416781.html"
+      "title": "Semiconductor stocks rise after China says Trump vowed to 'cooperate' in chip sector",
+      "url": "https://finance.yahoo.com/markets/article/semiconductor-stocks-rise-after-china-says-trump-vows-to-cooperate-in-chip-sector-134537489.html"
     }
   ],
   "methodology": {
     "td9": "上行1",
-    "week52": "距高 -69.7% · 24分位",
+    "week52": "距高 -70.0% · 24分位",
     "supertrend": "空头·约 47 个交易日前翻转",
     "chan": "下行笔，位于中枢内部，暂未见明显 MACD 面积背驰",
     "rs": 65,
@@ -43,7 +43,7 @@
         "count": 1
       },
       "week52": {
-        "from_high_pct": -69.7,
+        "from_high_pct": -70.0,
         "percentile": 24
       },
       "supertrend": {
@@ -56,5 +56,10 @@
         "divergence": false
       }
     }
+  },
+  "fundamentals": {
+    "quality": "截至 2026-10-02 的 10-Q 显示营收 110.31 亿美元、净利润 81.01 亿美元、EPS 52.6,当期盈利能力很强;但存储行业周期性显著,且净利润占营收比重异常高,当期利润的可持续性与是否含一次性项目无法从现有数据判断。",
+    "catalysts": "近端催化剂包括美光财报对存储板块的指引作用、中美芯片领域合作表态带来的政策情绪,以及卖方机构调整预期后的市场反应。",
+    "verdict": "单期利润数字亮眼,但缺少增速与指引,而股价与卖方预期同步大幅下修,显示市场在定价周期回落;基本面难以单独支撑看多,需要后续财报验证盈利韧性。"
   }
 }

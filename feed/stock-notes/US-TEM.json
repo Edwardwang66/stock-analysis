@@ -1,14 +1,14 @@
 {
   "symbol": "US:TEM",
   "date": "2026-12-16",
-  "model": "rules",
-  "producer": "rule-notes",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "中性",
-  "thesis": "多头: TEM 属于 Healthcare/Health Information Services，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 55.91，20/50/200日均线约 58.65/66.37/57.89；TD9 上行1；52周位置 距高 -37.2%、31分位；SuperTrend(10,3) 空头·约 19 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -11.9%/-27.6%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "最近 SEC 10-Q(2026-09-30) revenue=1.14B；net income=-135.13M；diluted/basic EPS=-0.75。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: BofA Securities Adjusts Price Target on Tempus AI to $63 From $90, Maintains Neutral Rating(MT Newswires)；Tempus AI Lost 23% in a Month. Cantor Fitzgerald Sees 66% Upside From Here(TIKR)；AI in Clinical Trials Market Forecast to Grow from $2.56 Billion (2026) to $16.39 Billion by 2036, Profiling IQVIA, Medidata, Tempus AI & 14 Other Key Players(GlobeNewswire)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 上行1；52周位置 距高 -37.2%、31分位；SuperTrend(10,3) 空头·约 19 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "偏空的一面在于趋势结构明显走弱：最新价 55.59 已跌破 20 日均线 58.6295、50 日均线 66.3649 和 200 日均线 57.886，近 20 日收益 -12.36%、近 60 日收益 -27.98%。SuperTrend 约 19 个交易日前翻为空头，52 周位置显示距高点回撤 -37.6%、处于区间 31 分位，中期仍在下行通道里。偏多的一面在于缠论近似显示当前是下行笔，但已接近中枢下沿并出现背驰迹象，说明下跌动能可能在减弱。TD9 计数为上行 1，刚开始新的上行 Setup，没有短线衰竭信号。新闻里也有券商认为回调后存在上行空间。综合来看，趋势偏空与止跌迹象并存，方向暂不明朗。",
+  "earnings": "最近一期 10-Q（截至 2026-09-30）显示营收 11.42 亿美元，净利润 -1.35 亿美元，每股收益 -0.75 美元。公司已有十亿美元级的季度营收体量，但仍处于亏损状态。事实包没有同比数据，无法判断增速和亏损是在收窄还是扩大，盈利拐点仍需后续财报验证。",
+  "news": "近端有三条线索。其一，美银证券将对 Tempus AI 的价格预期从 90 美元下调至 63 美元，并维持中性评级，反映卖方预期在下修。其二，TIKR 文章称公司一个月内下跌 23%，Cantor Fitzgerald 认为从当前位置仍有 66% 的上行空间，显示卖方观点出现分歧。其三，GlobeNewswire 的行业报告预测临床试验 AI 市场未来十年将大幅扩张，并把 Tempus AI 列为主要参与者之一，属于行业层面的长期叙事，对短期基本面影响有限。以上均为标题线索，内容未经核实。",
+  "risks": "一是盈利风险：单季净亏损 1.35 亿美元，若亏损迟迟不收窄，市场对其 AI 医疗叙事的估值容忍度可能继续下降。二是卖方下修风险：美银已大幅下调价格预期，后续若有更多机构跟进下修，可能压制情绪。三是技术面风险：股价已跌破 200 日均线、SuperTrend 处于空头，缠论背驰只是近似迹象，如果中枢下沿失守，下行笔可能延续。四是波动风险：作为高波动成长股，60 日跌幅接近三成，价格弹性在两个方向上都很大。 本文仅信息参考,非投资建议。",
+  "view": "中性：股价跌破全部主要均线且 SuperTrend 为空头，趋势仍偏弱，但缠论接近中枢下沿并有背驰迹象，叠加卖方观点分歧，短期更适合观察能否止跌企稳，而不是预设方向。",
   "sources": [
     {
       "title": "Yahoo Finance chart: TEM",
@@ -33,7 +33,7 @@
   ],
   "methodology": {
     "td9": "上行1",
-    "week52": "距高 -37.2% · 31分位",
+    "week52": "距高 -37.6% · 31分位",
     "supertrend": "空头·约 19 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，有背驰迹象",
     "data": {
@@ -42,7 +42,7 @@
         "count": 1
       },
       "week52": {
-        "from_high_pct": -37.2,
+        "from_high_pct": -37.6,
         "percentile": 31
       },
       "supertrend": {
@@ -55,5 +55,10 @@
         "divergence": true
       }
     }
+  },
+  "fundamentals": {
+    "quality": "最近一期 10-Q 营收 11.42 亿美元，净利润 -1.35 亿美元，每股收益 -0.75 美元，仍处于亏损阶段。事实包没有毛利率、现金流等数据，盈利质量无法进一步评估。",
+    "catalysts": "潜在催化包括后续季度亏损是否收窄、卖方评级与价格预期的进一步调整，以及临床试验 AI 等行业需求的扩张叙事。",
+    "verdict": "营收已具规模但仍亏损，在缺乏增速和估值数据的情况下，基本面暂不足以支撑明确的多空判断。"
   }
 }

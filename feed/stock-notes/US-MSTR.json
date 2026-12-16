@@ -1,14 +1,14 @@
 {
   "symbol": "US:MSTR",
   "date": "2026-12-16",
-  "model": "rules",
-  "producer": "rule-notes",
-  "stance": "中性",
-  "thesis": "多头: MSTR 属于 Technology/Software—Application，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 54.94，20/50/200日均线约 72.84/110.73/126.67；TD9 下行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -72.1%、0分位；SuperTrend(10,3) 空头·约 43 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -43.1%/-67.2%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "最近 SEC 10-Q(2026-09-30) revenue=372.10M；net income=-1.23B；diluted/basic EPS=-6.27。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: European River Risks Pressured Viking Holdings (VIK) in Q3(Insider Monkey)；Palantir Technologies (PLTR) Rallied on Strong Operating Results(Insider Monkey)；Palo Alto Networks (PANW) Gained on Customer Consolidation onto Unified Cybersecurity Platform(Insider Monkey)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -72.1%、0分位；SuperTrend(10,3) 空头·约 43 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
+  "stance": "看空",
+  "thesis": "空方逻辑占主导：现价 53.84 远低于 20 日均线 72.788、50 日均线 110.7086 和 200 日均线 126.6621，均线呈空头排列。近 20 日下跌 44.21%，近 60 日下跌 67.82%。52 周位置显示距高点回撤 -72.7%，处于区间 0 分位，即贴近一年最低处。SuperTrend 约 43 个交易日前翻为空头且至今未翻回，缠论近似也给出下行笔。最近一期 10-Q 净利润为 -12.29 亿，基本面同样承压。多方唯一的支撑来自短线：TD9 已数到下行 9，属于下跌 Setup 的衰竭区，提示短线可能出现技术性反抽；缠论近似显示价格接近中枢下沿并有背驰迹象，也指向下跌动能在减弱。不过 TD9 计数满格只代表短线可能衰竭，并不意味着趋势反转，在 SuperTrend 翻多之前，下行趋势仍应视为主线。",
+  "earnings": "最近一期 SEC 财报为 10-Q，报告期截至 2026-09-30。营收 3.72 亿，净利润 -12.29 亿，每股收益 -6.27。单季亏损规模约为营收的三倍多，说明利润表主要不由软件主业决定。按一般认识（并非来自本次数据），该公司持有大量比特币，资产公允价值变动会直接计入损益，因此这一季的大额亏损更可能反映持币价值下跌，而不是经营恶化。事实包没有提供上年同期数据或指引，无法判断同比变化。",
+  "news": "与本股直接相关的标题只有一条：BeInCrypto 称 MicroStrategy 转移了 1.18B 美元的比特币，并提到其亏损已超过公司本身规模，同时提问公司是否在减持。这只是对链上资金移动的推测性报道，标题本身用的是问句，不能当作已证实的减持事实。若后续确认是减持，可能动摇市场对其长期持币策略的认知；若只是托管或钱包调整，影响有限，需等待公司公告核实。另外两条分别关于 Viking Holdings 和 Palantir，与本股无直接关联。",
+  "risks": "第一，本股价格与比特币高度联动（一般认识），币价继续走弱会同时压低股价并在下一期财报中放大账面亏损，形成双重打击。第二，转移比特币的报道若被证实为出售持仓，可能引发市场对其资金压力或策略转向的担忧，带来进一步的估值重估。第三，股价已处于 52 周 0 分位、距高点回撤 -72.7%，波动极大。短线超跌后，TD9 下行 9 和背驰迹象可能触发剧烈反抽，追空同样面临急速反向波动的风险。 本文仅信息参考,非投资建议。",
+  "view": "看空：均线空头排列、SuperTrend 空头延续约 43 个交易日、52 周 0 分位叠加单季 -12.29 亿净亏损，主趋势仍向下；但 TD9 下行 9 与缠论背驰迹象提示短线下跌动能可能衰竭，需防范技术性反弹，趋势是否扭转要看 SuperTrend 能否翻多。",
   "sources": [
     {
       "title": "Yahoo Finance chart: MSTR",
@@ -23,17 +23,17 @@
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001050446.json"
     },
     {
-      "title": "European River Risks Pressured Viking Holdings (VIK) in Q3",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/european-river-risks-pressured-viking-142328391.html"
+      "title": "MicroStrategy Moves $1.18B in Bitcoin as Its Loss Grows Bigger Than the Company. Is It Selling?",
+      "url": "https://finance.yahoo.com/markets/crypto/articles/microstrategy-moves-1-18b-bitcoin-143737186.html"
     },
     {
-      "title": "Palantir Technologies (PLTR) Rallied on Strong Operating Results",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/palantir-technologies-pltr-rallied-strong-141923933.html"
+      "title": "European River Risks Pressured Viking Holdings (VIK) in Q3",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/european-river-risks-pressured-viking-142328391.html"
     }
   ],
   "methodology": {
     "td9": "下行9(防衰竭)",
-    "week52": "距高 -72.1% · 0分位",
+    "week52": "距高 -72.7% · 0分位",
     "supertrend": "空头·约 43 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，有背驰迹象",
     "rs": 1,
@@ -43,7 +43,7 @@
         "count": 9
       },
       "week52": {
-        "from_high_pct": -72.1,
+        "from_high_pct": -72.7,
         "percentile": 0
       },
       "supertrend": {
@@ -56,5 +56,10 @@
         "divergence": true
       }
     }
+  },
+  "fundamentals": {
+    "quality": "截至 2026-09-30 的 10-Q 显示营收 3.72 亿、净利润 -12.29 亿、每股收益 -6.27，亏损远超营收规模。利润质量主要受非经营性的资产价值波动主导（一般认识），盈利稳定性差。",
+    "catalysts": "近端线索是关于 1.18B 美元比特币转移、外界猜测是否减持的报道，公司是否就此作出说明是下一个观察点；此外，下一期财报中持币价值变动对损益的影响也值得关注。",
+    "verdict": "仅凭本期 10-Q 数字，基本面呈现大额亏损且高度依赖外部资产价格，在缺乏估值与可比数据的情况下，基本面不足以对冲技术面的空头格局。"
   }
 }

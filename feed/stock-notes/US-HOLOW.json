@@ -1,14 +1,14 @@
 {
   "symbol": "US:HOLOW",
   "date": "2026-12-16",
-  "model": "rules",
-  "producer": "rule-notes",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "中性",
-  "thesis": "多头: HOLOW 属于 Technology/Electronic Components，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 0.02，20/50/200日均线约 n/a/n/a/n/a；TD9 样本不足0；52周位置 距高 0.0%、100分位；SuperTrend(10,3) 样本不足·n/a；缠论近似: 当前缠论近似: 样本不足，无法稳定判断笔/背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "最近 SEC 10-Q(2023-03-31) revenue=6.58M；net income=-3.61M；diluted/basic EPS=1.45M。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: MicroCloud Hologram Inc. Develops Technology Based on Quantum Key Distribution Protocol and Quantum Random Number Generation Technology, Constructs Authentication System Integrating Quantum and Holographic Technologies(2026-04-10)；MicroCloud Hologram Inc. Launches FPGA-Based High-Performance Surface Code Quantum Simulation Platform(2026-04-15)；MicroCloud Hologram Inc. Releases Hybrid Quantum-Classical Three-Dimensional Object Technology for Multi-Channel Quantum Convolutional Neural Networks(2026-04-14)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 样本不足0；52周位置 距高 0.0%、100分位；SuperTrend(10,3) 样本不足·n/a；缠论近似: 当前缠论近似: 样本不足，无法稳定判断笔/背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "偏多的一面主要来自新闻:2026-04-10 至 2026-04-16 间有三条 MicroCloud Hologram 的量子相关技术标题,涉及量子密钥分发与全息认证、FPGA 表面码量子模拟平台,以及基于 Grover 算法的量子身份认证,题材上可能吸引关注。偏空的一面同样明显:最新价仅 0.02,能取到的财报停留在 2023-03-31 一期且为亏损,而且技术面几乎没有可用样本。方法论方面,TD9 显示「样本不足0」,没有有效计数,无法提示衰竭或延续;52 周位置为距高 0.0%、100 分位,表面上处于区间顶部,但在其他指标都样本不足的情况下,这一读数更可能是数据点过少造成的,不宜当作强势信号;SuperTrend 为样本不足、方向 n/a;缠论近似同样因样本不足无法判断笔方向和背驰。综合来看,多空两面都缺乏可靠依据。",
+  "earnings": "事实包里的 SEC 数据都比较陈旧。截至 2023-03-31 的 10-Q 显示营收 657.97 万、净利润 -361.46 万,当期处于亏损。EPS 字段取自截至 2021-12-31 的 10-K,数值为 1454000,这不像正常的每股收益,疑似字段映射或单位有误,不应据此判断盈利能力。此外,本次没有取得更近期的财报数字,无法判断 2023 年之后的经营变化。",
+  "news": "近端的三条新闻都是 MicroCloud Hologram 的技术发布类标题:2026-04-10 称开发了基于量子密钥分发协议和量子随机数生成、融合量子与全息技术的认证系统;2026-04-15 称推出基于 FPGA 的高性能表面码量子模拟平台;2026-04-16 称开发了基于 Grover 算法的实用量子身份认证方案。这些标题说明公司在密集发布量子概念相关的进展,可能带动题材热度,但它们只是公司宣传性质的事件线索,技术实质、商业化程度和对收入的贡献都未经核实。",
+  "risks": "第一是标的性质与流动性风险。代码以 W 结尾,在美股中一般代表认股权证,这是一般性认识,并非来自当日数据;如果确实是权证,价值取决于正股价格、行权条款和到期安排,价格仅 0.02 也意味着波动和价差可能极端。第二是数据风险:技术指标普遍样本不足,EPS 字段数值异常,财报停在 2023 年,看板对这只标的的覆盖度很低。第三是题材风险:短期内连续发布量子概念新闻,容易出现情绪驱动的炒作和随后的回落,而最近可得的财报是亏损。 本文仅信息参考,非投资建议。",
+  "view": "中性:这只标的价格仅 0.02,技术指标全部样本不足,财报数据陈旧且存在异常字段,量子题材新闻只是未经核实的线索,现有数据不足以形成方向性判断,宜先核实标的性质与数据质量。",
   "sources": [
     {
       "title": "Yahoo Finance chart: HOLOW",
@@ -45,5 +45,10 @@
       "supertrend": null,
       "chan": null
     }
+  },
+  "fundamentals": {
+    "quality": "可得的最近一期数据为 2023-03-31 的 10-Q:营收 657.97 万,净利润 -361.46 万,盈利质量偏弱。2021-12-31 的 10-K EPS 字段为 1454000,明显异常,不能用于分析。",
+    "catalysts": "近端催化线索是 2026 年 4 月中旬连续三条量子技术相关的发布标题(量子认证系统、FPGA 表面码量子模拟平台、Grover 算法身份认证方案),属于题材性催化,对基本面的实际影响尚不明确。",
+    "verdict": "基本面数据陈旧、最近一期为亏损且存在异常字段,不足以支撑正面判断。在取得更新的财报并核实标的属性之前,基本面评价只能维持谨慎中性。"
   }
 }

@@ -1,14 +1,14 @@
 {
   "symbol": "US:AVGO",
   "date": "2026-12-16",
-  "model": "rules",
-  "producer": "rule-notes",
-  "stance": "看多",
-  "thesis": "多头: AVGO 属于 Technology/Semiconductors，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 361.30，20/50/200日均线约 328.61/333.92/367.60；TD9 上行5；52周位置 距高 -27.0%、38分位；SuperTrend(10,3) 多头·约 1 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 5.8%/-0.9%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "最近 SEC 10-Q(2026-08-02) revenue=71.09B；net income=5.89B；diluted/basic EPS=6.09。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: Nvidia, Micron lead stocks' bid to claw back $4 trillion December wipeout: Chart of the Day(Yahoo Finance)；Semiconductor stocks rise after China says Trump vowed to 'cooperate' in chip sector(Yahoo Finance)；Coherent Climbs 4% as Trump’s Chip Talks With Xi Add Fuel to a Rally Sparked by Bank of America’s Upgrade and $325 Price Target(24/7 Wall St.)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "看多: TD9 上行5；52周位置 距高 -27.0%、38分位；SuperTrend(10,3) 多头·约 1 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
+  "stance": "中性",
+  "thesis": "偏多的一面:股价 358.19 已站上 sma20(328.4535)和 sma50(333.8562),近 20 日上涨 4.86%。SuperTrend 约 1 个交易日前刚翻为多头,缠论近似显示处于上行笔且暂未见明显 MACD 面积背驰。TD9 为上行5,尚未进入提示短线衰竭的区间,短期上行动能仍有延续空间。偏空的一面:股价仍低于 sma200(367.5818),近 60 日收益为 -1.74%,中长期趋势尚未修复。52 周位置为距高点 -27.6%、处于 37 分位,仍在区间中下部。缠论笔已接近中枢上沿,这里是检验突破成色的关键位置。SuperTrend 的翻转仅约 1 天,信号可靠性有待确认。rs 字段为 50,相对强度居中。",
+  "earnings": "本次事实包中的 SEC 数据来自不同报告期。最近一期 10-Q(期末 2026-08-02)营收为 710.89 亿美元,EPS 为 6.09;净利润只取到 10-K(期末 2024-11-03)的 58.95 亿美元。由于营收和净利润不是同一期数据,不能直接算出利润率,也无法判断盈利趋势。10-Q 营收是单季还是年内累计,本次数据也无法确认。整体只能说明公司营收体量很大,盈利质量与增速需要以完整财报为准。",
+  "news": "近端三条标题都是行业层面的线索,没有直接针对 AVGO 的公司新闻。第一条称英伟达、美光领涨,带动股市收复此前的大幅回撤,反映半导体板块情绪回暖。第二条是 Cerebras 获券商首次覆盖后大涨,主题是低延迟算力需求,侧面说明市场对 AI 算力产业链的热度仍在。第三条称中方表示特朗普承诺在芯片领域“合作”,半导体股随之上涨,暗示中美芯片关系可能缓和,对有中国业务敞口的芯片公司或是情绪利好。以上均为标题线索,未经核实,也不能直接等同于 AVGO 的基本面变化。",
+  "risks": "技术面上,股价正处于 sma200(367.5818)下方和缠论中枢上沿附近的压力区,如果突破失败,刚翻多的 SuperTrend 可能很快再次翻转。基本面上,本次取得的财报数据期次错配,净利润停留在较早的年报,读者难以据此评估当前盈利。消息面上,近期上涨主要由板块情绪和中美芯片关系的政策表态推动,这类表态容易反复,一旦政策预期逆转,芯片板块可能整体承压。此外,AI 算力主题若热度降温,作为相关标的也会受到估值情绪拖累。 本文仅信息参考,非投资建议。",
+  "view": "中性:短线技术信号转强(站上 sma20/sma50、SuperTrend 刚翻多、TD9 上行5 未到衰竭区),但股价仍在 sma200 下方、52 周位置仅 37 分位且逼近中枢上沿,能否有效突破长期均线是下一步判断的关键。",
   "sources": [
     {
       "title": "Yahoo Finance chart: AVGO",
@@ -27,13 +27,13 @@
       "url": "https://finance.yahoo.com/markets/article/nvidia-micron-lead-stocks-bid-to-claw-back-4-trillion-december-wipeout-chart-of-the-day-130225048.html"
     },
     {
-      "title": "Semiconductor stocks rise after China says Trump vowed to 'cooperate' in chip sector",
-      "url": "https://finance.yahoo.com/markets/article/semiconductor-stocks-rise-after-china-says-trump-vows-to-cooperate-in-chip-sector-134537489.html"
+      "title": "Cerebras Soars 12% as Susquehanna Starts Coverage With $150 Target on Low-Latency Demand",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/cerebras-soars-12-susquehanna-starts-143705075.html"
     }
   ],
   "methodology": {
     "td9": "上行5",
-    "week52": "距高 -27.0% · 38分位",
+    "week52": "距高 -27.6% · 37分位",
     "supertrend": "多头·约 1 个交易日前翻转",
     "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
     "rs": 50,
@@ -43,8 +43,8 @@
         "count": 5
       },
       "week52": {
-        "from_high_pct": -27.0,
-        "percentile": 38
+        "from_high_pct": -27.6,
+        "percentile": 37
       },
       "supertrend": {
         "dir": "up",
@@ -56,5 +56,10 @@
         "divergence": false
       }
     }
+  },
+  "fundamentals": {
+    "quality": "最近一期 10-Q 营收 710.89 亿美元、EPS 6.09,显示业务规模和每股盈利水平可观;但净利润仅有 2024-11-03 年报的 58.95 亿美元,与营收不在同一期,无法评估当前利润率与盈利质量。",
+    "catalysts": "近端标题提示的潜在催化包括:半导体板块情绪修复、AI 低延迟算力需求的关注度上升,以及中美在芯片领域可能的合作表态。三者均为行业层面线索,尚未见公司层面的具体事件。",
+    "verdict": "基本面数据只有部分可用,且期次错配,不足以给出明确的基本面判断;目前只能确认营收体量大、EPS 为正,倾向维持中性,待取得同期完整财报后再评估。"
   }
 }

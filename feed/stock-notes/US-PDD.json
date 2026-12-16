@@ -1,14 +1,14 @@
 {
   "symbol": "US:PDD",
   "date": "2026-12-16",
-  "model": "rules",
-  "producer": "rule-notes",
-  "stance": "看多",
-  "thesis": "多头: PDD 属于 Consumer Cyclical/Internet Retail，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 86.44，20/50/200日均线约 86.71/82.68/87.88；TD9 下行3；52周位置 距高 -31.0%、27分位；SuperTrend(10,3) 多头·约 48 个交易日前翻转；缠论近似: 当前震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 11.7%/7.6%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: US Stock Market Today: S&P 500 Futures Rebound On Key Inflation Data Watch(Simply Wall St.)；PDD Holdings Inc. Sponsored ADR (PDD) Is a Trending Stock: Facts to Know Before Betting on It(Zacks)；The Nasdaq-100 Is Broadly Stable. Here’s What’s Moving Under the Surface.(The Wall Street Journal)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "看多: TD9 下行3；52周位置 距高 -31.0%、27分位；SuperTrend(10,3) 多头·约 48 个交易日前翻转；缠论近似: 当前震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
+  "stance": "中性",
+  "thesis": "偏多的一面是中期趋势有所修复：SuperTrend(10,3) 处于多头，约 48 个交易日前翻转。近 20 日上涨 12.03%，近 60 日上涨 7.9%。现价 86.7 站在 50 日均线 82.6814 之上。偏空的一面是长期位置仍弱：股价距 52 周高点回撤 30.8%，处于区间 28 分位。现价略低于 20 日均线 86.7255，也低于 200 日均线 87.8782，长期均线压力尚未突破。相对强度读数 43，不算强势。TD9 当前为下行 3，处于计数早期，没有短线衰竭信号。缠论近似显示为震荡笔，位于中枢内部，暂未见明显的 MACD 面积背驰，说明方向尚未选择。多空因素大体相抵。",
+  "earnings": "本次事实包没有取得 PDD 最近一期的 SEC 财报数字，因此无法摘录营收、利润或现金流，也无法据此评估基本面变化。",
+  "news": "近端的三条标题中，两条是大盘层面的综述：一条是 Simply Wall St. 关于标普 500 期货在关键通胀数据前反弹，一条是华尔街日报关于纳斯达克 100 整体平稳、关注水面下的个股异动。与 PDD 直接相关的只有 Zacks 一篇，标题称其为热门关注股，并列出押注前需要了解的事项。这类标题通常反映关注度上升，并不包含具体的公司事件。整体看，本期没有可识别的公司层面催化剂，短期走势可能更多受大盘情绪与通胀数据预期影响。",
+  "risks": "技术面上，现价贴近 20 日均线并低于 200 日均线 87.8782。如果无法站上 200 日均线，近 20 日 12.03% 的反弹可能在中枢内回落，转为区间震荡。股价仍处于 52 周区间 28 分位、距高点回撤 30.8%，说明此前的下跌压力尚未完全消化。相对强度 43 偏弱，在大盘波动时可能跑输。此外，本次缺少财报数据和公司层面新闻，基本面能否支撑反弹无法验证。 本文仅信息参考,非投资建议。",
+  "view": "中性：SuperTrend 维持多头、TD9 下行 3 尚无衰竭信号，但股价仍处于 52 周低位区间、受 200 日均线压制，缠论震荡笔也位于中枢内部，方向有待突破 200 日均线或跌回 50 日均线后再确认。",
   "sources": [
     {
       "title": "Yahoo Finance chart: PDD",
@@ -29,7 +29,7 @@
   ],
   "methodology": {
     "td9": "下行3",
-    "week52": "距高 -31.0% · 27分位",
+    "week52": "距高 -30.8% · 28分位",
     "supertrend": "多头·约 48 个交易日前翻转",
     "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
     "rs": 43,
@@ -39,8 +39,8 @@
         "count": 3
       },
       "week52": {
-        "from_high_pct": -31.0,
-        "percentile": 27
+        "from_high_pct": -30.8,
+        "percentile": 28
       },
       "supertrend": {
         "dir": "up",

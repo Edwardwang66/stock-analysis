@@ -1,14 +1,14 @@
 {
   "symbol": "US:AZN",
   "date": "2026-12-16",
-  "model": "rules",
-  "producer": "rule-notes",
-  "stance": "中性",
-  "thesis": "多头: AZN 属于 Healthcare/Drug Manufacturers—General，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 174.03，20/50/200日均线约 182.42/177.65/178.31；TD9 下行5；52周位置 距高 -18.2%、35分位；SuperTrend(10,3) 空头·约 2 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -4.5%/3.4%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: European Indexes Decline, Following U.S., Asia(The Wall Street Journal)；Stocks to Watch Recap: Oracle, Anthropic, Strategy(The Wall Street Journal)；Health Care Roundup: Market Talk(The Wall Street Journal)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行5；52周位置 距高 -18.2%、35分位；SuperTrend(10,3) 空头·约 2 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
+  "stance": "看空",
+  "thesis": "偏空的一面更有分量。最新价 173.695 同时低于 20 日均线 182.4038、50 日均线 177.6385 和 200 日均线 178.3131,近 20 日收益为 -4.7%。SuperTrend 约 2 个交易日前刚翻为空头,说明短期趋势已经转弱。52 周位置为距高点 -18.3%、处于 34 分位,股价落在年内区间的中下部。偏多的一面主要有两点:缠论近似显示当前为下行笔、接近中枢下沿并有背驰迹象,下跌动能可能在减弱;近 60 日收益仍为 3.16%,中期并未完全转坏。TD9 当前为下行 5,还没到 7–9 的短线衰竭区间,暂时不能据此判断跌势将尽。本次事实包没有提供技术评分。",
+  "earnings": "本次没有取得 AZN 最近一期的 SEC 财报数字,因此无法摘录营收、利润或现金流,也无法判断基本面的最新变化。",
+  "news": "近端的三条新闻标题都来自 The Wall Street Journal,分别是欧洲股指跟随美国和亚洲下跌、一篇点名 Oracle、Anthropic、Strategy 的个股回顾,以及一篇医疗保健板块的市场评论汇总。这些标题都没有直接指向 AZN 的公司事件。第一条只能作为大盘偏弱的环境线索,医疗板块综述是否涉及 AZN、怎么提及,仅凭标题无法确认。",
+  "risks": "最直接的风险是均线结构。股价跌破 200 日均线 178.3131,而 20 日均线 182.4038 仍高于 50 日和 200 日均线,短期均线若继续下拐,技术上可能形成更明确的空头排列。SuperTrend 刚翻空,翻转初期往往伴随惯性下行。TD9 下行计数如果继续走到 7–9,会进入短线衰竭区,届时容易出现反复震荡。缠论的背驰只是近似迹象,如果股价有效跌破中枢下沿,这一偏多信号就会失效。此外,本次缺少财报数据,外部市场整体走弱的线索也可能拖累这只欧洲背景的大型药企。 本文仅信息参考,非投资建议。",
+  "view": "看空:AZN 价格位于三条均线之下,SuperTrend 刚翻空,52 周位于 34 分位,短期偏弱;不过缠论显示接近中枢下沿并有背驰迹象,TD9 下行 5 尚未进入衰竭区,宜观察能否守住中枢下沿,再判断是否转为中性。",
   "sources": [
     {
       "title": "Yahoo Finance chart: AZN",
@@ -29,7 +29,7 @@
   ],
   "methodology": {
     "td9": "下行5",
-    "week52": "距高 -18.2% · 35分位",
+    "week52": "距高 -18.3% · 34分位",
     "supertrend": "空头·约 2 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，有背驰迹象",
     "data": {
@@ -38,8 +38,8 @@
         "count": 5
       },
       "week52": {
-        "from_high_pct": -18.2,
-        "percentile": 35
+        "from_high_pct": -18.3,
+        "percentile": 34
       },
       "supertrend": {
         "dir": "down",

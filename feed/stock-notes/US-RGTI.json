@@ -1,14 +1,14 @@
 {
   "symbol": "US:RGTI",
   "date": "2026-12-16",
-  "model": "rules",
-  "producer": "rule-notes",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "中性",
-  "thesis": "多头: RGTI 属于 Technology/Computer Hardware，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 10.79，20/50/200日均线约 9.65/10.88/15.76；TD9 上行1；52周位置 距高 -61.5%、19分位；SuperTrend(10,3) 多头·约 10 个交易日前翻转；缠论近似: 当前震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 27.6%/-34.7%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "最近 SEC 10-Q(2023-03-31) revenue=2.20M；net income=-22.63M；diluted/basic EPS=-0.21。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: Does Rigetti Stock Still Have A Future?(Trefis)；Rigetti Computing (RGTI) Is Up 7.1% What's Changed After Quantum Funding Deal(Simply Wall St.)；Rigetti Computing (RGTI) Jumps 7% on Bargain-Hunting(Insider Monkey)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 上行1；52周位置 距高 -61.5%、19分位；SuperTrend(10,3) 多头·约 10 个交易日前翻转；缠论近似: 当前震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "偏多的一面是短线修复已经出现。最新价 10.405 站上 20 日均线 9.6317,近 20 日上涨 22.99%,SuperTrend(10,3) 约 10 个交易日前翻为多头。新闻标题中还有一条与量子相关融资协议的线索。偏空的一面是中长期结构仍弱。价格低于 50 日均线 10.8756,也远低于 200 日均线 15.7569;近 60 日下跌 37.02%;52 周位置距高点回撤 -62.9%,处于区间 17 分位,接近年内低位。方法论方面,TD9 当前为下行计数 6,尚未进入 7–9 的衰竭区间,但已比较接近。缠论近似为震荡笔,位于中枢内部,暂未见明显 MACD 面积背驰,方向信号不明确。事实包未提供技术评分,无法据此给出排序参考。",
+  "earnings": "本次取得的 SEC 数字存在明显的期间错配,只能谨慎参考。营收为 220.10 万美元,来自截至 2023-03-31 的 10-Q,时间较旧。净利润为 -2263.40 万美元,EPS 为 -0.21,标注来自截至 2026-09-30 的 10-Q。营收与利润并非同一期,且后者的期末日期需要读者自行核实是否为数据源标注错误,因此无法据此计算利润率,也不能判断同期经营趋势。可以确认的只有公司仍处于亏损状态,营收规模相对亏损额很小。这一点符合量子计算公司普遍尚处投入期的一般认识,但这个判断并非来自当日数据。",
+  "news": "近端有三条标题线索。第一条是 Simply Wall St. 的「Rigetti Computing (RGTI) Is Up 7.1% What's Changed After Quantum Funding Deal」,提示近期有一笔与量子相关的融资或资金协议推动股价上涨,可能是近 20 日反弹的催化之一,具体条款未经核实。第二条是 Trefis 的「Does Rigetti Stock Still Have A Future?」,属于对公司前景的质疑性讨论,反映市场分歧仍大。第三条是 Zacks 关于同业 IonQ 深化与 Honeywell 在量子导航方面合作的报道,这是板块层面的消息,可能影响量子概念股的整体情绪,但与 RGTI 自身基本面无直接关系。",
+  "risks": "第一是大幅回撤后的反弹能否延续:价格仍在 50 日和 200 日均线之下,10.8756 附近的 50 日均线可能构成压力,缠论也显示仍在中枢内部震荡。第二是持续亏损带来的融资与稀释风险:净亏损 2263.40 万美元相对营收规模很大,若融资协议涉及股权,可能摊薄现有股东。第三是量子概念股情绪波动大,同业消息与板块炒作退潮都可能放大回撤。第四是本次财报数据期间错配,基本面判断的可靠性有限。 本文仅信息参考,非投资建议。",
+  "view": "中性:短线 SuperTrend 翻多、20 日反弹 22.99%,但中长期均线压制、52 周 17 分位的弱势格局未改,TD9 下行 6 尚未到衰竭区,缠论仍在中枢内震荡,方向需等待进一步确认。",
   "sources": [
     {
       "title": "Yahoo Finance chart: RGTI",
@@ -23,27 +23,27 @@
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001838359.json"
     },
     {
-      "title": "Does Rigetti Stock Still Have A Future?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/does-rigetti-stock-still-future-113159083.html"
+      "title": "IonQ Deepens Partnership With Honeywell on Quantum Navigation",
+      "url": "https://finance.yahoo.com/technology/ai/articles/ionq-deepens-partnership-honeywell-quantum-122100583.html"
     },
     {
-      "title": "Rigetti Computing (RGTI) Is Up 7.1% What's Changed After Quantum Funding Deal",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/rigetti-computing-rgti-7-1-091116526.html"
+      "title": "Does Rigetti Stock Still Have A Future?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/does-rigetti-stock-still-future-113159083.html"
     }
   ],
   "methodology": {
-    "td9": "上行1",
-    "week52": "距高 -61.5% · 19分位",
+    "td9": "下行6",
+    "week52": "距高 -62.9% · 17分位",
     "supertrend": "多头·约 10 个交易日前翻转",
     "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
     "data": {
       "td9": {
-        "dir": "up",
-        "count": 1
+        "dir": "down",
+        "count": 6
       },
       "week52": {
-        "from_high_pct": -61.5,
-        "percentile": 19
+        "from_high_pct": -62.9,
+        "percentile": 17
       },
       "supertrend": {
         "dir": "up",
@@ -55,5 +55,10 @@
         "divergence": false
       }
     }
+  },
+  "fundamentals": {
+    "quality": "可得数字显示公司仍处亏损。最近标注期净利润为 -2263.40 万美元,EPS 为 -0.21;可得营收仅 220.10 万美元,且来自截至 2023-03-31 的旧期,与利润期间不一致,盈利质量无法做同期评估,整体处于投入期特征。",
+    "catalysts": "新闻标题提及的量子融资协议可能改善资金状况;同业 IonQ 与 Honeywell 的合作消息可能带动板块关注度。两者均为标题线索,尚未核实。",
+    "verdict": "基本面数据有限且期间错配,只能确认持续亏损、营收规模小,不足以支撑明确的多空判断,倾向中性。"
   }
 }

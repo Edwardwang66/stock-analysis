@@ -1,14 +1,14 @@
 {
   "symbol": "US:RR",
   "date": "2026-12-16",
-  "model": "rules",
-  "producer": "rule-notes",
-  "stance": "中性",
-  "thesis": "多头: RR 属于 Industrials/Specialty Industrial Machinery，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 0.52，20/50/200日均线约 0.63/0.92/1.78；TD9 下行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -90.7%、1分位；SuperTrend(10,3) 空头·约 46 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -23.1%/-69.8%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "最近 SEC 10-Q(2026-06-30) revenue=3.94M；net income=-20.40M；diluted/basic EPS=-0.09。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: Deutsche Bank names five European aerospace, defence stocks to buy for 2027(Investing.com)；Rolls-Royce accelerates buyback, reaffirms 2026 guidance(Investing.com)；Richtech Robotics to Unveil Intelligent Cleaning System with Camera Integration at ISSA Show North America 2026(GlobeNewswire)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -90.7%、1分位；SuperTrend(10,3) 空头·约 46 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
+  "stance": "看空",
+  "thesis": "空方逻辑占优。现价 0.515 低于 20 日均线 0.6251、50 日均线 0.9195 和 200 日均线 1.7817,均线呈完整空头排列。近 20 日下跌 24.15%,近 60 日下跌 70.23%。52 周位置为距高点 -90.8%、处于 1 分位,几乎贴着一年低点。SuperTrend 为空头,约 46 个交易日前翻转后一直没有修复。缠论近似显示仍在下行笔中,接近中枢下沿。基本面方面,最近一期季度亏损远大于收入,对股价缺乏支撑。多方能找到的理由主要在短线:TD9 已数到下行 9,属于下跌 Setup 的衰竭区,短期有技术性反弹或止跌整理的可能。但这只是衰竭提示,不代表趋势反转,而且缠论层面暂未看到明显的 MACD 面积背驰来确认底部。",
+  "earnings": "最近一期为截至 2026-06-30 的 10-Q:营收 394.50 万美元,净利润 -2040.20 万美元,每股收益 -0.09。净亏损规模明显超过当季营收,说明公司仍处于收入体量很小、持续烧钱的阶段,盈利能力短期看不到支撑。事实包没有提供现金、负债与上年同期数据,所以无法判断资金能撑多久,也无法判断收入是在增长还是萎缩。",
+  "news": "三条标题中只有一条明确对应本公司:Richtech Robotics 将在 ISSA Show North America 2026 展示带摄像头集成的智能清洁系统。这属于产品展示类线索,对收入的实际贡献尚不确定。另外两条讲的是德意志银行看好的五只欧洲航空国防股,以及 Rolls-Royce 加快回购并重申 2026 年指引。这两条应指伦敦上市、同样以 RR 为代码的罗尔斯·罗伊斯,与这只美股 RR(Richtech Robotics)无关,疑为代码混淆被抓取进来,不应据此判断本公司基本面。",
+  "risks": "第一是持续亏损带来的融资风险:季度净亏损约为营收的数倍,在股价已跌至一年低位附近时,若通过增发补充资金,对现有股东的稀释会更重。第二是股价已处于仙股区间,按一般认识,美股交易所对长期低价股票有最低报价合规要求,可能引出合规通知或反向拆股等事件,这一点不来自当日数据。第三,TD9 下行 9 之后容易出现剧烈的短线反抽,波动极大,而反抽未必改变 SuperTrend 空头和均线空头排列的格局。第四,新闻流中混入同代码异公司的消息,可能引起误读和情绪性交易。 本文仅信息参考,非投资建议。",
+  "view": "看空:均线空头排列、SuperTrend 空头约 46 个交易日、52 周 1 分位且距高点 -90.8%,叠加季度亏损远超营收,中期趋势与基本面都偏弱;TD9 下行 9 提示短线可能衰竭反弹,但缠论尚未出现背驰确认,目前还谈不上见底。",
   "sources": [
     {
       "title": "Yahoo Finance chart: RR",
@@ -33,7 +33,7 @@
   ],
   "methodology": {
     "td9": "下行9(防衰竭)",
-    "week52": "距高 -90.7% · 1分位",
+    "week52": "距高 -90.8% · 1分位",
     "supertrend": "空头·约 46 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰",
     "data": {
@@ -42,7 +42,7 @@
         "count": 9
       },
       "week52": {
-        "from_high_pct": -90.7,
+        "from_high_pct": -90.8,
         "percentile": 1
       },
       "supertrend": {
@@ -55,5 +55,10 @@
         "divergence": false
       }
     }
+  },
+  "fundamentals": {
+    "quality": "截至 2026-06-30 的季度营收 394.50 万美元,净利润 -2040.20 万美元,EPS -0.09。收入体量小且亏损幅度大,盈利质量弱,经营仍依赖外部资金。",
+    "catalysts": "近端可见的线索是在 ISSA Show North America 2026 展示智能清洁系统,属于产品层面的事件,能否转化为订单与收入尚待后续财报验证。",
+    "verdict": "以现有 SEC 数字看,公司仍处于高亏损、低收入阶段,基本面不足以支撑趋势扭转,整体偏弱。"
   }
 }

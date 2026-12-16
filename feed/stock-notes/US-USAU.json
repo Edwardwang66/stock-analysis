@@ -1,14 +1,14 @@
 {
   "symbol": "US:USAU",
   "date": "2026-12-16",
-  "model": "rules",
-  "producer": "rule-notes",
-  "stance": "中性",
-  "thesis": "多头: USAU 属于 Basic Materials/Gold，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 7.09，20/50/200日均线约 8.18/10.18/14.17；TD9 下行5；52周位置 距高 -70.1%、2分位；SuperTrend(10,3) 空头·约 52 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -29.2%/-56.1%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "最近 SEC 10-K(2017-04-30) revenue=17.40M；net income=-9.09M；diluted/basic EPS=-0.55。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: Presenting on Emerging Growth Conference 98 Day 2 on December 10; Register to live stream(GlobeNewswire)；U.S. Gold Corp. to Participate in the Emerging Growth Conference December 10, 2026(PR Newswire)；U.S. GOLD CORP. TO PARTICIPATE IN 121 MINING INVESTMENT CONFERENCE IN LONDON, UNITED KINGDOM(PR Newswire)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行5；52周位置 距高 -70.1%、2分位；SuperTrend(10,3) 空头·约 52 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
+  "stance": "看空",
+  "thesis": "空方逻辑占主导。股价 7.001 低于 20 日均线 8.18、50 日均线 10.1748 和 200 日均线 14.1726,呈空头排列。近 20 日收益 -30.13%,近 60 日 -56.65%。SuperTrend 处于空头,约 52 个交易日前翻转,下行趋势已持续较久。52 周位置为距高点 -70.5%、区间 2 分位,接近一年低位。多方可依托的只有技术面的边际信号:缠论近似显示下行笔已接近中枢下沿并有背驰迹象,说明跌势动能可能在减弱;TD9 当前为下行 5,尚未进入 7–9 的短线衰竭区间,如果后续计数继续推进,可能出现阶段性的技术修复。不过背驰只是近似判断,不等于趋势反转。本次事实包没有提供技术评分。",
+  "earnings": "最近一期 10-Q(期末 2026-10-31)显示净利润为 -908.62 万,每股收益 -0.55,公司仍处于亏损状态。这符合勘探开发阶段金矿公司通常尚未形成稳定经营收入的一般特征,但这只是一般性认识,不是当日数据。事实包中的营收数字 1740.20 万来自期末 2017-04-30 的 10-K,与当前季度相隔多年,无法代表现状。本次没有取得最新一期的营收数据,因此无法判断当前的收入规模。",
+  "news": "近端三条标题都是参会类公告:公司将参加 12 月 10 日的 Emerging Growth Conference 并在线直播演示,另将参加在伦敦举行的 121 Mining Investment Conference。这类消息属于常规的投资者关系活动,可能有助于提升市场曝光或为后续融资沟通做铺垫,但标题本身不包含项目进展、资源量或融资条款等实质信息,无法据此判断基本面变化。",
+  "risks": "第一是持续亏损:最新季度净利润为 -908.62 万,而最新营收数据缺失,公司对外部融资的依赖可能较高。对于开发阶段的矿企,股权融资带来的稀释是常见风险。第二是趋势风险:股价处于 52 周区间 2 分位,SuperTrend 空头已持续约 52 个交易日,均线全面压制,下跌惯性仍在。第三是信息风险:可用的财报数据存在明显的时效断层,新闻也只有参会公告,基本面判断依据不足。第四,作为金矿股,股价还会受金价波动和项目审批进度影响。 本文仅信息参考,非投资建议。",
+  "view": "看空:USAU 处于空头排列、SuperTrend 空头、52 周 2 分位的深度下行趋势中,最新季度仍然亏损;缠论近似显示的背驰迹象和 TD9 下行 5 只提示跌势可能放缓,尚不足以扭转趋势判断。",
   "sources": [
     {
       "title": "Yahoo Finance chart: USAU",
@@ -33,7 +33,7 @@
   ],
   "methodology": {
     "td9": "下行5",
-    "week52": "距高 -70.1% · 2分位",
+    "week52": "距高 -70.5% · 2分位",
     "supertrend": "空头·约 52 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，有背驰迹象",
     "data": {
@@ -42,7 +42,7 @@
         "count": 5
       },
       "week52": {
-        "from_high_pct": -70.1,
+        "from_high_pct": -70.5,
         "percentile": 2
       },
       "supertrend": {
@@ -55,5 +55,10 @@
         "divergence": true
       }
     }
+  },
+  "fundamentals": {
+    "quality": "最新 10-Q(期末 2026-10-31)净利润为 -908.62 万,每股收益 -0.55,盈利质量为负。营收仅有 2017 年 10-K 的旧数据,无法评估当前的收入状况。",
+    "catalysts": "近端可见的事件只有 12 月 10 日的 Emerging Growth Conference 和伦敦 121 Mining Investment Conference 两项参会活动,属于曝光类事件,不是基本面催化剂。",
+    "verdict": "现有 SEC 数据只能确认公司持续亏损,缺少当期营收,基本面不足以支撑看多判断,整体偏弱。"
   }
 }

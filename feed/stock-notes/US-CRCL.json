@@ -1,14 +1,14 @@
 {
   "symbol": "US:CRCL",
   "date": "2026-12-16",
-  "model": "rules",
-  "producer": "rule-notes",
-  "stance": "中性",
-  "thesis": "多头: CRCL 属于 Financial Services/Capital Markets，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 40.37，20/50/200日均线约 47.16/64.60/83.86；TD9 下行4；52周位置 距高 -71.2%、0分位；SuperTrend(10,3) 空头·约 33 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -26.1%/-57.3%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "最近 SEC 10-Q(2026-09-30) revenue=282.47M；net income=329.50M；diluted/basic EPS=1.23。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: Cathie Wood Dumps $42M in Nvidia as She Buys the Crypto Crash(CCN)；Circle Internet Group (CRCL) Stock Looks Expensive Even After A 51% Fall(Simply Wall St.)；Opinion: “Crypto Is Done,” per Steve Eisman. Coinbase and Strategy Have the Most to Lose(TIKR)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行4；52周位置 距高 -71.2%、0分位；SuperTrend(10,3) 空头·约 33 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
+  "stance": "看空",
+  "thesis": "空方逻辑占主导。最新价 40.27 低于 20 日均线 47.1505、50 日均线 64.5992 和 200 日均线 83.8621,呈完整的空头排列。近 20 日收益 -26.29%,近 60 日收益 -57.43%。52 周位置距高点 -71.2%,处于 0 分位,也就是区间最低处。SuperTrend(10,3) 为空头,约 33 个交易日前翻转,趋势延续时间不短。缠论近似为下行笔。多方逻辑主要有两点:一是缠论近似显示股价接近中枢下沿并有背驰迹象,下跌动能可能在减弱;二是最近一期 10-Q 净利润为正,且新闻线索显示有知名机构在低位增持。TD9 当前为下行 4,尚未进入 7–9 的衰竭区间,短线暂无计数层面的超卖衰竭信号。事实包未提供技术评分。",
+  "earnings": "最近一期 SEC 财报为截至 2026-09-30 的 10-Q:营收约 2.82 亿美元,净利润约 3.29 亿美元,EPS 为 1.23。净利润高于营收,这一点不寻常,通常意味着当期可能有较大的非经营性收益或一次性项目,但事实包没有给出明细,无法确认来源。因此不宜把这期净利润直接视为主营盈利能力的体现。事实包也没有提供同比数据或指引。",
+  "news": "近端有三条标题线索。两条与 Cathie Wood 有关:一条称她在加密相关股票触及 52 周低点时进行增持,另一条称她减持了 4200 万美元的英伟达,同时在加密市场暴跌中加仓相关标的。这反映部分机构资金把当前位置视为逢低布局的机会,但标题未说明具体涉及的持仓规模。第三条来自 Simply Wall St.,标题认为 Circle Internet Group(CRCL)在下跌 51% 之后看起来仍然偏贵,表明市场对其估值存在分歧。以上均为标题层面的线索,尚未核实。",
+  "risks": "第一,股价走势与加密市场情绪高度相关,而新闻线索显示加密板块正处于大跌之中。股价位于 52 周 0 分位、SuperTrend 为空头,若加密市场继续走弱,下行趋势可能延续。第二,最近一期净利润高于营收,盈利质量存疑;若其中含有一次性收益,后续盈利可能明显回落。第三,有观点认为大跌后估值仍偏高,存在估值继续压缩的风险。第四,背驰迹象只是近似判断,TD9 也仅为下行 4,所谓企稳信号目前并不充分。 本文仅信息参考,非投资建议。",
+  "view": "看空:均线空头排列、SuperTrend 空头、52 周 0 分位共同指向弱势趋势,缠论接近中枢下沿的背驰迹象和机构低位增持的线索值得观察,但尚不足以扭转趋势判断。",
   "sources": [
     {
       "title": "Yahoo Finance chart: CRCL",
@@ -23,12 +23,12 @@
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001876042.json"
     },
     {
-      "title": "Cathie Wood Dumps $42M in Nvidia as She Buys the Crypto Crash",
-      "url": "https://finance.yahoo.com/markets/crypto/articles/cathie-wood-dumps-42m-nvidia-124510163.html"
+      "title": "Cathie Wood Buys Crypto Stocks As They Hit 52-Week Lows",
+      "url": "https://finance.yahoo.com/markets/crypto/articles/cathie-wood-buys-crypto-stocks-144400553.html"
     },
     {
-      "title": "Circle Internet Group (CRCL) Stock Looks Expensive Even After A 51% Fall",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/circle-internet-group-crcl-stock-110914877.html"
+      "title": "Cathie Wood Dumps $42M in Nvidia as She Buys the Crypto Crash",
+      "url": "https://finance.yahoo.com/markets/crypto/articles/cathie-wood-dumps-42m-nvidia-124510163.html"
     }
   ],
   "methodology": {
@@ -55,5 +55,10 @@
         "divergence": true
       }
     }
+  },
+  "fundamentals": {
+    "quality": "截至 2026-09-30 的 10-Q 显示营收约 2.82 亿美元、净利润约 3.29 亿美元、EPS 为 1.23。净利润超过营收,提示当期利润可能受非经营性因素影响,经常性盈利质量需结合更多披露判断。",
+    "catalysts": "潜在催化因素包括加密市场情绪是否企稳,以及机构资金在低位增持的动向能否持续,后者仅来自新闻标题线索。",
+    "verdict": "账面盈利为正,但利润结构存疑,且有外部观点认为估值在大跌后仍偏高,基本面暂不足以对冲技术面的弱势。"
   }
 }

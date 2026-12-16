@@ -1,14 +1,14 @@
 {
   "symbol": "US:OSCR",
   "date": "2026-12-16",
-  "model": "rules",
-  "producer": "rule-notes",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "中性",
-  "thesis": "多头: OSCR 属于 Healthcare/Healthcare Plans，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 22.95，20/50/200日均线约 25.26/29.49/25.80；TD9 下行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -40.4%、44分位；SuperTrend(10,3) 空头·约 20 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -23.1%/-25.2%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "最近 SEC 10-Q(2026-09-30) revenue=18.11M；net income=1.21B；diluted/basic EPS=3.59。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: Best Growth Stocks to Buy for December 16th(Zacks)；Here's Why You Should Add RenaissanceRe Stock to Your Portfolio Now(Zacks)；Here's Why Investors Should Retain MetLife Stock for Now(Zacks)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -40.4%、44分位；SuperTrend(10,3) 空头·约 20 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "空方逻辑：趋势面全面偏弱，最新价 22.82 低于 20 日均线 25.25、50 日均线 29.4844 和 200 日均线 25.7966，近 20 日跌 23.53%、近 60 日跌 25.6%。SuperTrend 为空头，约 20 个交易日前翻转；52 周位置距高点 -40.7%，处于 44 分位，回撤已经较深。多方逻辑：TD9 当前为下行 9，连续下行计数已到衰竭区，提示短线下跌动能可能衰竭，但这不代表趋势反转。缠论近似显示下行笔接近中枢下沿，并有背驰迹象，与 TD9 一起指向短线存在技术性反弹的可能。综合看，中期趋势偏空，短线超跌信号较密集，两者相互抵消。事实包本次没有提供技术评分。",
+  "earnings": "最近一期 SEC 数据来自 10-Q，期末为 2026-09-30。营收记为 1810.80 万，净利润记为 12.08 亿，EPS 为 3.59。需要提醒的是，这组数字内部不自洽：净利润远高于营收，在正常的健康险公司财报中不太可能出现，很可能是数据抓取或字段映射有误，例如营收口径取错。因此这组数字不宜直接用来判断盈利能力，建议以公司原始 10-Q 为准再核实。",
+  "news": "近端有三条新闻标题，都来自 Zacks。第一条讨论 2027 年定价纪律改善、成本压力缓解背景下的健康险公司，属于行业层面的正面线索，但从标题无法确认 OSCR 是否在入选之列。第二条是 12 月 16 日的成长股推荐榜单，属于常规筛选类内容，信息量有限。第三条是关于把 RenaissanceRe 纳入组合的文章，RenaissanceRe 是再保险公司，与 OSCR 没有直接关系。这些标题只是线索，未经核实，整体对个股的指向性较弱。",
+  "risks": "第一，技术趋势风险：股价位于三条均线之下，SuperTrend 处于空头，即使出现 TD9 衰竭反弹，也可能在 20 日均线 25.25 一带遇阻后延续下行。第二，数据可信度风险：本次财报数字明显异常，基本面判断缺乏可靠依据。第三，行业风险：作为个人与小团体健康险计划公司，OSCR 对医疗成本趋势、风险调整机制和政策补贴变化较敏感。这一点是一般性认识，并非来自当日数据。 本文仅信息参考,非投资建议。",
+  "view": "中性：OSCR 中期趋势仍偏空，但 TD9 下行 9 与缠论背驰迹象提示短线下跌可能衰竭，加之本期财报数字明显异常，暂不足以形成明确的方向判断。",
   "sources": [
     {
       "title": "Yahoo Finance chart: OSCR",
@@ -23,17 +23,17 @@
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001568651.json"
     },
     {
-      "title": "Best Growth Stocks to Buy for December 16th",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/best-growth-stocks-buy-december-095000424.html"
+      "title": "3 Health Insurers for 2027 as Pricing Discipline Eases Cost Pressures",
+      "url": "https://finance.yahoo.com/healthcare/articles/3-health-insurers-2027-pricing-124700887.html"
     },
     {
-      "title": "Here's Why You Should Add RenaissanceRe Stock to Your Portfolio Now",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/heres-why-add-renaissancere-stock-151600151.html"
+      "title": "Best Growth Stocks to Buy for December 16th",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/best-growth-stocks-buy-december-095000424.html"
     }
   ],
   "methodology": {
     "td9": "下行9(防衰竭)",
-    "week52": "距高 -40.4% · 44分位",
+    "week52": "距高 -40.7% · 44分位",
     "supertrend": "空头·约 20 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，有背驰迹象",
     "data": {
@@ -42,7 +42,7 @@
         "count": 9
       },
       "week52": {
-        "from_high_pct": -40.4,
+        "from_high_pct": -40.7,
         "percentile": 44
       },
       "supertrend": {
@@ -55,5 +55,10 @@
         "divergence": true
       }
     }
+  },
+  "fundamentals": {
+    "quality": "事实包中的 10-Q 数据（期末 2026-09-30）显示营收 1810.80 万、净利润 12.08 亿、EPS 3.59。净利润高于营收，数据疑似有误，无法据此评估盈利质量，需要以原始财报核实。",
+    "catalysts": "行业层面有关于定价纪律改善、成本压力缓解的报道线索，若属实，可能对健康险板块整体构成支撑，但尚未与 OSCR 个股直接挂钩。",
+    "verdict": "财报数字存在明显异常，基本面结论暂时无法成立，当前判断主要依赖技术面信号。"
   }
 }

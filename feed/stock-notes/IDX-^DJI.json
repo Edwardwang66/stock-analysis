@@ -1,14 +1,14 @@
 {
   "symbol": "IDX:^DJI",
   "date": "2026-12-16",
-  "model": "rules",
-  "producer": "rule-notes",
-  "stance": "中性",
-  "thesis": "多头: ^DJI 属于 unknown sector/unknown industry，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 47705.95，20/50/200日均线约 49845.23/51161.55/50818.34；TD9 下行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -12.9%、27分位；SuperTrend(10,3) 空头·约 21 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -6.0%/-8.0%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "本轮未从 IDX 交易所/公司公告源 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Stock market today: Dow sinks, S&P 500 and Nasdaq drift higher as Nvidia stock rebounds(Yahoo Finance)；Nvidia, Micron lead stocks' bid to claw back $4 trillion December wipeout: Chart of the Day(Yahoo Finance)；Dow Jones Today: What Investors Should Watch Ahead of the Opening Bell(24/7 Wall St.)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -12.9%、27分位；SuperTrend(10,3) 空头·约 21 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
+  "stance": "看空",
+  "thesis": "本次分析对象是道琼斯工业平均指数(^DJI),最新点位 47521.61。偏空的一面:指数已跌破全部三条均线,20 日均线 49836.0109、50 日均线 51157.8629、200 日均线 50817.423 都在当前点位上方;近 20 日涨跌幅 -6.38%,近 60 日 -8.37%;SuperTrend(10,3) 约 21 个交易日前翻为空头并维持至今;52 周位置距高点 -13.2%,处于区间 25 分位,趋势结构偏弱。偏多或反弹的一面:TD9 下行计数已到 9,属于短线下跌衰竭区,但这只提示跌势可能放缓,不代表趋势反转;缠论近似显示当前为下行笔,接近中枢下沿,并有背驰迹象,短线存在技术性反弹的条件。另外,50 日均线仍略高于 200 日均线,中期均线结构尚未完全转空。事实包没有提供技术评分,无法据此排序。",
+  "earnings": "本次没有取得财报数据。该标的是股指而非单一公司,事实包中也没有 SEC 财报数字,因此无法摘录或解读盈利情况。",
+  "news": "近端新闻有三条线索。Investor's Business Daily 的标题称道指下跌,原因是 Salesforce 和 UnitedHealth 走弱,同时 Anthropic 和 Nvidia 走强。Reuters 的标题称华尔街因 AI 板块回暖而高开。Yahoo Finance 的标题称道指下跌,而标普 500 与纳指随 Nvidia 反弹小幅走高。这些标题提示的格局是:资金偏向 AI 和科技方向,道指因成分股权重受个别大盘蓝筹拖累,表现弱于科技权重更高的指数。以上仅为标题线索,具体涨跌幅度和成因未经核实。",
+  "risks": "第一,指数跌破 200 日均线 50817.423 后,若反弹无法收复该位置,下跌趋势可能延续,SuperTrend 空头信号也会继续有效。第二,道指是价格加权指数,UnitedHealth 这类高价成分股的个股利空会对指数产生放大拖累。从标题看,近期拖累指数的正是此类个股。第三,如果资金持续向 AI 和科技集中,道指可能继续相对跑输纳指和标普 500。反方向的风险是:TD9 下行 9 加上缠论背驰迹象,可能触发短线急速反弹,单纯追随空头趋势容易在短期内被反抽。 本文仅信息参考,非投资建议。",
+  "view": "看空:道指位于全部均线之下,SuperTrend 维持空头,52 周位置处于 25 分位,中期趋势偏弱;但 TD9 下行计数到 9,缠论显示接近中枢下沿且有背驰迹象,短线需防范技术性反弹。",
   "sources": [
     {
       "title": "Yahoo Finance chart: ^DJI",
@@ -19,17 +19,17 @@
       "url": "https://finance.yahoo.com/quote/^DJI/news/"
     },
     {
-      "title": "Stock market today: Dow sinks, S&P 500 and Nasdaq drift higher as Nvidia stock rebounds",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sinks-sp-500-and-nasdaq-drift-higher-as-nvidia-stock-rebounds-144013819.html"
+      "title": "Stock Market Today: Dow Falls As Salesforce, UnitedHealth Slide; Anthropic, Nvidia Shares Rally (Live Coverage)",
+      "url": "https://finance.yahoo.com/m/e984e570-ded6-3ce1-bf95-659486a14b54/stock-market-today%3A-dow-falls.html"
     },
     {
-      "title": "Nvidia, Micron lead stocks' bid to claw back $4 trillion December wipeout: Chart of the Day",
-      "url": "https://finance.yahoo.com/markets/article/nvidia-micron-lead-stocks-bid-to-claw-back-4-trillion-december-wipeout-chart-of-the-day-130225048.html"
+      "title": "Wall St opens higher open as AI sector recovers",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/wall-st-opens-higher-open-144228859.html"
     }
   ],
   "methodology": {
     "td9": "下行9(防衰竭)",
-    "week52": "距高 -12.9% · 27分位",
+    "week52": "距高 -13.2% · 25分位",
     "supertrend": "空头·约 21 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，有背驰迹象",
     "data": {
@@ -38,8 +38,8 @@
         "count": 9
       },
       "week52": {
-        "from_high_pct": -12.9,
-        "percentile": 27
+        "from_high_pct": -13.2,
+        "percentile": 25
       },
       "supertrend": {
         "dir": "down",
