@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "id": "hl-monitor-2026-12-16T2213Z",
+  "kind": "routine",
+  "produced_at": "2026-12-16T22:13:47Z",
+  "asof_data": "2026-12-16",
+  "producer": {
+    "name": "hyperliquid-monitor",
+    "agent_role": "crowding-monitor",
+    "run_url": "https://github.com/Edwardwang66/stock-analysis/actions/runs/49918058998"
+  },
+  "alerts": [
+    {
+      "level": "info",
+      "code": "funding-extreme",
+      "message": "PNUT 资金费年化 315%(OI $0M)——挤压/单边持仓信号。",
+      "tickers": [
+        "PNUT"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "funding-extreme",
+      "message": "STRK 资金费年化 -123%(OI $11M)——挤压/单边持仓信号。",
+      "tickers": [
+        "STRK"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "afterhours-proxy",
+      "message": "24/7 美股代理:SP500 永续 24h +1.05% (mark 6972.2,$501M/日)——盘后/周末缺口参考。",
+      "tickers": []
+    }
+  ],
+  "contribution": {
+    "type": "regime_update",
+    "summary": "HL 衍生品情报:24 流动永续持仓面,跨所错位 59,HIP-3 24/7 资产 130。"
+  },
+  "notes": "数据源 Hyperliquid 公开 info 接口;HIP-3 永续价为 mark 价,仅作参考,非证券报价。",
+  "signature": {
+    "alg": "HMAC-SHA256",
+    "key_id": "default",
+    "value": "3f0456a925c863d54b5d7812ba8ca7aba28e2524ba559b8eb147a5af35594cfa"
+  }
+}
