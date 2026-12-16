@@ -32,7 +32,7 @@ export default function PreIpoPerps({ items, pipo }: { items: HlAsset[]; pipo: P
           {x.symbol === "SPACEX" ? "SpaceX" : x.symbol === "ANTHROPIC" ? "Anthropic" : x.symbol === "OPENAI" ? "OpenAI" : x.symbol}
           {" "}${fmt(x.mark)} {x.chg24h != null ? `${x.chg24h >= 0 ? "+" : ""}${(x.chg24h * 100).toFixed(1)}%` : ""}
           <Spark vals={pipo.map((pt) => pt.marks?.[x.symbol]).filter((v): v is number => v != null).slice(-30)} />
-          {x.funding_apr != null && x.funding_apr > 0.3 && <span style={{ color: "#f7b500" }}> 🔥{(x.funding_apr * 100).toFixed(0)}%</span>}
+          {x.funding_apr != null && x.funding_apr > 0.3 && <span style={{ color: "var(--warn)" }}> 🔥{(x.funding_apr * 100).toFixed(0)}%</span>}
         </span>
       ))}
       <span className="src">{t("desk.preipo.note")}</span>

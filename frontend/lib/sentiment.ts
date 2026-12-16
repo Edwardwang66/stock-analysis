@@ -32,9 +32,10 @@ export async function getFearGreed(lang: Lang = getLang()): Promise<FearGreed | 
 }
 
 export function fngColor(value: number): string {
-  if (value <= 25) return "#ef5350";
-  if (value <= 45) return "#f7935a";
-  if (value <= 55) return "#f7b500";
-  if (value <= 75) return "#9ccc65";
-  return "#26a69a";
+  // 恐惧到贪婪是固定的红 → 黄 → 绿,不随涨跌配色对调
+  if (value <= 25) return "var(--red)";
+  if (value <= 45) return "color-mix(in srgb, var(--red) 50%, var(--warn))";
+  if (value <= 55) return "var(--warn)";
+  if (value <= 75) return "color-mix(in srgb, var(--green) 50%, var(--warn))";
+  return "var(--green)";
 }

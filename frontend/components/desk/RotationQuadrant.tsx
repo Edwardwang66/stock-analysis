@@ -19,7 +19,7 @@ export default function RotationQuadrant({ rows, rs }: { rows: Row[]; rs: RsTabl
       if (!r.symbol.startsWith("US:")) continue;
       const v = rs.ranks[r.symbol.slice(3)];
       if (!v || v.rs == null || v.r63 == null) continue;
-      const color = r.tags.includes("watch") ? "#f7b500" : r.tags.includes("salp") ? "#26c6da" : (r.score ?? 0) >= 80 ? "#26a69a" : "#787b86";
+      const color = r.tags.includes("watch") ? "var(--warn)" : r.tags.includes("salp") ? "var(--cyan)" : (r.score ?? 0) >= 80 ? "var(--up)" : "var(--muted)";
       out.push({ symbol: r.symbol, name: nameOf(r.symbol, lang), rs: v.rs, r63: v.r63, r126: v.r126 ?? null, color });
     }
     return out;

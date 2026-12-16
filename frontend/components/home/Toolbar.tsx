@@ -1,8 +1,5 @@
 "use client";
 // 首页工具条:看板涨跌统计、排序方式、手动刷新、更新时间,以及时钟、语言、时区切换。
-import LangSelect from "@/components/LangSelect";
-import LiveClock from "@/components/LiveClock";
-import TzSelect from "@/components/TzSelect";
 import { useT } from "@/lib/i18n";
 import { agoShort, fmtTime, type TzKey } from "@/lib/timefmt";
 
@@ -42,9 +39,6 @@ export default function Toolbar({ stats, sortMode, onSort, loading, onRefresh, l
           {t("home.toolbar.updated", { time: fmtTime(lastUpdated, tzKey), ago: agoShort(lastUpdated, now) })}
         </span>
       )}
-      <LiveClock />
-      <LangSelect />
-      <TzSelect />
     </div>
   );
 }

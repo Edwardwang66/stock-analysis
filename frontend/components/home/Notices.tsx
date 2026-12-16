@@ -15,7 +15,7 @@ export function FiredAlerts({ alerts, onDismiss }: { alerts: PriceAlert[]; onDis
     name: nameOf(a.symbol, lang), op: a.dir === "above" ? "≥" : "≤", target: a.target, price: String(a.triggeredPrice),
   })).join(" · ");
   return (
-    <div className="hint" style={{ borderColor: "var(--up)", background: "rgba(38,166,154,.08)" }}>
+    <div className="hint" style={{ borderColor: "var(--up)", background: "var(--up-soft)" }}>
       ⏰ {t("home.alerts.fired", { items })}
       <button className="btn subtle" style={{ marginLeft: 10, padding: "2px 10px", fontSize: 12 }}
         onClick={onDismiss}>{t("home.alerts.dismiss")}</button>

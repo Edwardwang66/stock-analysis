@@ -26,8 +26,8 @@ export default function LiveFeed({ live, evFilter, setEvFilter, tzKey, nowTick }
       <h2>⚡ {t("desk.live.title", { time: fmtTime(live.at, tzKey), ago: agoShort(live.at, nowTick), quoted: live.quoted, size: live.pool_size })}
         {live.producer && (
           <span className="badge" style={{ marginLeft: 8, fontSize: 11,
-            color: live.producer === "watchdog" ? "#f7b500" : "#26c6da",
-            borderColor: live.producer === "watchdog" ? "#f7b500" : "#26c6da" }}>
+            color: live.producer === "watchdog" ? "var(--warn)" : "var(--cyan)",
+            borderColor: live.producer === "watchdog" ? "var(--warn)" : "var(--cyan)" }}>
             {live.producer === "actions-backup" ? t("desk.live.producerHeartbeat") : live.producer === "watchdog" ? t("desk.live.producerWatchdog") : t("desk.live.producerOther")}
           </span>
         )}
@@ -53,8 +53,8 @@ export default function LiveFeed({ live, evFilter, setEvFilter, tzKey, nowTick }
             <Link key={i} href={`/symbol/?s=${encodeURIComponent(e.symbol)}`} className="signal" style={{ alignItems: "baseline" }}>
               <span>
                 <span className="badge" style={{ marginRight: 8, fontSize: 11,
-                  color: e.type === EVENT_LOW ? DOWN : e.type === EVENT_HIGH ? UP : "#f7b500",
-                  borderColor: e.type === EVENT_LOW ? DOWN : e.type === EVENT_HIGH ? UP : "#f7b500" }}>{eventLabel(t, e.type)}</span>
+                  color: e.type === EVENT_LOW ? DOWN : e.type === EVENT_HIGH ? UP : "var(--warn)",
+                  borderColor: e.type === EVENT_LOW ? DOWN : e.type === EVENT_HIGH ? UP : "var(--warn)" }}>{eventLabel(t, e.type)}</span>
                 {nameOf(e.symbol, lang)} <span className="src">{e.symbol.replace(/^US:/, "")}</span>
               </span>
               <span className="src">{eventText(t, e)} @ {fmt(e.price)}</span>

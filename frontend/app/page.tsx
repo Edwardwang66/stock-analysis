@@ -3,8 +3,6 @@
 import { useMemo } from "react";
 
 import Heatmap from "@/components/Heatmap";
-import Nav from "@/components/Nav";
-import SearchBox from "@/components/SearchBox";
 import IndexStrip from "@/components/home/IndexStrip";
 import { LiveTicker, NightMovers, TodayMovers } from "@/components/home/MoverBars";
 import { Disclaimer, FiredAlerts, FreeSourceHint, StaleNotice } from "@/components/home/Notices";
@@ -51,12 +49,9 @@ export default function Home() {
   return (
     <div className="container">
       <div className="header">
-        <h1>📈 {t("home.title")}</h1>
+        <h1>{t("home.title")}</h1>
         <span className="tag">{t("home.tagline")}</span>
       </div>
-      <Nav />
-
-      <div className="search"><SearchBox /></div>
 
       <IndexStrip fng={fng} idxList={idxList} idxQuotes={idxQuotes} history={history} />
 

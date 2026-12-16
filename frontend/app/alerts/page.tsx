@@ -1,7 +1,6 @@
 "use client";
 // ⏰ 告警中心:价格提醒统一管理(纯前端 localStorage;闭市时夜盘永续价也参与触发)。
 import Link from "next/link";
-import Nav from "@/components/Nav";
 import { useEffect, useMemo, useState } from "react";
 import { addAlert, checkAlerts, clearTriggered, getAlerts, notify, removeAlert, type PriceAlert } from "@/lib/alerts";
 import { getQuotes, type Quote } from "@/lib/datasource";
@@ -9,7 +8,6 @@ import { nameOf } from "@/lib/markets";
 import { useLang, useT } from "@/lib/i18n";
 import { useNightQuotes } from "@/lib/nightquotes";
 import { marketStatus } from "@/lib/marketstatus";
-import LangSelect from "@/components/LangSelect";
 
 export default function AlertsPage() {
   const lang = useLang();
@@ -100,12 +98,10 @@ export default function AlertsPage() {
   return (
     <div className="container">
       <div className="header">
-        <h1>⏰ {t("alerts.header.title")}</h1>
+        <h1>{t("alerts.header.title")}</h1>
         <span className="tag">{t("alerts.header.tag")}</span>
         <span style={{ marginLeft: "auto" }} />
-        <LangSelect />
       </div>
-      <Nav />
 
       <div className="section">
         <h2>{t("alerts.create.title")}</h2>

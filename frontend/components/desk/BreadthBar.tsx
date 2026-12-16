@@ -15,7 +15,10 @@ export default function BreadthBar({ rows, quotes }: { rows: Row[]; quotes: Quot
     if (i === -1) i = 5;
     cnt[i]++;
   }
-  const colors = ["#b71c1c", "#ef5350", "#f1979b", "#9bd4b1", "#26a69a", "#0b8043"];
+  const colors = [
+    "color-mix(in srgb, var(--down) 78%, var(--text))", "var(--down)", "color-mix(in srgb, var(--down) 45%, var(--panel))",
+    "color-mix(in srgb, var(--up) 45%, var(--panel))", "var(--up)", "color-mix(in srgb, var(--up) 78%, var(--text))",
+  ];
   const labels = ["<-3%", "-3~-1", "-1~0", "0~1", "1~3", ">3%"];
   const total = pcs.length;
   const up = pcs.filter((x) => x > 0).length;

@@ -20,7 +20,7 @@ function NightBadge({ symbol }: { symbol: string }) {
   const funding = nq.fundingApr != null ? (nq.fundingApr * 100).toFixed(0) + "%" : "—";
   return (
     <span className="badge" title={t("symbol.header.nightTitle", { symbol: nq.hlSymbol, funding })}
-      style={{ marginLeft: 10, fontSize: 12, color: (nq.chg24h ?? 0) >= 0 ? "#26a69a" : "#ef5350" }}>
+      style={{ marginLeft: 10, fontSize: 12, color: (nq.chg24h ?? 0) >= 0 ? "var(--up)" : "var(--down)" }}>
       🌙 {t("symbol.header.night", { price: nq.mark.toLocaleString(undefined, { maximumFractionDigits: 2 }) })}
       {nq.chg24h != null && ` ${nq.chg24h >= 0 ? "+" : ""}${(nq.chg24h * 100).toFixed(2)}% (24h)`}
     </span>
@@ -41,7 +41,7 @@ export default function SymbolHeader({ symbol, quote }: { symbol: string; quote:
       <h1>{nameOf(symbol, lang)}</h1>
       <NightBadge symbol={symbol} />
       <span className="muted">{symbol}</span>
-      <button className="btn" style={{ background: starred ? "var(--accent)" : "transparent", border: "1px solid var(--border)" }}
+      <button type="button" className={starred ? "btn" : "btn subtle"} aria-pressed={starred}
         onClick={() => { toggleWatchlist(symbol); setStarred(inWatchlist(symbol)); }}>
         {starred ? `★ ${t("symbol.header.watching")}` : `☆ ${t("symbol.header.watch")}`}
       </button>

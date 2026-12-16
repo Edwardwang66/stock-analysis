@@ -173,9 +173,6 @@ const widgets = {
     loading: "Loading news…",
     note: "Headlines come from Yahoo Finance (English); links open an external site. Free source, for reference only.",
   },
-  search: {
-    placeholder: "Search: Apple / AAPL / Moutai / 0700 / BTC … (press / to focus)",
-  },
   heatmap: {
     loading: "Loading heatmap…",
     modePct: "Change",

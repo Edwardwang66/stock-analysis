@@ -18,7 +18,7 @@ export default function CryptoSentiment({ crypto, venues }: Props) {
         pos: ((crypto.pct_positive_funding ?? 0) * 100).toFixed(0),
         oi: ((crypto.total_oi_usd ?? 0) / 1e9).toFixed(1),
       })}
-      {crypto.crowding_flag && <span style={{ color: "#f7b500" }}> · ⚠ {t("desk.crypto.crowded")}</span>}
+      {crypto.crowding_flag && <span style={{ color: "var(--warn)" }}> · ⚠ {t("desk.crypto.crowded")}</span>}
       {!!crypto.funding_extremes?.length && (
         <> · {t("desk.crypto.extremes", { list: crypto.funding_extremes.slice(0, 3).map((c) => `${c.coin} ${((c.funding_apr ?? 0) * 100).toFixed(0)}%`).join(" / ") })}</>
       )}

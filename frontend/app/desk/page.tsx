@@ -1,7 +1,6 @@
 "use client";
 // 📋 总览:三个标签池(自选 / SA LP / 评分档)合并成一张表,上方是当日要点与盘中、夜盘各区块。
 // 这里只做状态接线与区块编排;取数在 components/desk 的 hooks 里,每个区块一个组件。
-import Nav from "@/components/Nav";
 import { useMemo, useState } from "react";
 import BreadthBar from "@/components/desk/BreadthBar";
 import BriefingCard from "@/components/desk/BriefingCard";
@@ -55,7 +54,6 @@ export default function DeskPage() {
   return (
     <div className="container">
       <DeskHeader count={rows.length} scr={scr} />
-      <Nav />
 
       {loading ? <div className="loading">{t("state.loading")}</div> : (
         <>

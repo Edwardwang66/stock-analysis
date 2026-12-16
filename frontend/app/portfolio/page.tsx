@@ -1,14 +1,11 @@
 "use client";
 import Link from "next/link";
-import Nav from "@/components/Nav";
 import { useEffect, useMemo, useState } from "react";
 import { getQuotes, type Quote } from "@/lib/datasource";
 import { getForex, type Forex } from "@/lib/forex";
 import { nameOf } from "@/lib/markets";
 import { addHolding, getHoldings, removeHolding, type Holding } from "@/lib/portfolio";
 import { agoShort, fmtTime, useNow, useTz } from "@/lib/timefmt";
-import LiveClock from "@/components/LiveClock";
-import LangSelect from "@/components/LangSelect";
 import { useLang, useT } from "@/lib/i18n";
 import { useNightQuotes } from "@/lib/nightquotes";
 import { NAME_DB } from "@/lib/names";
@@ -93,13 +90,10 @@ export default function PortfolioPage() {
   return (
     <div className="container">
       <div className="header">
-        <h1>💼 {t("portfolio.header.title")}</h1>
-        <LangSelect />
+        <h1>{t("portfolio.header.title")}</h1>
         <span className="tag">{t("portfolio.header.tag")}</span>
-        <span style={{ marginLeft: "auto" }}><LiveClock /></span>
         {updatedAt && <span className="src">{t("portfolio.header.valuedAt", { time: fmtTime(updatedAt, tzKey), ago: agoShort(updatedAt, nowTick) })}</span>}
       </div>
-      <Nav />
 
       <div className="section">
         <h2>{t("portfolio.add.title")}</h2>
@@ -127,7 +121,7 @@ export default function PortfolioPage() {
             const withMv = rows.filter((r) => r.mv != null && r.mv > 0);
             if (withMv.length < 2) return null;
             const total = withMv.reduce((s2, r) => s2 + (r.mv as number), 0);
-            const palette = ["#4c8dff", "#26a69a", "#f7b500", "#ab47bc", "#26c6da", "#ef5350", "#9ccc65", "#ff8a65", "#7986cb", "#787b86"];
+            const palette = ["var(--info)", "var(--green)", "var(--warn)", "var(--violet)", "var(--cyan)", "var(--red)", "color-mix(in srgb, var(--green) 50%, var(--warn))", "color-mix(in srgb, var(--red) 50%, var(--warn))", "color-mix(in srgb, var(--info) 50%, var(--violet))", "var(--muted)"];
             const sorted = [...withMv].sort((a, b) => (b.mv as number) - (a.mv as number));
             return (
               <div className="section" style={{ marginBottom: 12 }}>

@@ -6,6 +6,10 @@
 
 [`docs/refactor-plan.md`](docs/refactor-plan.md) 的阶段 0–6 已在 2026-12-16 全部完成，文件保留作记录。其中第 2 节已确认的决策 D1–D6 仍然有效，改变决策前先问用户；第 4 节记录了仍需用户处理的事项。新工作不再按那份清单推进。
 
+## 界面交互重构进行中
+
+前端正按 [`docs/ui-plan.md`](docs/ui-plan.md) 分阶段重构交互。改前端前先读它的第 3 节（决策 U1–U8）和第 4 节（清单），做完一项勾一项。新的界面代码用 `components/shell/` 的外壳、`components/ui/` 的基础组件和 `app/globals.css` 里的设计变量，不要再写死色值或自拼页眉导航。
+
 ## 必须遵守
 
 - **feed 数据只进 `data` 分支**：写入任务一律 `python -m stock_core.feed.publish checkout` → 生产者 → `python -m stock_core.feed.publish publish -m "..." --author "xxx[bot]" <文件或子目录>`。不要在工作流里 `git add feed`，也不要往 `main` 推数据。`tests/test_workflow_policy.py` 会拦住。

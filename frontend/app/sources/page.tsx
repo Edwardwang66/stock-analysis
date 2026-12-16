@@ -1,16 +1,14 @@
 "use client";
 import Link from "next/link";
-import Nav from "@/components/Nav";
 import { useEffect, useState } from "react";
 import { SOURCES, type SourceStatus } from "@/lib/sources";
 import { getForex, type Forex } from "@/lib/forex";
 import { getCrossExchange, type ExPrice } from "@/lib/multiprice";
-import LangSelect from "@/components/LangSelect";
 import { useT } from "@/lib/i18n";
 import { clearErrors, readErrors } from "@/components/ErrorCollector";
 
-const UP = "#26a69a", DOWN = "#ef5350";
-const STATUS_C: Record<SourceStatus, string> = { live: UP, available: "#f7b500", unavailable: DOWN };
+const UP = "var(--up)", DOWN = "var(--down)";
+const STATUS_C: Record<SourceStatus, string> = { live: UP, available: "var(--warn)", unavailable: DOWN };
 
 export default function SourcesPage() {
   const t = useT();
@@ -32,12 +30,10 @@ export default function SourcesPage() {
     <div className="container">
       <div className="header">
         <h1>{t("sources.header.title")}</h1>
-        <LangSelect />
         <span className="tag">
-          {t("sources.status.live")} <b style={{ color: UP }}>{counts.live || 0}</b> · {t("sources.status.available")} <b style={{ color: "#f7b500" }}>{counts.available || 0}</b> · {t("sources.status.unavailable")} <b style={{ color: DOWN }}>{counts.unavailable || 0}</b>{t("sources.header.tested")}
+          {t("sources.status.live")} <b style={{ color: UP }}>{counts.live || 0}</b> · {t("sources.status.available")} <b style={{ color: "var(--warn)" }}>{counts.available || 0}</b> · {t("sources.status.unavailable")} <b style={{ color: DOWN }}>{counts.unavailable || 0}</b>{t("sources.header.tested")}
         </span>
       </div>
-      <Nav />
 
       <div className="section">
         <h2>{t("sources.method.title")}</h2>

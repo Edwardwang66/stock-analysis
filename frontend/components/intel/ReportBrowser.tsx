@@ -39,7 +39,7 @@ function ReportRow({ r, open, detail, onClick, tzKey }: {
   const t = useT();
   return (
     <>
-      <tr onClick={onClick} style={{ cursor: "pointer", background: open ? "rgba(76,141,255,.08)" : undefined }}>
+      <tr onClick={onClick} style={{ cursor: "pointer", background: open ? "var(--accent-soft)" : undefined }}>
         <td className="src">{fmtDateTime(r.produced_at, tzKey)}</td>
         <td><span className="badge">{kindLabel(t, r.kind)}</span></td>
         <td>{r.producer}{r.agent_role ? <span className="src"> ({r.agent_role})</span> : null}</td>

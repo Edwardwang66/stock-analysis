@@ -3,14 +3,26 @@ import { useEffect, useRef, useState } from "react";
 import { createChart, ColorType, LineStyle, CrosshairMode, PriceScaleMode, type IChartApi } from "lightweight-charts";
 import type { Bar } from "@/lib/datasource";
 import { useT } from "@/lib/i18n";
+import { cssVar, useResolvedTheme, useUpDown } from "@/lib/prefs";
 import { anchoredVwap, sma, superTrend, tdSetup, ttmSqueeze, vsaSignals } from "@/lib/indicators";
 import { computeChan } from "@/lib/chan";
 
 const MA = [
-  { period: 20, color: "#4c8dff" },
-  { period: 50, color: "#f7b500" },
-  { period: 200, color: "#ab47bc" },
-];
+  { period: 20, tone: "info" },
+  { period: 50, tone: "warn" },
+  { period: 200, tone: "violet" },
+] as const;
+
+/** 画布只认具体色值:从样式表读当前主题与涨跌配色下的设计变量。带透明度的用 8 位十六进制。 */
+function chartPalette() {
+  const up = cssVar("--up", "#0b8468"), down = cssVar("--down", "#cc3d34"), muted = cssVar("--muted", "#66635b");
+  return {
+    bg: cssVar("--panel", "#ffffff"), text: cssVar("--text", "#1f1e1c"), grid: cssVar("--border", "#e3e0d6"),
+    up, down, upFade: `${up}80`, downFade: `${down}80`, muted, mutedFade: `${muted}8c`,
+    warn: cssVar("--warn", "#9a6200"), info: cssVar("--info", "#2c69bb"),
+    violet: cssVar("--violet", "#8549b0"), cyan: cssVar("--cyan", "#0b7f92"),
+  };
+}
 
 function fmtDate(t: number): string {
   const d = new Date(t * 1000);
@@ -28,7 +40,7 @@ export default function Chart({
   /** 对比叠加:右轴切百分比模式,两边都按首值归一(TradingView 同款体验) */
   compare?: { name: string; bars: Bar[] } | null;
   /** 支撑压力水平线组(如 周Pivot),由「支撑压力」开关控制显示 */
-  levels?: { price: number; label: string; color?: string }[] | null;
+  levels?: { price: number; label: string; tone?: "up" | "upFade" | "down" | "downFade" | "muted" }[] | null;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const legendRef = useRef<HTMLDivElement>(null);
@@ -44,6 +56,8 @@ export default function Chart({
   const [showVsa, setShowVsa] = useState(false); // VSA 量价信号(四类)
   const [full, setFull] = useState(false); // 全屏
   const t = useT();
+  const theme = useResolvedTheme();  // 主题或涨跌配色变了就重建图表
+  const updown = useUpDown();
   useEffect(() => {
     if (!full) return;
     const h = (e: KeyboardEvent) => { if (e.key === "Escape") setFull(false); };
@@ -53,20 +67,21 @@ export default function Chart({
 
   useEffect(() => {
     if (!ref.current || !bars.length) return;
+    const c = chartPalette();
     const chart = createChart(ref.current, {
       height: full ? Math.max(420, window.innerHeight - 110) : 440,
-      layout: { background: { type: ColorType.Solid, color: "#131722" }, textColor: "#d1d4dc" },
-      grid: { vertLines: { color: "#2a2e39" }, horzLines: { color: "#2a2e39" } },
-      timeScale: { timeVisible: true, secondsVisible: false, borderColor: "#2a2e39" },
-      rightPriceScale: { borderColor: "#2a2e39" },
+      layout: { background: { type: ColorType.Solid, color: c.bg }, textColor: c.text },
+      grid: { vertLines: { color: c.grid }, horzLines: { color: c.grid } },
+      timeScale: { timeVisible: true, secondsVisible: false, borderColor: c.grid },
+      rightPriceScale: { borderColor: c.grid },
       crosshair: { mode: CrosshairMode.Normal },
       autoSize: true,
     });
     chartRef.current = chart;
 
     const candles = chart.addCandlestickSeries({
-      upColor: "#26a69a", downColor: "#ef5350", borderVisible: false,
-      wickUpColor: "#26a69a", wickDownColor: "#ef5350",
+      upColor: c.up, downColor: c.down, borderVisible: false,
+      wickUpColor: c.up, wickDownColor: c.down,
     });
     candles.setData(bars.map((b) => ({ time: b.time as any, open: b.open, high: b.high, low: b.low, close: b.close })));
 
@@ -74,13 +89,13 @@ export default function Chart({
     vol.priceScale().applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
     vol.setData(bars.map((b) => ({
       time: b.time as any, value: b.volume,
-      color: b.close >= b.open ? "rgba(38,166,154,.5)" : "rgba(239,83,80,.5)",
+      color: b.close >= b.open ? c.upFade : c.downFade,
     })));
 
     // 对比模式:右轴切百分比(各序列按首个可见值归一),叠加对比线
     if (compare && compare.bars.length) {
       chart.priceScale("right").applyOptions({ mode: PriceScaleMode.Percentage });
-      chart.addLineSeries({ color: "#26c6da", lineWidth: 2, priceLineVisible: false })
+      chart.addLineSeries({ color: c.cyan, lineWidth: 2, priceLineVisible: false })
         .setData(compare.bars.map((b) => ({ time: b.time as any, value: b.close })));
     }
 
@@ -89,7 +104,7 @@ export default function Chart({
       for (const m of MA) {
         const s = sma(closes, m.period);
         const data = bars.map((b, i) => (s[i] != null ? { time: b.time as any, value: s[i] as number } : null)).filter(Boolean) as any[];
-        if (data.length) chart.addLineSeries({ color: m.color, lineWidth: 1, priceLineVisible: false, lastValueVisible: false }).setData(data);
+        if (data.length) chart.addLineSeries({ color: c[m.tone], lineWidth: 1, priceLineVisible: false, lastValueVisible: false }).setData(data);
       }
     }
 
@@ -103,7 +118,7 @@ export default function Chart({
         if (b.low < seg[loI].low) loI = i;
         if (b.high > seg[hiI].high) hiI = i;
       });
-      for (const [aIdx, color, label] of [[off + loI, "#26c6da", t("widgets.chart.series.avwapLow")], [off + hiI, "#ab47bc", t("widgets.chart.series.avwapHigh")]] as const) {
+      for (const [aIdx, color, label] of [[off + loI, c.cyan, t("widgets.chart.series.avwapLow")], [off + hiI, c.violet, t("widgets.chart.series.avwapHigh")]] as const) {
         const av = anchoredVwap(bars, aIdx);
         const series = chart.addLineSeries({ color, lineWidth: 2, lineStyle: LineStyle.Solid,
           priceLineVisible: false, lastValueVisible: true, title: label, crosshairMarkerVisible: false });
@@ -121,7 +136,7 @@ export default function Chart({
       const upMove = loI < hiI; // 低点在前 = 上行段回撤
       for (const r of [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1]) {
         const price = upMove ? hi - (hi - lo) * r : lo + (hi - lo) * r;
-        candles.createPriceLine({ price, color: r === 0.5 ? "#f7b500" : "rgba(120,123,134,0.55)",
+        candles.createPriceLine({ price, color: r === 0.5 ? c.warn : c.mutedFade,
           lineWidth: 1, lineStyle: LineStyle.Dashed, axisLabelVisible: true,
           title: `Fib ${(r * 100).toFixed(1).replace(".0", "")}%` });
       }
@@ -141,10 +156,10 @@ export default function Chart({
         const ser = chart.addLineSeries({ color, lineWidth: w as any, priceLineVisible: false, lastValueVisible: false, title, crosshairMarkerVisible: false });
         ser.setData(bars.flatMap((b, i) => (data[i] != null ? [{ time: b.time as any, value: data[i] as number }] : [])));
       };
-      mk(tenkan, "#26c6da", 1, t("widgets.chart.series.tenkan"));
-      mk(kijun, "#ab47bc", 1, t("widgets.chart.series.kijun"));
-      mk(spanA, "rgba(38,166,154,0.5)", 1, t("widgets.chart.series.spanA"));
-      mk(spanB, "rgba(239,83,80,0.5)", 1, t("widgets.chart.series.spanB"));
+      mk(tenkan, c.cyan, 1, t("widgets.chart.series.tenkan"));
+      mk(kijun, c.violet, 1, t("widgets.chart.series.kijun"));
+      mk(spanA, c.upFade, 1, t("widgets.chart.series.spanA"));
+      mk(spanB, c.downFade, 1, t("widgets.chart.series.spanB"));
     }
 
     // VSA 量价四信号:高量滞涨⊗ / 无供应◦ / 承接▲ / 放量突破★
@@ -152,10 +167,10 @@ export default function Chart({
       const marks = vsaSignals(bars.map((b) => b.open), bars.map((b) => b.high),
                                bars.map((b) => b.low), bars.map((b) => b.close), bars.map((b) => b.volume));
       const KIND: Record<string, { pos: string; color: string; shape: string }> = {
-        churn: { pos: "aboveBar", color: "#f7b500", shape: "circle" },
-        noSupply: { pos: "belowBar", color: "#4c8dff", shape: "circle" },
-        stopping: { pos: "belowBar", color: "#26a69a", shape: "arrowUp" },
-        breakout: { pos: "aboveBar", color: "#69f0ae", shape: "arrowUp" },
+        churn: { pos: "aboveBar", color: c.warn, shape: "circle" },
+        noSupply: { pos: "belowBar", color: c.info, shape: "circle" },
+        stopping: { pos: "belowBar", color: c.up, shape: "arrowUp" },
+        breakout: { pos: "aboveBar", color: c.up, shape: "arrowUp" },
       };
       const markers = marks.slice(-60).map((m) => {
         const k = KIND[m.kind];
@@ -177,9 +192,9 @@ export default function Chart({
         if (sq.fired[j]) {
           const up = (sq.mom[j] ?? 0) >= 0;
           markers.push({ time: b.time as any, position: up ? "belowBar" : "aboveBar",
-                         color: up ? "#26a69a" : "#ef5350", shape: up ? "arrowUp" : "arrowDown", text: t("widgets.chart.series.sqzFired") });
+                         color: up ? c.up : c.down, shape: up ? "arrowUp" : "arrowDown", text: t("widgets.chart.series.sqzFired") });
         } else if (sq.on[j]) {
-          markers.push({ time: b.time as any, position: "belowBar", color: "#f7b500", shape: "circle", text: "" });
+          markers.push({ time: b.time as any, position: "belowBar", color: c.warn, shape: "circle", text: "" });
         }
       });
       if (markers.length) {
@@ -199,15 +214,15 @@ export default function Chart({
         if (st[i] == null) continue;
         (dir[i] === 1 ? upData : downData).push({ time: bars[i].time as any, value: st[i] as number });
       }
-      if (upData.length) chart.addLineSeries({ color: "#26a69a", lineWidth: 2, priceLineVisible: false, lastValueVisible: false }).setData(upData);
-      if (downData.length) chart.addLineSeries({ color: "#ef5350", lineWidth: 2, priceLineVisible: false, lastValueVisible: false }).setData(downData);
+      if (upData.length) chart.addLineSeries({ color: c.up, lineWidth: 2, priceLineVisible: false, lastValueVisible: false }).setData(upData);
+      if (downData.length) chart.addLineSeries({ color: c.down, lineWidth: 2, priceLineVisible: false, lastValueVisible: false }).setData(downData);
     }
 
     // 支撑压力水平线(周 Pivot 等)
     if (showLv && levels?.length && !compare) {
       for (const lv of levels) {
         candles.createPriceLine({
-          price: lv.price, color: lv.color ?? "#9aa0aa", lineWidth: 1,
+          price: lv.price, color: c[lv.tone ?? "muted"], lineWidth: 1,
           lineStyle: LineStyle.Dashed, axisLabelVisible: true, title: lv.label,
         });
       }
@@ -225,7 +240,7 @@ export default function Chart({
         allMarkers.push({
           time: bars[m.idx].time,
           position: m.side === "sell" ? "aboveBar" : "belowBar",
-          color: m.side === "sell" ? (isNine ? "#ff8a80" : "#ef5350") : (isNine ? "#69f0ae" : "#26a69a"),
+          color: m.side === "sell" ? (isNine ? c.down : c.down) : (isNine ? c.up : c.up),
           shape: "circle",
           size: isNine ? 1 : 0,
           text: isNine ? (m.perfected ? "9✓" : "9") : String(m.count),
@@ -240,21 +255,21 @@ export default function Chart({
       const bspTimes = new Set(chan.points.map((p) => p.time));
       chan.fractals.filter((f) => endpoints.has(f.time) && !bspTimes.has(f.time)).forEach((f) => allMarkers.push({
         time: f.time, position: f.type === "top" ? "aboveBar" : "belowBar",
-        color: f.type === "top" ? "#ef5350" : "#26a69a", shape: f.type === "top" ? "arrowDown" : "arrowUp",
+        color: f.type === "top" ? c.down : c.up, shape: f.type === "top" ? "arrowDown" : "arrowUp",
       }));
       chan.points.forEach((p) => {
         const buy = p.kind.endsWith("B");
-        allMarkers.push({ time: p.time, position: buy ? "belowBar" : "aboveBar", color: buy ? "#26a69a" : "#ef5350", shape: buy ? "arrowUp" : "arrowDown", text: p.kind });
+        allMarkers.push({ time: p.time, position: buy ? "belowBar" : "aboveBar", color: buy ? c.up : c.down, shape: buy ? "arrowUp" : "arrowDown", text: p.kind });
       });
       const pts: { time: any; value: number }[] = [];
       if (chan.strokes.length) {
         pts.push({ time: chan.strokes[0].from.time, value: chan.strokes[0].from.price });
         chan.strokes.forEach((s) => pts.push({ time: s.to.time, value: s.to.price }));
       }
-      if (pts.length) chart.addLineSeries({ color: "#e0e3eb", lineWidth: 2, priceLineVisible: false, lastValueVisible: false }).setData(pts);
+      if (pts.length) chart.addLineSeries({ color: c.text, lineWidth: 2, priceLineVisible: false, lastValueVisible: false }).setData(pts);
       chan.pivots.forEach((p) => {
-        candles.createPriceLine({ price: p.zg, color: "#f7b500", lineWidth: 1, lineStyle: LineStyle.Dashed, axisLabelVisible: true, title: "ZG" });
-        candles.createPriceLine({ price: p.zd, color: "#f7b500", lineWidth: 1, lineStyle: LineStyle.Dashed, axisLabelVisible: true, title: "ZD" });
+        candles.createPriceLine({ price: p.zg, color: c.warn, lineWidth: 1, lineStyle: LineStyle.Dashed, axisLabelVisible: true, title: "ZG" });
+        candles.createPriceLine({ price: p.zd, color: c.warn, lineWidth: 1, lineStyle: LineStyle.Dashed, axisLabelVisible: true, title: "ZD" });
       });
     }
 
@@ -288,7 +303,7 @@ export default function Chart({
 
     chart.timeScale().fitContent();
     return () => { chart.remove(); chartRef.current = null; };
-  }, [bars, showChan, showTd, showSt, showLv, showAv, showSq, showFib, showIchi, showVsa, full, levels, compare, t]);
+  }, [bars, showChan, showTd, showSt, showLv, showAv, showSq, showFib, showIchi, showVsa, full, levels, compare, t, theme, updown]);
 
   const mark = (on: boolean, label: string) => (on ? `✓ ${label}` : label);
 
@@ -329,15 +344,20 @@ export default function Chart({
         </button>
       </div>
       <div style={{ position: "relative" }}>
-        <div ref={legendRef} className="chart-legend" />
+        <div ref={legendRef} className={"chart-legend" + (full ? " chart-legend-full" : "")} />
+        {full && (
+          <button type="button" className="btn subtle chart-exit" onClick={() => setFull(false)}>
+            ✕ {t("widgets.chart.exitFullscreen")}
+          </button>
+        )}
         <div ref={ref} className={"tv-chart" + (full ? " chart-full" : "")} style={{ width: "100%" }} />
       </div>
       <div className="src" style={{ marginTop: 6 }}>
         {compare
-          ? <>{t("widgets.chart.notes.comparePrefix")}<strong>{t("widgets.chart.notes.comparePercent")}</strong>{t("widgets.chart.notes.compareRebased")}<span style={{ color: "#26c6da" }}>{t("widgets.chart.notes.compareLine", { name: compare.name })}</span>{t("widgets.chart.notes.compareCandles")}</>
+          ? <>{t("widgets.chart.notes.comparePrefix")}<strong>{t("widgets.chart.notes.comparePercent")}</strong>{t("widgets.chart.notes.compareRebased")}<span style={{ color: "var(--cyan)" }}>{t("widgets.chart.notes.compareLine", { name: compare.name })}</span>{t("widgets.chart.notes.compareCandles")}</>
           : showChan
           ? t("widgets.chart.notes.chan")
-          : <>{t("widgets.chart.notes.maPrefix")}<span style={{ color: "#4c8dff" }}>MA20</span> · <span style={{ color: "#f7b500" }}>MA50</span> · <span style={{ color: "#ab47bc" }}>MA200</span>{t("widgets.chart.notes.maSuffix")}</>}
+          : <>{t("widgets.chart.notes.maPrefix")}<span style={{ color: "var(--info)" }}>MA20</span> · <span style={{ color: "var(--warn)" }}>MA50</span> · <span style={{ color: "var(--violet)" }}>MA200</span>{t("widgets.chart.notes.maSuffix")}</>}
         {showTd && <>{t("widgets.chart.notes.tdPrefix")}<span className="up">{t("widgets.chart.notes.tdGreen")}</span> <span className="down">{t("widgets.chart.notes.tdRed")}</span>{t("widgets.chart.notes.tdSuffix")}</>}
       </div>
     </>

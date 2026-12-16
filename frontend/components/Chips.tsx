@@ -4,7 +4,7 @@ import type { Bar } from "@/lib/datasource";
 import { computeChips } from "@/lib/chips";
 import { useLang, useT } from "@/lib/i18n";
 
-const UP = "#26a69a", DOWN = "#ef5350";
+const UP = "var(--up)", DOWN = "var(--down)";
 
 function fmt(n: number | null, d = 2) {
   return n == null ? "—" : n.toLocaleString(undefined, { maximumFractionDigits: d });
@@ -49,7 +49,7 @@ export default function Chips({ bars, price }: { bars: Bar[]; price: number | nu
           const here = Math.abs(l.price - price) <= (chips.levels[1].price - chips.levels[0].price) / 2;
           return (
             <div key={i} style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, height: 9 }}>
-              <span style={{ width: 56, textAlign: "right", color: here ? "#fff" : "#787b86" }}>
+              <span style={{ width: 56, textAlign: "right", color: here ? "var(--text)" : "var(--muted)" }}>
                 {l.price.toFixed(2)}{here ? " ◄" : ""}
               </span>
               <div style={{ flex: 1 }}>
@@ -59,7 +59,7 @@ export default function Chips({ bars, price }: { bars: Bar[]; price: number | nu
           );
         })}
       </div>
-      <div style={{ display: "flex", gap: 16, fontSize: 11, color: "#787b86", marginTop: 8 }}>
+      <div style={{ display: "flex", gap: 16, fontSize: 11, color: "var(--muted)", marginTop: 8 }}>
         <span><span style={{ color: UP }}>■</span> {t("widgets.chips.legendProfit")}</span>
         <span><span style={{ color: DOWN }}>■</span> {t("widgets.chips.legendLoss")}</span>
         <span>◄ {t("widgets.chips.current", { price: fmt(price) })}</span>

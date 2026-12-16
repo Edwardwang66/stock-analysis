@@ -20,9 +20,9 @@ const BUCKET_KEYS: Record<string, Key> = {
   小单: "widgets.moneyFlow.buckets.small", // i18n-ignore: 分档标识
 };
 
-const UP = "#26a69a", DOWN = "#ef5350";
-const IN_C = ["#0f6b5f", "#1f9e8c", "#3fbfa9", "#7fd9c9"];
-const OUT_C = ["#b32d2a", "#e0463f", "#ef6f68", "#f6a39d"];
+const UP = "var(--up)", DOWN = "var(--down)";
+const IN_C = ["color-mix(in srgb, var(--up) 75%, var(--text))", "var(--up)", "color-mix(in srgb, var(--up) 68%, var(--panel))", "color-mix(in srgb, var(--up) 42%, var(--panel))"];
+const OUT_C = ["color-mix(in srgb, var(--down) 75%, var(--text))", "var(--down)", "color-mix(in srgb, var(--down) 68%, var(--panel))", "color-mix(in srgb, var(--down) 42%, var(--panel))"];
 
 function polar(cx: number, cy: number, r: number, ang: number) {
   const a = (ang - 90) * (Math.PI / 180);
@@ -52,7 +52,7 @@ function Donut({ mf }: { mf: MoneyFlow }) {
         const a0 = ang, a1 = ang + (s.v / tot) * 360; ang = a1;
         return <path key={i} d={arc(cx, cy, r, rIn, a0, a1 - 0.6)} fill={s.c} />;
       })}
-      <text x={cx} y={cy - 6} textAnchor="middle" fontSize="12" fill="#787b86">{t(netIn ? "widgets.moneyFlow.netIn" : "widgets.moneyFlow.netOut")}</text>
+      <text x={cx} y={cy - 6} textAnchor="middle" fontSize="12" fill="var(--muted)">{t(netIn ? "widgets.moneyFlow.netIn" : "widgets.moneyFlow.netOut")}</text>
       <text x={cx} y={cy + 16} textAnchor="middle" fontSize="18" fontWeight="700" fill={netIn ? UP : DOWN}>
         {fmtAmount(Math.abs(mf.net))}
       </text>
@@ -70,13 +70,13 @@ function Bars({ mf }: { mf: MoneyFlow }) {
           <div style={{ flex: 1, display: "flex", justifyContent: "flex-end" }}>
             <div style={{ height: 14, width: `${(b.outflow / max) * 100}%`, background: DOWN, borderRadius: "3px 0 0 3px" }} />
           </div>
-          <div style={{ width: 56, textAlign: "center", color: "#d1d4dc" }}>{BUCKET_KEYS[b.name] ? t(BUCKET_KEYS[b.name]) : b.name}</div>
+          <div style={{ width: 56, textAlign: "center", color: "var(--text)" }}>{BUCKET_KEYS[b.name] ? t(BUCKET_KEYS[b.name]) : b.name}</div>
           <div style={{ flex: 1 }}>
             <div style={{ height: 14, width: `${(b.inflow / max) * 100}%`, background: UP, borderRadius: "0 3px 3px 0" }} />
           </div>
         </div>
       ))}
-      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "#787b86", marginTop: 4 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "var(--muted)", marginTop: 4 }}>
         <span style={{ color: DOWN }}>← {t("widgets.moneyFlow.outflow", { amount: fmtAmount(mf.outflow) })}</span>
         <span style={{ color: UP }}>{t("widgets.moneyFlow.inflow", { amount: fmtAmount(mf.inflow) })} →</span>
       </div>
@@ -96,9 +96,9 @@ function FlowLine({ mf }: { mf: MoneyFlow }) {
   const zeroY = sy(0);
   return (
     <svg viewBox={`0 0 ${w} ${h}`} width="100%" height={h} preserveAspectRatio="none" style={{ marginTop: 8 }}>
-      <line x1={pad} y1={zeroY} x2={w - pad} y2={zeroY} stroke="#2a2e39" strokeDasharray="3 3" />
-      <path d={path("cumAll")} fill="none" stroke="#9aa0aa" strokeWidth={1.4} />
-      <path d={path("cumMain")} fill="none" stroke="#f7b500" strokeWidth={1.8} />
+      <line x1={pad} y1={zeroY} x2={w - pad} y2={zeroY} stroke="var(--border)" strokeDasharray="3 3" />
+      <path d={path("cumAll")} fill="none" stroke="var(--muted)" strokeWidth={1.4} />
+      <path d={path("cumMain")} fill="none" stroke="var(--warn)" strokeWidth={1.8} />
     </svg>
   );
 }
@@ -188,7 +188,7 @@ export default function MoneyFlow({ symbol }: { symbol: string }) {
           </div>
           {ob && <OrderBookBar ob={ob} />}
           <div className="block-title" style={{ margin: "16px 0 4px" }}>
-            {t("widgets.moneyFlow.cumTitle")} · <span style={{ color: "#f7b500" }}>{t("widgets.moneyFlow.cumMain")}</span> vs <span style={{ color: "#9aa0aa" }}>{t("widgets.moneyFlow.cumAll")}</span>
+            {t("widgets.moneyFlow.cumTitle")} · <span style={{ color: "var(--warn)" }}>{t("widgets.moneyFlow.cumMain")}</span> vs <span style={{ color: "var(--muted)" }}>{t("widgets.moneyFlow.cumAll")}</span>
           </div>
           <FlowLine mf={mf} />
         </>

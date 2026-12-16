@@ -69,7 +69,7 @@ export default function QuoteCard({
                 const lt = cnLimitTag(symbol, q.changePct);
                 const limitUp = lt === "涨停"; // i18n-ignore: cnLimitTag 返回的标识
                 return lt ? <span className="badge" style={{ marginLeft: 6, fontSize: 10, padding: "1px 6px",
-                  color: "#fff", background: limitUp ? "#ef5350" : "#26a69a",
+                  color: "var(--on-strong)", background: limitUp ? "var(--up)" : "var(--down)",
                   borderColor: "transparent" }}>{term(t, lt)}</span> : null;
               })()}
             </div>

@@ -4,7 +4,7 @@ import type { Bar } from "@/lib/datasource";
 import { computeChan } from "@/lib/chan";
 import { useLang, useT, type Key } from "@/lib/i18n";
 
-const UP = "#26a69a", DOWN = "#ef5350", WARN = "#f7b500", MUT = "#787b86";
+const UP = "var(--up)", DOWN = "var(--down)", WARN = "var(--warn)", MUT = "var(--muted)";
 const KIND_LABEL: Record<string, Key> = {
   "1B": "widgets.chan.kinds.b1", "2B": "widgets.chan.kinds.b2", "3B": "widgets.chan.kinds.b3",
   "1S": "widgets.chan.kinds.s1", "2S": "widgets.chan.kinds.s2", "3S": "widgets.chan.kinds.s3",
