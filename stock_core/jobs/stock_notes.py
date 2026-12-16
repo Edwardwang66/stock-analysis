@@ -29,7 +29,9 @@ from stock_core.model import notes as model_notes
 
 SCREENER_URL = "https://raw.githubusercontent.com/edwardwang66/stock-analysis/data/feed/screener/latest.json"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; stock-dashboard-notes/1.0)"}
-SEC_UA = {"User-Agent": "stock-analysis notes edwardwang66/stock-analysis"}
+# SEC 对不带邮箱的 User-Agent 返回 403;与 funds_13f.py 用同一个写法。
+# 这是占位地址(GitHub noreply 地址实测同样被 403);要换成真实联系邮箱时两处一起改。
+SEC_UA = {"User-Agent": "stock-analysis-dashboard admin@example.com"}
 DEFAULT_DAILY_STOCK_NOTES = [
     ("CN:600519", "贵州茅台"),
     ("CN:000001", "平安银行"),
