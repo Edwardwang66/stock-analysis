@@ -1,22 +1,12 @@
 {
-  "updated_at": "2026-12-17T15:25:08Z",
-  "source_report": "routine-2026-12-17T1525Z",
+  "updated_at": "2026-12-17T16:25:16Z",
+  "source_report": "routine-2026-12-17T1625Z",
   "asof": "2026-12-16",
   "n_long": 24,
   "n_short": 26,
   "gross_leverage": 0.442,
   "net_exposure": 0.0179,
   "positions": [
-    {
-      "ticker": "IBM",
-      "side": "SHORT",
-      "weight": -0.023,
-      "s_score": 0.912,
-      "halflife_days": 6.4,
-      "kappa": 27.43,
-      "hurst": 0.443,
-      "sector": "Information Technology"
-    },
     {
       "ticker": "CHTR",
       "side": "SHORT",
@@ -26,6 +16,16 @@
       "kappa": 33.32,
       "hurst": 0.294,
       "sector": "Communication Services"
+    },
+    {
+      "ticker": "IBM",
+      "side": "SHORT",
+      "weight": -0.023,
+      "s_score": 0.912,
+      "halflife_days": 6.4,
+      "kappa": 27.43,
+      "hurst": 0.443,
+      "sector": "Information Technology"
     },
     {
       "ticker": "NEM",
@@ -98,16 +98,6 @@
       "sector": "Financials"
     },
     {
-      "ticker": "LRCX",
-      "side": "SHORT",
-      "weight": -0.0076,
-      "s_score": -0.035,
-      "halflife_days": 7.5,
-      "kappa": 23.2,
-      "hurst": 0.483,
-      "sector": "Information Technology"
-    },
-    {
       "ticker": "KLAC",
       "side": "SHORT",
       "weight": -0.0076,
@@ -115,6 +105,16 @@
       "halflife_days": 7.9,
       "kappa": 22.22,
       "hurst": 0.476,
+      "sector": "Information Technology"
+    },
+    {
+      "ticker": "LRCX",
+      "side": "SHORT",
+      "weight": -0.0076,
+      "s_score": -0.035,
+      "halflife_days": 7.5,
+      "kappa": 23.2,
+      "hurst": 0.483,
       "sector": "Information Technology"
     },
     {
@@ -268,16 +268,6 @@
       "sector": "Information Technology"
     },
     {
-      "ticker": "PSX",
-      "side": "LONG",
-      "weight": 0.0009,
-      "s_score": 0.625,
-      "halflife_days": 7.2,
-      "kappa": 24.34,
-      "hurst": 0.387,
-      "sector": "Energy"
-    },
-    {
       "ticker": "AMT",
       "side": "LONG",
       "weight": 0.0009,
@@ -286,6 +276,16 @@
       "kappa": 22.64,
       "hurst": 0.513,
       "sector": "Real Estate"
+    },
+    {
+      "ticker": "PSX",
+      "side": "LONG",
+      "weight": 0.0009,
+      "s_score": 0.625,
+      "halflife_days": 7.2,
+      "kappa": 24.34,
+      "hurst": 0.387,
+      "sector": "Energy"
     },
     {
       "ticker": "UNH",
