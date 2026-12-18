@@ -1,14 +1,14 @@
 {
   "symbol": "US:TSLA",
-  "date": "2026-12-17",
-  "model": "rules",
-  "producer": "rule-notes",
+  "date": "2026-12-18",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "中性",
-  "thesis": "多头: TSLA 属于 Consumer Cyclical/Auto Manufacturers，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 363.56，20/50/200日均线约 382.01/381.62/379.43；TD9 上行1；52周位置 距高 -27.1%、33分位；SuperTrend(10,3) 空头·约 5 个交易日前翻转；缠论近似: 当前震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -4.3%/-3.1%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "最近 SEC 10-Q(2026-09-30) revenue=78.67B；net income=2.38B；diluted/basic EPS=0.67。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: Dow Jones Futures: AI Leads Market Bounce With Micron Earnings, Lutnick Testimony Due; Tesla's Big California Move(Investor's Business Daily)；Meta Reportedly Plans To Set Monthly AI Limits To Curb Compute Costs(Stocktwits)；Did Robotaxi Competition Just Shift Uber Stock's Investment Narrative?(Simply Wall St.)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 上行1；52周位置 距高 -27.1%、33分位；SuperTrend(10,3) 空头·约 5 个交易日前翻转；缠论近似: 当前震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "偏空的一面:最新价 376.03 同时低于 20 日均线 381.1805、50 日均线 381.2752 和 200 日均线 379.2844,近 20 日收益 -1.07%、近 60 日收益 -0.76%。SuperTrend 约 6 个交易日前翻为空头,RS 读数为 29,相对强度偏弱。52 周位置距高点 -24.6%,处于 39 分位,属于区间中下部。偏多的一面:三条均线几乎粘合,价格只是小幅跌破,近期跌幅也有限,更像窄幅震荡而不是单边下跌。缠论近似显示为震荡笔,价格接近中枢下沿,暂未见明显的 MACD 面积背驰,下沿能否守住是关键。TD9 当前为上行 2,计数较低,没有短线衰竭信号。综合来看,空头趋势信号刚出现,但下行动能尚不强,多空都缺乏决定性依据。",
+  "earnings": "最近一期 SEC 文件是截至 2026-09-30 的 10-Q:营收 786.69 亿美元,净利润 23.78 亿美元,EPS 为 0.67。公司保持盈利。不过事实包没有给出上年同期或上一季度的对比数据,也没有说明这些数字是单季口径还是年初至今的累计口径,所以无法据此判断增长趋势或利润率变化,只能作为规模与盈利状态的参考。",
+  "news": "近端有三条标题线索,均未经核实。第一条来自 Motley Fool,标题称特斯拉股价在 2026 年下跌 18%,并认为欧洲市场可能在 2027 年带来帮助,反映市场在关注区域销量能否修复。第二条来自 TheStreet,标题称马斯克表示拥有一辆特斯拉乃至任何汽车很快将变得「可选」,指向公司把叙事重心转向出行服务和自动驾驶。第三条来自 Benzinga,标题援引 YouTuber Dave Lee 的说法,称在奥斯汀高峰加价时段 Cybercab 比 Uber 便宜近 70%。这条属于个人观察性质的信息,只能说明 Robotaxi 的话题热度,不能当作商业化进展的证据。",
+  "risks": "一是技术面风险:SuperTrend 刚翻空,价格已跌破三条粘合的均线。如果缠论所示的中枢下沿失守,震荡格局可能转为向下延续。二是叙事风险:新闻焦点集中在 Robotaxi、Cybercab 和「拥车可选」等远期愿景上,如果后续落地节奏或监管进展不及市场预期,估值中的期权价值容易被压缩。三是需求风险:从标题看,欧洲需求的修复被推到 2027 年,说明近期区域销量仍是不确定因素。四是数据局限:本次财报数据缺少同比对照,无法确认基本面是在改善还是在走弱。 本文仅信息参考,非投资建议。",
+  "view": "中性:TSLA 价格略低于粘合的三条均线,SuperTrend 约 6 个交易日前翻空,52 周位于 39 分位、距高点 -24.6%,TD9 仅为上行 2,缠论显示震荡笔接近中枢下沿且未见背驰,短期偏弱但尚未形成明确的下行动能,宜观察中枢下沿的得失。",
   "sources": [
     {
       "title": "Yahoo Finance chart: TSLA",
@@ -23,38 +23,43 @@
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001318605.json"
     },
     {
-      "title": "Dow Jones Futures: AI Leads Market Bounce With Micron Earnings, Lutnick Testimony Due; Tesla's Big California Move",
-      "url": "https://finance.yahoo.com/m/2b3ea87e-8660-3ccb-bb2f-48b8b6b3efc3/dow-jones-futures%3A-ai-leads.html"
+      "title": "Tesla Stock Is Down 18% in 2026. Europe Could Help in 2027.",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-stock-down-18-2026-232002399.html"
     },
     {
-      "title": "Meta Reportedly Plans To Set Monthly AI Limits To Curb Compute Costs",
-      "url": "https://finance.yahoo.com/technology/ai/articles/meta-reportedly-plans-set-monthly-000300407.html"
+      "title": "Elon Musk says owning a Tesla, or any car, will soon be optional",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/elon-musk-says-owning-tesla-223300850.html"
     }
   ],
   "methodology": {
-    "td9": "上行1",
-    "week52": "距高 -27.1% · 33分位",
-    "supertrend": "空头·约 5 个交易日前翻转",
-    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
-    "rs": 27,
+    "td9": "上行2",
+    "week52": "距高 -24.6% · 39分位",
+    "supertrend": "空头·约 6 个交易日前翻转",
+    "chan": "震荡笔，接近中枢下沿，暂未见明显 MACD 面积背驰",
+    "rs": 29,
     "data": {
       "td9": {
         "dir": "up",
-        "count": 1
+        "count": 2
       },
       "week52": {
-        "from_high_pct": -27.1,
-        "percentile": 33
+        "from_high_pct": -24.6,
+        "percentile": 39
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 5
+        "flip_bars": 6
       },
       "chan": {
         "stroke": "range",
-        "zone": "inside",
+        "zone": "lower",
         "divergence": false
       }
     }
+  },
+  "fundamentals": {
+    "quality": "截至 2026-09-30 的 10-Q 显示营收 786.69 亿美元、净利润 23.78 亿美元、EPS 0.67,公司处于盈利状态。由于缺少历史对比和口径说明,无法评估盈利质量的变化方向。",
+    "catalysts": "从新闻线索看,潜在的关注点包括 Cybercab 和 Robotaxi 在奥斯汀等地的运营进展,以及欧洲市场在 2027 年的需求修复预期。以上均来自标题,尚待事实验证。",
+    "verdict": "财报数字只能确认公司规模可观且保持盈利。缺乏增速、估值和同业数据,基本面层面不足以支持明确的多空倾向,维持中性。"
   }
 }

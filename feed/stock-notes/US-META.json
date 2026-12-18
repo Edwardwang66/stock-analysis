@@ -1,14 +1,14 @@
 {
   "symbol": "US:META",
-  "date": "2026-12-17",
-  "model": "rules",
-  "producer": "rule-notes",
+  "date": "2026-12-18",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "看多",
-  "thesis": "多头: META 属于 Communication Services/Internet Content & Information，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 677.91，20/50/200日均线约 630.77/651.44/627.51；TD9 上行1；52周位置 距高 -13.1%、61分位；SuperTrend(10,3) 多头·约 3 个交易日前翻转；缠论近似: 当前震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 8.2%/-8.5%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "最近 SEC 10-Q(2026-09-30) revenue=181.71B；net income=52.48B；diluted/basic EPS=20.44。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: Meta's data center in Richland Parish brings $4B in customer benefits, set to save Entergy Louisiana customers an average of $100 annually on their bills(PR Newswire)；S&P 500, Nasdaq Futures Gain Amid Uptick In Chipmaker Stocks — META, ANT, NVDA, AVGO In Focus(Stocktwits)；Meta Reportedly Plans To Set Monthly AI Limits To Curb Compute Costs(Stocktwits)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "看多: TD9 上行1；52周位置 距高 -13.1%、61分位；SuperTrend(10,3) 多头·约 3 个交易日前翻转；缠论近似: 当前震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "偏多的一面是价格与趋势共振。最新价 703.8 站上 20 日均线 633.725、50 日均线 650.219 和 200 日均线 627.6238，近 20 日上涨 13.72%。SuperTrend 约 4 个交易日前翻为多头，缠论近似为上行笔且暂未见明显 MACD 面积背驰，RS 为 69。TD9 目前只是上行2，离 7–9 的短线衰竭区间还远，节奏上没有过热信号。偏空的一面是这轮反弹仍属修复：近 60 日收益为 -4.45%，52 周位置距高点 -9.7%、处于 71 分位，上方还有前高压力。缠论笔已接近中枢上沿，能否有效突破决定后续空间。另外，市场开始要求大规模 AI 投入给出资本回报，这是估值层面的潜在压制。",
+  "earnings": "本次取得的最近一期 SEC 数据来自截至 2026-09-30 的 10-Q：营收 1817.12 亿美元，净利润 524.81 亿美元，EPS 20.44。事实包没有说明这些数字是单季还是年初至今累计口径，也没有同比数据和公司指引，因此无法判断增速与趋势。仅从绝对规模看，利润体量相当可观，盈利能力扎实。",
+  "news": "近端新闻有三条线索。第一条是 TIKR 引述 Eric Sheridan 的观点，认为 2027 年投入资本回报率会成为市场焦点，Meta 与微软需要拿出证明。这提示市场叙事可能从「AI 投入规模」转向「AI 投入回报」，对资本开支强度高的公司构成考验。第二条是 Yahoo Finance 的 12 月故障汇总，在 AI 黑客担忧升温的背景下把 Meta 列入其中，属于运营与安全层面的事件线索，具体影响未经核实。第三条是关于英伟达估值与是否值得布局的评论，与 Meta 只是间接相关，反映的是 AI 产业链整体情绪。以上都只是标题，内容未经核实。",
+  "risks": "第一是 AI 资本开支回报的叙事风险：如果后续披露无法证明投入回报，市场可能重新压低估值，与上述 ROIC 讨论直接相关。第二是技术位置：价格接近缠论中枢上沿，52 周距高点 -9.7%，突破失败可能回落，向下的第一参考是 50 日均线 650.219 附近。第三是短期涨幅：20 日上涨 13.72% 后，价格明显偏离 20 日均线，存在回踩消化的需要。第四是平台服务中断与安全事件，可能带来声誉和监管层面的扰动。 本文仅信息参考,非投资建议。",
+  "view": "看多：趋势指标刚转多、均线全面站稳且 TD9 计数尚低，短线动能占优，但需观察能否突破中枢上沿以及市场对 AI 投入回报的检验。",
   "sources": [
     {
       "title": "Yahoo Finance chart: META",
@@ -23,38 +23,43 @@
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json"
     },
     {
-      "title": "Meta's data center in Richland Parish brings $4B in customer benefits, set to save Entergy Louisiana customers an average of $100 annually on their bills",
-      "url": "https://finance.yahoo.com/energy/articles/metas-data-center-richland-parish-005000384.html"
+      "title": "Opinion: Nvidia Has “the Best Chip in the World” at 9.6x Forward Earnings, per David Katz. Time to Buy?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/opinion-nvidia-best-chip-world-230806729.html"
     },
     {
-      "title": "S&P 500, Nasdaq Futures Gain Amid Uptick In Chipmaker Stocks — META, ANT, NVDA, AVGO In Focus",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-nasdaq-futures-gain-003419663.html"
+      "title": "Return on Invested Capital “Moves to the Forefront” in 2027, per Eric Sheridan. Meta and Microsoft Have to Show It",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/return-invested-capital-moves-forefront-230227165.html"
     }
   ],
   "methodology": {
-    "td9": "上行1",
-    "week52": "距高 -13.1% · 61分位",
-    "supertrend": "多头·约 3 个交易日前翻转",
-    "chan": "震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "rs": 63,
+    "td9": "上行2",
+    "week52": "距高 -9.7% · 71分位",
+    "supertrend": "多头·约 4 个交易日前翻转",
+    "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
+    "rs": 69,
     "data": {
       "td9": {
         "dir": "up",
-        "count": 1
+        "count": 2
       },
       "week52": {
-        "from_high_pct": -13.1,
-        "percentile": 61
+        "from_high_pct": -9.7,
+        "percentile": 71
       },
       "supertrend": {
         "dir": "up",
-        "flip_bars": 3
+        "flip_bars": 4
       },
       "chan": {
-        "stroke": "range",
+        "stroke": "up",
         "zone": "upper",
         "divergence": false
       }
     }
+  },
+  "fundamentals": {
+    "quality": "截至 2026-09-30 的 10-Q 显示营收 1817.12 亿美元、净利润 524.81 亿美元、EPS 20.44，利润规模体现出较强的盈利能力。由于缺少同比数据和现金流数据，无法评估增长与资本开支压力。",
+    "catalysts": "一般性认识是，AI 投入能否转化为广告效率与资本回报，将是后续财报的核心看点；新闻中提到的 ROIC 焦点也指向这一点。这一判断不来自当日数据。",
+    "verdict": "从已披露数字看盈利基础稳健，但缺少增速、估值与可比数据，基本面结论仅限于「利润体量强、回报待验证」。"
   }
 }

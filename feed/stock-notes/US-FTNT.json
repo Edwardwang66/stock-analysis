@@ -1,14 +1,14 @@
 {
   "symbol": "US:FTNT",
-  "date": "2026-10-14",
-  "model": "OpenClaw notes (Actions)",
-  "producer": "openclaw-agent:stock-analyst",
-  "stance": "中性",
-  "thesis": "多头: Fortinet 属于 Technology/Software—Infrastructure，当前进入看多清单，技术评分 85、RSI14 69.6；最新价约 190.76，20/50/200日均线约 180.88/168.54/122.41；TD9 上行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -3.2%、95分位；SuperTrend(10,3) 多头·约 121 个交易日前翻转；缠论近似: 当前震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰。；feed/watchlist.json 必析池；同时属于当日 >=80 v2 看多清单。；近20/60交易日收益约 10.7%/19.0%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: What Was Cloudflare Telling You Before Its Stock Ran?(Trefis)；As Geopolitical Risk Ramps Up, These Are Wall Street’s Top Cybersecurity Stock Picks for October 2026(Barchart)；Should You Trim Or Add To Your CrowdStrike Position Now?(Trefis)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 上行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -3.2%、95分位；SuperTrend(10,3) 多头·约 121 个交易日前翻转；缠论近似: 当前震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "date": "2026-12-18",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
+  "stance": "看多",
+  "thesis": "看多的核心是趋势与相对强度。现价 179.48 同时站在 20 日均线 154.691、50 日均线 155.5302 和 200 日均线 138.4968 之上，近 20 日上涨 44.16%，技术评分 80，相对强度 RS 为 97。SuperTrend 处于多头，约 10 个交易日前翻转。52 周位置为距高点 -9.0%、区间 86 分位，离前高还有一段空间。TD9 仅为上行 1，Setup 计数刚开始，没有短线衰竭信号。需要谨慎的一面在于：这轮上涨集中在很短时间内，近 60 日收益只有 3.0%，说明 20 日的大涨更多是在收复此前的跌幅。现价与 20 日、50 日均线的距离已经较大，RSI 为 63.8，偏强但尚未过热。缠论近似显示当前是震荡笔、接近中枢上沿，暂未见明显的 MACD 面积背驰，能否有效突破中枢上沿是下一步的关键。",
+  "earnings": "本次取得的最近一期 SEC 数字来自截至 2026-09-30 的 10-Q：营收 59.76 亿美元，净利润 17.76 亿美元，EPS 为 2.39。事实包没有标明这些数字是单季还是年初至今累计，也没有同比数据，所以无法据此判断增速或趋势。单看数字，净利润与营收的量级关系显示公司处于明显盈利状态。",
+  "news": "近端有三条标题线索，均未经核实。第一条是 TIKR 关于网络安全支出加速、Palo Alto 率先受益的讨论，暗示行业需求可能前置释放，但受益方点名的是同业。第二条是 Insider Monkey 的标题，称市值扩张促使某投资者减持 Fortinet 仓位，反映部分持有人在上涨后兑现，可作为筹码面的观察线索。第三条是 MT Newswires 报道 Fortinet 推出面向网络与安全运营的 FortiAgent AI Workspace，属于产品层面的 AI 布局，或有助于强化市场叙事，但对业绩的实际贡献尚不可知。",
+  "risks": "第一，短期涨幅过快。20 日 44.16% 的涨幅与 60 日仅 3.0% 的反差说明波动剧烈，价格与 20 日、50 日均线距离较大，若回踩均线，回撤幅度可能不小。第二，缠论近似显示价格接近中枢上沿，若突破失败，可能回到震荡区间。第三，新闻中已有因市值扩张而减持的线索，上涨后的获利了结压力值得留意。第四，行业叙事上，安全预算前置的讨论点名 Palo Alto 先行受益，Fortinet 的份额是否同样受益尚无数据支持。第五，财报数字缺少同比口径，无法确认基本面是否支撑本轮反弹。 本文仅信息参考,非投资建议。",
+  "view": "看多：Fortinet 均线多头排列、SuperTrend 多头、RS 97，且 TD9 仅上行 1、无衰竭信号，趋势偏强。但近 20 日涨幅过快且价格逼近缠论中枢上沿，宜关注能否放量突破，并留意回踩均线的风险。",
   "sources": [
     {
       "title": "Yahoo Finance chart: FTNT",
@@ -19,19 +19,47 @@
       "url": "https://finance.yahoo.com/quote/FTNT/news/"
     },
     {
-      "title": "What Was Cloudflare Telling You Before Its Stock Ran?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/cloudflare-telling-stock-ran-204824765.html"
+      "title": "SEC companyfacts CIK0001262039",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json"
     },
     {
-      "title": "As Geopolitical Risk Ramps Up, These Are Wall Street’s Top Cybersecurity Stock Picks for October 2026",
-      "url": "https://finance.yahoo.com/technology/articles/geopolitical-risk-ramps-wall-street-193129057.html"
+      "title": "Five Years of Cyber Spend “Just Became the Budget for the Next Five Months.” Palo Alto Collects First",
+      "url": "https://finance.yahoo.com/technology/articles/five-years-cyber-spend-just-230126244.html"
+    },
+    {
+      "title": "Market Cap Expansion Prompts Position Reduction in Fortinet (FTNT)",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/market-cap-expansion-prompts-position-154235399.html"
     }
   ],
   "methodology": {
-    "td9": "上行9(防衰竭)",
-    "week52": "距高 -3.2% · 95分位",
-    "supertrend": "多头·约 121 个交易日前翻转",
+    "td9": "上行1",
+    "week52": "距高 -9.0% · 86分位",
+    "supertrend": "多头·约 10 个交易日前翻转",
     "chan": "震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "rs": 96
+    "rs": 97,
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 1
+      },
+      "week52": {
+        "from_high_pct": -9.0,
+        "percentile": 86
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 10
+      },
+      "chan": {
+        "stroke": "range",
+        "zone": "upper",
+        "divergence": false
+      }
+    }
+  },
+  "fundamentals": {
+    "quality": "截至 2026-09-30 的 10-Q 显示营收 59.76 亿美元、净利润 17.76 亿美元、EPS 2.39，盈利能力扎实。不过事实包未说明这些数字是单季还是累计口径，也没有历史对比，盈利质量的趋势无法判断。",
+    "catalysts": "新闻标题提到 FortiAgent AI Workspace 产品发布，以及行业层面关于安全支出加速的讨论，这两点是潜在的叙事催化，具体影响有待后续财报验证。",
+    "verdict": "现有财报数字显示公司处于稳健盈利状态，但缺少增速与估值数据，基本面结论只能定性为偏正面、尚待验证。"
   }
 }

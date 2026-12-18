@@ -1,14 +1,14 @@
 {
   "symbol": "US:MSFT",
-  "date": "2026-12-17",
-  "model": "claude-opus-5-5",
-  "producer": "model-notes",
-  "stance": "看空",
-  "thesis": "空方逻辑以技术面为主。最新价 422.29 低于 20 日均线 472.5195、50 日均线 507.1924 和 200 日均线 448.9238，短中长期均线全部失守。近 20 日收益 -18.48%，近 60 日 -15.81%。SuperTrend 处于空头，约 18 个交易日前翻转；缠论近似为下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰，说明下跌动能尚未出现衰减信号。52 周位置为距高 -24.5%、35 分位，rs 读数 36，相对强度偏弱。多方逻辑主要在基本面和位置：最近一期 10-Q 营收 922.79 亿美元、净利润 366.29 亿美元，盈利规模依然庞大。股价已接近中枢下沿，TD9 为下行 5，尚未进入 7–9 的衰竭区间，若后续计数推进到 7 以上，需留意短线超卖后的技术性反弹。",
-  "earnings": "最近一期 SEC 财报为截至 2026-09-30 的 10-Q：营收 922.79 亿美元，净利润 366.29 亿美元，EPS 4.92。单季利润体量很大，说明盈利能力本身并未出问题。不过事实包只有这一期数字，没有同比、环比或指引数据，无法判断增速是否放缓，也无法据此解释近期股价的大幅回落。",
-  "news": "近端标题有三条。第一条称微软一向是退休投资者最放心的股票，但六周内下跌 23%，与事实包中 20 日 -18.48% 的跌幅方向一致，反映市场情绪明显转弱。第二条称纳德拉的言论对华尔街万亿级 AI 支出热潮提出了质疑，可能意味着市场在重新审视 AI 资本开支的回报预期，这也可能是近期抛压的线索之一。第三条关于甲骨文今年下跌 42%、近一周反弹 15%，提示整个云和 AI 基础设施板块同步承压。以上均为标题线索，具体内容未经核实。",
-  "risks": "首要风险是 AI 资本开支叙事的重估：若市场继续质疑大规模 AI 投入的回报，作为核心参与者的微软估值可能持续承压，且云基础设施同业如甲骨文的走势显示板块性抛售尚未结束。技术上，股价已跌破 200 日均线 448.9238，SuperTrend 空头且缠论下行笔未见背驰，存在继续下探中枢下沿之下的可能。另一方面，若下行计数推进至 TD9 的 7–9 区间，可能出现急速反弹，对偏空判断构成短线干扰。 本文仅信息参考,非投资建议。",
-  "view": "看空：财报盈利依然强劲，但均线全面空头排列、SuperTrend 空头、缠论下行笔未见背驰，叠加 AI 支出叙事受质疑，短线趋势仍偏弱。TD9 下行 5 尚未到衰竭区，可留意后续能否出现背驰或衰竭信号。",
+  "date": "2026-12-18",
+  "model": "rules",
+  "producer": "rule-notes",
+  "stance": "中性",
+  "thesis": "多头: MSFT 属于 Technology/Software—Infrastructure，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 439.20，20/50/200日均线约 468.32/505.05/449.02；TD9 下行6；52周位置 距高 -21.5%、43分位；SuperTrend(10,3) 空头·约 19 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -13.2%/-11.8%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "earnings": "最近 SEC 10-Q(2026-09-30) revenue=92.28B；net income=36.63B；diluted/basic EPS=4.92。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
+  "news": "近端公开新闻标题: OpenAI “Owes About $750 Billion” in Computing Contracts, per Kara Swisher. Oracle Holders Are First in Line(TIKR)；Cerebras Systems (CBRS) Stock Fair Value Edges Lower As AI Multiple Resets Hit Targets(Simply Wall St.)；Raydium executive says pairing meme coins with tokenized stocks brought Wall Street to traders without brokerage accounts(TheStreet)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
+  "view": "中性: TD9 下行6；52周位置 距高 -21.5%、43分位；SuperTrend(10,3) 空头·约 19 个交易日前翻转；缠论近似: 当前下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: MSFT",
@@ -23,32 +23,32 @@
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json"
     },
     {
-      "title": "Oracle Is Down 42% This Year Even After a 15% Rebound in the Past Week. What Will It Take to Get ORCL Stock Back to $125?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/oracle-down-42-even-15-205747079.html"
+      "title": "OpenAI “Owes About $750 Billion” in Computing Contracts, per Kara Swisher. Oracle Holders Are First in Line",
+      "url": "https://finance.yahoo.com/technology/ai/articles/openai-owes-750-billion-computing-232247475.html"
     },
     {
-      "title": "Microsoft Was the One Stock Retirees Never Worried About. It Just Fell 23% in Six Weeks",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-one-stock-retirees-never-203748317.html"
+      "title": "Cerebras Systems (CBRS) Stock Fair Value Edges Lower As AI Multiple Resets Hit Targets",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/cerebras-systems-cbrs-stock-fair-231725926.html"
     }
   ],
   "methodology": {
-    "td9": "下行5",
-    "week52": "距高 -24.5% · 35分位",
-    "supertrend": "空头·约 18 个交易日前翻转",
+    "td9": "下行6",
+    "week52": "距高 -21.5% · 43分位",
+    "supertrend": "空头·约 19 个交易日前翻转",
     "chan": "下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰",
-    "rs": 36,
+    "rs": 40,
     "data": {
       "td9": {
         "dir": "down",
-        "count": 5
+        "count": 6
       },
       "week52": {
-        "from_high_pct": -24.5,
-        "percentile": 35
+        "from_high_pct": -21.5,
+        "percentile": 43
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 18
+        "flip_bars": 19
       },
       "chan": {
         "stroke": "down",
@@ -56,10 +56,5 @@
         "divergence": false
       }
     }
-  },
-  "fundamentals": {
-    "quality": "截至 2026-09-30 的 10-Q 显示营收 922.79 亿美元、净利润 366.29 亿美元、EPS 4.92，单季盈利规模庞大，属于高质量盈利结构。缺少历史期数据，无法评估趋势。",
-    "catalysts": "潜在催化在于 AI 资本开支回报的叙事变化：新闻线索显示纳德拉对 AI 支出热潮的表态引发关注。后续财报中云业务和 AI 投入的披露，可能成为情绪修复或进一步承压的关键，这属于一般性认识，并非当日数据。",
-    "verdict": "基本面数字显示盈利能力稳健，与股价的大幅回落形成反差。当前下跌更多由情绪和板块叙事驱动，而非财报恶化，但仅凭单期数据无法确认增长质量。"
   }
 }
