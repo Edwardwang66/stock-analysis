@@ -1,22 +1,12 @@
 {
-  "updated_at": "2026-12-18T21:23:12Z",
-  "source_report": "routine-2026-12-18T2123Z",
+  "updated_at": "2026-12-18T22:33:33Z",
+  "source_report": "routine-2026-12-18T2233Z",
   "asof": "2026-12-17",
   "n_long": 21,
   "n_short": 26,
   "gross_leverage": 0.435,
   "net_exposure": 0.0246,
   "positions": [
-    {
-      "ticker": "IBM",
-      "side": "SHORT",
-      "weight": -0.023,
-      "s_score": 0.62,
-      "halflife_days": 7.7,
-      "kappa": 22.6,
-      "hurst": 0.467,
-      "sector": "Information Technology"
-    },
     {
       "ticker": "CHTR",
       "side": "SHORT",
@@ -26,6 +16,16 @@
       "kappa": 33.0,
       "hurst": 0.275,
       "sector": "Communication Services"
+    },
+    {
+      "ticker": "IBM",
+      "side": "SHORT",
+      "weight": -0.023,
+      "s_score": 0.62,
+      "halflife_days": 7.7,
+      "kappa": 22.6,
+      "hurst": 0.467,
+      "sector": "Information Technology"
     },
     {
       "ticker": "NEM",
@@ -198,16 +198,6 @@
       "sector": "Financials"
     },
     {
-      "ticker": "VZ",
-      "side": "SHORT",
-      "weight": -0.0019,
-      "s_score": 0.068,
-      "halflife_days": 2.1,
-      "kappa": 82.82,
-      "hurst": 0.225,
-      "sector": "Communication Services"
-    },
-    {
       "ticker": "ADP",
       "side": "SHORT",
       "weight": -0.0019,
@@ -218,14 +208,14 @@
       "sector": "Industrials"
     },
     {
-      "ticker": "AMAT",
+      "ticker": "VZ",
       "side": "SHORT",
-      "weight": -0.0018,
-      "s_score": -0.497,
-      "halflife_days": 7.4,
-      "kappa": 23.62,
-      "hurst": 0.519,
-      "sector": "Information Technology"
+      "weight": -0.0019,
+      "s_score": 0.068,
+      "halflife_days": 2.1,
+      "kappa": 82.82,
+      "hurst": 0.225,
+      "sector": "Communication Services"
     },
     {
       "ticker": "TXN",
@@ -235,6 +225,16 @@
       "halflife_days": 7.5,
       "kappa": 23.35,
       "hurst": 0.6,
+      "sector": "Information Technology"
+    },
+    {
+      "ticker": "AMAT",
+      "side": "SHORT",
+      "weight": -0.0018,
+      "s_score": -0.497,
+      "halflife_days": 7.4,
+      "kappa": 23.62,
+      "hurst": 0.519,
       "sector": "Information Technology"
     },
     {
