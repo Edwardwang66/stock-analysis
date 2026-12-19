@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "id": "hl-monitor-2026-12-19T1814Z",
+  "kind": "routine",
+  "produced_at": "2026-12-19T18:14:52Z",
+  "asof_data": "2026-12-19",
+  "producer": {
+    "name": "hyperliquid-monitor",
+    "agent_role": "crowding-monitor",
+    "run_url": "https://github.com/Edwardwang66/stock-analysis/actions/runs/50522178038"
+  },
+  "alerts": [
+    {
+      "level": "info",
+      "code": "funding-extreme",
+      "message": "INIT 资金费年化 -2384%(OI $4M)——挤压/单边持仓信号。",
+      "tickers": [
+        "INIT"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "afterhours-proxy",
+      "message": "24/7 美股代理:SP500 永续 24h +0.30% (mark 7307.4,$100M/日)——盘后/周末缺口参考。",
+      "tickers": []
+    }
+  ],
+  "contribution": {
+    "type": "regime_update",
+    "summary": "HL 衍生品情报:25 流动永续持仓面,跨所错位 49,HIP-3 24/7 资产 124。"
+  },
+  "notes": "数据源 Hyperliquid 公开 info 接口;HIP-3 永续价为 mark 价,仅作参考,非证券报价。",
+  "signature": {
+    "alg": "HMAC-SHA256",
+    "key_id": "default",
+    "value": "2b5a54ebb918967788955501195bc1f0a82725fcaeb3d1bf6faf790cd18e0fc8"
+  }
+}
