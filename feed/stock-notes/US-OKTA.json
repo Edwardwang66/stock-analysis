@@ -1,0 +1,65 @@
+{
+  "symbol": "US:OKTA",
+  "date": "2026-12-19",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
+  "stance": "看多",
+  "thesis": "多方逻辑：股价 223.88 站在 20 日均线 208.1535、50 日均线 202.7987 和 200 日均线 143.3804 之上，均线呈多头排列。近 20 日涨 14.45%，近 60 日涨 9.02%，技术评分 85，相对强度 RS 为 98，处于强趋势股区间。SuperTrend 为多头，约 11 个交易日前翻转。52 周位置为距高点 -8.6%、88 分位，接近区间上沿但尚未创新高。TD9 当前为上行 2，离短线衰竭区还远。RSI14 为 58.3，未进入过热区。空方逻辑：缠论近似显示上行笔仍在中枢内部，并已出现背驰迹象，说明这一段上涨的动能可能在减弱，未必能有效突破中枢。股价距 200 日均线较远，若回落，均值回归的空间也不小。",
+  "earnings": "最近一期 10-Q 截至 2026-10-31，营收 24.04 亿美元，净利润 3.11 亿美元，EPS 为 1.74，公司处于盈利状态。事实包只有这一期的单点数字，没有同比数据、毛利或指引，因此无法判断增速和利润率的变化趋势。",
+  "news": "近端新闻有三条。Business Wire 报道 Okta 任命 Paddy Srinivasan 进入董事会，属于公司治理层面的常规人事事件，短期影响通常有限。另外两条是 Barrons 的市场综述：一条点名 CrowdStrike 等个股解释当日行情，另一条讨论哪些软件与安全股能扛住下一波 AI 相关的抛售。这说明市场正在关注 AI 对软件和身份安全板块的冲击，Okta 所在的赛道情绪可能随之波动。标题中并未直接给出 Okta 的具体结论，不宜过度解读。",
+  "risks": "第一，缠论近似显示上行笔在中枢内部且有背驰迹象，若量价无法配合，股价可能在接近 52 周高点的位置（距高 -8.6%）受阻回落。第二，新闻显示软件板块正面临 AI 相关的情绪性抛压，Okta 作为身份安全基础设施软件，估值容易随板块情绪波动。第三，股价大幅高于 200 日均线，强势之后一旦板块转弱，回撤幅度可能较大。第四，事实包缺少增速和指引数据，基本面能否支撑当前走势无法从本次数据中确认。 本文仅信息参考,非投资建议。",
+  "view": "看多：均线多头排列、SuperTrend 多头、RS 98 与技术评分 85 共同支持趋势延续，TD9 仅为上行 2，暂无短线衰竭信号，但需留意缠论背驰迹象以及软件板块的 AI 情绪扰动。",
+  "sources": [
+    {
+      "title": "Yahoo Finance chart: OKTA",
+      "url": "https://finance.yahoo.com/quote/OKTA/chart/"
+    },
+    {
+      "title": "Yahoo Finance search/news: OKTA",
+      "url": "https://finance.yahoo.com/quote/OKTA/news/"
+    },
+    {
+      "title": "SEC companyfacts CIK0001660134",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660134.json"
+    },
+    {
+      "title": "Micron, Sandisk, Nvidia, CrowdStrike, Tesla, and More Stocks That Explain Today’s Market",
+      "url": "https://finance.yahoo.com/m/b91280d7-f1ee-3c88-b0d9-853263d2e8c9/micron%2C-sandisk%2C-nvidia%2C.html"
+    },
+    {
+      "title": "Okta Names Paddy Srinivasan to Board of Directors",
+      "url": "https://finance.yahoo.com/technology/ai/articles/okta-names-paddy-srinivasan-board-210500678.html"
+    }
+  ],
+  "methodology": {
+    "td9": "上行2",
+    "week52": "距高 -8.6% · 88分位",
+    "supertrend": "多头·约 11 个交易日前翻转",
+    "chan": "上行笔，位于中枢内部，有背驰迹象",
+    "rs": 98,
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 2
+      },
+      "week52": {
+        "from_high_pct": -8.6,
+        "percentile": 88
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 11
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "inside",
+        "divergence": true
+      }
+    }
+  },
+  "fundamentals": {
+    "quality": "截至 2026-10-31 的 10-Q 显示营收 24.04 亿美元、净利润 3.11 亿美元、EPS 1.74，盈利为正。由于缺少历史对比，只能确认当期处于盈利状态，无法评估利润率的趋势。",
+    "catalysts": "近端可见的公司事件是 Paddy Srinivasan 加入董事会。板块层面，市场对软件股抗 AI 冲击能力的讨论可能带来情绪催化，方向不确定。",
+    "verdict": "当期盈利为正，为强势技术形态提供了一定支撑，但增速、估值和可比数据均缺失，基本面判断仅能维持初步正面。"
+  }
+}

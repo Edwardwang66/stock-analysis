@@ -1,14 +1,14 @@
 {
   "symbol": "US:QQQ",
-  "date": "2026-12-18",
-  "model": "rules",
-  "producer": "rule-notes",
+  "date": "2026-12-19",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "中性",
-  "thesis": "多头: QQQ 属于 unknown sector/unknown industry，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 667.39，20/50/200日均线约 646.30/681.33/686.51；TD9 上行1；52周位置 距高 -12.5%、54分位；SuperTrend(10,3) 空头·约 43 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 1.6%/-10.7%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: CNBC’s Scott Wapner Says the Nasdaq Just Did Something It Hasn’t Done Since 2008(24/7 Wall St.)；Exchange-Traded Funds Higher as US Equities Advance After Midday(MT Newswires)；XLK, QQQ And VOO: Count The Stocks, Not Funds(Trefis)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 上行1；52周位置 距高 -12.5%、54分位；SuperTrend(10,3) 空头·约 43 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "多方逻辑:QQQ 最新价 677.9,已站上 20 日均线 646.697,近 20 日收益 2.79%,说明短线反弹在延续;缠论近似显示当前处于上行笔,TD9 为上行2,计数尚低,暂未进入短线衰竭区间;52 周位置处于 59 分位,并非极端低位或高位。空方逻辑:价格仍在 50 日均线 679.5266 和 200 日均线 686.7962 下方,近 60 日收益为 -8.54%,距 52 周高点回撤 -11.1%,中期结构尚未修复;SuperTrend 方向为空头,约 44 个交易日前翻转后至今没有转多;缠论上行笔已接近中枢上沿且有背驰迹象,反弹动能可能在均线压力区附近减弱。事实包本次没有提供技术评分,无法据此排序。",
+  "earnings": "QQQ 是跟踪纳斯达克100指数的 ETF,本身没有公司意义上的经营财报,事实包中本次也没有取得任何 SEC 财报数字,因此无法摘录或解读财务数据。",
+  "news": "近端新闻有三条线索:其一是 24/7 Wall St. 比较 SCHG、QQQ 与 VUG 三只成长型 ETF 哪只更值得长期配置,属于一般性的产品比较文章,对短期走势影响有限;其二是《华尔街日报》标题提到 Anthropic 股票在纳斯达克100相关时点大涨,若涉及指数成分变动,可能影响指数权重与相关资金流,但这只是标题线索,具体情况尚未核实;其三是 etf.com 的 ETF 年终盘点类专栏,偏市场情绪评论,信息含量较低。",
+  "risks": "QQQ 当前最相关的风险在于:价格正处于 50 日均线 679.5266 与 200 日均线 686.7962 构成的压力带下方,反弹若在此受阻,叠加缠论接近中枢上沿的背驰迹象,可能形成反弹失败、重回弱势;SuperTrend 仍为空头,中期趋势未确认转向;此外 QQQ 集中于大型科技与成长股,作为一般性认识,其对利率预期和少数权重股表现高度敏感,指数成分调整也可能带来短期波动。 本文仅信息参考,非投资建议。",
+  "view": "中性:QQQ 短线站上 20 日均线、缠论处于上行笔且 TD9 仅上行2,但仍受 50 日与 200 日均线压制、SuperTrend 为空头且上行笔接近中枢上沿出现背驰迹象,能否有效突破均线压力带是判断趋势是否修复的关键。",
   "sources": [
     {
       "title": "Yahoo Finance chart: QQQ",
@@ -19,35 +19,35 @@
       "url": "https://finance.yahoo.com/quote/QQQ/news/"
     },
     {
-      "title": "CNBC’s Scott Wapner Says the Nasdaq Just Did Something It Hasn’t Done Since 2008",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/cnbc-scott-wapner-says-nasdaq-000750977.html"
+      "title": "SCHG vs QQQ vs VUG: Which Growth ETF Is the Better Buy for Investors in Their 30s?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/schg-vs-qqq-vs-vug-223317310.html"
     },
     {
-      "title": "Exchange-Traded Funds Higher as US Equities Advance After Midday",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-higher-us-181413943.html"
+      "title": "Anthropic Stock Soars on Nasdaq-100 Eve",
+      "url": "https://finance.yahoo.com/m/c4d59efb-0334-3f1d-90fb-4deecfcf923c/anthropic-stock-soars-on.html"
     }
   ],
   "methodology": {
-    "td9": "上行1",
-    "week52": "距高 -12.5% · 54分位",
-    "supertrend": "空头·约 43 个交易日前翻转",
-    "chan": "下行笔，位于中枢内部，有背驰迹象",
+    "td9": "上行2",
+    "week52": "距高 -11.1% · 59分位",
+    "supertrend": "空头·约 44 个交易日前翻转",
+    "chan": "上行笔，接近中枢上沿，有背驰迹象",
     "data": {
       "td9": {
         "dir": "up",
-        "count": 1
+        "count": 2
       },
       "week52": {
-        "from_high_pct": -12.5,
-        "percentile": 54
+        "from_high_pct": -11.1,
+        "percentile": 59
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 43
+        "flip_bars": 44
       },
       "chan": {
-        "stroke": "down",
-        "zone": "inside",
+        "stroke": "up",
+        "zone": "upper",
         "divergence": true
       }
     }

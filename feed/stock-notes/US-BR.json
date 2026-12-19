@@ -1,14 +1,14 @@
 {
   "symbol": "US:BR",
-  "date": "2026-11-14",
-  "model": "OpenClaw notes (Actions)",
-  "producer": "openclaw-agent:stock-analyst",
+  "date": "2026-12-19",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "看多",
-  "thesis": "多头: Broadridge Financial Solutions 属于 Technology/Information Technology Services，当前进入看多清单，技术评分 80、RSI14 67.6；最新价约 192.45，20/50/200日均线约 184.93/173.30/165.01；TD9 上行2；52周位置 距高 -17.4%、59分位；SuperTrend(10,3) 多头·约 22 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，有背驰迹象。；feed/watchlist.json 必析池；同时属于当日 >=80 v2 看多清单。；近20/60交易日收益约 9.9%/7.8%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Broadridge Financial Solutions Insider Sold Shares Worth $610,210, According to a Recent SEC Filing(MT Newswires)；2027 Proxy Season Lookahead – A Global Perspective, 6th Palm Beach CorpGov Forum(CorpGov.com)；Broadridge Declares Quarterly Dividend of $1.09 Per Share(PR Newswire)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "看多: TD9 上行2；52周位置 距高 -17.4%、59分位；SuperTrend(10,3) 多头·约 22 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "偏多的一面主要有三点。第一，股价 191.51 位于 20 日均线 187.4025、50 日均线 183.9668 和 200 日均线 165.6918 之上，均线呈多头排列。第二，近 20 日上涨 3.57%，近 60 日上涨 17.17%，技术评分 80，相对强度 71，处在强势区间。第三，SuperTrend 为多头，约 45 个交易日前翻转，趋势延续时间已经不短。TD9 当前为下行 4，未到 7 以上，没有短线衰竭的提示。RSI14 为 55.4，不算过热。偏谨慎的一面是，52 周位置显示距高点仍有 -16.7% 的回撤，处于区间 60 分位，说明前期高位附近还有套牢压力。缠论近似显示当前为震荡笔，位于中枢内部，暂未见明显的 MACD 面积背驰，短期更像整理而不是单边加速。另外，下行 4 的计数说明近几根收盘在走弱，需要观察能否守住 20 日均线。",
+  "earnings": "最近一期 SEC 文件为截至 2026-09-30 的 10-Q。当期营收 16.69 亿美元，净利润 9480.00 万美元，每股收益 0.83 美元。事实包只给了这一期的单期数字，没有上年同期或上一季度可作对照，因此无法判断增长或利润率的变化方向。按一般认识，该公司的业务带有一定季节性，代理投票旺季通常不在这个季度，单季利润偏低不宜直接外推到全年；这一点是一般性背景，并非来自当日数据。",
+  "news": "与公司直接相关的标题是 Broadridge 与 Superstate 合作开展代币化股份的代理投票。这可以视为公司把核心的代理投票业务延伸到代币化证券领域的一条线索，偏中长期叙事，短期对业绩的影响无法从标题判断。另外两条标题，一条是 SpaceX 数据中心仅采购英伟达芯片对英伟达股价的含义，另一条是 Vail Resorts 董事会更新 2026 年度股东大会投票情况，都不是关于 Broadridge 本身的新闻。后者只能间接反映股东会投票事务这一业务场景，不宜过度解读。以上都只是标题线索，内容尚未核实。",
+  "risks": "一是股价距 52 周高点仍有 -16.7% 的回撤，反弹进入前期高位区域后可能遇到抛压。二是缠论显示处于中枢内部的震荡笔，若跌破 20 日均线 187.4025，可能转入更长时间的区间整理。三是本次只拿到单季财报数字，缺少同比数据，基本面能否支撑 60 日 17.17% 的涨幅暂时无法验证。四是代币化代理投票等新业务的落地节奏与监管不确定，其叙事溢价可能落空。五是公司收入与证券市场活跃度、代理投票季节性相关，季度间波动可能影响市场预期。 本文仅信息参考,非投资建议。",
+  "view": "看多：均线多头排列、SuperTrend 维持多头、技术评分 80，TD9 下行 4 也没有衰竭信号，趋势面偏强；但股价处于缠论中枢内的震荡阶段，且距 52 周高点尚有 -16.7%，更适合视为强势中的整理，而不是加速上行。",
   "sources": [
     {
       "title": "Yahoo Finance chart: BR",
@@ -19,19 +19,47 @@
       "url": "https://finance.yahoo.com/quote/BR/news/"
     },
     {
-      "title": "Broadridge Financial Solutions Insider Sold Shares Worth $610,210, According to a Recent SEC Filing",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/broadridge-financial-solutions-insider-sold-165054177.html"
+      "title": "SEC companyfacts CIK0001383312",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001383312.json"
     },
     {
-      "title": "2027 Proxy Season Lookahead – A Global Perspective, 6th Palm Beach CorpGov Forum",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/2027-proxy-season-lookahead-global-184643777.html"
+      "title": "SpaceX Is Buying Only Nvidia Chips for Its Data Centers. Here's What That Means for Nvidia Stock.",
+      "url": "https://finance.yahoo.com/technology/ai/articles/spacex-buying-only-nvidia-chips-125301815.html"
+    },
+    {
+      "title": "Broadridge and Superstate partner on tokenised share proxy voting",
+      "url": "https://finance.yahoo.com/markets/crypto/articles/broadridge-superstate-partner-tokenised-share-121124455.html"
     }
   ],
   "methodology": {
-    "td9": "上行2",
-    "week52": "距高 -17.4% · 59分位",
-    "supertrend": "多头·约 22 个交易日前翻转",
-    "chan": "上行笔，接近中枢上沿，有背驰迹象",
-    "rs": 65
+    "td9": "下行4",
+    "week52": "距高 -16.7% · 60分位",
+    "supertrend": "多头·约 45 个交易日前翻转",
+    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
+    "rs": 71,
+    "data": {
+      "td9": {
+        "dir": "down",
+        "count": 4
+      },
+      "week52": {
+        "from_high_pct": -16.7,
+        "percentile": 60
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 45
+      },
+      "chan": {
+        "stroke": "range",
+        "zone": "inside",
+        "divergence": false
+      }
+    }
+  },
+  "fundamentals": {
+    "quality": "截至 2026-09-30 的 10-Q 显示营收 16.69 亿美元、净利润 9480.00 万美元、每股收益 0.83 美元，公司处于盈利状态。由于缺少可比期数据，无法评估利润率趋势和增长质量。",
+    "catalysts": "与 Superstate 合作开展代币化股份的代理投票，是潜在的业务拓展线索，进展有待后续确认。",
+    "verdict": "仅凭单季财报数字，只能确认公司盈利，基本面方向需要结合同比数据进一步判断。当前的看多倾向主要来自技术面与趋势。"
   }
 }

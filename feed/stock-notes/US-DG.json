@@ -1,14 +1,14 @@
 {
   "symbol": "US:DG",
-  "date": "2026-11-28",
-  "model": "OpenClaw notes (Actions)",
-  "producer": "openclaw-agent:stock-analyst",
+  "date": "2026-12-19",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "看多",
-  "thesis": "多头: Dollar General 属于 Consumer Defensive/Discount Stores，当前进入看多清单，技术评分 80、RSI14 57.8；最新价约 138.84，20/50/200日均线约 135.54/129.98/124.72；TD9 上行4；52周位置 距高 -12.3%、67分位；SuperTrend(10,3) 多头·约 32 个交易日前翻转；缠论近似: 当前上行笔，位于中枢内部，暂未见明显 MACD 面积背驰。；feed/watchlist.json 必析池；同时属于当日 >=80 v2 看多清单。；近20/60交易日收益约 6.7%/6.1%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Dow Jones Futures: Stock Market Makes Bullish Move, Tesla Leads 7 New Buys; Nvidia's Jensen Huang Heads To Capitol Hill(Investor's Business Daily)；American Eagle Gears Up for Q3 Earnings: What Should Investors Expect?(Zacks)；Hormel Foods Q4 Earnings on the Horizon: Key Factors to Note(Zacks)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "看多: TD9 上行4；52周位置 距高 -12.3%、67分位；SuperTrend(10,3) 多头·约 32 个交易日前翻转；缠论近似: 当前上行笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "看多一面:趋势结构完整,最新价 141.21 位于 20 日均线 136.55、50 日均线 134.2178 和 200 日均线 123.6233 之上,均线呈多头排列。近 20 日收益 5.49%,近 60 日收益 17.09%,技术评分 80,相对强度 76,RSI14 为 59.4,尚未进入过热区。SuperTrend 为多头,约 124 个交易日前翻转,中期趋势较为稳定。TD9 当前为上行 4,还没到 7–9 的短线衰竭区间。看空一面:缠论近似显示上行笔已接近中枢上沿,并出现背驰迹象,说明上涨动能可能在减弱,短线有遇阻或整理的可能。52 周位置距高点 -10.8%、处于 71 分位,上方仍有前期套牢区需要消化。",
+  "earnings": "最近一期 SEC 财报为 10-Q,期末日为 2026-10-30。营收 332.10 亿美元,净利润 13.22 亿美元,EPS 为 5.98。这期为盈利状态。需要注意,10-Q 披露的数值可能是年初至今的累计口径,而不是单季数字。事实包里没有同比或环比数据,所以无法判断增长趋势,也无法据此评价利润率的变化。",
+  "news": "近期有三条标题。一条是 Citi 公布 2027 年 broadlines 与 hardlines 首选名单,另一条题为「Citi 看好 Dollar General 的下一个增长篇章」,这两条可能意味着有券商机构对公司后续增长持积极看法,但标题本身没有给出具体评级内容或理由,需要以原文为准。第三条是 Solomon Partners 关于杂货零售行业前景的评论文章,属于行业层面的讨论,和公司的直接关系有限。",
+  "risks": "技术面上,缠论近似提示的背驰迹象叠加价格接近中枢上沿,如果动能继续减弱,短线可能回撤到 20 日或 50 日均线附近。当日已有券商看好的消息,市场情绪可能已有部分反映在价格里,后续需要基本面兑现来支撑。基本面上,本次只拿到单期财报数字,缺少增速和指引,无法验证增长逻辑。从一般性认识看(并非来自当日数据),折扣店业态对低收入消费者的支出能力、商品毛利、损耗及门店运营成本比较敏感,这些因素都可能影响业绩。 本文仅信息参考,非投资建议。",
+  "view": "看多:均线多头排列、SuperTrend 维持多头、技术评分 80,趋势偏强;TD9 上行 4 尚未进入衰竭区,但缠论在中枢上沿附近出现背驰迹象,需要防范短线整理。",
   "sources": [
     {
       "title": "Yahoo Finance chart: DG",
@@ -19,19 +19,47 @@
       "url": "https://finance.yahoo.com/quote/DG/news/"
     },
     {
-      "title": "Dow Jones Futures: Stock Market Makes Bullish Move, Tesla Leads 7 New Buys; Nvidia's Jensen Huang Heads To Capitol Hill",
-      "url": "https://finance.yahoo.com/m/5b917298-e5b5-3d87-b1fa-f7cad345af64/dow-jones-futures%3A-stock.html"
+      "title": "SEC companyfacts CIK0000029534",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000029534.json"
     },
     {
-      "title": "American Eagle Gears Up for Q3 Earnings: What Should Investors Expect?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/american-eagle-gears-q3-earnings-140800372.html"
+      "title": "Solomon Partners' Scott Moses Revisits Grocery's Future in Second Edition of \"A 'Grocery' Christmas Carol\"",
+      "url": "https://finance.yahoo.com/small-business/articles/solomon-partners-scott-moses-revisits-183000881.html"
+    },
+    {
+      "title": "Citi’s top broadlines & hardlines picks for 2027",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/citi-top-broadlines-hardlines-picks-172010223.html"
     }
   ],
   "methodology": {
     "td9": "上行4",
-    "week52": "距高 -12.3% · 67分位",
-    "supertrend": "多头·约 32 个交易日前翻转",
-    "chan": "上行笔，位于中枢内部，暂未见明显 MACD 面积背驰",
-    "rs": 75
+    "week52": "距高 -10.8% · 71分位",
+    "supertrend": "多头·约 124 个交易日前翻转",
+    "chan": "上行笔，接近中枢上沿，有背驰迹象",
+    "rs": 76,
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 4
+      },
+      "week52": {
+        "from_high_pct": -10.8,
+        "percentile": 71
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 124
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "upper",
+        "divergence": true
+      }
+    }
+  },
+  "fundamentals": {
+    "quality": "最近一期 10-Q(期末 2026-10-30)显示营收 332.10 亿美元、净利润 13.22 亿美元、EPS 5.98,公司保持盈利。由于缺少历史对比数据,无法评估盈利质量的变化趋势。",
+    "catalysts": "Citi 相关标题显示有机构看好公司的下一阶段增长,可能成为情绪面上的催化因素。具体评级内容未经核实。",
+    "verdict": "现有财报数据只能说明公司处于盈利状态。基本面结论需要等更多期数据和增速信息来补充,目前倾向主要由技术面趋势支撑。"
   }
 }
