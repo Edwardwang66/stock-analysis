@@ -1,28 +1,33 @@
 {
-  "checked_at": "2026-12-20T09:02:00Z",
+  "checked_at": "2026-12-20T21:00:34Z",
   "ok": true,
   "critical": 0,
-  "warn": 4,
+  "warn": 5,
   "issues": [
     {
       "level": "warn",
       "code": "aging",
-      "message": "signals_book 已 3.4 天未更新(SLA 3d)"
+      "message": "signals_book 已 3.9 天未更新(SLA 3d)"
     },
     {
       "level": "warn",
       "code": "aging",
-      "message": "market_state 已 3.4 天未更新(SLA 3d)"
+      "message": "market_state 已 3.9 天未更新(SLA 3d)"
     },
     {
       "level": "warn",
       "code": "aging",
-      "message": "screener 已 2.4 天未更新(SLA 2d)"
+      "message": "screener 已 2.9 天未更新(SLA 2d)"
     },
     {
       "level": "warn",
       "code": "aging",
-      "message": "rs_ranks 已 2.4 天未更新(SLA 2d)"
+      "message": "rs_ranks 已 2.9 天未更新(SLA 2d)"
+    },
+    {
+      "level": "warn",
+      "code": "aging",
+      "message": "intraday 已 2.3 天未更新(SLA 2d)"
     },
     {
       "level": "info",
@@ -34,52 +39,52 @@
     "signals_book": {
       "exists": true,
       "asof": "2026-12-17",
-      "age_days": 3.38
+      "age_days": 3.88
     },
     "market_state": {
       "exists": true,
       "asof": "2026-12-17",
-      "age_days": 3.38
+      "age_days": 3.88
     },
     "screener": {
       "exists": true,
       "asof": "2026-12-18",
-      "age_days": 2.38
+      "age_days": 2.88
     },
     "rs_ranks": {
       "exists": true,
       "asof": "2026-12-18",
-      "age_days": 2.38
+      "age_days": 2.88
     },
     "stock_notes": {
       "exists": true,
       "asof": "2026-12-19T01:15:35Z",
-      "age_days": 1.32
+      "age_days": 1.82
     },
     "intraday": {
       "exists": true,
       "asof": "2026-12-18T12:44:18+00:00",
-      "age_days": 1.85
+      "age_days": 2.34
     },
     "market_history": {
       "exists": true,
       "asof": "2026-12-18T22:49:04+00:00",
-      "age_days": 1.43
+      "age_days": 1.92
     },
     "funds_13f": {
       "exists": true,
       "asof": "2026-11-16",
-      "age_days": 34.38
+      "age_days": 34.88
     },
     "crypto_state": {
       "exists": true,
-      "asof": "2026-12-20T08:13:59Z",
+      "asof": "2026-12-20T20:12:07Z",
       "age_days": 0.03
     },
     "research": {
       "exists": true,
       "asof": "2026-12-18T23:33:51+00:00",
-      "age_days": 1.39
+      "age_days": 1.89
     }
   }
 }
