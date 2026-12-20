@@ -16,8 +16,8 @@ export default function FactorySection({ fac }: { fac: FactoryStore | null }) {
             const color = c.decision === "accept" ? UP : c.decision === "shadow" ? WARN : DOWN;
             return (
               <div className="signal" key={i} style={{ flexDirection: "column", alignItems: "stretch", gap: 4 }}>
-                <div style={{ display: "flex", justifyContent: "space-between" }}>
-                  <code style={{ color: "var(--text)" }}>{c.expr}</code>
+                <div className="row justify-between">
+                  <code className="c-text">{c.expr}</code>
                   <span className="badge" style={{ borderColor: color, color }}>{c.decision ? decisionLabel(t, c.decision) : "—"}</span>
                 </div>
                 <span className="src">{c.hypothesis}</span>
@@ -26,7 +26,7 @@ export default function FactorySection({ fac }: { fac: FactoryStore | null }) {
                   postCutoff: c.post_cutoff ? t("intel.factory.yes") : t("intel.factory.no"),
                   gates: c.passed_gates ? "✓" : "✗", source: c._source || "—",
                 })}</span>
-                {c.note && <span className="src" style={{ color: MUT }}>{c.note}</span>}
+                {c.note && <span className="src muted">{c.note}</span>}
               </div>
             );
           })}

@@ -79,7 +79,7 @@ function Tiles({ symbols, quotes, mode, limit }: { symbols: string[]; quotes: Re
       ))}
     </div>
     {collapsible && (
-      <button type="button" className="linklike" aria-expanded={expanded} style={{ margin: "8px 0 2px", fontSize: 13 }}
+      <button type="button" className="linklike text-md" aria-expanded={expanded} style={{ margin: "8px 0 2px" }}
         onClick={() => setExpanded((v) => !v)}>
         {expanded ? t("widgets.heatmap.showExtremes") : t("widgets.heatmap.showAll", { n: tiles.length })}
       </button>
@@ -104,7 +104,7 @@ export default function Heatmap({
   const t = useT();
   if (loading || (!symbols.length && !sections?.length)) return <LoadingState rows={3} label={t("widgets.heatmap.loading")} />;
   const chips = (
-    <div style={{ marginBottom: 8 }}>
+    <div className="mb-2">
       <Segmented<HeatMode> label={t("widgets.heatmap.modeLabel")} value={mode} onChange={pickMode} size="sm"
         options={[{ value: "pct", label: t("widgets.heatmap.modePct") }, { value: "rs", label: t("widgets.heatmap.modeRs") }]} />
     </div>
@@ -115,7 +115,7 @@ export default function Heatmap({
       <div>
         {chips}
         {sections.map((sec) => (
-          <div key={sec.label} style={{ marginBottom: 10 }}>
+          <div key={sec.label} className="mb-3">
             <div className="src" style={{ margin: "0 0 5px" }}>{sec.label}</div>
             <Tiles symbols={sec.symbols} quotes={quotes} mode={mode} limit={18} />
           </div>

@@ -10,16 +10,15 @@ import type { ChanActive } from "./useDeskFeeds";
 export default function ChanSignals({ items }: { items: ChanActive[] }) {
   const t = useT();
   return (
-    <p className="src" style={{ margin: "4px 2px 8px" }}>
-      ☯ {t("desk.chanActive.label")}{items.slice(0, 14).map((a, i) => (
-        <span key={i}>{i > 0 && " · "}
-          <Link href={`/symbol/?s=${encodeURIComponent("US:" + a.symbol)}`}
-            style={{ color: a.kind.endsWith("B") ? UP : DOWN }}>
-            {a.symbol} {chanLabel(t, a.kind)}
-          </Link>
-        </span>
+    <div className="chips link-chips">
+      <span className="src">{t("desk.chanActive.label")}</span>
+      {items.slice(0, 14).map((a, i) => (
+        <Link key={i} href={`/symbol/?s=${encodeURIComponent("US:" + a.symbol)}`} className="badge"
+          style={{ color: a.kind.endsWith("B") ? UP : DOWN }}>
+          {a.symbol} {chanLabel(t, a.kind)}
+        </Link>
       ))}
-      <Link href="/tracker/" style={{ marginLeft: 8, color: "var(--accent)" }}>{t("desk.chanActive.winRates")}</Link>
-    </p>
+      <Link href="/tracker/" className="linklike">{t("desk.chanActive.winRates")}</Link>
+    </div>
   );
 }

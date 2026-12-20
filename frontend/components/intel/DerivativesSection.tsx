@@ -17,15 +17,15 @@ export default function DerivativesSection({ hl, tzKey }: { hl: CryptoState; tzK
   return (
     <div className="section">
       <h2>🧲 {t("intel.hl.title")}
-        <span className="src" style={{ marginLeft: 10 }}>
+        <span className="src ml-3">
           {t("intel.hl.meta", { time: fmtDateTime(hl.updated_at, tzKey), assets: hl.equity_perps?.n_assets ?? "—", perps: hl.crypto?.n_perps ?? "—" })}
-          {hl.crypto?.crowding_flag && <span className="badge" style={{ marginLeft: 8, borderColor: DOWN, color: DOWN }}>{t("intel.hl.crowded")}</span>}
+          {hl.crypto?.crowding_flag && <span className="badge ml-2 c-red" style={{ borderColor: DOWN }}>{t("intel.hl.crowded")}</span>}
         </span>
       </h2>
       <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 16 }}>
         {/* 24/7 美股/指数/私有公司永续(盘后价格发现) */}
         <div>
-          <div className="src" style={{ fontWeight: 600, marginBottom: 6 }}>{t("intel.hl.equityTitle")}</div>
+          <div className="src fw-600 mb-2">{t("intel.hl.equityTitle")}</div>
           <table>
             <thead><tr><th>{t("intel.hl.asset")}</th><th>{t("intel.hl.mark")}</th><th>24h</th><th>{t("intel.hl.volume")}</th></tr></thead>
             <tbody>
@@ -33,7 +33,7 @@ export default function DerivativesSection({ hl, tzKey }: { hl: CryptoState; tzK
                 ...(hl.equity_perps?.stocks ?? []).slice(0, 4),
                 ...(hl.equity_perps?.private ?? []).slice(0, 3)].map((a) => (
                 <tr key={a.symbol}>
-                  <td style={{ fontWeight: 600 }}>{a.symbol}<span className="src" style={{ marginLeft: 4 }}>{a.kind === "private" ? t("intel.hl.private") : a.dex}</span></td>
+                  <td className="fw-600">{a.symbol}<span className="src ml-1">{a.kind === "private" ? t("intel.hl.private") : a.dex}</span></td>
                   <td>{a.mark.toLocaleString(undefined, { maximumFractionDigits: 2 })}</td>
                   <td style={{ color: (a.chg24h ?? 0) >= 0 ? UP : DOWN }}>{a.chg24h == null ? "—" : `${(a.chg24h * 100).toFixed(2)}%`}</td>
                   <td className="src">${((a.vol24h_usd || 0) / 1e6).toFixed(0)}M</td>
@@ -44,7 +44,7 @@ export default function DerivativesSection({ hl, tzKey }: { hl: CryptoState; tzK
         </div>
         {/* 加密持仓面 + 跨所错位 */}
         <div>
-          <div className="src" style={{ fontWeight: 600, marginBottom: 6 }}>{t("intel.hl.cryptoTitle")}</div>
+          <div className="src fw-600 mb-2">{t("intel.hl.cryptoTitle")}</div>
           <table>
             <tbody>
               <tr><td>{t("intel.hl.funding", { coin: "BTC" })}</td>{fundingCells(hl.crypto?.btc)}</tr>
@@ -63,7 +63,7 @@ export default function DerivativesSection({ hl, tzKey }: { hl: CryptoState; tzK
           </table>
         </div>
       </div>
-      <p className="src" style={{ marginTop: 8 }}>{hl.equity_perps?.note}</p>
+      <p className="src mt-2">{hl.equity_perps?.note}</p>
     </div>
   );
 }

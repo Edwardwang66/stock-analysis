@@ -20,10 +20,10 @@ export default function PeerLinks({ symbol }: { symbol: string }) {
   return (
     <div className="section">
       <h2>🧩 {t("symbol.peers.title", { sector: sectorLabel(sec, lang) })}</h2>
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+      <div className="row gap-2 wrap">
         {peers.map((p2) => (
-          <Link key={p2} href={`/symbol/?s=${encodeURIComponent(p2)}`} className="badge"
-            style={{ fontSize: 12, padding: "5px 10px", color: "var(--accent)" }}>
+          <Link key={p2} href={`/symbol/?s=${encodeURIComponent(p2)}`} className="badge text-sm c-accent"
+ style={{ padding: "5px 10px" }}>
             {nameOf(p2, lang)}
           </Link>
         ))}

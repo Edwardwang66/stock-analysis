@@ -116,20 +116,20 @@ export default function SignalRadar({ symbol, bars }: { symbol: string; bars: Ba
   const TONE: Record<Chip["tone"], string> = { up: UP, down: DOWN, warn: WARN, mut: MUT };
 
   return (
-    <div className="section" style={{ padding: "10px 14px", marginBottom: 10 }}>
-      <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
-        <span style={{ fontSize: 13, fontWeight: 700 }}>📡 {t("widgets.radar.title")}</span>
+    <div className="section mb-3" style={{ padding: "10px 14px" }}>
+      <div className="row gap-2 wrap items-center">
+        <span className="text-md" style={{ fontWeight: 700 }}>📡 {t("widgets.radar.title")}</span>
         <span className="badge" style={{ fontSize: 11, color: bulls > bears ? UP : bears > bulls ? DOWN : WARN }}
           title={t("widgets.radar.tallyTip")}>
           {t("widgets.radar.tally", { bulls, bears })}
         </span>
         {chips.map((c, i) => (
-          <span key={i} className="badge" title={c.title}
-            style={{ fontSize: 11, color: TONE[c.tone], borderColor: TONE[c.tone] }}>
+          <span key={i} className="badge text-xs" title={c.title}
+ style={{ color: TONE[c.tone], borderColor: TONE[c.tone] }}>
             {c.label}
           </span>
         ))}
-        <span className="src" style={{ fontSize: 10 }}>{t("widgets.radar.hint")}</span>
+        <span className="src text-xs">{t("widgets.radar.hint")}</span>
       </div>
     </div>
   );

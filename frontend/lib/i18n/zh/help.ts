@@ -3,7 +3,7 @@ import type help from "../en/help";
 
 const zh: Shape<typeof help> = {
   page: {
-    heading: "❓ 功能地图",
+    heading: "功能地图",
     tagline: "全站能力一页速查 · 口径细节见 docs/methodology.md",
     open: "打开 →",
     team: "数据由仓库里的 GitHub Actions 定时任务生成,写到 data 与 live 分支;个股解读与盘前、收盘前简报在配置了模型密钥时由模型撰写叙述部分,数字都来自代码整理的数据。",
@@ -12,10 +12,10 @@ const zh: Shape<typeof help> = {
     disclaimerTail: "。",
   },
   home: {
-    title: "📈 首页 · 多市场看板",
+    title: "首页 · 多市场看板",
     tickers: {
       name: "每市场代表票",
-      desc: "美股50/A股49/港股50/加密25/日20/韩15/德15/英15,组内默认 12 张卡可展开",
+      desc: "美股50/A股49/港股50/加密25/日20/韩15/德15/英15,「全部」视图里每个市场显示最强与最弱的瓦片和 4 张卡,单一市场显示 8 张卡,都可以展开",
     },
     indices: {
       name: "指数条 + 30天迷你走势",
@@ -27,7 +27,7 @@ const zh: Shape<typeof help> = {
     },
     pool: {
       name: "云端跟踪池",
-      desc: "feed/watchlist.json 的跟踪池(每日个股解读的覆盖对象),默认收起,▼ 展开为热力图",
+      desc: "feed/watchlist.json 的跟踪池(每日个股解读的覆盖对象),默认收起,点「展开」变成热力图",
     },
     lang: {
       name: "设置",
@@ -37,9 +37,13 @@ const zh: Shape<typeof help> = {
       name: "导航、搜索与快捷键",
       desc: "桌面是侧栏,手机是底部标签栏。任何页面按 Cmd+K、Ctrl+K 或 / 打开搜索:可搜标的(中文名、英文名或代码,AAPL 不带 US: 也行)、页面和操作;先按 g 再按 h/d/s/t/i/r/p/a/o/? 直达对应页",
     },
+    state: {
+      name: "视图可以刷新和分享",
+      desc: "市场、筛选、排序、K 线周期、区间和叠加指标都写在地址栏里:刷新后保持原样,复制链接给别人打开的是同一个视图;个股页还会记住图表设置,换一只股票时沿用",
+    },
   },
   desk: {
-    title: "📋 总览 /desk · 一页作战台",
+    title: "总览 /desk · 一页作战台",
     brief: {
       name: "📌 今日要点",
       desc: "期货/亚洲异动、自选夜盘异动、自选缠论信号、≥80 名单进出、🚀领涨且加速、盘前简报的开头",
@@ -66,18 +70,18 @@ const zh: Shape<typeof help> = {
     },
     table: {
       name: "主表",
-      desc: "标签(⭐自选/🦅SALP/评分档)+行业+评分+RS(7日迁移↗↘)+夜盘列(闭市)+AI 状态,多维过滤排序",
+      desc: "标签(⭐自选/🦅SALP/评分档)+行业+评分+RS(7日迁移↗↘)+夜盘列(闭市)+AI 状态。用标签池和行业菜单筛选;点「评分」「RS」「当日」表头排序(降序、升序、回到默认);默认显示前 30 行;页面顶部的目录可以跳到各区块",
     },
   },
   symbol: {
-    title: "📄 个股页 /symbol",
+    title: "个股页 /symbol",
     radar: {
       name: "📡 信号雷达",
       desc: "一行秒读:九转/RS/52周/SuperTrend/缠论/Squeeze/AVWAP/夜盘 + 多空计票",
     },
     chart: {
       name: "K线十件套",
-      desc: "MA·九转·SuperTrend·周Pivot·☯缠论(笔/中枢/买卖点)·AVWAP双锚·Squeeze·斐波·一目·VSA,开关随点随画",
+      desc: "MA·九转·SuperTrend·周Pivot·☯缠论(笔/中枢/买卖点)·AVWAP双锚·Squeeze·斐波·一目·VSA,用图表下方的标签开关,选择会被记住",
     },
     chan: {
       name: "☯ 缠论结构面板",
@@ -93,7 +97,7 @@ const zh: Shape<typeof help> = {
     },
   },
   tracker: {
-    title: "🎯 追踪 /tracker · 体系验证",
+    title: "追踪 /tracker · 体系验证",
     picks: {
       name: "当日持仓回看",
       desc: "每天 ≥80 全量入库,逐日「选中后涨没涨」,实时估值",
@@ -108,18 +112,18 @@ const zh: Shape<typeof help> = {
     },
   },
   reports: {
-    title: "📜 报告中心 /reports + ⏰ 告警 /alerts",
+    title: "报告中心 /reports + 告警 /alerts",
     read: {
       name: "四类报告站内读",
-      desc: "盘前/盘中滚动/收盘前/收盘后,最近5个交易日投递状态 ✅/—",
+      desc: "最近 5 个交易日的盘前、盘中滚动、收盘前、收盘后报告:左边是列表,右边是正文,排成标题和列表。手机上先看列表,点开后单独显示一篇",
     },
     alerts: {
       name: "价格提醒",
-      desc: "突破/跌破自动方向,30s 轮询,闭市时夜盘永续价也触发",
+      desc: "突破/跌破自动方向,30s 轮询,闭市时夜盘永续价也触发。代码写 AAPL 或 US:AAPL 都可以;删除后可以在提示里撤销",
     },
   },
   intel: {
-    title: "🛰️ 情报 /intel + 📊 选股 /screener + 🔌 数据源 /sources",
+    title: "情报 /intel + 选股 /screener + 数据源 /sources",
     quant: {
       name: "量化引擎(例行报告)",
       desc: "残差统计套利净值/holdout 终检/因子工厂/PBO 研究/健康审计/Hyperliquid 持仓面",
@@ -134,7 +138,7 @@ const zh: Shape<typeof help> = {
     },
   },
   automation: {
-    title: "🤖 自动化(GitHub Actions 定时,你不用做任何事;时间均为 UTC)",
+    title: "自动化(GitHub Actions 定时,你不用做任何事;时间均为 UTC)",
     intraday: {
       name: "盘中 5 分钟机器报告",
       desc: "工作日 00:00-20:59 UTC:心跳工作流每 5 分钟生成快照推到 live 分支,同时累计事件热度榜;断流时 watchdog 补跑",

@@ -18,7 +18,7 @@ export default function ResearchSection({ brief, tzKey }: { brief: ResearchBrief
   return (
     <div className="section">
       <h2>🔬 {t("intel.research.title")}
-        <span className="src" style={{ marginLeft: 10 }}>
+        <span className="src ml-3">
           {t("intel.research.meta", {
             time: fmtDateTime(brief.generated_at, tzKey),
             confirmed: brief.counts.confirmed ?? 0, refuted: brief.counts.refuted ?? 0, open: brief.counts.open ?? 0,
@@ -28,17 +28,17 @@ export default function ResearchSection({ brief, tzKey }: { brief: ResearchBrief
       <div className="signal-list">
         {brief.results.map((r) => (
           <details key={r.id} className="signal" style={{ flexDirection: "column", alignItems: "stretch" }}>
-            <summary style={{ cursor: "pointer", display: "flex", gap: 8, alignItems: "baseline" }}>
+            <summary className="pointer row gap-2 items-baseline">
               <span className="badge" style={{ borderColor: COLOR[r.status], color: COLOR[r.status] }}>{t(`intel.research.status.${r.status}`)}</span>
-              {r.alert && <span className="badge" style={{ borderColor: WARN, color: WARN }}>{t("intel.research.flagged")}</span>}
-              <span style={{ fontWeight: 600 }}>{r.question}</span>
+              {r.alert && <span className="badge c-warn" style={{ borderColor: WARN }}>{t("intel.research.flagged")}</span>}
+              <span className="fw-600">{r.question}</span>
             </summary>
-            <div style={{ display: "grid", gap: 4, marginTop: 6 }}>
+            <div className="mt-2" style={{ display: "grid", gap: 4 }}>
               {r.claim && <span className="src">{r.claim}</span>}
-              {r.refuted_by && <span className="src" style={{ color: DOWN }}>{t("intel.research.refutedBy", { reason: r.refuted_by })}</span>}
-              {r.missing && <span className="src" style={{ color: MUT }}>{t("intel.research.missing", { what: r.missing })}</span>}
+              {r.refuted_by && <span className="src c-red">{t("intel.research.refutedBy", { reason: r.refuted_by })}</span>}
+              {r.missing && <span className="src muted">{t("intel.research.missing", { what: r.missing })}</span>}
               {r.evidence?.map((e, i) => (
-                <span key={i} className="src" style={{ color: MUT }}>
+                <span key={i} className="src muted">
                   {t("intel.research.evidence")} · <code>{e.artifact}</code> · {e.field} = {show(e.value)}{e.asof ? ` · ${e.asof}` : ""}
                 </span>
               ))}
@@ -46,7 +46,7 @@ export default function ResearchSection({ brief, tzKey }: { brief: ResearchBrief
           </details>
         ))}
       </div>
-      <p className="src" style={{ marginTop: 8 }}>{t("intel.research.note")}</p>
+      <p className="src mt-2">{t("intel.research.note")}</p>
     </div>
   );
 }

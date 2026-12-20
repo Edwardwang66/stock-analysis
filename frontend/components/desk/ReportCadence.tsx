@@ -24,12 +24,12 @@ export default function ReportCadence({ mdPre, mdIntra, mdClose, ovn }: Props) {
   const t = useT();
   const lang = useLang();
   return (
-    <div className="section" style={{ marginTop: 4 }}>
+    <div className="section mt-1">
       <h2>🤖 {t("desk.cadence.title")}
-        <span className="src" style={{ marginLeft: 10 }}>
+        <span className="src ml-3">
           {t("desk.cadence.status", { pre: mdPre ? "✅" : "⏳", close: mdClose ? "✅" : "⏳" })}
         </span>
-        <Link href="/reports/" className="src" style={{ marginLeft: 10, color: "var(--accent)" }}>{t("desk.cadence.reportsLink")}</Link>
+        <Link href="/reports/" className="src ml-3 c-accent">{t("desk.cadence.reportsLink")}</Link>
       </h2>
       {ovn?.futures && ovn.date === today() && (
         <p className="src" style={{ margin: "4px 0 8px" }}>

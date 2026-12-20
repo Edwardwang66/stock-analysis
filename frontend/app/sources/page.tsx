@@ -32,7 +32,7 @@ export default function SourcesPage() {
       <div className="header">
         <h1>{t("sources.header.title")}</h1>
         <span className="tag">
-          {t("sources.status.live")} <b style={{ color: UP }}>{counts.live || 0}</b> · {t("sources.status.available")} <b style={{ color: "var(--warn)" }}>{counts.available || 0}</b> · {t("sources.status.unavailable")} <b style={{ color: DOWN }}>{counts.unavailable || 0}</b>{t("sources.header.tested")}
+          {t("sources.status.live")} <b style={{ color: UP }}>{counts.live || 0}</b> · {t("sources.status.available")} <b className="c-warn">{counts.available || 0}</b> · {t("sources.status.unavailable")} <b style={{ color: DOWN }}>{counts.unavailable || 0}</b>{t("sources.header.tested")}
         </span>
       </div>
 
@@ -53,7 +53,7 @@ export default function SourcesPage() {
             </div>
           ))}
         </div>
-        {live.length > 1 && <p className="src" style={{ marginTop: 8 }}>{t("sources.crypto.spread", { pct: spread.toFixed(3) })}</p>}
+        {live.length > 1 && <p className="src mt-2">{t("sources.crypto.spread", { pct: spread.toFixed(3) })}</p>}
       </div>
 
       {/* 实时演示 2:外汇 */}
@@ -66,7 +66,7 @@ export default function SourcesPage() {
                 <div className="card" key={k}><div className="sym">{k}</div><div className="price" style={{ fontSize: 18 }}>{v}</div></div>
               ))}
             </div>
-            <p className="src" style={{ marginTop: 8 }}>{t("sources.fx.asOf", { date: fx.date, source: fx.source })}</p>
+            <p className="src mt-2">{t("sources.fx.asOf", { date: fx.date, source: fx.source })}</p>
           </>
         ) : <LoadingState rows={3} label={t("sources.fx.loading")} />}
       </div>
@@ -85,13 +85,13 @@ export default function SourcesPage() {
           <tbody>
             {SOURCES.map((s) => (
               <tr key={s.id}>
-                <td><span className="badge" style={{ color: STATUS_C[s.status], borderColor: STATUS_C[s.status], fontSize: 11 }}>{t(`sources.status.${s.status}`)}</span></td>
-                <td style={{ fontWeight: 600 }}>{s.name}</td>
+                <td><span className="badge text-xs" style={{ color: STATUS_C[s.status], borderColor: STATUS_C[s.status] }}>{t(`sources.status.${s.status}`)}</span></td>
+                <td className="fw-600">{s.name}</td>
                 <td>{t(`sources.catalog.${s.id}.provides`)}</td>
                 <td className="muted">{s.market === "—" ? "—" : t(`sources.market.${s.market}`)}</td>
-                <td style={{ textAlign: "center" }}>{s.cors}</td>
+                <td className="text-center">{s.cors}</td>
                 <td className="muted">{s.key === "—" ? "—" : t(`sources.keyKind.${s.key}`)}</td>
-                <td className="muted" style={{ fontSize: 12 }}>{t(`sources.catalog.${s.id}.note`)}</td>
+                <td className="muted text-sm">{t(`sources.catalog.${s.id}.note`)}</td>
               </tr>
             ))}
           </tbody>
@@ -100,13 +100,13 @@ export default function SourcesPage() {
 
       <div className="section">
         <h2>{t("sources.errors.title")}
-          <button className="linklike" style={{ marginLeft: 10, fontSize: 12 }}
+          <button className="linklike ml-3 text-sm"
             onClick={() => { clearErrors(); setErrs([]); }}>{t("sources.errors.clear")}</button>
         </h2>
         {errs.length === 0 ? <p className="src">{t("sources.errors.empty")}</p> : (
           <div style={{ maxHeight: 260, overflow: "auto" }}>
             {errs.map((e, i) => (
-              <p key={i} className="src" style={{ margin: "4px 0", fontSize: 12 }}>
+              <p key={i} className="src text-sm" style={{ margin: "4px 0" }}>
                 <span className="muted">{e.at.slice(5, 19).replace("T", " ")}</span> {e.msg}
                 {e.src && <span className="muted"> @{e.src.split("/").pop()}</span>}
               </p>

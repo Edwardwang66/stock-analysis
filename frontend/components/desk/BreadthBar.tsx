@@ -26,11 +26,11 @@ export default function BreadthBar({ rows, quotes }: { rows: Row[]; quotes: Quot
   const median = (pcs.sort((a, b) => a - b)[Math.floor(pcs.length / 2)] ?? 0).toFixed(2);
   return (
     <div style={{ margin: "2px 2px 10px" }}>
-      <div style={{ display: "flex", height: 10, borderRadius: 6, overflow: "hidden", border: "1px solid var(--border)" }}
+      <div className="row" style={{ height: 10, borderRadius: 6, overflow: "hidden", border: "1px solid var(--border)" }}
         title={cnt.map((c, i) => t("desk.breadth.bucket", { label: labels[i], n: c })).join(" · ")}>
         {cnt.map((c, i) => c > 0 && <div key={i} style={{ width: `${(c / total) * 100}%`, background: colors[i] }} />)}
       </div>
-      <div className="src" style={{ fontSize: 11, marginTop: 3 }}>
+      <div className="src text-xs" style={{ marginTop: 3 }}>
         {t("desk.breadth.up")} <span className="up">{up}</span> / {t("desk.breadth.down")} <span className="down">{down}</span>
         · {t("desk.breadth.rest", { median, n: total })}
       </div>

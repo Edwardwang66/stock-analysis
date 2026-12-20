@@ -5,7 +5,7 @@ export default function Stat({ label, value, color }: { label: string; value: st
   return (
     <div className="card">
       <div className="src">{label}</div>
-      <div style={{ fontSize: 20, fontWeight: 700, marginTop: 4, color: color || "var(--text)" }}>{value}</div>
+      <div className="mt-1" style={{ fontSize: 20, fontWeight: 700, color: color || "var(--text)" }}>{value}</div>
     </div>
   );
 }

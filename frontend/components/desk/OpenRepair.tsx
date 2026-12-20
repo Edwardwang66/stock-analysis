@@ -23,16 +23,16 @@ export default function OpenRepair({ ovn, quotes }: { ovn: OvernightDoc; quotes:
     .filter((r) => r.openPct != null);
   if (!rows2.length) return null;
   return (
-    <div className="section" style={{ marginTop: 4 }}>
+    <div className="section mt-1">
       <h2>🌗 {t("desk.repair.title")}
-        <span className="src" style={{ marginLeft: 10 }}>
+        <span className="src ml-3">
           {t("desk.repair.sub")}
         </span>
       </h2>
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+      <div className="row gap-2 wrap">
         {rows2.map((r) => (
-          <Link key={r.sym} href={`/symbol/?s=${encodeURIComponent(r.local)}`} className="badge"
-            style={{ fontSize: 12, padding: "5px 10px" }}>
+          <Link key={r.sym} href={`/symbol/?s=${encodeURIComponent(r.local)}`} className="badge text-sm"
+ style={{ padding: "5px 10px" }}>
             {nameOf(r.local, lang)}
             <span className="down"> {t("desk.repair.night", { pct: r.nightPct.toFixed(1) })}</span>
             <span className={r.openPct! >= 0 ? "up" : "down"}> → {t("desk.repair.open", { pct: `${r.openPct! >= 0 ? "+" : ""}${r.openPct!.toFixed(1)}` })}</span>

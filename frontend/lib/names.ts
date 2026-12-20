@@ -203,6 +203,11 @@ const SECTOR_EN: Record<string, string> = {
   "信息技术": "Info Tech", "通信服务": "Comm Services", "可选消费": "Consumer Disc",
   "日常消费": "Consumer Staples", "医疗保健": "Health Care", "工业": "Industrials",
   "材料": "Materials", "公用事业": "Utilities", "房地产": "Real Estate",
+  "传媒": "Media", "传媒/流媒体": "Streaming", "医疗/CXO": "CXO", "医疗/仪器": "Med Devices",
+  "医疗/保险": "Health Insurance", "医疗/制药": "Pharma", "医疗/基因": "Genomics", "医疗/生物": "Biotech",
+  "医疗AI": "Healthcare AI", "地产": "Real Estate", "必需消费": "Consumer Staples", "消费/白酒": "Baijiu",
+  "消费电子": "Consumer Electronics", "能源/油服": "Oil Services", "能源/油运": "Tankers", "航运": "Shipping",
+  "金融科技": "Fintech", "黄金矿业": "Gold Miners",
 };
 export function sectorLabel(zhName: string, lang: Lang): string {
   if (lang !== "en") return zhName;

@@ -45,13 +45,13 @@ export default function QuoteGroups({ tab, symbols, groups, quotes, errors, load
             error={errors[s] ? t(QUOTE_ERROR_KEYS[errors[s]]) : undefined} onRetry={() => onRetry(s)} />
         ))}</div>
         {!isExp && (
-          <button type="button" className="linklike" aria-expanded={false} style={{ margin: "10px 0 4px", fontSize: 13 }}
+          <button type="button" className="linklike text-md" aria-expanded={false} style={{ margin: "10px 0 4px" }}
             onClick={() => setExpandedMkts((prev) => new Set(prev).add(collapseKey))}>
             {t("home.quotes.showAll", { n: list.length })}
           </button>
         )}
         {isExp && collapseKey && list.length > limit + 2 && expandedMkts.has(collapseKey) && (
-          <button type="button" className="linklike" aria-expanded style={{ margin: "10px 0 4px", fontSize: 13 }}
+          <button type="button" className="linklike text-md" aria-expanded style={{ margin: "10px 0 4px" }}
             onClick={() => setExpandedMkts((prev) => { const n = new Set(prev); n.delete(collapseKey); return n; })}>
             {t("home.quotes.collapse")}
           </button>

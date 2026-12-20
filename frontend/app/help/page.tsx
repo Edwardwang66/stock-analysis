@@ -12,7 +12,7 @@ const SECTIONS: { title: Key; href: string; items: ItemKey[] }[] = [
     title: "help.home.title", href: "/",
     items: [
       "help.home.tickers", "help.home.indices", "help.home.overnight",
-      "help.home.pool", "help.home.lang", "help.home.nav",
+      "help.home.pool", "help.home.lang", "help.home.nav", "help.home.state",
     ],
   },
   {
@@ -54,19 +54,19 @@ export default function HelpPage() {
       <div className="header">
         <h1>{t("help.page.heading")}</h1>
         <span className="tag">{t("help.page.tagline")}</span>
-        <span style={{ marginLeft: "auto" }} />
+        <span className="ml-auto" />
       </div>
 
       {SECTIONS.map((sec) => (
         <div className="section" key={sec.title}>
-          <h2><Link href={sec.href} style={{ color: "var(--text)" }}>{t(sec.title)}</Link>
-            <Link href={sec.href} className="src" style={{ marginLeft: 10, color: "var(--accent)" }}>{t("help.page.open")}</Link></h2>
+          <h2><Link href={sec.href} className="c-text">{t(sec.title)}</Link>
+            <Link href={sec.href} className="src ml-3 c-accent">{t("help.page.open")}</Link></h2>
           <table>
             <tbody>
               {sec.items.map((item) => (
                 <tr key={item}>
-                  <th style={{ width: 180, fontWeight: 600 }}>{t(`${item}.name`)}</th>
-                  <td className="src" style={{ fontSize: 13 }}>{t(`${item}.desc`)}</td>
+                  <th className="fw-600" style={{ width: 180 }}>{t(`${item}.name`)}</th>
+                  <td className="src text-md">{t(`${item}.desc`)}</td>
                 </tr>
               ))}
             </tbody>

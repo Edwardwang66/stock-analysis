@@ -28,7 +28,7 @@ export function LiveTicker({ events }: { events: IntradayDoc["events"] }) {
           {EVENT_KEYS[e.type] ? t(EVENT_KEYS[e.type]) : e.type} {nameOf(e.symbol, lang)} {e.kind === "move" && e.value != null ? `${e.value >= 0 ? "+" : ""}${e.value.toFixed(2)}%` : e.kind ? eventText(t, e) : e.detail.replace("5分钟 ", "")}{/* i18n-ignore: 旧数据没有 kind,去掉中文前缀 */}
         </Link>
       ))}
-      <Link href="/desk/" className="src" style={{ color: "var(--accent)" }}>{t("home.live.all")} →</Link>
+      <Link href="/desk/" className="src c-accent">{t("home.live.all")} →</Link>
     </div>
   );
 }
@@ -51,7 +51,7 @@ export function NightMovers({ night }: { night: NightBoard }) {
         </Link>
       ))}
       <span className="src">{t("home.night.source")}</span>
-      <Link href="/desk/" className="src" style={{ color: "var(--accent)" }}>{t("home.live.all")} →</Link>
+      <Link href="/desk/" className="src c-accent">{t("home.live.all")} →</Link>
     </div>
   );
 }

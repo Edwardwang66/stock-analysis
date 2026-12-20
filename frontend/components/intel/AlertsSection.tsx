@@ -13,7 +13,7 @@ export default function AlertsSection({ alerts }: { alerts: Alert[] }) {
       <div className="signal-list">
         {alerts.map((a, i) => (
           <div className="signal" key={i}>
-            <span><span className="badge" style={{ borderColor: LVL[a.level], color: LVL[a.level], marginRight: 8 }}>{levelLabel(t, a.level)}</span>{a.message}</span>
+            <span><span className="badge mr-2" style={{ borderColor: LVL[a.level], color: LVL[a.level] }}>{levelLabel(t, a.level)}</span>{a.message}</span>
             {a.tickers && a.tickers.length > 0 && <span className="src">{a.tickers.join(", ")}</span>}
           </div>
         ))}

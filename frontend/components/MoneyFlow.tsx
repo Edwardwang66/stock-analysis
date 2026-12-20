@@ -69,19 +69,19 @@ function Bars({ mf }: { mf: MoneyFlow }) {
   const t = useT();
   const max = Math.max(1, ...mf.buckets.flatMap((b) => [b.inflow, b.outflow]));
   return (
-    <div style={{ flex: 1, minWidth: 220 }}>
+    <div className="grow" style={{ minWidth: 220 }}>
       {mf.buckets.map((b) => (
-        <div key={b.name} style={{ display: "flex", alignItems: "center", gap: 8, margin: "8px 0", fontSize: 12 }}>
-          <div style={{ flex: 1, display: "flex", justifyContent: "flex-end" }}>
+        <div key={b.name} className="row items-center gap-2 text-sm" style={{ margin: "8px 0" }}>
+          <div className="grow row" style={{ justifyContent: "flex-end" }}>
             <div style={{ height: 14, width: `${(b.outflow / max) * 100}%`, background: DOWN, borderRadius: "3px 0 0 3px" }} />
           </div>
-          <div style={{ width: 56, textAlign: "center", color: "var(--text)" }}>{BUCKET_KEYS[b.name] ? t(BUCKET_KEYS[b.name]) : b.name}</div>
-          <div style={{ flex: 1 }}>
+          <div className="text-center c-text" style={{ width: 56 }}>{BUCKET_KEYS[b.name] ? t(BUCKET_KEYS[b.name]) : b.name}</div>
+          <div className="grow">
             <div style={{ height: 14, width: `${(b.inflow / max) * 100}%`, background: UP, borderRadius: "0 3px 3px 0" }} />
           </div>
         </div>
       ))}
-      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "var(--muted)", marginTop: 4 }}>
+      <div className="row justify-between text-xs muted mt-1">
         <span style={{ color: DOWN }}>← {t("widgets.moneyFlow.outflow", { amount: fmtAmount(mf.outflow) })}</span>
         <span style={{ color: UP }}>{t("widgets.moneyFlow.inflow", { amount: fmtAmount(mf.inflow) })} →</span>
       </div>
@@ -100,7 +100,7 @@ function FlowLine({ mf }: { mf: MoneyFlow }) {
   const path = (key: "cumAll" | "cumMain") => pts.map((p, i) => `${i ? "L" : "M"}${sx(i).toFixed(1)} ${sy(p[key]).toFixed(1)}`).join(" ");
   const zeroY = sy(0);
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} width="100%" height={h} preserveAspectRatio="none" style={{ marginTop: 8 }}>
+    <svg viewBox={`0 0 ${w} ${h}`} width="100%" height={h} preserveAspectRatio="none" className="mt-2">
       <line x1={pad} y1={zeroY} x2={w - pad} y2={zeroY} stroke="var(--border)" strokeDasharray="3 3" />
       <path d={path("cumAll")} fill="none" stroke="var(--muted)" strokeWidth={1.4} />
       <path d={path("cumMain")} fill="none" stroke="var(--warn)" strokeWidth={1.8} />
@@ -115,11 +115,11 @@ function OrderBookBar({ ob }: { ob: OrderBook }) {
   return (
     <div style={{ marginTop: 14 }}>
       <div className="block-title" style={{ margin: "0 0 6px" }}>{t("widgets.moneyFlow.orderBook", { bid: ob.bids[0]?.[0] ?? "", ask: ob.asks[0]?.[0] ?? "" })}</div>
-      <div style={{ display: "flex", height: 16, borderRadius: 4, overflow: "hidden" }}>
+      <div className="row" style={{ height: 16, borderRadius: 4, overflow: "hidden" }}>
         <div style={{ width: `${bid}%`, background: UP }} />
         <div style={{ width: `${100 - bid}%`, background: DOWN }} />
       </div>
-      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, marginTop: 4 }}>
+      <div className="row justify-between text-sm mt-1">
         <span style={{ color: UP }}>{t("widgets.moneyFlow.bidShare", { pct: bid.toFixed(2) })}</span>
         <span style={{ color: DOWN }}>{t("widgets.moneyFlow.askShare", { pct: (100 - bid).toFixed(2) })}</span>
       </div>
@@ -163,8 +163,8 @@ export default function MoneyFlow({ symbol }: { symbol: string }) {
       <h2>
         {t("widgets.moneyFlow.title")}
         {mf?.real
-          ? <span className="badge" style={{ marginLeft: 8, fontSize: 11, borderColor: UP, color: UP }}>{t("widgets.moneyFlow.realTicks")}</span>
-          : <span className="badge" style={{ marginLeft: 8, fontSize: 11 }}>{t("widgets.moneyFlow.barEstimate")}</span>}
+          ? <span className="badge ml-2 text-xs" style={{ borderColor: UP, color: UP }}>{t("widgets.moneyFlow.realTicks")}</span>
+          : <span className="badge ml-2 text-xs">{t("widgets.moneyFlow.barEstimate")}</span>}
       </h2>
 
       {!isCrypto && (
@@ -174,11 +174,11 @@ export default function MoneyFlow({ symbol }: { symbol: string }) {
       )}
 
       {mf && mf.bars > 0 && (
-        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", margin: "4px 0 12px" }}>
+        <div className="row items-center gap-3 wrap" style={{ margin: "4px 0 12px" }}>
           <span className="badge" style={{ fontSize: 13, borderColor: mainIn ? UP : DOWN, color: mainIn ? UP : DOWN }}>
             {t(mainIn ? "widgets.moneyFlow.mainIn" : "widgets.moneyFlow.mainOut", { amount: fmtAmount(Math.abs(mf.mainNet)) })}
           </span>
-          <span className="muted" style={{ fontSize: 13 }}>{mf.note}</span>
+          <span className="muted text-md">{mf.note}</span>
         </div>
       )}
 
@@ -187,19 +187,19 @@ export default function MoneyFlow({ symbol }: { symbol: string }) {
         <div className="muted">{t("widgets.moneyFlow.noData")}</div>
       ) : (
         <>
-          <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
+          <div className="row items-center wrap" style={{ gap: 20 }}>
             <Donut mf={mf} />
             <Bars mf={mf} />
           </div>
           {ob && <OrderBookBar ob={ob} />}
           <div className="block-title" style={{ margin: "16px 0 4px" }}>
-            {t("widgets.moneyFlow.cumTitle")} · <span style={{ color: "var(--warn)" }}>{t("widgets.moneyFlow.cumMain")}</span> vs <span style={{ color: "var(--muted)" }}>{t("widgets.moneyFlow.cumAll")}</span>
+            {t("widgets.moneyFlow.cumTitle")} · <span className="c-warn">{t("widgets.moneyFlow.cumMain")}</span> vs <span className="muted">{t("widgets.moneyFlow.cumAll")}</span>
           </div>
           <FlowLine mf={mf} />
         </>
       )}
 
-      <p className="src" style={{ marginTop: 10 }}>
+      <p className="src mt-3">
         {t(mf?.real ? "widgets.moneyFlow.noteCrypto" : "widgets.moneyFlow.noteStock")}
         {" "}{t("widgets.moneyFlow.disclaimer")}
       </p>

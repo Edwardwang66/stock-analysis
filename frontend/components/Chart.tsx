@@ -342,12 +342,12 @@ export default function Chart({
           ⛶ {t("widgets.chart.fullscreen")}
         </button>
       </div>
-      <div className="src" style={{ marginTop: 6 }}>
+      <div className="src mt-2">
         {compare
           ? <>{t("widgets.chart.notes.comparePrefix")}<strong>{t("widgets.chart.notes.comparePercent")}</strong>{t("widgets.chart.notes.compareRebased")}<span style={{ color: "var(--cyan)" }}>{t("widgets.chart.notes.compareLine", { name: compare.name })}</span>{t("widgets.chart.notes.compareCandles")}</>
           : showChan
           ? t("widgets.chart.notes.chan")
-          : <>{t("widgets.chart.notes.maPrefix")}<span style={{ color: "var(--info)" }}>MA20</span> · <span style={{ color: "var(--warn)" }}>MA50</span> · <span style={{ color: "var(--violet)" }}>MA200</span>{t("widgets.chart.notes.maSuffix")}</>}
+          : <>{t("widgets.chart.notes.maPrefix")}<span style={{ color: "var(--info)" }}>MA20</span> · <span className="c-warn">MA50</span> · <span style={{ color: "var(--violet)" }}>MA200</span>{t("widgets.chart.notes.maSuffix")}</>}
         {showTd && <>{t("widgets.chart.notes.tdPrefix")}<span className="up">{t("widgets.chart.notes.tdGreen")}</span> <span className="down">{t("widgets.chart.notes.tdRed")}</span>{t("widgets.chart.notes.tdSuffix")}</>}
       </div>
     </>

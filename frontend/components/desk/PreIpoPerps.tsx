@@ -20,8 +20,8 @@ function Spark({ vals }: { vals: number[] }) {
 export default function PreIpoPerps({ items, pipo }: { items: HlAsset[]; pipo: PreipoMarks[] }) {
   const t = useT();
   return (
-    <div style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "10px 0 2px", alignItems: "center" }}>
-      <span className="src" style={{ fontWeight: 600 }}>🔮 {t("desk.preipo.label")}</span>
+    <div className="row gap-2 wrap items-center" style={{ margin: "10px 0 2px" }}>
+      <span className="src fw-600">🔮 {t("desk.preipo.label")}</span>
       {items.map((x) => (
         <span key={x.symbol} className="badge"
           title={t("desk.preipo.badgeTitle", {
@@ -32,7 +32,7 @@ export default function PreIpoPerps({ items, pipo }: { items: HlAsset[]; pipo: P
           {x.symbol === "SPACEX" ? "SpaceX" : x.symbol === "ANTHROPIC" ? "Anthropic" : x.symbol === "OPENAI" ? "OpenAI" : x.symbol}
           {" "}${fmt(x.mark)} {x.chg24h != null ? `${x.chg24h >= 0 ? "+" : ""}${(x.chg24h * 100).toFixed(1)}%` : ""}
           <Spark vals={pipo.map((pt) => pt.marks?.[x.symbol]).filter((v): v is number => v != null).slice(-30)} />
-          {x.funding_apr != null && x.funding_apr > 0.3 && <span style={{ color: "var(--warn)" }}> 🔥{(x.funding_apr * 100).toFixed(0)}%</span>}
+          {x.funding_apr != null && x.funding_apr > 0.3 && <span className="c-warn"> 🔥{(x.funding_apr * 100).toFixed(0)}%</span>}
         </span>
       ))}
       <span className="src">{t("desk.preipo.note")}</span>

@@ -60,7 +60,7 @@ export default function QuoteCard({
           aria-label={t(starred ? "widgets.quote.removeWatch" : "widgets.quote.addWatch")}
           onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleWatchlist(symbol); }}
         >{starred ? "★" : "☆"}</button>
-        <div className="sym">{nameOf(symbol, lang)}{tag && <span className="badge" style={{ marginLeft: 6, fontSize: 10, padding: "1px 6px" }}>{tag}</span>}</div>
+        <div className="sym">{nameOf(symbol, lang)}{tag && <span className="badge ml-2 text-xs" style={{ padding: "1px 6px" }}>{tag}</span>}</div>
         <div className="src">{symbol}</div>
         {q ? (
           <>
@@ -76,11 +76,11 @@ export default function QuoteCard({
             <div className={dir}>
               {q.change != null && `${q.change >= 0 ? "+" : ""}${q.change.toLocaleString(undefined, { maximumFractionDigits: 2 })} `}
               {q.changePct != null ? `${q.changePct >= 0 ? "+" : ""}${q.changePct.toFixed(2)}%` : "—"}
-              {q.changePct != null && <span className="muted" style={{ fontSize: 11 }}>{isCrypto ? " 24h" : ` ${t("widgets.quote.today")}`}</span>}
+              {q.changePct != null && <span className="muted text-xs">{isCrypto ? " 24h" : ` ${t("widgets.quote.today")}`}</span>}
               <span className="muted"> {q.currency}</span>
             </div>
             {(q.high != null || q.low != null) && (
-              <div className="src" style={{ marginTop: 4 }}>
+              <div className="src mt-1">
                 {t("widgets.quote.highLow", {
                   high: q.high?.toLocaleString(undefined, { maximumFractionDigits: 2 }) ?? "—",
                   low: q.low?.toLocaleString(undefined, { maximumFractionDigits: 2 }) ?? "—",
@@ -92,17 +92,17 @@ export default function QuoteCard({
               if (!nq) return null;
               const gap = q.price ? (nq.mark / q.price - 1) * 100 : null;
               return (
-                <div className="src" style={{ marginTop: 4 }}>
-                  🌙 {t("widgets.quote.night")} <span style={{ color: "var(--text)" }}>{nq.mark.toLocaleString(undefined, { maximumFractionDigits: 2 })}</span>
-                  {nq.chg24h != null && <span className={nq.chg24h >= 0 ? "up" : "down"}> {nq.chg24h >= 0 ? "+" : ""}{(nq.chg24h * 100).toFixed(2)}%<span className="muted" style={{ fontSize: 10 }}>24h</span></span>}
+                <div className="src mt-1">
+                  🌙 {t("widgets.quote.night")} <span className="c-text">{nq.mark.toLocaleString(undefined, { maximumFractionDigits: 2 })}</span>
+                  {nq.chg24h != null && <span className={nq.chg24h >= 0 ? "up" : "down"}> {nq.chg24h >= 0 ? "+" : ""}{(nq.chg24h * 100).toFixed(2)}%<span className="muted text-xs">24h</span></span>}
                   {gap != null && Math.abs(gap) >= 0.3 && <span className={gap >= 0 ? "up" : "down"}> · {t(gap >= 0 ? "widgets.quote.gapUp" : "widgets.quote.gapDown", { pct: Math.abs(gap).toFixed(1) })}</span>}
                 </div>
               );
             })()}
-            <div className="src" style={{ marginTop: 6 }}>{t("widgets.quote.footer", { source: q.source })}</div>
+            <div className="src mt-2">{t("widgets.quote.footer", { source: q.source })}</div>
           </>
         ) : error ? (
-          <div className="err" style={{ fontSize: 12 }}>
+          <div className="err text-sm">
             {error}
             {onRetry && (
               <button className="retry" onClick={(e) => { e.preventDefault(); e.stopPropagation(); onRetry(); }}>{t("widgets.quote.retry")}</button>
@@ -110,12 +110,12 @@ export default function QuoteCard({
           </div>
         ) : loading ? (
           <div aria-busy="true">
-            <div className="skeleton" style={{ width: "60%", height: 26, marginTop: 6 }} />
-            <div className="skeleton" style={{ width: "40%", height: 14, marginTop: 8 }} />
-            <div className="skeleton" style={{ width: "75%", height: 10, marginTop: 12 }} />
+            <div className="skeleton mt-2" style={{ width: "60%", height: 26 }} />
+            <div className="skeleton mt-2" style={{ width: "40%", height: 14 }} />
+            <div className="skeleton mt-3" style={{ width: "75%", height: 10 }} />
           </div>
         ) : (
-          <div className="src" style={{ marginTop: 8 }}>{t("widgets.quote.waiting")}</div>
+          <div className="src mt-2">{t("widgets.quote.waiting")}</div>
         )}
       </div>
     </Link>

@@ -136,15 +136,15 @@ export default function PortfolioPage() {
             const palette = ["var(--info)", "var(--green)", "var(--warn)", "var(--violet)", "var(--cyan)", "var(--red)", "color-mix(in srgb, var(--green) 50%, var(--warn))", "color-mix(in srgb, var(--red) 50%, var(--warn))", "color-mix(in srgb, var(--info) 50%, var(--violet))", "var(--muted)"];
             const sorted = [...withMv].sort((a, b) => (b.mv as number) - (a.mv as number));
             return (
-              <div className="section" style={{ marginBottom: 12 }}>
-                <h2>{t("portfolio.allocation.title")}<span className="src" style={{ marginLeft: 8 }}>{t("portfolio.allocation.caption")}</span></h2>
-                <div style={{ display: "flex", height: 14, borderRadius: 7, overflow: "hidden", border: "1px solid var(--border)" }}>
+              <div className="section mb-3">
+                <h2>{t("portfolio.allocation.title")}<span className="src ml-2">{t("portfolio.allocation.caption")}</span></h2>
+                <div className="row" style={{ height: 14, borderRadius: 7, overflow: "hidden", border: "1px solid var(--border)" }}>
                   {sorted.map((r, i) => (
                     <div key={r.id} title={`${nameOf(r.symbol, lang)} ${((r.mv as number) / total * 100).toFixed(1)}%`}
                       style={{ width: `${(r.mv as number) / total * 100}%`, background: palette[i % palette.length] }} />
                   ))}
                 </div>
-                <div className="src" style={{ fontSize: 11, marginTop: 5, display: "flex", gap: 10, flexWrap: "wrap" }}>
+                <div className="src text-xs row gap-3 wrap" style={{ marginTop: 5 }}>
                   {sorted.slice(0, 8).map((r, i) => (
                     <span key={r.id}><span style={{ color: palette[i % palette.length] }}>■</span> {nameOf(r.symbol, lang)} {((r.mv as number) / total * 100).toFixed(0)}%</span>
                   ))}
@@ -152,7 +152,7 @@ export default function PortfolioPage() {
               </div>
             );
           })()}
-          <div className="section" style={{ overflowX: "auto" }}>
+          <div className="section scroll-x">
             <h2>{t("portfolio.holdings.title")}</h2>
             <table>
               <thead>
@@ -161,7 +161,7 @@ export default function PortfolioPage() {
               <tbody>
                 {rows.map((r) => (
                   <tr key={r.id}>
-                    <td><Link href={`/symbol/?s=${encodeURIComponent(r.symbol)}`} style={{ color: "var(--accent)" }}>{nameOf(r.symbol, lang)}</Link> <span className="src">{r.symbol}</span></td>
+                    <td><Link href={`/symbol/?s=${encodeURIComponent(r.symbol)}`} className="c-accent">{nameOf(r.symbol, lang)}</Link> <span className="src">{r.symbol}</span></td>
                     <td>{fmt(r.qty, 6)}</td>
                     <td>{fmt(r.cost)}</td>
                     <td>{fmt(r.price)}</td>
@@ -172,7 +172,7 @@ export default function PortfolioPage() {
                         const nmv = nq.mark * r.qty;
                         const d = r.mv ? (nmv / r.mv - 1) * 100 : null;
                         return (
-                          <div className="src" style={{ fontSize: 11 }}>
+                          <div className="src text-xs">
                             🌙 {fmt(nmv)}{d != null && Math.abs(d) >= 0.3 && (
                               <span className={d >= 0 ? "up" : "down"}> {d >= 0 ? "+" : ""}{d.toFixed(1)}%</span>
                             )}
@@ -183,7 +183,7 @@ export default function PortfolioPage() {
                     <td className={r.pnl == null ? "muted" : r.pnl >= 0 ? "up" : "down"}>{r.pnl == null ? "—" : `${r.pnl >= 0 ? "+" : ""}${fmt(r.pnl)}`}</td>
                     <td className={r.pnlPct == null ? "muted" : r.pnlPct >= 0 ? "up" : "down"}>{r.pnlPct == null ? "—" : `${r.pnlPct >= 0 ? "+" : ""}${r.pnlPct.toFixed(2)}%`}</td>
                     <td className="muted">{r.currency || "—"}</td>
-                    <td><button type="button" className="linklike" style={{ color: "var(--red)" }} onClick={() => remove(r)}
+                    <td><button type="button" className="linklike c-red" onClick={() => remove(r)}
                       aria-label={`${t("portfolio.holdings.remove")} ${r.symbol}`}>{t("portfolio.holdings.remove")}</button></td>
                   </tr>
                 ))}
@@ -193,8 +193,8 @@ export default function PortfolioPage() {
 
           <div className="section">
             <h2>{t("portfolio.totals.title")}
-              <label style={{ marginLeft: 12, fontSize: 12, color: "var(--muted)", fontWeight: 400, cursor: "pointer" }}>
-                <input type="checkbox" checked={toUSD} onChange={(e) => setToUSD(e.target.checked)} disabled={!fx} style={{ marginRight: 4 }} />
+              <label className="ml-3 text-sm muted pointer" style={{ fontWeight: 400 }}>
+                <input type="checkbox" checked={toUSD} onChange={(e) => setToUSD(e.target.checked)} disabled={!fx} className="mr-1" />
                 {t(fx ? "portfolio.totals.toUsd" : "portfolio.totals.toUsdLoading")}
               </label>
             </h2>
@@ -230,7 +230,7 @@ export default function PortfolioPage() {
                 })()}
               </tbody>
             </table>
-            <p className="src" style={{ marginTop: 8 }}>
+            <p className="src mt-2">
               {toUSD && fx
                 ? t("portfolio.totals.noteConverted", { source: fx.source, date: fx.date })
                 : t("portfolio.totals.noteSeparate")}

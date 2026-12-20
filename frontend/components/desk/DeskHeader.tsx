@@ -12,7 +12,7 @@ export default function DeskHeader({ count, scr }: { count: number; scr: Screene
       <h1>{t("desk.header.title")}</h1>
       <span className="tag">{t("desk.header.tag", { n: count, date: scr?.date ?? "—", threshold: scr?.threshold ?? 80 })}</span>
       <a href="https://github.com/Edwardwang66/stock-analysis/issues?q=is%3Aissue+label%3Adaily-digest" target="_blank" rel="noreferrer"
-        className="btn" style={{ marginLeft: "auto", background: "transparent", border: "1px solid var(--border)", color: MUT }}>📬 {t("desk.header.digest")}</a>
+        className="btn ml-auto muted" style={{ background: "transparent", border: "1px solid var(--border)" }}>📬 {t("desk.header.digest")}</a>
     </div>
   );
 }

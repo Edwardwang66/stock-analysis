@@ -14,11 +14,11 @@ export default function MarketStateSection({ mkt }: { mkt: MarketState | null })
       <h2>③ {t("intel.market.title")}</h2>
       {mkt ? (
         <>
-          <div style={{ marginBottom: 10 }}>
+          <div className="mb-3">
             <span className="badge" style={{ borderColor: regime.c, color: regime.c }}>
               {t(regime.label)}
             </span>
-            {mkt.crowding_alert && <span className="badge" style={{ marginLeft: 8, borderColor: DOWN, color: DOWN }}>{t("intel.market.crowdingAlert")}</span>}
+            {mkt.crowding_alert && <span className="badge ml-2 c-red" style={{ borderColor: DOWN }}>{t("intel.market.crowdingAlert")}</span>}
           </div>
           <table>
             <tbody>

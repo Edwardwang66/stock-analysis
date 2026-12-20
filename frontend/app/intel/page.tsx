@@ -39,7 +39,7 @@ export default function IntelDashboard() {
       <div className="header">
         <h1>{t("intel.header.title")}</h1>
         <span className="tag">{t("intel.header.tagline")}</span>
-        <button className="btn" style={{ marginLeft: "auto" }} onClick={load}>↻ {t("intel.header.refresh")}</button>
+        <button className="btn ml-auto" onClick={load}>↻ {t("intel.header.refresh")}</button>
       </div>
 
       {failed && <div className="err">{t("intel.loadFailed")}</div>}

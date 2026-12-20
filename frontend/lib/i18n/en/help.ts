@@ -2,7 +2,7 @@
 // page 是页头页脚;其余每组是功能地图的一节:title 为节标题,其下每项有 name(左栏)与 desc(右栏)。
 const help = {
   page: {
-    heading: "❓ Feature map",
+    heading: "Feature map",
     tagline: "Everything the site does on one page · method details in docs/methodology.md",
     open: "Open →",
     team: "Data comes from scheduled GitHub Actions jobs in this repository, written to the data and live branches. When a model key is configured, the narrative parts of stock notes and the pre-market and pre-close briefs are written by a model; every number comes from data the code prepared.",
@@ -11,10 +11,10 @@ const help = {
     disclaimerTail: ".",
   },
   home: {
-    title: "📈 Home · multi-market board",
+    title: "Home · multi-market board",
     tickers: {
       name: "Tickers per market",
-      desc: "US 50 / A-shares 49 / HK 50 / crypto 25 / Japan 20 / Korea 15 / Germany 15 / UK 15; each group shows 12 cards by default and can be expanded",
+      desc: "US 50 / A-shares 49 / HK 50 / crypto 25 / Japan 20 / Korea 15 / Germany 15 / UK 15; the All view shows each market's strongest and weakest tiles and 4 cards, a single market shows 8 cards; everything can be expanded",
     },
     indices: {
       name: "Index strip + 30-day sparklines",
@@ -26,7 +26,7 @@ const help = {
     },
     pool: {
       name: "Cloud tracking pool",
-      desc: "The pool in feed/watchlist.json (covered by the daily stock notes); collapsed by default, ▼ expands it into a heatmap",
+      desc: "The pool in feed/watchlist.json (covered by the daily stock notes); collapsed by default, Expand turns it into a heatmap",
     },
     lang: {
       name: "Settings",
@@ -36,9 +36,13 @@ const help = {
       name: "Navigation, search & shortcuts",
       desc: "Sidebar on desktop, tab bar on a phone. Search from any page with Cmd+K, Ctrl+K or /: symbols (Chinese name, English name or ticker; AAPL works without US:), pages and actions. Press g, then h/d/s/t/i/r/p/a/o/? to jump to a page",
     },
+    state: {
+      name: "Views you can reload and share",
+      desc: "Market, filters, sort order, chart interval, range and overlays are written into the address bar. A reload keeps them and a copied link opens the same view; the symbol page also remembers your chart settings for the next stock",
+    },
   },
   desk: {
-    title: "📋 Desk /desk · everything on one page",
+    title: "Desk /desk · everything on one page",
     brief: {
       name: "📌 Today's brief",
       desc: "Futures / Asia moves, overnight movers in your watchlist, Chan signals on your watchlist, entries and exits of the ≥80 list, 🚀 leaders that are accelerating, the opening of the pre-market brief",
@@ -65,18 +69,18 @@ const help = {
     },
     table: {
       name: "Main table",
-      desc: "Tags (⭐ watchlist / 🦅 SALP / score tier) + sector + score + RS (7-day shift ↗↘) + overnight column (while closed) + AI status; filter and sort on any of them",
+      desc: "Tags (⭐ watchlist / 🦅 SALP / score tier) + sector + score + RS (7-day shift ↗↘) + overnight column (while closed) + AI status. Filter with the pool tags and the sector menu; sort by clicking the Score, RS or Day header (descending, ascending, back to default). The first 30 rows show by default; the bar at the top jumps between sections",
     },
   },
   symbol: {
-    title: "📄 Symbol page /symbol",
+    title: "Symbol page /symbol",
     radar: {
       name: "📡 Signal radar",
       desc: "One line to scan: TD Sequential / RS / 52-week / SuperTrend / Chan / Squeeze / AVWAP / overnight + a bull-bear tally",
     },
     chart: {
       name: "Ten chart overlays",
-      desc: "MA · TD Sequential · SuperTrend · weekly pivots · ☯ Chan (strokes / pivot zones / buy-sell points) · dual-anchor AVWAP · Squeeze · Fibonacci · Ichimoku · VSA; each one toggles on the chart instantly",
+      desc: "MA · TD Sequential · SuperTrend · weekly pivots · ☯ Chan (strokes / pivot zones / buy-sell points) · dual-anchor AVWAP · Squeeze · Fibonacci · Ichimoku · VSA; toggled with the tags under the chart; your choice is remembered",
     },
     chan: {
       name: "☯ Chan structure panel",
@@ -92,7 +96,7 @@ const help = {
     },
   },
   tracker: {
-    title: "🎯 Tracker /tracker · validating the system",
+    title: "Tracker /tracker · validating the system",
     picks: {
       name: "Daily picks review",
       desc: "Every ≥80 pick is recorded each day; day by day, \"did it rise after being picked\", valued live",
@@ -107,18 +111,18 @@ const help = {
     },
   },
   reports: {
-    title: "📜 Reports /reports + ⏰ Alerts /alerts",
+    title: "Reports /reports + Alerts /alerts",
     read: {
       name: "Four report types, read on site",
-      desc: "Pre-market / intraday rolling / pre-close / post-close; delivery status ✅/— for the last 5 trading days",
+      desc: "Pre-market / intraday rolling / pre-close / post-close for the last 5 trading days: the list on the left, the report on the right, laid out as headings and lists. On a phone the list comes first and a report opens on its own",
     },
     alerts: {
       name: "Price alerts",
-      desc: "Direction (break above / below) is picked automatically; polls every 30s; overnight perp prices also trigger while the market is closed",
+      desc: "Direction (break above / below) is picked automatically; polls every 30s; overnight perp prices also trigger while the market is closed. Type AAPL or US:AAPL; a removed alert can be restored from the Undo prompt",
     },
   },
   intel: {
-    title: "🛰️ Intel /intel + 📊 Screener /screener + 🔌 Sources /sources",
+    title: "Intel /intel + Screener /screener + Sources /sources",
     quant: {
       name: "Quant engine (routine reports)",
       desc: "Residual stat-arb equity curve / final holdout check / factor factory / PBO study / health audit / Hyperliquid positioning",
@@ -133,7 +137,7 @@ const help = {
     },
   },
   automation: {
-    title: "🤖 Automation (scheduled GitHub Actions, nothing for you to do; all times UTC)",
+    title: "Automation (scheduled GitHub Actions, nothing for you to do; all times UTC)",
     intraday: {
       name: "5-minute intraday machine reports",
       desc: "Weekdays 00:00-20:59 UTC: the heartbeat workflow builds a snapshot every 5 minutes, pushes it to the live branch and accumulates the event heat list; the watchdog fills gaps",

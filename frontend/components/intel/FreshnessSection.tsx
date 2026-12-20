@@ -40,7 +40,7 @@ export default function FreshnessSection({ idx, health, tzKey }: {
       </div>
       {/* 逐数据面板新鲜度(audit_feed.py 实测,非报告自报) */}
       {health?.sources && (
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 10 }}>
+        <div className="row wrap gap-2 mt-3">
           {SOURCES.map(([k, label]) => {
             const s = health.sources[k];
             const bad = !s?.exists || (s.age_days != null && s.age_days > 3 && k !== "funds_13f");
@@ -54,7 +54,7 @@ export default function FreshnessSection({ idx, health, tzKey }: {
         </div>
       )}
       {health && !health.ok && (
-        <div className="err" style={{ marginTop: 10 }}>
+        <div className="err mt-3">
           {health.issues.filter((i) => i.level === "critical").map((i, j) => <div key={j}>[{i.code}] {i.message}</div>)}
         </div>
       )}

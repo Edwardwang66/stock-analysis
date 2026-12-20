@@ -90,7 +90,7 @@ export default function DeskTable({ view, quotes, rs, rsHist, night, localWl, no
   const [showAll, setShowAll] = useState(false);
   const shown = showAll ? view : view.slice(0, ROW_LIMIT);
   return (
-    <div className="section" style={{ overflowX: "auto", marginTop: 8 }}>
+    <div className="section scroll-x mt-2">
       <table className="table-sticky">
         <thead><tr>
           <th>{t("desk.table.symbol")}</th><th>{t("desk.table.tags")}</th>
@@ -107,7 +107,7 @@ export default function DeskTable({ view, quotes, rs, rsHist, night, localWl, no
             const pc = q?.changePct ?? null;
             const lt = cnLimitTag(r.symbol, pc);
             return (
-              <tr key={r.symbol} style={{ cursor: "pointer" }}
+              <tr key={r.symbol} className="pointer"
                 onClick={(e) => {
                   const el = e.target as HTMLElement;
                   if (el.closest("a") || el.closest("button")) return; // 星标/链接自身不拦
@@ -119,16 +119,16 @@ export default function DeskTable({ view, quotes, rs, rsHist, night, localWl, no
                     onClick={() => { toggleWatchlist(r.symbol); }}>
                     {localWl.has(r.symbol) ? "★" : "☆"}
                   </button>
-                  <Link href={`/symbol/?s=${encodeURIComponent(r.symbol)}`} style={{ color: "var(--accent)" }}>{nameOf(r.symbol, lang)}</Link>
-                  <span className="src" style={{ marginLeft: 6 }}>{r.symbol.replace(/^US:/, "")}</span>
+                  <Link href={`/symbol/?s=${encodeURIComponent(r.symbol)}`} className="c-accent">{nameOf(r.symbol, lang)}</Link>
+                  <span className="src ml-2">{r.symbol.replace(/^US:/, "")}</span>
                 </td>
                 <td>
                   {r.tags.map((k) => (
-                    <span key={k} className="badge" style={{ marginRight: 4, fontSize: 10, color: TAG_STYLE[k].color, borderColor: TAG_STYLE[k].color }}>
+                    <span key={k} className="badge mr-1 text-xs" style={{ color: TAG_STYLE[k].color, borderColor: TAG_STYLE[k].color }}>
                       {poolLabel(t, k)}
                     </span>
                   ))}
-                  {r.isPut && <span className="badge" style={{ fontSize: 10, color: DOWN, borderColor: DOWN }}>{t("desk.table.putShort")}</span>}
+                  {r.isPut && <span className="badge text-xs down" style={{ borderColor: DOWN }}>{t("desk.table.putShort")}</span>}
                 </td>
                 <td className="src">{sectorLabel(r.sector, lang)}</td>
                 <td>{r.score != null ? <strong>{r.score}</strong> : "—"}</td>
@@ -136,7 +136,7 @@ export default function DeskTable({ view, quotes, rs, rsHist, night, localWl, no
                 <td>{fmt(q?.price)}</td>
                 <td className={pc == null ? "muted" : pc >= 0 ? "up" : "down"}>
                   {pc == null ? "…" : `${pc >= 0 ? "+" : ""}${pc.toFixed(2)}%`}
-                  {lt ? <span style={{ marginLeft: 4, fontSize: 10, color: "var(--warn)" }}>{term(t, lt)}</span> : null}
+                  {lt ? <span className="ml-1 text-xs c-warn">{term(t, lt)}</span> : null}
                 </td>
                 {showNight && nightCell(night.map[r.symbol], q?.price, t)}
                 <td>{noteCell(noteMap.get(r.symbol), scrDate, t)}</td>
@@ -147,7 +147,7 @@ export default function DeskTable({ view, quotes, rs, rsHist, night, localWl, no
         </tbody>
       </table>
       {view.length > ROW_LIMIT && (
-        <button type="button" className="linklike" aria-expanded={showAll} style={{ margin: "10px 0 2px", fontSize: 13 }}
+        <button type="button" className="linklike text-md" aria-expanded={showAll} style={{ margin: "10px 0 2px" }}
           onClick={() => setShowAll((v) => !v)}>
           {showAll ? t("desk.table.showFewer", { n: ROW_LIMIT }) : t("desk.table.showAll", { n: view.length })}
         </button>

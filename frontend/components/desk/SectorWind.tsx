@@ -33,7 +33,7 @@ export default function SectorWind({ rows, quotes }: { rows: Row[]; quotes: Quot
     </span>
   );
   return (
-    <div className="src" style={{ display: "flex", gap: 12, flexWrap: "wrap", margin: "0 2px 8px", fontSize: 11, alignItems: "center" }}>
+    <div className="src row gap-3 wrap text-xs items-center" style={{ margin: "0 2px 8px" }}>
       <span>{t("desk.sectorWind.label")}</span>
       {arr.slice(0, 5).map(item)}
       {arr.length > 5 && <span>…</span>}

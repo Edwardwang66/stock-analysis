@@ -12,9 +12,9 @@ export default function ChanNote({ bars }: { bars: Bar[] }) {
   return (
     <div className="section">
       <h2>{t("symbol.chan.title")}</h2>
-      <p style={{ color: "var(--muted)", fontSize: 13 }}>{computeChan(bars).note}</p>
+      <p className="muted text-md">{computeChan(bars).note}</p>
       <p className="src">{t("symbol.chan.hint")}
-        {" "}{before}<a href="https://guanchaotv.com/" target="_blank" rel="noreferrer" style={{ color: "var(--accent)" }}>{t("symbol.chan.creditName")}</a>{after}</p>
+        {" "}{before}<a href="https://guanchaotv.com/" target="_blank" rel="noreferrer" className="c-accent">{t("symbol.chan.creditName")}</a>{after}</p>
     </div>
   );
 }

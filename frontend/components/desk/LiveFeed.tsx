@@ -24,7 +24,7 @@ export default function LiveFeed({ live, evFilter, setEvFilter, tzKey, nowTick }
   const t = useT();
   const lang = useLang();
   return (
-    <div className="section" style={{ marginTop: 4 }}>
+    <div className="section mt-1">
       <h2>⚡ {t("desk.live.title", { time: fmtTime(live.at, tzKey), ago: agoShort(live.at, nowTick), quoted: live.quoted, size: live.pool_size })}
         {live.producer && (
           <span className="badge" style={{ marginLeft: 8, fontSize: 11,
@@ -33,14 +33,14 @@ export default function LiveFeed({ live, evFilter, setEvFilter, tzKey, nowTick }
             {live.producer === "actions-backup" ? t("desk.live.producerHeartbeat") : live.producer === "watchdog" ? t("desk.live.producerWatchdog") : t("desk.live.producerOther")}
           </span>
         )}
-        <span className="src" style={{ marginLeft: 10 }}>
+        <span className="src ml-3">
           {t("desk.live.up")} <span className="up">{live.summary.up}</span> / {t("desk.live.down")} <span className="down">{live.summary.down}</span>
           {live.summary.median_pct != null && <> · {t("desk.live.median", { pct: `${live.summary.median_pct >= 0 ? "+" : ""}${live.summary.median_pct.toFixed(2)}` })}</>}
         </span>
       </h2>
       {live.events.length ? (
         <>
-        <div style={{ display: "flex", gap: 6, marginBottom: 8 }}>
+        <div className="row gap-2 mb-2">
           <Segmented<EventFilter> label={t("desk.live.filterLabel")} value={evFilter} onChange={setEvFilter} size="sm"
             options={EVENT_FILTERS.map((k) => ({
               value: k,

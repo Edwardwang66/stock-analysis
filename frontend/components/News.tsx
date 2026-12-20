@@ -23,20 +23,20 @@ export default function News({ symbol }: { symbol: string }) {
 
   return (
     <div className="section">
-      <h2>📰 {t("widgets.news.title")} <span className="badge" style={{ marginLeft: 8, fontSize: 11 }}>Yahoo RSS</span></h2>
+      <h2>📰 {t("widgets.news.title")} <span className="badge ml-2 text-xs">Yahoo RSS</span></h2>
       {state === "load" ? (
         <LoadingState rows={3} label={t("widgets.news.loading")} />
       ) : (
         <div className="signal-list">
           {items.map((n, i) => (
             <a key={i} href={n.link} target="_blank" rel="noreferrer" className="signal" style={{ alignItems: "baseline", gap: 12 }}>
-              <span style={{ fontSize: 13, lineHeight: 1.5 }}>{n.title}</span>
-              <span className="src" style={{ whiteSpace: "nowrap" }}>{timeAgo(n.ts)}</span>
+              <span className="text-md" style={{ lineHeight: 1.5 }}>{n.title}</span>
+              <span className="src nowrap">{timeAgo(n.ts)}</span>
             </a>
           ))}
         </div>
       )}
-      <p className="src" style={{ marginTop: 8 }}>{t("widgets.news.note")}</p>
+      <p className="src mt-2">{t("widgets.news.note")}</p>
     </div>
   );
 }
