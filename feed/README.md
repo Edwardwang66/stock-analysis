@@ -14,6 +14,8 @@ feed 数据契约：存放位置、数据家族与生产者/消费者、写入�
 
 `main` 上不放 feed 数据，`.gitignore` 会挡住 `feed/` 下除 `schema/`、`inbox/` 与本说明以外的文件；任务运行时由 `publish checkout` 把 `data` 分支的数据放进工作区。
 
+`data` 分支上除了 `feed/` 还有一个 `frontend/vercel.json`，内容是「本分支不部署」。Vercel 项目的根目录是 `frontend`，没有这个文件时它会为 `data` 的每次推送建一次预览部署并失败；这个文件由 `stock_core/feed/publish.py` 在发布数据时顺带写入，不要手动删除。
+
 ## 数据家族
 
 | 家族 | 作用 | 主要生产者 | 主要消费者与校验边界 |

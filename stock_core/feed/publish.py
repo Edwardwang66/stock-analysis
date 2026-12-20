@@ -31,6 +31,11 @@ REMOTE = os.environ.get("FEED_DATA_REMOTE", "origin")
 CODE_OWNED = ("feed/schema/", "feed/inbox/", "feed/README.md")
 INDEX = "feed/index.json"
 MAX_ATTEMPTS = 5
+# data 分支只放数据,没有 frontend/。Vercel 项目的根目录是 frontend,会为 data 的每次推送建一次预览部署,并且必然失败。
+# Vercel 读的是被推送分支自己的 vercel.json(在 main 上声明 data 不部署不生效,2026-12-20 实测),
+# 所以 data 分支自己带一份「本分支不部署」的配置。它随下一次有数据变化的提交一起写入,不会单独产生提交。
+DEPLOY_GUARD = "frontend/vercel.json"
+DEPLOY_GUARD_BODY = '{\n  "git": { "deploymentEnabled": false }\n}\n'
 
 
 class PublishError(RuntimeError):
@@ -205,6 +210,16 @@ def apply_paths(root: Path, worktree: Path, paths: list[str]) -> None:
             dst.unlink()
 
 
+def ensure_deploy_guard(worktree: Path) -> bool:
+    """data 分支上没有部署配置(或内容不对)时写一份;返回是否改动了文件。"""
+    path = worktree / DEPLOY_GUARD
+    if path.is_file() and path.read_text(encoding="utf-8") == DEPLOY_GUARD_BODY:
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(DEPLOY_GUARD_BODY, encoding="utf-8")
+    return True
+
+
 def publish(root: Path, message: str, author: str, paths: list[str]) -> bool:
     """返回 True 表示推送了新提交,False 表示无变化。失败抛 PublishError。"""
     if not paths:
@@ -229,6 +244,8 @@ def publish(root: Path, message: str, author: str, paths: list[str]) -> bool:
             if git(worktree, "diff", "--cached", "--quiet", check=False).returncode == 0:
                 print("数据无变化,跳过提交")
                 return False
+            if ensure_deploy_guard(worktree):
+                git(worktree, "add", "--", DEPLOY_GUARD)
             git(
                 worktree,
                 "-c", f"user.name={author}",
