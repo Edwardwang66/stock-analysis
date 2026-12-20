@@ -36,6 +36,13 @@ export function removeHolding(id: string): void {
   write(read().filter((h) => h.id !== id));
 }
 
+/** 把删掉的持仓放回去(撤销删除)。 */
+export function restoreHolding(h: Holding): void {
+  const current = read();
+  if (current.some((x) => x.id === h.id)) return;
+  write([...current, h].sort((a, b) => a.createdAt - b.createdAt));
+}
+
 export function updateHolding(id: string, patch: Partial<Pick<Holding, "qty" | "cost" | "note">>): void {
   write(read().map((h) => (h.id === id ? { ...h, ...patch } : h)));
 }

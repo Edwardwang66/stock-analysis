@@ -1,6 +1,7 @@
 // home 的文案。键按界面区块分组;加键时两种语言一起加。
 const home = {
   title: "Multi-Market Stock Dashboard",
+  marketLabel: "Market",
   tagline: "US · HK · A-shares · Crypto · Live quotes · Money flow · Non-LLM technical analysis",
   indices: {
     fngTitle: "Crypto Fear & Greed Index (alternative.me) · updated {date}",
@@ -30,6 +31,7 @@ const home = {
   stats: { up: "Up", down: "Down", avg: "Avg" },
   toolbar: {
     loaded: "Loaded {loaded}/{total}",
+    sortLabel: "Sort cards",
     sortDefault: "Default",
     sortGainers: "Gainers",
     sortLosers: "Losers",

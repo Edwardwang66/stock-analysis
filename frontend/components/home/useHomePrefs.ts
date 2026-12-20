@@ -1,10 +1,15 @@
 "use client";
-// 首页的界面偏好:当前市场 tab、排序方式、云端跟踪池是否展开,都记在 localStorage。
+// 首页的视图状态:当前市场与排序方式写进地址栏(?m=US&sort=gainers),并记在 localStorage,下次打开沿用;
+// 云端跟踪池是否展开只是个人偏好,只记 localStorage。
 import { useEffect, useState } from "react";
 
 import { MARKETS } from "@/lib/markets";
+import { useUrlState } from "@/lib/urlState";
 
 import { LS_CLOUD, LS_SORT, LS_TAB, type SortMode } from "./helpers";
+
+const TAB_KEYS: readonly string[] = MARKETS.map((m) => m.key);
+const SORT_MODES: readonly SortMode[] = ["default", "gainers", "losers"];
 
 export function useHomePrefs() {
   const [cloudOpen, setCloudOpen] = useState(false);
@@ -12,20 +17,8 @@ export function useHomePrefs() {
   const toggleCloud = () => setCloudOpen((v) => { const n = !v; window.localStorage.setItem(LS_CLOUD, n ? "open" : "closed"); return n; });
 
   // 默认「全部」:打开即并行加载所有市场(加密直连最快先上屏,股票渐进补齐)
-  const [tab, setTab] = useState("ALL");
-  const [sortMode, setSortMode] = useState<SortMode>("default");
-
-  // 记住上次的 tab / 排序(挂载后恢复,避免 SSR 水合不一致)
-  useEffect(() => {
-    try {
-      const savedTab = localStorage.getItem(LS_TAB);
-      if (savedTab && MARKETS.some((m) => m.key === savedTab)) setTab(savedTab);
-      const s = localStorage.getItem(LS_SORT);
-      if (s === "default" || s === "gainers" || s === "losers") setSortMode(s);
-    } catch { /* ignore */ }
-  }, []);
-  const pickTab = (next: string) => { setTab(next); try { localStorage.setItem(LS_TAB, next); } catch { /* ignore */ } };
-  const pickSort = (s: SortMode) => { setSortMode(s); try { localStorage.setItem(LS_SORT, s); } catch { /* ignore */ } };
+  const [tab, pickTab] = useUrlState<string>("m", "ALL", { allowed: TAB_KEYS, storageKey: LS_TAB });
+  const [sortMode, pickSort] = useUrlState<SortMode>("sort", "default", { allowed: SORT_MODES, storageKey: LS_SORT });
 
   return { tab, pickTab, sortMode, pickSort, cloudOpen, toggleCloud };
 }

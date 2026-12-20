@@ -36,6 +36,8 @@ const zh: Shape<typeof symbol> = {
     daily: "日线",
     weekly: "周线",
     hourly: "小时",
+    intervalLabel: "K 线周期",
+    rangeLabel: "时间范围",
     comparePlaceholder: "对比标的(如 US:MSFT)",
     clearCompare: "取消对比",
     exportCsv: "导出当前K线为 CSV",

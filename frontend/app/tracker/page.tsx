@@ -5,6 +5,7 @@ import { getQuotes, type Quote } from "@/lib/datasource";
 import { getChanStats, getRsRanks, getScreenerHistory, getWinrate, type ChanStatsDoc, type RsTable, type TrackedDay, type WinrateCell, type WinrateDoc } from "@/lib/feed";
 import { useT, type Key } from "@/lib/i18n";
 import { agoShort, fmtTime, useNow, useTz } from "@/lib/timefmt";
+import { EmptyState, ErrorState, LoadingState } from "@/components/ui/State";
 
 const AUTO_DAYS = 2;    // 最近 N 个交易日自动实时估值;更早的按需点击估值(控代理压力)
 // 缠论买卖点代码(feed 里的数据值)对应的词典键
@@ -26,6 +27,8 @@ export default function TrackerPage() {
   const [loading, setLoading] = useState(true);
   const [updatedAt, setUpdatedAt] = useState<Date | null>(null);
   const [showAllDays, setShowAllDays] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [wr, setWr] = useState<WinrateDoc | null>(null);
   useEffect(() => { getWinrate().then(setWr).catch(() => {}); }, []);
   const [rsT, setRsT] = useState<RsTable | null>(null);
@@ -49,16 +52,18 @@ export default function TrackerPage() {
 
   useEffect(() => {
     let alive = true;
+    setLoading(true); setFailed(false);
     getScreenerHistory().then((h) => {
       if (!alive) return;
       const days = (h ?? []).slice().sort((a, b) => b.date.localeCompare(a.date));
       setHist(days);
       setLoading(false);
+      setFailed(h == null);  // 取不到文件(远端与本地快照都失败)和「还没有记录」要分开说
       days.slice(0, AUTO_DAYS).forEach((d) => valueDay(d));
-    });
+    }).catch(() => { if (alive) { setLoading(false); setFailed(true); } });
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [attempt]);
 
   // 每个「当日持仓」的统计(只对已估值的天计算)
   const dayStats = useMemo(() => hist.map((d) => {
@@ -195,10 +200,12 @@ export default function TrackerPage() {
         </div>
       )}
 
-      {loading ? <div className="loading">{t("state.loading")}</div> : !dayStats.length ? (
-        <div className="hint">
+      {loading ? <LoadingState rows={6} /> : failed ? (
+        <ErrorState message={t("tracker.days.errorTitle")} onRetry={() => setAttempt((n) => n + 1)}>{t("state.failedHint")}</ErrorState>
+      ) : !dayStats.length ? (
+        <EmptyState title={t("tracker.days.emptyTitle")}>
           {t("tracker.days.emptyLead")} <code>Daily digest</code>{t("tracker.days.emptyTail")}
-        </div>
+        </EmptyState>
       ) : (showAllDays ? dayStats : dayStats.slice(0, 5)).map((d, di) => (
         <div className="section" key={d.date}>
           <h2>

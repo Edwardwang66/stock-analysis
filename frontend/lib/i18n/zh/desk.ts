@@ -45,6 +45,7 @@ const zh: Shape<typeof desk> = {
   },
   live: {
     title: "盘中流(机器报告 · {time}({ago}) · 池 {quoted}/{size})",
+    filterLabel: "事件类型",
     producerHeartbeat: "心跳生成",
     producerWatchdog: "watchdog 补跑",
     producerOther: "其他来源",
@@ -104,9 +105,9 @@ const zh: Shape<typeof desk> = {
   },
   chanActive: { label: "缠论进行中:", winRates: "胜率表 →" },
   toolbar: {
-    poolsTitle: "可多选叠加;全不选 = 显示全部",
+    poolsTitle: "标签池:可多选组合,都不选则显示全部",
+    clear: "清除筛选",
     sectorAll: "行业:全部",
-    sortDefault: "默认", sortGain: "涨幅↓", sortLoss: "跌幅↑", sortScore: "评分↓",
     count: "{n} 只",
   },
   table: {

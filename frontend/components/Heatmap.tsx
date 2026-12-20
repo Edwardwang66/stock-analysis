@@ -7,6 +7,12 @@ import { cnLimitTag, marketOf, nameOf } from "@/lib/markets";
 import { useNightQuotes } from "@/lib/nightquotes";
 import { getRsRanks, type RsTable } from "@/lib/feed";
 import { marketStatus } from "@/lib/marketstatus";
+import { useUrlState } from "@/lib/urlState";
+import Segmented from "@/components/ui/Segmented";
+import { LoadingState } from "@/components/ui/State";
+
+type HeatMode = "pct" | "rs";
+const HEAT_MODES: readonly HeatMode[] = ["pct", "rs"];
 
 // 纯展示组件:与行情卡片共用同一份 quotes(父级单一数据源),保证看板各区数值一致。
 interface Tile { symbol: string; pct: number | null; price: number | null }
@@ -82,21 +88,13 @@ export default function Heatmap({
   /** 分区渲染(如「全部」视图按市场拆分,避免 24h 与当日涨跌混排) */
   sections?: { label: string; symbols: string[] }[] | null;
 }) {
-  const [mode, setMode] = useState<"pct" | "rs">("pct");
+  const [mode, pickMode] = useUrlState<HeatMode>("heat", "pct", { allowed: HEAT_MODES, storageKey: "heatmap:mode" });
   const t = useT();
-  useEffect(() => {
-    const m0 = window.localStorage.getItem("heatmap:mode");
-    if (m0 === "rs") setMode("rs");
-  }, []);
-  const pickMode = (k: "pct" | "rs") => { setMode(k); try { window.localStorage.setItem("heatmap:mode", k); } catch { /* */ } };
-  if (loading || (!symbols.length && !sections?.length)) return <div className="loading">{t("widgets.heatmap.loading")}</div>;
+  if (loading || (!symbols.length && !sections?.length)) return <LoadingState rows={3} label={t("widgets.heatmap.loading")} />;
   const chips = (
-    <div style={{ display: "flex", gap: 8, marginBottom: 6 }}>
-      {(["pct", "rs"] as const).map((k) => (
-        <button key={k} className="linklike" style={{ fontSize: 12,
-          color: mode === k ? "var(--accent)" : "var(--muted)", textDecoration: mode === k ? "underline" : "none" }}
-          onClick={() => pickMode(k)}>{t(k === "pct" ? "widgets.heatmap.modePct" : "widgets.heatmap.modeRs")}</button>
-      ))}
+    <div style={{ marginBottom: 8 }}>
+      <Segmented<HeatMode> label={t("widgets.heatmap.modeLabel")} value={mode} onChange={pickMode} size="sm"
+        options={[{ value: "pct", label: t("widgets.heatmap.modePct") }, { value: "rs", label: t("widgets.heatmap.modeRs") }]} />
     </div>
   );
 

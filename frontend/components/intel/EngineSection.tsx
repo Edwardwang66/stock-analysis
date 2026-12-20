@@ -5,6 +5,7 @@ import { useT } from "@/lib/i18n";
 import { DOWN, num, pct, UP, WARN } from "./helpers";
 import Spark from "./Spark";
 import Stat from "./Stat";
+import { LoadingState } from "@/components/ui/State";
 
 /** 做多做空引擎裁决:净/毛指标、holdout 切分、净值曲线和历次净 Sharpe。 */
 export default function EngineSection({ rep, idx }: { rep: FullReport | null; idx: FeedIndex | null }) {
@@ -59,7 +60,7 @@ export default function EngineSection({ rep, idx }: { rep: FullReport | null; id
             ) : null}
           </div>
         </>
-      ) : <p className="loading">{t("state.loading")}</p>}
+      ) : <LoadingState rows={3} />}
     </div>
   );
 }

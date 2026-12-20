@@ -3,8 +3,11 @@ import type { Bar } from "@/lib/datasource";
 import type { Key, T } from "@/lib/i18n";
 import { pivotPoints, prevMonthHLC, prevWeekHLC } from "@/lib/indicators";
 
-export const RANGES = ["6mo", "1y", "2y", "5y"];
-export const INTERVALS: { k: string; label: Key }[] = [
+export const RANGES = ["6mo", "1y", "2y", "5y"] as const;
+export type RangeKey = (typeof RANGES)[number];
+export type IntervalKey = "1d" | "1wk" | "1h";
+export const INTERVAL_KEYS: readonly IntervalKey[] = ["1d", "1wk", "1h"];
+export const INTERVALS: { k: IntervalKey; label: Key }[] = [
   { k: "1d", label: "symbol.chart.daily" },
   { k: "1wk", label: "symbol.chart.weekly" },
   { k: "1h", label: "symbol.chart.hourly" },

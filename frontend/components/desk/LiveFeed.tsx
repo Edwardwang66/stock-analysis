@@ -8,6 +8,8 @@ import { useLang, useT } from "@/lib/i18n";
 import { nameOf } from "@/lib/markets";
 import { agoShort, fmtTime, type TzKey } from "@/lib/timefmt";
 
+import Segmented from "@/components/ui/Segmented";
+
 import { DOWN, EVENT_FILTERS, EVENT_HIGH, EVENT_LOW, UP, eventLabel, fmt, type EventFilter } from "./helpers";
 
 interface Props {
@@ -39,14 +41,11 @@ export default function LiveFeed({ live, evFilter, setEvFilter, tzKey, nowTick }
       {live.events.length ? (
         <>
         <div style={{ display: "flex", gap: 6, marginBottom: 8 }}>
-          {EVENT_FILTERS.map((k) => (
-            <button key={k} className="linklike" style={{ fontSize: 12,
-              color: evFilter === k ? "var(--accent)" : "var(--muted)",
-              textDecoration: evFilter === k ? "underline" : "none" }}
-              onClick={() => setEvFilter(k)}>
-              {eventLabel(t, k)}{k !== "all" && `(${live.events.filter((e) => e.type === k).length})`}
-            </button>
-          ))}
+          <Segmented<EventFilter> label={t("desk.live.filterLabel")} value={evFilter} onChange={setEvFilter} size="sm"
+            options={EVENT_FILTERS.map((k) => ({
+              value: k,
+              label: <>{eventLabel(t, k)}{k !== "all" && ` (${live.events.filter((e) => e.type === k).length})`}</>,
+            }))} />
         </div>
         <div className="signal-list">
           {live.events.filter((e) => evFilter === "all" || e.type === evFilter).slice(0, 12).map((e, i) => (

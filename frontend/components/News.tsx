@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useT } from "@/lib/i18n";
 import { getNews, timeAgo, type NewsItem } from "@/lib/news";
+import { LoadingState } from "@/components/ui/State";
 
 // 个股新闻(Yahoo RSS,免费无 key)。拉取失败/为空时整个模块静默隐藏,不产生占位噪音。
 export default function News({ symbol }: { symbol: string }) {
@@ -24,7 +25,7 @@ export default function News({ symbol }: { symbol: string }) {
     <div className="section">
       <h2>📰 {t("widgets.news.title")} <span className="badge" style={{ marginLeft: 8, fontSize: 11 }}>Yahoo RSS</span></h2>
       {state === "load" ? (
-        <div className="loading">{t("widgets.news.loading")}</div>
+        <LoadingState rows={3} label={t("widgets.news.loading")} />
       ) : (
         <div className="signal-list">
           {items.map((n, i) => (

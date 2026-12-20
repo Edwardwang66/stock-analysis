@@ -4,8 +4,14 @@ import { createChart, ColorType, LineStyle, CrosshairMode, PriceScaleMode, type 
 import type { Bar } from "@/lib/datasource";
 import { useT } from "@/lib/i18n";
 import { cssVar, useResolvedTheme, useUpDown } from "@/lib/prefs";
+import { useUrlList } from "@/lib/urlState";
+import ToggleChip from "@/components/ui/ToggleChip";
 import { anchoredVwap, sma, superTrend, tdSetup, ttmSqueeze, vsaSignals } from "@/lib/indicators";
 import { computeChan } from "@/lib/chan";
+
+type Overlay = "td" | "st" | "av" | "sq" | "fib" | "ichi" | "vsa" | "lv" | "chan";
+const OVERLAYS: readonly Overlay[] = ["td", "st", "av", "sq", "fib", "ichi", "vsa", "lv", "chan"];
+const DEFAULT_OVERLAYS: readonly Overlay[] = ["td"];
 
 const MA = [
   { period: 20, tone: "info" },
@@ -45,15 +51,18 @@ export default function Chart({
   const ref = useRef<HTMLDivElement>(null);
   const legendRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
-  const [showChan, setShowChan] = useState(false);
-  const [showTd, setShowTd] = useState(true); // 九转默认开(方法论 #1)
-  const [showSt, setShowSt] = useState(false); // SuperTrend(方法论 #3)
-  const [showLv, setShowLv] = useState(false); // 支撑压力(周 Pivot,方法论 #6)
-  const [showAv, setShowAv] = useState(false); // 锚定VWAP(52周低/高双锚,方法论二期)
-  const [showSq, setShowSq] = useState(false); // TTM Squeeze(挤压=蓄势,释放=变盘)
-  const [showFib, setShowFib] = useState(false); // 自动斐波回撤(252根高低点)
-  const [showIchi, setShowIchi] = useState(false); // Ichimoku 简版(转换/基准/云)
-  const [showVsa, setShowVsa] = useState(false); // VSA 量价信号(四类)
+  // 叠加指标写进地址栏(?ov=td,st)并记在 localStorage:换一只股票、刷新页面都保持上次的选择
+  const [overlays, , toggleOverlay] = useUrlList<Overlay>("ov", DEFAULT_OVERLAYS, { allowed: OVERLAYS, storageKey: "symbol:overlays" });
+  const on = (k: Overlay) => overlays.includes(k);
+  const showTd = on("td");     // 九转(方法论 #1),默认开
+  const showSt = on("st");     // SuperTrend(方法论 #3)
+  const showLv = on("lv");     // 支撑压力(周 Pivot,方法论 #6)
+  const showAv = on("av");     // 锚定 VWAP(52 周低 / 高双锚)
+  const showSq = on("sq");     // TTM Squeeze(挤压 = 蓄势,释放 = 变盘)
+  const showFib = on("fib");   // 自动斐波回撤(252 根高低点)
+  const showIchi = on("ichi"); // Ichimoku 简版(转换 / 基准 / 云)
+  const showVsa = on("vsa");   // VSA 量价信号(四类)
+  const showChan = on("chan"); // 缠论结构
   const [full, setFull] = useState(false); // 全屏
   const t = useT();
   const theme = useResolvedTheme();  // 主题或涨跌配色变了就重建图表
@@ -305,42 +314,23 @@ export default function Chart({
     return () => { chart.remove(); chartRef.current = null; };
   }, [bars, showChan, showTd, showSt, showLv, showAv, showSq, showFib, showIchi, showVsa, full, levels, compare, t, theme, updown]);
 
-  const mark = (on: boolean, label: string) => (on ? `✓ ${label}` : label);
 
   return (
     <>
-      <div className="ranges" style={{ justifyContent: "flex-end" }}>
-        <button className={showTd ? "active" : ""} onClick={() => setShowTd((v) => !v)}>
-          {mark(showTd, t("widgets.chart.toggles.td9"))}
-        </button>
-        <button className={showSt ? "active" : ""} onClick={() => setShowSt((v) => !v)}>
-          {showSt ? "✓ SuperTrend" : "SuperTrend"}
-        </button>
-        <button className={showAv ? "active" : ""} onClick={() => setShowAv((v) => !v)}>
-          {showAv ? "✓ AVWAP" : "AVWAP"}
-        </button>
-        <button className={showSq ? "active" : ""} onClick={() => setShowSq((v) => !v)}>
-          {showSq ? "✓ Squeeze" : "Squeeze"}
-        </button>
-        <button className={showFib ? "active" : ""} onClick={() => setShowFib((v) => !v)}>
-          {mark(showFib, t("widgets.chart.toggles.fib"))}
-        </button>
-        <button className={showIchi ? "active" : ""} onClick={() => setShowIchi((v) => !v)}>
-          {mark(showIchi, t("widgets.chart.toggles.ichimoku"))}
-        </button>
-        <button className={showVsa ? "active" : ""} onClick={() => setShowVsa((v) => !v)}>
-          {showVsa ? "✓ VSA" : "VSA"}
-        </button>
-        <button onClick={() => setFull((v) => !v)} title={t("widgets.chart.fullscreenTitle")}>
-          {full ? `✕ ${t("widgets.chart.exitFullscreen")}` : `⛶ ${t("widgets.chart.fullscreen")}`}
-        </button>
+      <div className="chips" role="group" aria-label={t("widgets.chart.overlaysLabel")} style={{ justifyContent: "flex-end", marginBottom: 10 }}>
+        <ToggleChip size="sm" pressed={showTd} onToggle={() => toggleOverlay("td")}>{t("widgets.chart.toggles.td9")}</ToggleChip>
+        <ToggleChip size="sm" pressed={showSt} onToggle={() => toggleOverlay("st")}>SuperTrend</ToggleChip>
+        <ToggleChip size="sm" pressed={showAv} onToggle={() => toggleOverlay("av")}>AVWAP</ToggleChip>
+        <ToggleChip size="sm" pressed={showSq} onToggle={() => toggleOverlay("sq")}>Squeeze</ToggleChip>
+        <ToggleChip size="sm" pressed={showFib} onToggle={() => toggleOverlay("fib")}>{t("widgets.chart.toggles.fib")}</ToggleChip>
+        <ToggleChip size="sm" pressed={showIchi} onToggle={() => toggleOverlay("ichi")}>{t("widgets.chart.toggles.ichimoku")}</ToggleChip>
+        <ToggleChip size="sm" pressed={showVsa} onToggle={() => toggleOverlay("vsa")}>VSA</ToggleChip>
         {levels && levels.length > 0 && (
-          <button className={showLv ? "active" : ""} onClick={() => setShowLv((v) => !v)}>
-            {mark(showLv, t("widgets.chart.toggles.levels"))}
-          </button>
+          <ToggleChip size="sm" pressed={showLv} onToggle={() => toggleOverlay("lv")}>{t("widgets.chart.toggles.levels")}</ToggleChip>
         )}
-        <button className={showChan ? "active" : ""} onClick={() => setShowChan((v) => !v)}>
-          {mark(showChan, t("widgets.chart.toggles.chan"))}
+        <ToggleChip size="sm" pressed={showChan} onToggle={() => toggleOverlay("chan")}>{t("widgets.chart.toggles.chan")}</ToggleChip>
+        <button type="button" className="chip chip-sm" onClick={() => setFull(true)} title={t("widgets.chart.fullscreenTitle")}>
+          ⛶ {t("widgets.chart.fullscreen")}
         </button>
       </div>
       <div style={{ position: "relative" }}>

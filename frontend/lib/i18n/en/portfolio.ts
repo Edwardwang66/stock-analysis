@@ -7,10 +7,11 @@ const portfolio = {
   },
   add: {
     title: "Add a holding",
-    symbol: "Symbol (e.g. US:AAPL)",
+    symbol: "Symbol, e.g. AAPL or HK:0700",
     qty: "Quantity",
     cost: "Cost price",
     submit: "Add",
+    added: "Added {symbol} to holdings",
   },
   allocation: {
     title: "Allocation",
@@ -23,6 +24,7 @@ const portfolio = {
       pnl: "P&L", pnlPct: "P&L %", currency: "Currency",
     },
     remove: "Remove",
+    removed: "Removed {symbol} from holdings",
   },
   totals: {
     title: "Totals (by currency)",
@@ -34,7 +36,8 @@ const portfolio = {
     noteConverted: "Conversion basis: {source} {date} mid rates; USDT is treated as ≈1 USD. For reference only.",
     noteSeparate: "Currencies are not combined by default (to avoid misleading FX assumptions); tick “Convert to USD” for an estimate at ECB mid rates.",
   },
-  empty: "No holdings yet. Add one above (US, HK and A-shares, crypto and indices are supported; fractional quantities are fine). The data stays in your browser only.",
+  emptyTitle: "No holdings yet",
+  empty: "Add one above. US, HK and A-shares, crypto and indices are supported, and fractional quantities are fine. The data stays in your browser only.",
   disclaimer: "The paper portfolio is for learning and tracking only: not a real account, not investment advice.",
 };
 export default portfolio;

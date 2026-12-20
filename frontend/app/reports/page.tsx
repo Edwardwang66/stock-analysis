@@ -5,6 +5,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getAnalysisMd } from "@/lib/feed";
 import { useT, type Key } from "@/lib/i18n";
+import { useUrlState } from "@/lib/urlState";
+import Disclosure from "@/components/ui/Disclosure";
+import { EmptyState, LoadingState } from "@/components/ui/State";
 
 const DAYS = 5;
 const KINDS: { k: "premarket" | "intraday" | "close" | ""; label: Key; icon: string }[] = [
@@ -30,7 +33,8 @@ interface Item { date: string; kind: typeof KINDS[number]["k"]; label: Key; icon
 export default function ReportsPage() {
   const t = useT();
   const [items, setItems] = useState<Item[]>([]);
-  const [open, setOpen] = useState<string | null>(null);
+  // 展开的那一篇写进地址栏(?open=2026-12-16-close),链接可以直接指到某一篇
+  const [open, setOpen] = useUrlState<string>("open", "");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -63,9 +67,9 @@ export default function ReportsPage() {
         <span style={{ marginLeft: "auto" }} />
       </div>
 
-      {loading && items.length === 0 && <div className="loading">{t("reports.list.scanning")}</div>}
+      {loading && items.length === 0 && <LoadingState rows={5} label={t("reports.list.scanning")} />}
       {!loading && items.length === 0 && (
-        <div className="hint">{t("reports.list.empty", { n: DAYS })}</div>
+        <EmptyState title={t("reports.list.emptyTitle")}>{t("reports.list.empty", { n: DAYS })}</EmptyState>
       )}
 
       {Array.from(new Set(items.map((i) => i.date))).map((date) => (
@@ -82,20 +86,13 @@ export default function ReportsPage() {
             const id = `${i.date}-${i.kind}`;
             const isOpen = open === id;
             return (
-              <div key={id} style={{ marginBottom: 8 }}>
-                <button className="linklike" style={{ fontSize: 13 }} onClick={() => setOpen(isOpen ? null : id)}>
-                  {isOpen ? "▼" : "▶"} {i.icon} {t(i.label)}
+              <Disclosure key={id} open={isOpen} onToggle={(next) => setOpen(next ? id : "")}
+                summary={<>{i.icon} {t(i.label)}
                   <span className="src" style={{ marginLeft: 8 }}>
                     {t("reports.list.stats", { chars: i.text.length.toLocaleString(), lines: i.text.split("\n").filter(Boolean).length })}
-                  </span>
-                </button>
-                {isOpen && (
-                  <pre style={{ whiteSpace: "pre-wrap", fontSize: 13, lineHeight: 1.75, color: "var(--text)",
-                                background: "var(--bg)", borderRadius: 8, padding: 14, marginTop: 6, maxHeight: 560, overflow: "auto" }}>
-                    {i.text.trim()}
-                  </pre>
-                )}
-              </div>
+                  </span></>}>
+                <pre className="report-text">{i.text.trim()}</pre>
+              </Disclosure>
             );
           })}
         </div>

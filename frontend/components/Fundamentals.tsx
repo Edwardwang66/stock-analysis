@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { getFundamentals, type Fundamentals } from "@/lib/fundamentals";
 import { useLang, useT } from "@/lib/i18n";
+import { LoadingState } from "@/components/ui/State";
 
 const UP = "var(--up)", DOWN = "var(--down)";
 
@@ -36,7 +37,7 @@ export default function Fundamentals({ symbol }: { symbol: string }) {
   return (
     <div className="section">
       <h2>{t("widgets.fundamentals.title")} <span className="badge" style={{ marginLeft: 8, fontSize: 11, borderColor: UP, color: UP }}>{t("widgets.fundamentals.badge")}</span></h2>
-      {state === "load" ? <div className="loading">{t("widgets.fundamentals.loading")}</div> : data && (
+      {state === "load" ? <LoadingState rows={3} label={t("widgets.fundamentals.loading")} /> : data && (
         <>
           <table>
             <thead>

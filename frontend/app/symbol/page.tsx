@@ -1,6 +1,6 @@
 "use client";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense } from "react";
 
 import AINote from "@/components/AINote";
 import ChanPanel from "@/components/ChanPanel";
@@ -13,7 +13,7 @@ import AnalysisVerdict from "@/components/symbol/AnalysisVerdict";
 import ChanNote from "@/components/symbol/ChanNote";
 import ChartSection from "@/components/symbol/ChartSection";
 import ExtQuoteBar from "@/components/symbol/ExtQuoteBar";
-import { splitSlot } from "@/components/symbol/helpers";
+import { INTERVAL_KEYS, RANGES, splitSlot, type IntervalKey, type RangeKey } from "@/components/symbol/helpers";
 import IndicatorTable from "@/components/symbol/IndicatorTable";
 import PeerLinks from "@/components/symbol/PeerLinks";
 import Range52 from "@/components/symbol/Range52";
@@ -22,6 +22,8 @@ import { useSymbolData } from "@/components/symbol/useSymbolData";
 import { useCompareBars, useExtendedQuote, usePriceAlerts, useSymbolTitle } from "@/components/symbol/useSymbolExtras";
 import { useT } from "@/lib/i18n";
 import { normalizeSymbol } from "@/lib/symbols";
+import { useUrlState } from "@/lib/urlState";
+import { LoadingState } from "@/components/ui/State";
 
 function SymbolView() {
   const t = useT();
@@ -29,9 +31,10 @@ function SymbolView() {
   // 地址里不带市场前缀的代码(?s=AAPL)也能打开:按代码形态补上市场
   const raw = params.get("s") || "US:AAPL";
   const symbol = normalizeSymbol(raw) ?? raw.toUpperCase();
-  const [range, setRange] = useState("2y");
-  const [interval, setInterval] = useState("1d");
-  const [compareSym, setCompareSym] = useState("");
+  // 图表视图写进地址栏(?i=1wk&r=1y&cmp=US:MSFT);周期和区间还记在 localStorage,换一只股票时沿用
+  const [range, setRange] = useUrlState<RangeKey>("r", "2y", { allowed: RANGES, storageKey: "symbol:range" });
+  const [interval, setInterval] = useUrlState<IntervalKey>("i", "1d", { allowed: INTERVAL_KEYS, storageKey: "symbol:interval" });
+  const [compareSym, setCompareSym] = useUrlState<string>("cmp", "");
 
   const { bars, quote, an, err, loading } = useSymbolData(symbol, range, interval);
   const compare = useCompareBars(compareSym, range, interval);
@@ -97,7 +100,7 @@ function SymbolView() {
 export default function SymbolPage() {
   const t = useT();
   return (
-    <Suspense fallback={<div className="container"><div className="loading">{t("state.loading")}</div></div>}>
+    <Suspense fallback={<div className="container"><LoadingState rows={3} /></div>}>
       <SymbolView />
     </Suspense>
   );

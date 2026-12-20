@@ -61,7 +61,8 @@ export default function AppShell({ children }: { children: ReactNode }) {
     </div>
   ));
 
-  const moreActive = !NAV_ITEMS.some((it) => it.primary && isActive(it, current));
+  // 「更多」只在当前页是收在里面的入口时高亮;个股页这类不在导航里的页面不高亮任何一项
+  const moreActive = NAV_ITEMS.some((it) => !it.primary && isActive(it, current));
   return (
     <>
       <a className="skip-link" href="#main">{t("shell.skip")}</a>

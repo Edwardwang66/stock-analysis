@@ -43,6 +43,7 @@ const desk = {
   },
   live: {
     title: "Intraday feed (machine report · {time} ({ago}) · pool {quoted}/{size})",
+    filterLabel: "Event type",
     producerHeartbeat: "Heartbeat",
     producerWatchdog: "Watchdog backfill",
     producerOther: "Other source",
@@ -102,9 +103,9 @@ const desk = {
   },
   chanActive: { label: "Chan signals in play: ", winRates: "Win rates →" },
   toolbar: {
-    poolsTitle: "Select several to combine; none selected = show all",
+    poolsTitle: "Pools: select several to combine; none selected shows all",
+    clear: "Clear filters",
     sectorAll: "Sector: All",
-    sortDefault: "Default", sortGain: "Gain↓", sortLoss: "Loss↑", sortScore: "Score↓",
     count: "{n} symbols",
   },
   table: {

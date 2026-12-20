@@ -52,6 +52,10 @@ const zh: Shape<typeof common> = {
       shortcuts: "键盘:{search} 搜索 · 先按 g 再按字母跳转页面 · 完整列表见帮助页。",
     },
   },
+  form: {
+    symbolResolved: "将使用 {symbol}",
+    symbolUnknown: "认不出这个代码。可以写 AAPL、600519、0700、BTCUSDT,或带上市场前缀,如 JP:7203。",
+  },
   lang: { title: "语言" },
   tz: { title: "所有时间戳的显示时区", ET: "美东 ET", CN: "北京", LOCAL: "本地", UTC: "UTC" },
   time: { justNow: "刚刚", secondsAgo: "{n}秒前", minutesAgo: "{n}分钟前", hoursAgo: "{n}小时前" },
@@ -65,6 +69,10 @@ const zh: Shape<typeof common> = {
     overbought: "超买", oversold: "超卖",
     limitUp: "涨停", limitDown: "跌停", preMarket: "盘前", afterHours: "盘后",
   },
-  state: { loading: "加载中…", empty: "暂无数据", failed: "加载失败" },
+  state: {
+    loading: "加载中…", empty: "暂无数据", failed: "加载失败", retry: "重试",
+    failedHint: "数据源没有响应,可能是暂时的。",
+    undo: "撤销",
+  },
 };
 export default zh;

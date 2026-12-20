@@ -25,7 +25,7 @@ export function CloudPool({ symbols, quotes, loading, open, onToggle }: CloudPoo
     <>
       <h2 className="block-title" style={{ display: "flex", alignItems: "center", gap: 10 }}>
         ☁ {t("home.cloud.title", { n: symbols.length })}
-        <button className="linklike" onClick={onToggle}>{open ? `▲ ${t("home.cloud.collapse")}` : `▼ ${t("home.cloud.expand")}`}</button>
+        <button type="button" className="linklike" aria-expanded={open} onClick={onToggle}>{open ? `▲ ${t("home.cloud.collapse")}` : `▼ ${t("home.cloud.expand")}`}</button>
         <span className="src">{t("home.cloud.note")}</span>
         <Link href="/desk/" className="linklike">→ {t("home.cloud.deskLink")}</Link>
       </h2>

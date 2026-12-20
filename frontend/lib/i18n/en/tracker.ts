@@ -41,6 +41,8 @@ const tracker = {
     active: "Live signals (within the last 3 bars):",
   },
   days: {
+    errorTitle: "Could not load the tracking history",
+    emptyTitle: "No picks tracked yet",
     emptyLead: "No tracking data yet. After each US close the daily-digest workflow logs every pick that clears the bar (currently score ≥80); from the next day this page shows each day's book and how it has done. You can also trigger it manually in GitHub Actions:",
     emptyTail: ".",
     subtitle: "US trading day (ET) · {n} picks",

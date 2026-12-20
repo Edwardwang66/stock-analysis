@@ -6,10 +6,18 @@ import { getScreener, type ScreenerList } from "@/lib/feed";
 import { getRsHistory, getRsRanks, type RsHistoryDay, type RsTable } from "@/lib/feed";
 import { fmtDateTime, fmtTime, useTz } from "@/lib/timefmt";
 import { term, useT, type Key } from "@/lib/i18n";
+import { useUrlState } from "@/lib/urlState";
+import Segmented from "@/components/ui/Segmented";
+import SortHeader, { type SortDir } from "@/components/ui/SortHeader";
+import { EmptyState, ErrorState, LoadingState } from "@/components/ui/State";
 
 // 指数代码(feed 里的数据值)对应的词典键
 const IDX_KEYS: Record<string, Key> = { SP500: "screener.index.sp500", NDX100: "screener.index.ndx100" };
 type Filter = "ALL" | "SP500" | "NDX100";
+const FILTERS: readonly Filter[] = ["ALL", "SP500", "NDX100"];
+type SK = "score" | "rs" | "w52" | "pct" | "rsi";
+const SORT_KEYS: readonly SK[] = ["score", "rs", "w52", "pct", "rsi"];
+const SORT_DIRS: readonly SortDir[] = ["asc", "desc"];
 const LIVE_MAX = 60; // 控制公共代理压力上限
 
 export default function ScreenerPage() {
@@ -26,7 +34,9 @@ export default function ScreenerPage() {
   })();
   const [data, setData] = useState<ScreenerList | null>(null);
   const [loading, setLoading] = useState(true);
-  const [filter, setFilter] = useState<Filter>("ALL");
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [filter, setFilter] = useUrlState<Filter>("idx", "ALL", { allowed: FILTERS });
   // 与首页同一数据层取实时报价,覆盖清单生成时的冻结价(跨页一致)
   const [live, setLive] = useState<Record<string, Quote>>({});
   const [liveAt, setLiveAt] = useState<Date | null>(null);
@@ -34,25 +44,27 @@ export default function ScreenerPage() {
 
   useEffect(() => {
     let alive = true;
+    setLoading(true); setFailed(false);
     getScreener().then((d) => {
       if (!alive) return;
-      setData(d); setLoading(false);
+      setData(d); setLoading(false); setFailed(d == null);
       const syms = (d?.items ?? []).slice(0, LIVE_MAX).map((x) => `US:${x.symbol}`);
       if (syms.length) {
         getQuotes(syms, (q) => {
           if (alive) setLive((prev) => ({ ...prev, [q.symbol.replace(/^US:/, "")]: q }));
         }).then(() => { if (alive) setLiveAt(new Date()); }).catch(() => {});
       }
-    });
+    }).catch(() => { if (alive) { setLoading(false); setFailed(true); } });
     return () => { alive = false; };
-  }, []);
+  }, [attempt]);
 
-  type SK = "score" | "rs" | "w52" | "pct" | "rsi";
-  const [sortK, setSortK] = useState<SK>("score");
-  const [sortAsc, setSortAsc] = useState(false);
+  // 排序写进地址栏:?sort=rs&dir=asc(默认按评分降序)
+  const [sortK, setSortK] = useUrlState<SK>("sort", "score", { allowed: SORT_KEYS });
+  const [sortDir, setSortDir] = useUrlState<SortDir>("dir", "desc", { allowed: SORT_DIRS });
+  const sortAsc = sortDir === "asc";
   const clickSort = (k: SK) => {
-    if (sortK === k) setSortAsc((v) => !v);
-    else { setSortK(k); setSortAsc(false); }
+    if (sortK === k) setSortDir(sortAsc ? "desc" : "asc");
+    else { setSortK(k); setSortDir("desc"); }
   };
   const items = useMemo(() => {
     const all = data?.items ?? [];
@@ -69,7 +81,6 @@ export default function ScreenerPage() {
     };
     return [...base].sort((a, b) => (sortAsc ? val(a) - val(b) : val(b) - val(a)));
   }, [data, filter, sortK, sortAsc, rsT]);
-  const arrow = (k: SK) => (sortK === k ? (sortAsc ? " ↑" : " ↓") : "");
 
   return (
     <div className="container">
@@ -133,8 +144,12 @@ export default function ScreenerPage() {
         </div>
       )}
 
-      {loading ? <div className="loading">{t("state.loading")}</div> : !data || !data.items.length ? (
-        <div className="hint">{t("screener.empty.lead")} <code>Daily screener</code>{t("screener.empty.tail")}</div>
+      {loading ? <LoadingState rows={8} /> : failed || !data ? (
+        <ErrorState message={t("screener.error.title")} onRetry={() => setAttempt((n) => n + 1)}>{t("state.failedHint")}</ErrorState>
+      ) : !data.items.length ? (
+        <EmptyState title={t("screener.empty.title", { threshold: data.threshold })}>
+          {t("screener.empty.lead")} <code>Daily screener</code>{t("screener.empty.tail")}
+        </EmptyState>
       ) : (
         <>
           <div className="toolbar">
@@ -144,25 +159,20 @@ export default function ScreenerPage() {
               <span className="up">{t("screener.stats.hits", { count: data.count, threshold: data.threshold })}</span>
               <span>{liveAt ? t("screener.stats.liveAt", { time: fmtTime(liveAt, tzKey, true) }) : Object.keys(live).length ? t("screener.stats.liveUpdating") : t("screener.stats.frozen")}</span>
             </div>
-            <div className="segmented">
-              {(["ALL", "SP500", "NDX100"] as Filter[]).map((f) => (
-                <button key={f} className={f === filter ? "active" : ""} onClick={() => setFilter(f)}>
-                  {t(f === "ALL" ? "screener.index.all" : IDX_KEYS[f])}
-                </button>
-              ))}
-            </div>
+            <Segmented<Filter> label={t("screener.table.index")} value={filter} onChange={setFilter} size="sm"
+              options={FILTERS.map((f) => ({ value: f, label: t(f === "ALL" ? "screener.index.all" : IDX_KEYS[f]) }))} />
           </div>
 
           <div className="section" style={{ overflowX: "auto" }}>
             <table>
               <thead>
                 <tr><th>#</th><th>{t("screener.table.code")}</th><th>{t("screener.table.name")}</th>
-                  <th style={{ cursor: "pointer" }} onClick={() => clickSort("score")}>{t("screener.table.score")}{arrow("score")}</th>
-                  <th style={{ cursor: "pointer" }} onClick={() => clickSort("rs")}>RS{arrow("rs")}</th>
-                  <th style={{ cursor: "pointer" }} onClick={() => clickSort("w52")}>{t("screener.table.w52")}{arrow("w52")}</th>
+                  <SortHeader k="score" sortKey={sortK} dir={sortDir} onSort={clickSort}>{t("screener.table.score")}</SortHeader>
+                  <SortHeader k="rs" sortKey={sortK} dir={sortDir} onSort={clickSort}>RS</SortHeader>
+                  <SortHeader k="w52" sortKey={sortK} dir={sortDir} onSort={clickSort}>{t("screener.table.w52")}</SortHeader>
                   <th>{t("screener.table.verdict")}</th><th>{t("screener.table.price")}</th>
-                  <th style={{ cursor: "pointer" }} onClick={() => clickSort("pct")}>{t("screener.table.chg")}{arrow("pct")}</th>
-                  <th style={{ cursor: "pointer" }} onClick={() => clickSort("rsi")}>RSI{arrow("rsi")}</th>
+                  <SortHeader k="pct" sortKey={sortK} dir={sortDir} onSort={clickSort}>{t("screener.table.chg")}</SortHeader>
+                  <SortHeader k="rsi" sortKey={sortK} dir={sortDir} onSort={clickSort}>RSI</SortHeader>
                   <th>{t("screener.table.index")}</th></tr>
               </thead>
               <tbody>

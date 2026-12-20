@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 
 import Heatmap from "@/components/Heatmap";
+import Segmented from "@/components/ui/Segmented";
 import IndexStrip from "@/components/home/IndexStrip";
 import { LiveTicker, NightMovers, TodayMovers } from "@/components/home/MoverBars";
 import { Disclaimer, FiredAlerts, FreeSourceHint, StaleNotice } from "@/components/home/Notices";
@@ -79,11 +80,8 @@ export default function Home() {
           loading={loadingQuotes} onRetry={onRetry} />
       )}
 
-      <div className="tabs">
-        {MARKETS.map((m) => (
-          <button key={m.key} className={m.key === tab ? "active" : ""} onClick={() => pickTab(m.key)}>{marketLabel(m.key, lang)}</button>
-        ))}
-      </div>
+      <Segmented label={t("home.marketLabel")} value={tab} onChange={pickTab} className="seg-scroll home-markets"
+        options={MARKETS.map((m) => ({ value: m.key as string, label: marketLabel(m.key, lang) }))} />
 
       <h2 className="block-title">{t("home.heatmap.title")}</h2>
       <Heatmap
