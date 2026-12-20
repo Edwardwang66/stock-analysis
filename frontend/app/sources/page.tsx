@@ -6,6 +6,7 @@ import { getForex, type Forex } from "@/lib/forex";
 import { getCrossExchange, type ExPrice } from "@/lib/multiprice";
 import { useT } from "@/lib/i18n";
 import { clearErrors, readErrors } from "@/components/ErrorCollector";
+import { LoadingState } from "@/components/ui/State";
 
 const UP = "var(--up)", DOWN = "var(--down)";
 const STATUS_C: Record<SourceStatus, string> = { live: UP, available: "var(--warn)", unavailable: DOWN };
@@ -67,7 +68,7 @@ export default function SourcesPage() {
             </div>
             <p className="src" style={{ marginTop: 8 }}>{t("sources.fx.asOf", { date: fx.date, source: fx.source })}</p>
           </>
-        ) : <div className="loading">{t("sources.fx.loading")}</div>}
+        ) : <LoadingState rows={3} label={t("sources.fx.loading")} />}
       </div>
 
       {/* 登记表 */}

@@ -1,13 +1,17 @@
 "use client";
 // ⏰ 告警中心:价格提醒统一管理(纯前端 localStorage;闭市时夜盘永续价也参与触发)。
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
-import { addAlert, checkAlerts, clearTriggered, getAlerts, notify, removeAlert, type PriceAlert } from "@/lib/alerts";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { addAlert, checkAlerts, clearTriggered, restoreAlerts, getAlerts, notify, removeAlert, type PriceAlert } from "@/lib/alerts";
 import { getQuotes, type Quote } from "@/lib/datasource";
 import { nameOf } from "@/lib/markets";
 import { useLang, useT } from "@/lib/i18n";
 import { useNightQuotes } from "@/lib/nightquotes";
 import { marketStatus } from "@/lib/marketstatus";
+import { normalizeSymbol } from "@/lib/symbols";
+import { toast } from "@/lib/toast";
+import { EmptyState } from "@/components/ui/State";
+import SymbolHint from "@/components/ui/SymbolHint";
 
 export default function AlertsPage() {
   const lang = useLang();
@@ -54,12 +58,23 @@ export default function AlertsPage() {
   const active = useMemo(() => list.filter((a) => !a.triggeredAt), [list]);
   const fired = useMemo(() => list.filter((a) => a.triggeredAt).sort((a, b) => (b.triggeredAt ?? 0) - (a.triggeredAt ?? 0)), [list]);
 
-  const add = () => {
-    const s = sym.trim().toUpperCase();
-    const price = Number(target);
-    if (!s.includes(":") || !(price > 0)) return;
-    addAlert(s, price, quotes[s]?.price ?? null);
+  const resolved = normalizeSymbol(sym);
+  const canAdd = resolved != null && Number(target) > 0;
+  const add = (e: FormEvent) => {
+    e.preventDefault();
+    if (!resolved || !(Number(target) > 0)) return;
+    addAlert(resolved, Number(target), quotes[resolved]?.price ?? null);
+    toast(t("alerts.create.added", { symbol: resolved, target }), { tone: "success" });
     setSym(""); setTarget("");
+  };
+  // 删除立即生效,用 toast 给撤销,不弹确认框
+  const remove = (a: PriceAlert) => {
+    removeAlert(a.id);
+    toast(t("alerts.list.removed", { symbol: a.symbol }), { actionLabel: t("state.undo"), onAction: () => restoreAlerts([a]) });
+  };
+  const clearFired = () => {
+    const removed = clearTriggered();
+    if (removed.length) toast(t("alerts.list.cleared", { n: removed.length }), { actionLabel: t("state.undo"), onAction: () => restoreAlerts(removed) });
   };
 
   const row = (a: PriceAlert) => {
@@ -82,7 +97,8 @@ export default function AlertsPage() {
             ? t("alerts.list.fired", { price: String(a.triggeredPrice), time: new Date(a.triggeredAt).toLocaleString() })
             : t("alerts.list.watching")}
         </td>
-        <td><button className="linklike" style={{ color: "var(--down)" }} onClick={() => removeAlert(a.id)}>{t("alerts.list.remove")}</button></td>
+        <td><button type="button" className="linklike" style={{ color: "var(--red)" }} onClick={() => remove(a)}
+          aria-label={`${t("alerts.list.remove")} ${a.symbol} ${a.target}`}>{t("alerts.list.remove")}</button></td>
       </tr>
     );
   };
@@ -105,14 +121,15 @@ export default function AlertsPage() {
 
       <div className="section">
         <h2>{t("alerts.create.title")}</h2>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <input value={sym} onChange={(e) => setSym(e.target.value)} placeholder={t("alerts.create.symbol")}
-            style={{ background: "var(--bg)", border: "1px solid var(--border)", color: "var(--text)", borderRadius: 8, padding: "9px 12px", width: 160 }} />
-          <input value={target} onChange={(e) => setTarget(e.target.value)} placeholder={t("alerts.create.target")} inputMode="decimal"
-            style={{ background: "var(--bg)", border: "1px solid var(--border)", color: "var(--text)", borderRadius: 8, padding: "9px 12px", width: 120 }} />
-          <button className="btn" onClick={add} disabled={!sym.includes(":") || !(Number(target) > 0)}>{t("alerts.create.submit")}</button>
-          <span className="src">{t("alerts.create.hint")}</span>
-        </div>
+        <form onSubmit={add} className="form-row">
+          <input className="field" value={sym} onChange={(e) => setSym(e.target.value)} placeholder={t("alerts.create.symbol")}
+            aria-label={t("alerts.create.symbol")} autoCapitalize="characters" autoComplete="off" spellCheck={false} style={{ width: 170 }} />
+          <input className="field" value={target} onChange={(e) => setTarget(e.target.value)} placeholder={t("alerts.create.target")}
+            aria-label={t("alerts.create.target")} inputMode="decimal" style={{ width: 130 }} />
+          <button type="submit" className="btn" disabled={!canAdd}>{t("alerts.create.submit")}</button>
+          <SymbolHint input={sym} />
+        </form>
+        <p className="src" style={{ margin: "10px 0 0" }}>{t("alerts.create.hint")}</p>
       </div>
 
       <div className="section" style={{ overflowX: "auto" }}>
@@ -122,13 +139,13 @@ export default function AlertsPage() {
             <thead>{head}</thead>
             <tbody>{active.map(row)}</tbody>
           </table>
-        ) : <p className="src">{t("alerts.list.empty")}</p>}
+        ) : <EmptyState title={t("alerts.list.empty")}>{t("alerts.list.emptyHint")}</EmptyState>}
       </div>
 
       {fired.length > 0 && (
         <div className="section" style={{ overflowX: "auto" }}>
           <h2>{t("alerts.list.firedTitle", { n: fired.length })}
-            <button className="linklike" style={{ marginLeft: 10, fontSize: 12 }} onClick={() => clearTriggered()}>{t("alerts.list.clearFired")}</button>
+            <button type="button" className="linklike" style={{ marginLeft: 10, fontSize: 12 }} onClick={clearFired}>{t("alerts.list.clearFired")}</button>
           </h2>
           <table>
             <thead>{head}</thead>

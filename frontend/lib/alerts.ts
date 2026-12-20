@@ -45,8 +45,18 @@ export function removeAlert(id: string): void {
   write(read().filter((a) => a.id !== id));
 }
 
-export function clearTriggered(): void {
-  write(read().filter((a) => !a.triggeredAt));
+/** 清掉已触发的提醒,返回被清掉的那些(给「撤销」用)。 */
+export function clearTriggered(): PriceAlert[] {
+  const all = read();
+  write(all.filter((a) => !a.triggeredAt));
+  return all.filter((a) => a.triggeredAt);
+}
+
+/** 把删掉的提醒放回去(撤销删除);已存在的 id 不重复添加,顺序按创建时间。 */
+export function restoreAlerts(items: PriceAlert[]): void {
+  const current = read();
+  const ids = new Set(current.map((a) => a.id));
+  write([...current, ...items.filter((a) => !ids.has(a.id))].sort((a, b) => a.createdAt - b.createdAt));
 }
 
 /** 用最新报价检查所有未触发提醒;返回本轮新触发的。 */

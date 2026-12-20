@@ -6,6 +6,7 @@ import { useT } from "@/lib/i18n";
 import { fmtDateTime, type TzKey } from "@/lib/timefmt";
 
 import { decisionLabel, DOWN, kindLabel, levelLabel, LVL, MUT, UP } from "./helpers";
+import { LoadingState } from "@/components/ui/State";
 
 /** 报告浏览:点击任意报告看全文要点。 */
 export default function ReportBrowser({ idx, tzKey }: { idx: FeedIndex | null; tzKey: TzKey }) {
@@ -51,7 +52,7 @@ function ReportRow({ r, open, detail, onClick, tzKey }: {
       {open && (
         <tr>
           <td colSpan={7} style={{ background: "var(--bg)", padding: 12 }}>
-            {!detail ? <span className="loading">{t("state.loading")}</span> : (
+            {!detail ? <LoadingState rows={3} /> : (
               <div style={{ display: "grid", gap: 8 }}>
                 {detail.engine?.verdict && <div><b>{t("intel.reports.verdict")}</b><span className="src"> {detail.engine.verdict}</span></div>}
                 {(detail.alerts ?? []).map((a, i) => (

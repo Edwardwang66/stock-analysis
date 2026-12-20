@@ -10,7 +10,16 @@ export const fmt = (n: number | null | undefined, d = 2) =>
 export const today = () => new Date().toISOString().slice(0, 10);
 
 export type PoolKey = "watch" | "salp" | "s90" | "s80" | "s70";
-export type SortKey = "pctDesc" | "pctAsc" | "scoreDesc" | "rsDesc" | "tag";
+// tag 是默认顺序(自选 → SA LP → 评分档);其余由点表头得到:列名 + 方向
+export type SortKey = "tag" | "pctDesc" | "pctAsc" | "scoreDesc" | "scoreAsc" | "rsDesc" | "rsAsc";
+export const SORT_KEYS: readonly SortKey[] = ["tag", "pctDesc", "pctAsc", "scoreDesc", "scoreAsc", "rsDesc", "rsAsc"];
+export type SortColumn = "pct" | "score" | "rs";
+/** 点表头:该列降序 → 升序 → 回到默认顺序。 */
+export function nextSort(current: SortKey, column: SortColumn): SortKey {
+  if (current === `${column}Desc`) return `${column}Asc`;
+  if (current === `${column}Asc`) return "tag";
+  return `${column}Desc`;
+}
 export type Quotes = Record<string, Quote>;
 export type NoteMap = Map<string, { date: string; stance: string }>;
 
@@ -124,9 +133,11 @@ export function filterAndSort(
   if (sort === "pctDesc") arr.sort((a, b) => (pct(b) ?? -999) - (pct(a) ?? -999));
   else if (sort === "pctAsc") arr.sort((a, b) => (pct(a) ?? 999) - (pct(b) ?? 999));
   else if (sort === "scoreDesc") arr.sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
-  else if (sort === "rsDesc") {
-    const rsOf = (r: Row) => rs?.ranks?.[r.symbol.replace(/^US:/, "")]?.rs ?? -1;
-    arr.sort((a, b) => rsOf(b) - rsOf(a));
+  else if (sort === "scoreAsc") arr.sort((a, b) => (a.score ?? 999) - (b.score ?? 999));
+  else if (sort === "rsDesc" || sort === "rsAsc") {
+    const missing = sort === "rsDesc" ? -1 : 999;  // 没有 RS 的排在最后
+    const rsOf = (r: Row) => rs?.ranks?.[r.symbol.replace(/^US:/, "")]?.rs ?? missing;
+    arr.sort((a, b) => (sort === "rsDesc" ? rsOf(b) - rsOf(a) : rsOf(a) - rsOf(b)));
   }
   else arr.sort((a, b) => {
     const w = (r: Row) => (r.tags.includes("watch") ? 0 : r.tags.includes("salp") ? 1 : 2);

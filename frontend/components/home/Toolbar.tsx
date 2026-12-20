@@ -1,5 +1,6 @@
 "use client";
 // 首页工具条:看板涨跌统计、排序方式、手动刷新、更新时间,以及时钟、语言、时区切换。
+import Segmented from "@/components/ui/Segmented";
 import { useT } from "@/lib/i18n";
 import { agoShort, fmtTime, type TzKey } from "@/lib/timefmt";
 
@@ -26,11 +27,12 @@ export default function Toolbar({ stats, sortMode, onSort, loading, onRefresh, l
         <span className="down">{t("home.stats.down")} {stats.losers}</span>
         <span>{t("home.stats.avg")} {stats.avg == null ? "—" : signedPct(stats.avg)}</span>
       </div>
-      <div className="segmented">
-        <button className={sortMode === "default" ? "active" : ""} onClick={() => onSort("default")}>{t("home.toolbar.sortDefault")}</button>
-        <button className={sortMode === "gainers" ? "active" : ""} onClick={() => onSort("gainers")}>{t("home.toolbar.sortGainers")}</button>
-        <button className={sortMode === "losers" ? "active" : ""} onClick={() => onSort("losers")}>{t("home.toolbar.sortLosers")}</button>
-      </div>
+      <Segmented<SortMode> label={t("home.toolbar.sortLabel")} value={sortMode} onChange={onSort} size="sm"
+        options={[
+          { value: "default", label: t("home.toolbar.sortDefault") },
+          { value: "gainers", label: t("home.toolbar.sortGainers") },
+          { value: "losers", label: t("home.toolbar.sortLosers") },
+        ]} />
       <button className="btn subtle" onClick={onRefresh} disabled={loading}>
         {loading ? t("home.toolbar.refreshing") : t("home.toolbar.refresh")}
       </button>

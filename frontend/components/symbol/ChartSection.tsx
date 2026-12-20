@@ -8,14 +8,17 @@ import type { Bar } from "@/lib/datasource";
 import { useLang, useT } from "@/lib/i18n";
 import { LOCAL_SYMBOLS, nameOf } from "@/lib/markets";
 
-import { exportCSV, INTERVALS, pivotLevels, RANGES, type LoadError } from "./helpers";
+import Segmented from "@/components/ui/Segmented";
+import { LoadingState } from "@/components/ui/State";
+
+import { exportCSV, INTERVALS, pivotLevels, RANGES, type IntervalKey, type LoadError, type RangeKey } from "./helpers";
 
 interface Props {
   symbol: string;
-  range: string;
-  interval: string;
-  onRange: (range: string) => void;
-  onInterval: (interval: string) => void;
+  range: RangeKey;
+  interval: IntervalKey;
+  onRange: (range: RangeKey) => void;
+  onInterval: (interval: IntervalKey) => void;
   bars: Bar[];
   loading: boolean;
   compareSym: string;
@@ -32,32 +35,28 @@ export default function ChartSection(props: Props) {
 
   return (
     <div className="section">
-      <div className="ranges">
-        {INTERVALS.map((it) => (
-          <button key={it.k} className={it.k === interval ? "active" : ""} onClick={() => onInterval(it.k)}>{t(it.label)}</button>
-        ))}
-        <span style={{ width: 12 }} />
-        {RANGES.map((r) => (
-          <button key={r} className={r === range ? "active" : ""} onClick={() => onRange(r)}>{r}</button>
-        ))}
-        <span style={{ width: 12 }} />
+      <div className="chart-bar">
+        <Segmented<IntervalKey> label={t("symbol.chart.intervalLabel")} value={interval} onChange={onInterval} size="sm"
+          options={INTERVALS.map((it) => ({ value: it.k, label: t(it.label) }))} />
+        <Segmented<RangeKey> label={t("symbol.chart.rangeLabel")} value={range} onChange={onRange} size="sm"
+          options={RANGES.map((r) => ({ value: r, label: r }))} />
         <input
-          list="compare-list" placeholder={t("symbol.chart.comparePlaceholder")} value={compareSym}
+          className="field field-sm" list="compare-list" placeholder={t("symbol.chart.comparePlaceholder")} value={compareSym}
+          aria-label={t("symbol.chart.comparePlaceholder")}
           onChange={(e) => onCompareSym(e.target.value.trim().toUpperCase())}
-          style={{ background: "var(--bg)", border: "1px solid var(--border)", color: "var(--text)",
-                   borderRadius: 6, padding: "4px 10px", fontSize: 12, width: 180 }}
+          style={{ width: 190 }}
         />
         <datalist id="compare-list">
           {LOCAL_SYMBOLS.filter((s) => s.symbol !== symbol).map((s) => (
             <option key={s.symbol} value={s.symbol}>{nameOf(s.symbol, lang)}</option>
           ))}
         </datalist>
-        {compareSym && <button onClick={() => onCompareSym("")}>✕ {t("symbol.chart.clearCompare")}</button>}
-        <button style={{ marginLeft: "auto" }} disabled={!bars.length}
+        {compareSym && <button type="button" className="linklike" onClick={() => onCompareSym("")}>✕ {t("symbol.chart.clearCompare")}</button>}
+        <button type="button" className="btn subtle btn-sm" style={{ marginLeft: "auto" }} disabled={!bars.length}
           onClick={() => exportCSV(symbol, range, interval, bars)} title={t("symbol.chart.exportCsv")}>⬇ CSV</button>
       </div>
       {compareErr && <p className="src" style={{ color: "var(--down)" }}>{compareErr.message || t("symbol.error.compare")}</p>}
-      {loading ? <div className="loading">{t("state.loading")}</div> : (
+      {loading ? <LoadingState rows={6} /> : (
         <>
           <SignalRadar symbol={symbol} bars={bars} />
           <Chart bars={bars} levels={levels}

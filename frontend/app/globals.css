@@ -165,6 +165,12 @@ main { flex: 1; min-width: 0; }
 .field { height: 38px; padding: 0 10px; border: 1px solid var(--border); border-radius: var(--radius-m);
   background: var(--panel); color: var(--text); font-size: 14px; }
 .field:hover { border-color: var(--border-strong); }
+.field-sm { height: 32px; font-size: 13px; }
+.btn-sm { padding: 6px 12px; font-size: 12px; }
+.report-text { white-space: pre-wrap; margin: 0 0 8px; padding: 14px; border-radius: var(--radius-m); background: var(--bg); border: 1px solid var(--border);
+  color: var(--text); font: 13.5px/1.75 var(--font-ui); max-width: 78ch; }
+.form-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.chart-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
 
 /* ============ 分段控件(几选一) ============ */
 .seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--border); }
@@ -173,6 +179,54 @@ main { flex: 1; min-width: 0; }
 .seg button:hover { color: var(--text); }
 .seg button[aria-checked="true"] { background: var(--panel); color: var(--text); font-weight: 600; box-shadow: var(--shadow-s); }
 .seg-sm button { min-width: 40px; padding: 4px 9px; font-size: 12px; }
+.seg-scroll { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.seg-scroll::-webkit-scrollbar { display: none; }
+
+/* ============ 筛选标签(多选) ============ */
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px;
+  background: var(--panel); color: var(--muted); font-size: 13px; cursor: pointer; white-space: nowrap; }
+.chip:hover { border-color: var(--border-strong); color: var(--text); }
+.chip-check { display: none; font-size: 11px; font-weight: 700; color: var(--accent); }
+.chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--text); font-weight: 600; }
+.chip[aria-pressed="true"] .chip-check { display: inline; }
+.chip-sm { padding: 4px 10px; font-size: 12px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+/* ============ 折叠区 ============ */
+.disclosure-summary { display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; border: 0; background: transparent;
+  color: var(--text); font-size: 13px; cursor: pointer; text-align: left; }
+.disclosure-caret { width: 0; height: 0; border-left: 5px solid var(--muted); border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+  transition: transform .15s ease; flex: none; }
+.disclosure-summary[aria-expanded="true"] .disclosure-caret { transform: rotate(90deg); }
+.disclosure-summary:hover .disclosure-title { text-decoration: underline; }
+.disclosure-body { padding-top: 8px; }
+
+/* 原生 <details> 与折叠组件长得一样 */
+details > summary { display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; cursor: pointer; font-size: 13px; list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: ""; width: 0; height: 0; border-left: 5px solid var(--muted); border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent; transition: transform .15s ease; flex: none; }
+details[open] > summary::before { transform: rotate(90deg); }
+details > summary:hover { text-decoration: underline; }
+
+/* ============ 可排序表头 ============ */
+.th-sort { display: inline-flex; align-items: center; gap: 4px; padding: 2px 0; border: 0; background: transparent; color: inherit;
+  font: inherit; cursor: pointer; white-space: nowrap; }
+.th-sort:hover { color: var(--text); }
+.th-arrow { font-size: 10px; opacity: .45; }
+.th-sort[data-active] { color: var(--text); font-weight: 600; }
+.th-sort[data-active] .th-arrow { opacity: 1; color: var(--accent); }
+
+/* ============ 加载 / 空 / 出错 / 过期 ============ */
+.state { display: grid; gap: 10px; padding: 18px 4px; }
+.state-empty, .state-error { justify-items: start; padding: 16px; border: 1px dashed var(--border-strong); border-radius: var(--radius-m); }
+.state-error { border-style: solid; border-color: color-mix(in srgb, var(--red) 45%, transparent); background: color-mix(in srgb, var(--red) 7%, transparent); }
+.state-title { font-weight: 600; }
+.state-body { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.state-stale { margin: 10px 0; padding: 9px 12px; border-radius: var(--radius-m); font-size: 13px;
+  background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); }
+.field-hint { font-size: 12px; color: var(--muted); }
+.field-hint.bad { color: var(--red); }
 
 /* ============ toast ============ */
 .toaster { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 90; display: grid; gap: 8px;
@@ -298,7 +352,7 @@ th { color: var(--muted); font-weight: 500; }
 }
 /* 触控设备:点击目标加大,去 hover 缩放抖动 */
 @media (pointer: coarse) {
-  .btn, .seg button, .segmented button, .tabs button, .ranges button, .nav-link, .icon-btn, .field { min-height: 44px; }
+  .btn, .seg button, .segmented button, .tabs button, .ranges button, .nav-link, .icon-btn, .field, .chip, .disclosure-summary, .th-sort, details > summary { min-height: 44px; }
   .icon-btn { min-width: 44px; }
   .tile:hover { transform: none; }
   .star { font-size: 18px; padding: 6px; }

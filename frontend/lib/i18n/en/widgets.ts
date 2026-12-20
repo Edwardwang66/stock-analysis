@@ -5,6 +5,7 @@ const widgets = {
     toggles: { td9: "TD9", fib: "Fib", ichimoku: "Ichimoku", levels: "S/R levels", chan: "Chan structure" },
     fullscreen: "Fullscreen",
     exitFullscreen: "Exit fullscreen",
+    overlaysLabel: "Chart overlays",
     fullscreenTitle: "Toggle fullscreen (Esc to exit)",
     series: {
       avwapLow: "AVWAP·low", avwapHigh: "AVWAP·high",
@@ -83,6 +84,7 @@ const widgets = {
     title: "Money flow · Big money",
     realTicks: "Real ticks",
     barEstimate: "Bar estimate",
+    periodLabel: "Money-flow period",
     periods: { intraday: "Intraday", d5: "5D", m1: "1M" },
     netIn: "Net inflow",
     netOut: "Net outflow",
@@ -175,6 +177,7 @@ const widgets = {
   },
   heatmap: {
     loading: "Loading heatmap…",
+    modeLabel: "Colour tiles by",
     modePct: "Change",
     modeRs: "RS strength",
     tagNight: "(🌙overnight 24h)",

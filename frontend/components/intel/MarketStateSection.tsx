@@ -3,6 +3,7 @@ import type { MarketState } from "@/lib/feed";
 import { useT } from "@/lib/i18n";
 
 import { DOWN, num, pct, REGIME } from "./helpers";
+import { LoadingState } from "@/components/ui/State";
 
 /** 最新市场状态:regime、拥挤告警和几项市场宽度指标。 */
 export default function MarketStateSection({ mkt }: { mkt: MarketState | null }) {
@@ -29,7 +30,7 @@ export default function MarketStateSection({ mkt }: { mkt: MarketState | null })
             </tbody>
           </table>
         </>
-      ) : <p className="loading">{t("state.loading")}</p>}
+      ) : <LoadingState rows={3} />}
     </div>
   );
 }

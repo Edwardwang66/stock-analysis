@@ -3,6 +3,7 @@ import type home from "../en/home";
 
 const zh: Shape<typeof home> = {
   title: "多市场股票数据看板",
+  marketLabel: "市场",
   tagline: "美股 · 港股 · A股 · 加密 · 实时行情 · 主力资金 · 非 LLM 技术分析",
   indices: {
     fngTitle: "加密恐惧贪婪指数(alternative.me)· 更新 {date}",
@@ -32,6 +33,7 @@ const zh: Shape<typeof home> = {
   stats: { up: "涨", down: "跌", avg: "均值" },
   toolbar: {
     loaded: "已加载 {loaded}/{total}",
+    sortLabel: "卡片排序",
     sortDefault: "默认",
     sortGainers: "强势",
     sortLosers: "弱势",

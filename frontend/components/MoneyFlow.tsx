@@ -4,9 +4,14 @@ import { getIntraday, parseSymbol, type Bar } from "@/lib/datasource";
 import { getCryptoFlow, getOrderBook, type OrderBook } from "@/lib/crypto";
 import { computeMoneyFlow, fmtAmount, type MoneyFlow } from "@/lib/moneyflow";
 import { useLang, useT, type Key } from "@/lib/i18n";
+import { LoadingState } from "@/components/ui/State";
+import Segmented from "@/components/ui/Segmented";
+import { useUrlState } from "@/lib/urlState";
 
 // 周期:对标富途「分时 / 日 / 周 / 月」(免费股票源用分钟K近似)
-const PERIODS: { k: "intraday" | "d5" | "m1"; interval: string; range: string }[] = [
+type PeriodKey = "intraday" | "d5" | "m1";
+const PERIOD_KEYS: readonly PeriodKey[] = ["intraday", "d5", "m1"];
+const PERIODS: { k: PeriodKey; interval: string; range: string }[] = [
   { k: "intraday", interval: "5m", range: "1d" },
   { k: "d5", interval: "15m", range: "5d" },
   { k: "m1", interval: "1h", range: "1mo" },
@@ -124,7 +129,9 @@ function OrderBookBar({ ob }: { ob: OrderBook }) {
 
 export default function MoneyFlow({ symbol }: { symbol: string }) {
   const isCrypto = parseSymbol(symbol).market === "CRYPTO";
-  const [period, setPeriod] = useState(PERIODS[0]);
+  // 资金流的统计周期是个人偏好:记在 localStorage,也写进地址栏
+  const [periodKey, setPeriodKey] = useUrlState<PeriodKey>("flow", "intraday", { allowed: PERIOD_KEYS, storageKey: "moneyflow:period" });
+  const period = PERIODS.find((p) => p.k === periodKey) ?? PERIODS[0];
   const [bars, setBars] = useState<Bar[]>([]);
   const [cryptoMf, setCryptoMf] = useState<MoneyFlow | null>(null);
   const [ob, setOb] = useState<OrderBook | null>(null);
@@ -161,11 +168,9 @@ export default function MoneyFlow({ symbol }: { symbol: string }) {
       </h2>
 
       {!isCrypto && (
-        <div className="ranges">
-          {PERIODS.map((p) => (
-            <button key={p.k} className={p.k === period.k ? "active" : ""} onClick={() => setPeriod(p)}>{t(`widgets.moneyFlow.periods.${p.k}`)}</button>
-          ))}
-        </div>
+        <Segmented<PeriodKey> label={t("widgets.moneyFlow.periodLabel")} value={period.k} size="sm"
+          onChange={(k) => setPeriodKey(k)}
+          options={PERIODS.map((p) => ({ value: p.k, label: t(`widgets.moneyFlow.periods.${p.k}`) }))} />
       )}
 
       {mf && mf.bars > 0 && (
@@ -178,7 +183,7 @@ export default function MoneyFlow({ symbol }: { symbol: string }) {
       )}
 
       {err != null && <div className="err">{t("widgets.moneyFlow.loadFailed", { error: err || t("state.failed") })}</div>}
-      {loading ? <div className="loading">{t("widgets.moneyFlow.calculating")}</div> : !mf || mf.bars === 0 ? (
+      {loading ? <LoadingState rows={3} label={t("widgets.moneyFlow.calculating")} /> : !mf || mf.bars === 0 ? (
         <div className="muted">{t("widgets.moneyFlow.noData")}</div>
       ) : (
         <>

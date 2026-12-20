@@ -50,6 +50,10 @@ const common = {
       shortcuts: "Keyboard: {search} search · g then a letter jumps to a page · see Help for the full list.",
     },
   },
+  form: {
+    symbolResolved: "Will use {symbol}",
+    symbolUnknown: "Not a code I recognise. Try AAPL, 600519, 0700, BTCUSDT, or add a market prefix such as JP:7203.",
+  },
   lang: { title: "Language" },
   tz: { title: "Time zone for all timestamps", ET: "ET", CN: "Beijing", LOCAL: "Local", UTC: "UTC" },
   time: { justNow: "just now", secondsAgo: "{n}s ago", minutesAgo: "{n}m ago", hoursAgo: "{n}h ago" },
@@ -63,6 +67,10 @@ const common = {
     overbought: "Overbought", oversold: "Oversold",
     limitUp: "Limit up", limitDown: "Limit down", preMarket: "Pre-market", afterHours: "After hours",
   },
-  state: { loading: "Loading…", empty: "No data", failed: "Failed to load" },
+  state: {
+    loading: "Loading…", empty: "No data", failed: "Failed to load", retry: "Try again",
+    failedHint: "The data source did not respond. It may be temporary.",
+    undo: "Undo",
+  },
 };
 export default common;

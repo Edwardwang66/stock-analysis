@@ -6,6 +6,7 @@ const zh: Shape<typeof widgets> = {
     toggles: { td9: "神奇九转", fib: "斐波", ichimoku: "一目", levels: "支撑压力", chan: "缠论结构" },
     fullscreen: "全屏",
     exitFullscreen: "退出全屏",
+    overlaysLabel: "图表叠加指标",
     fullscreenTitle: "全屏/还原(Esc 退出)",
     series: {
       avwapLow: "AVWAP·低锚", avwapHigh: "AVWAP·高锚",
@@ -84,6 +85,7 @@ const zh: Shape<typeof widgets> = {
     title: "资金流向 · 主力资金",
     realTicks: "真实逐笔",
     barEstimate: "K线估算",
+    periodLabel: "资金流统计周期",
     periods: { intraday: "分时", d5: "5日", m1: "近月" },
     netIn: "净流入",
     netOut: "净流出",
@@ -176,6 +178,7 @@ const zh: Shape<typeof widgets> = {
   },
   heatmap: {
     loading: "热力图加载中…",
+    modeLabel: "瓦片着色依据",
     modePct: "涨跌",
     modeRs: "RS 强弱",
     tagNight: "(🌙夜盘24h)",

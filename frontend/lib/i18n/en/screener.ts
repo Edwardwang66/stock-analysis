@@ -18,7 +18,9 @@ const screener = {
     label: "Today's stock-note summary:",
     note: "(also embedded in the daily Issue digest; pre-market and pre-close versions are in the same folder)",
   },
+  error: { title: "Could not load today's screener list" },
   empty: {
+    title: "No symbol scored {threshold} or above today",
     lead: "No list yet. One is generated after each US close (around 06:30 Beijing time the next day); you can also trigger it manually in GitHub Actions:",
     tail: ".",
   },

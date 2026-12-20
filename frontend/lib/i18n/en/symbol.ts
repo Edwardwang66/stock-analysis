@@ -34,6 +34,8 @@ const symbol = {
     daily: "Daily",
     weekly: "Weekly",
     hourly: "Hourly",
+    intervalLabel: "Bar interval",
+    rangeLabel: "Time range",
     comparePlaceholder: "Compare with (e.g. US:MSFT)",
     clearCompare: "Clear compare",
     exportCsv: "Export current candles as CSV",

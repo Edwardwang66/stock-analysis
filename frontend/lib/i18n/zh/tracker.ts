@@ -43,6 +43,8 @@ const zh: Shape<typeof tracker> = {
     active: "进行中信号(最近3根内):",
   },
   days: {
+    errorTitle: "追踪记录加载失败",
+    emptyTitle: "还没有追踪记录",
     emptyLead: "还没有追踪数据。daily-digest 工作流每个交易日美股收盘后把当日达标(现行 ≥80 分)选股全量入库,次日起这里按「当日持仓」逐日显示表现。也可在 GitHub Actions 手动触发",
     emptyTail: "。",
     subtitle: "美东交易日 · 持仓 {n} 只",

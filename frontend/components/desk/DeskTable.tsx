@@ -11,7 +11,9 @@ import { sectorLabel } from "@/lib/names";
 import type { NightBoard, NightQuote } from "@/lib/nightquotes";
 import { toggleWatchlist } from "@/lib/watchlist";
 
-import { DOWN, MUT, TAG_STYLE, UP, fmt, poolLabel, today, type NoteMap, type Quotes, type Row } from "./helpers";
+import SortHeader from "@/components/ui/SortHeader";
+
+import { DOWN, MUT, TAG_STYLE, UP, fmt, nextSort, poolLabel, today, type NoteMap, type Quotes, type Row, type SortColumn, type SortKey } from "./helpers";
 import type { RsHistDay } from "./useDeskFeeds";
 
 interface Props {
@@ -23,6 +25,8 @@ interface Props {
   localWl: Set<string>;
   noteMap: NoteMap;
   scrDate?: string;
+  sort: SortKey;
+  setSort: (s: SortKey) => void;
 }
 
 // RS 分位,7 日变化 ≥5 时带箭头。
@@ -71,7 +75,11 @@ function noteCell(n: { date: string; stance: string } | undefined, scrDate: stri
   return <span className={fresh ? "up" : "muted"} title={n.date}>{fresh ? "✅" : "🕓"} {term(t, n.stance)}</span>;
 }
 
-export default function DeskTable({ view, quotes, rs, rsHist, night, localWl, noteMap, scrDate }: Props) {
+export default function DeskTable({ view, quotes, rs, rsHist, night, localWl, noteMap, scrDate, sort, setSort }: Props) {
+  // 排序状态是 "列名 + 方向" 的组合键;拆出来交给表头显示
+  const sortColumn: SortColumn | null = sort === "tag" ? null : (sort.replace(/(Asc|Desc)$/, "") as SortColumn);
+  const sortDir = sort.endsWith("Asc") ? "asc" : "desc";
+  const onSort = (column: SortColumn) => setSort(nextSort(sort, column));
   const router = useRouter();
   const t = useT();
   const lang = useLang();
@@ -81,8 +89,11 @@ export default function DeskTable({ view, quotes, rs, rsHist, night, localWl, no
       <table>
         <thead><tr>
           <th>{t("desk.table.symbol")}</th><th>{t("desk.table.tags")}</th>
-          <th>{t("desk.table.sector")}</th><th>{t("desk.table.score")}</th>
-          <th>RS</th><th>{t("desk.table.price")}</th><th>{t("desk.table.day")}</th>
+          <th>{t("desk.table.sector")}</th>
+          <SortHeader k="score" sortKey={sortColumn} dir={sortDir} onSort={onSort}>{t("desk.table.score")}</SortHeader>
+          <SortHeader k="rs" sortKey={sortColumn} dir={sortDir} onSort={onSort}>RS</SortHeader>
+          <th>{t("desk.table.price")}</th>
+          <SortHeader k="pct" sortKey={sortColumn} dir={sortDir} onSort={onSort}>{t("desk.table.day")}</SortHeader>
           {showNight && <th>🌙 {t("desk.table.night")}</th>}
           <th>AI</th></tr></thead>
         <tbody>

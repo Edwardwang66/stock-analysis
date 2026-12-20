@@ -20,7 +20,9 @@ const zh: Shape<typeof screener> = {
     label: "当日个股解读汇总:",
     note: "(同步嵌入每日 Issue 日报;盘前/收盘前版本同目录)",
   },
+  error: { title: "今日选股清单加载失败" },
   empty: {
+    title: "今天没有评分达到 {threshold} 的标的",
     lead: "暂无清单。每个交易日美股收盘后(约北京时间次日 06:30)自动生成;也可在 GitHub Actions 手动触发",
     tail: "。",
   },

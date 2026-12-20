@@ -23,6 +23,7 @@ import { useDeskBriefing } from "@/components/desk/useDeskBriefing";
 import { useDeskData } from "@/components/desk/useDeskData";
 import { useDeskFeeds } from "@/components/desk/useDeskFeeds";
 import { useDeskFilters } from "@/components/desk/useDeskFilters";
+import { LoadingState } from "@/components/ui/State";
 import { useT } from "@/lib/i18n";
 import { useNightQuotes } from "@/lib/nightquotes";
 import { useNow, useTz } from "@/lib/timefmt";
@@ -32,7 +33,7 @@ export default function DeskPage() {
   const night = useNightQuotes();
   const [evFilter, setEvFilter] = useState<EventFilter>("all");
   const { live, mdPre, mdIntra, mdClose, heat, chanA, hl, pipo, ovn, rsHist, scrHist } = useDeskFeeds();
-  const { pools, sector, sort, setSector, setSort, togglePool } = useDeskFilters();
+  const { pools, sector, sort, setSector, setSort, togglePool, reset, active } = useDeskFilters();
   const tzKey = useTz();
   const nowTick = useNow(1000);
   const { wl, localWl, scr, rs, notes, idx, mh, quotes, loading, rows, noteMap } = useDeskData();
@@ -55,7 +56,7 @@ export default function DeskPage() {
     <div className="container">
       <DeskHeader count={rows.length} scr={scr} />
 
-      {loading ? <div className="loading">{t("state.loading")}</div> : (
+      {loading ? <LoadingState rows={8} /> : (
         <>
           {briefing.length > 0 && <BriefingCard items={briefing} />}
           <SectorWind rows={rows} quotes={quotes} />
@@ -74,9 +75,9 @@ export default function DeskPage() {
           {chanA.length > 0 && <ChanSignals items={chanA} />}
 
           <DeskToolbar pools={pools} togglePool={togglePool} sector={sector} setSector={setSector} sectors={sectors}
-            sort={sort} setSort={setSort} view={view} quotes={quotes} rs={rs} noteMap={noteMap} />
+            active={active} onReset={reset} view={view} quotes={quotes} rs={rs} noteMap={noteMap} />
           <DeskTable view={view} quotes={quotes} rs={rs} rsHist={rsHist} night={night} localWl={localWl}
-            noteMap={noteMap} scrDate={scr?.date} />
+            noteMap={noteMap} scrDate={scr?.date} sort={sort} setSort={setSort} />
 
           <DataPipeline notesFresh={notesFresh} snapDate={lastSnap?.date} stale={idx?.freshness?.stale}
             notesUpdatedAt={notes?.updated_at} />

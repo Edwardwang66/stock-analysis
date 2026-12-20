@@ -1,10 +1,14 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { getQuotes, type Quote } from "@/lib/datasource";
 import { getForex, type Forex } from "@/lib/forex";
 import { nameOf } from "@/lib/markets";
-import { addHolding, getHoldings, removeHolding, type Holding } from "@/lib/portfolio";
+import { addHolding, getHoldings, removeHolding, restoreHolding, type Holding } from "@/lib/portfolio";
+import { normalizeSymbol } from "@/lib/symbols";
+import { toast } from "@/lib/toast";
+import { EmptyState } from "@/components/ui/State";
+import SymbolHint from "@/components/ui/SymbolHint";
 import { agoShort, fmtTime, useNow, useTz } from "@/lib/timefmt";
 import { useLang, useT } from "@/lib/i18n";
 import { useNightQuotes } from "@/lib/nightquotes";
@@ -80,11 +84,19 @@ export default function PortfolioPage() {
     return Array.from(m.entries());
   }, [rows]);
 
-  const add = () => {
-    const q = Number(qty), c = Number(cost);
-    if (!sym.includes(":") || !(q > 0) || !(c >= 0)) return;
-    addHolding(sym, q, c);
+  const resolved = normalizeSymbol(sym);
+  const canAdd = resolved != null && Number(qty) > 0 && Number(cost) >= 0;
+  const add = (e: FormEvent) => {
+    e.preventDefault();
+    if (!resolved || !canAdd) return;
+    addHolding(resolved, Number(qty), Number(cost));
+    toast(t("portfolio.add.added", { symbol: resolved }), { tone: "success" });
     setSym(""); setQty(""); setCost("");
+  };
+  // 删除立即生效,用 toast 给撤销,不弹确认框
+  const remove = (h: Holding) => {
+    removeHolding(h.id);
+    toast(t("portfolio.holdings.removed", { symbol: h.symbol }), { actionLabel: t("state.undo"), onAction: () => restoreHolding(h) });
   };
 
   return (
@@ -97,21 +109,21 @@ export default function PortfolioPage() {
 
       <div className="section">
         <h2>{t("portfolio.add.title")}</h2>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <input list="pf-syms" placeholder={t("portfolio.add.symbol")} value={sym}
-            onChange={(e) => setSym(e.target.value.trim().toUpperCase())}
-            style={{ background: "var(--bg)", border: "1px solid var(--border)", color: "var(--text)", borderRadius: 8, padding: "9px 12px", width: 200 }} />
+        <form onSubmit={add} className="form-row">
+          <input className="field" list="pf-syms" placeholder={t("portfolio.add.symbol")} aria-label={t("portfolio.add.symbol")} value={sym}
+            onChange={(e) => setSym(e.target.value.trim().toUpperCase())} autoComplete="off" spellCheck={false} style={{ width: 210 }} />
           <datalist id="pf-syms">
             {Object.entries(NAME_DB).map(([sym2, [zh, en]]) => (
               <option key={sym2} value={sym2}>{zh === en ? zh : `${zh} ${en}`}</option>
             ))}
           </datalist>
-          <input type="number" inputMode="decimal" placeholder={t("portfolio.add.qty")} value={qty} onChange={(e) => setQty(e.target.value)}
-            style={{ background: "var(--bg)", border: "1px solid var(--border)", color: "var(--text)", borderRadius: 8, padding: "9px 12px", width: 120 }} />
-          <input type="number" inputMode="decimal" placeholder={t("portfolio.add.cost")} value={cost} onChange={(e) => setCost(e.target.value)}
-            style={{ background: "var(--bg)", border: "1px solid var(--border)", color: "var(--text)", borderRadius: 8, padding: "9px 12px", width: 120 }} />
-          <button className="btn" onClick={add} disabled={!sym.includes(":") || !(Number(qty) > 0)}>{t("portfolio.add.submit")}</button>
-        </div>
+          <input className="field" type="number" step="any" min="0" inputMode="decimal" placeholder={t("portfolio.add.qty")} aria-label={t("portfolio.add.qty")}
+            value={qty} onChange={(e) => setQty(e.target.value)} style={{ width: 130 }} />
+          <input className="field" type="number" step="any" min="0" inputMode="decimal" placeholder={t("portfolio.add.cost")} aria-label={t("portfolio.add.cost")}
+            value={cost} onChange={(e) => setCost(e.target.value)} style={{ width: 130 }} />
+          <button type="submit" className="btn" disabled={!canAdd}>{t("portfolio.add.submit")}</button>
+          <SymbolHint input={sym} />
+        </form>
       </div>
 
       {rows.length > 0 ? (
@@ -171,7 +183,8 @@ export default function PortfolioPage() {
                     <td className={r.pnl == null ? "muted" : r.pnl >= 0 ? "up" : "down"}>{r.pnl == null ? "—" : `${r.pnl >= 0 ? "+" : ""}${fmt(r.pnl)}`}</td>
                     <td className={r.pnlPct == null ? "muted" : r.pnlPct >= 0 ? "up" : "down"}>{r.pnlPct == null ? "—" : `${r.pnlPct >= 0 ? "+" : ""}${r.pnlPct.toFixed(2)}%`}</td>
                     <td className="muted">{r.currency || "—"}</td>
-                    <td><button className="linklike" style={{ color: "var(--down)" }} onClick={() => removeHolding(r.id)}>{t("portfolio.holdings.remove")}</button></td>
+                    <td><button type="button" className="linklike" style={{ color: "var(--red)" }} onClick={() => remove(r)}
+                      aria-label={`${t("portfolio.holdings.remove")} ${r.symbol}`}>{t("portfolio.holdings.remove")}</button></td>
                   </tr>
                 ))}
               </tbody>
@@ -225,7 +238,7 @@ export default function PortfolioPage() {
           </div>
         </>
       ) : (
-        <div className="hint">{t("portfolio.empty")}</div>
+        <EmptyState title={t("portfolio.emptyTitle")}>{t("portfolio.empty")}</EmptyState>
       )}
 
       <div className="disclaimer">{t("portfolio.disclaimer")}</div>
