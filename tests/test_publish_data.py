@@ -124,6 +124,22 @@ class PublishDataTests(unittest.TestCase):
         self.assertEqual(self.call("publish", "-m", "noop", "feed/market/history.json"), 0)
         self.assertEqual(self.data_log(), ["data"])
 
+    def test_data_branch_carries_a_deploy_guard_without_extra_commits(self) -> None:
+        """data 分支没有 frontend/,要自带一份「本分支不部署」的 Vercel 配置;它只随数据提交写入一次。"""
+        self.assertIsNone(self.data_file("frontend/vercel.json"))
+        self.call("checkout")
+        self.assertEqual(self.call("publish", "-m", "noop", "feed/market/history.json"), 0)
+        self.assertIsNone(self.data_file("frontend/vercel.json"))        # 没有数据变化:不为它单独提交
+        write(self.ws / "feed" / "market" / "history.json", [1, 2])
+        self.assertEqual(self.call("publish", "-m", "first", "feed/market/history.json"), 0)
+        guard = json.loads(self.data_file("frontend/vercel.json") or "{}")
+        self.assertEqual(guard, {"git": {"deploymentEnabled": False}})
+        write(self.ws / "feed" / "market" / "history.json", [1, 2, 3])
+        self.assertEqual(self.call("publish", "-m", "second", "feed/market/history.json"), 0)
+        changed = run(self.remote, "show", "--format=", "--name-only", "data").split()
+        self.assertEqual(changed, ["feed/market/history.json"])            # 已经有了就不再改动
+        self.assertEqual(self.data_log()[:2], ["second", "first"])
+
     def test_rejects_paths_outside_feed_or_code_owned(self) -> None:
         (self.ws / "secret.txt").write_text("x")
         self.assertEqual(self.call("publish", "-m", "x", "secret.txt"), 1)
