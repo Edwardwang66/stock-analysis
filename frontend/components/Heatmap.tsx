@@ -36,7 +36,9 @@ function rsStyle(rs: number | null | undefined) {
 }
 
 let _rsCache: RsTable | null = null;
-function Tiles({ symbols, quotes, mode }: { symbols: string[]; quotes: Record<string, Quote | null>; mode: "pct" | "rs" }) {
+/** limit: 瓦片多于这个数时只显示涨幅最大和最小的各一半,其余收起(「全部」视图用,避免页面过长)。 */
+function Tiles({ symbols, quotes, mode, limit }: { symbols: string[]; quotes: Record<string, Quote | null>; mode: "pct" | "rs"; limit?: number }) {
+  const [expanded, setExpanded] = useState(false);
   const lang = useLang();
   const t = useT();
   const night = useNightQuotes();
@@ -55,9 +57,12 @@ function Tiles({ symbols, quotes, mode }: { symbols: string[]; quotes: Record<st
     }).sort((a, b) => (b.pct ?? -99) - (a.pct ?? -99)),
     [quotes, symbols, night],
   );
+  const collapsible = limit != null && tiles.length > limit + 4;
+  const visible = collapsible && !expanded ? [...tiles.slice(0, limit / 2), ...tiles.slice(-limit / 2)] : tiles;
   return (
+    <>
     <div className="heatmap">
-      {tiles.map((tile) => (
+      {visible.map((tile) => (
         <Link key={tile.symbol} href={`/symbol/?s=${encodeURIComponent(tile.symbol)}`}>
           <div
             className="tile"
@@ -73,6 +78,13 @@ function Tiles({ symbols, quotes, mode }: { symbols: string[]; quotes: Record<st
         </Link>
       ))}
     </div>
+    {collapsible && (
+      <button type="button" className="linklike" aria-expanded={expanded} style={{ margin: "8px 0 2px", fontSize: 13 }}
+        onClick={() => setExpanded((v) => !v)}>
+        {expanded ? t("widgets.heatmap.showExtremes") : t("widgets.heatmap.showAll", { n: tiles.length })}
+      </button>
+    )}
+    </>
   );
 }
 
@@ -105,7 +117,7 @@ export default function Heatmap({
         {sections.map((sec) => (
           <div key={sec.label} style={{ marginBottom: 10 }}>
             <div className="src" style={{ margin: "0 0 5px" }}>{sec.label}</div>
-            <Tiles symbols={sec.symbols} quotes={quotes} mode={mode} />
+            <Tiles symbols={sec.symbols} quotes={quotes} mode={mode} limit={18} />
           </div>
         ))}
       </div>

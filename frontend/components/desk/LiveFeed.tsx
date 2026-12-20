@@ -24,7 +24,7 @@ export default function LiveFeed({ live, evFilter, setEvFilter, tzKey, nowTick }
   const t = useT();
   const lang = useLang();
   return (
-    <div className="section" style={{ marginTop: 4, borderColor: "var(--accent)" }}>
+    <div className="section" style={{ marginTop: 4 }}>
       <h2>⚡ {t("desk.live.title", { time: fmtTime(live.at, tzKey), ago: agoShort(live.at, nowTick), quoted: live.quoted, size: live.pool_size })}
         {live.producer && (
           <span className="badge" style={{ marginLeft: 8, fontSize: 11,

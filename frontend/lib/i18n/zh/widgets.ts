@@ -179,6 +179,8 @@ const zh: Shape<typeof widgets> = {
   heatmap: {
     loading: "热力图加载中…",
     modeLabel: "瓦片着色依据",
+    showAll: "显示全部 {n} 只",
+    showExtremes: "只显示最强与最弱",
     modePct: "涨跌",
     modeRs: "RS 强弱",
     tagNight: "(🌙夜盘24h)",

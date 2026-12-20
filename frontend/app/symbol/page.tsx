@@ -1,6 +1,6 @@
 "use client";
 import { useSearchParams } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, useMemo } from "react";
 
 import AINote from "@/components/AINote";
 import ChanPanel from "@/components/ChanPanel";
@@ -23,6 +23,7 @@ import { useCompareBars, useExtendedQuote, usePriceAlerts, useSymbolTitle } from
 import { useT } from "@/lib/i18n";
 import { normalizeSymbol } from "@/lib/symbols";
 import { useUrlState } from "@/lib/urlState";
+import SectionNav, { type SectionItem } from "@/components/ui/SectionNav";
 import { LoadingState } from "@/components/ui/State";
 
 function SymbolView() {
@@ -43,6 +44,16 @@ function SymbolView() {
   useSymbolTitle(symbol, quote);
 
   const ind = an?.indicators ?? {};
+  const sections = useMemo<SectionItem[]>(() => [
+    { id: "chart", label: t("symbol.nav.chart") },
+    { id: "note", label: t("symbol.nav.note") },
+    { id: "verdict", label: t("symbol.nav.verdict") },
+    { id: "chan", label: t("symbol.nav.chan") },
+    { id: "flow", label: t("symbol.nav.flow") },
+    { id: "fundamentals", label: t("symbol.nav.fundamentals") },
+    { id: "news", label: t("symbol.nav.news") },
+    { id: "indicators", label: t("symbol.nav.indicators") },
+  ], [t]);
   const [disclaimerBefore, disclaimerAfter] = splitSlot(t("symbol.disclaimer.text"), "strong");
 
   return (
@@ -53,7 +64,7 @@ function SymbolView() {
 
       {err && <div className="err">{t("symbol.error.load", { message: err.message || t("state.failed") })}</div>}
 
-      <AlertBar symbol={symbol} price={quote?.price ?? null} alerts={alerts} />
+      <SectionNav label={t("symbol.nav.label")} items={sections} />
 
       <ChartSection
         symbol={symbol} range={range} interval={interval} onRange={setRange} onInterval={setInterval}
@@ -61,36 +72,43 @@ function SymbolView() {
         compareSym={compareSym} onCompareSym={setCompareSym} compareBars={compare.bars} compareErr={compare.err}
       />
 
-      {/* 缠论面板:背驰度、当前结构、买卖点历史 */}
-      <ChanPanel bars={bars} />
+      <AlertBar symbol={symbol} price={quote?.price ?? null} alerts={alerts} />
 
-      <PeerLinks symbol={symbol} />
-
-      {/* 每日 AI 解读(无数据自隐藏) */}
-      <AINote symbol={symbol} />
-
-      {/* 相关新闻(Yahoo RSS,失败自隐藏) */}
-      <News symbol={symbol} />
-
-      {/* 富途式看板:主力资金 + 筹码分布 + 基本面(指数无个股微观结构,不展示) */}
-      {!symbol.startsWith("IDX:") && (
-        <>
-          <MoneyFlow symbol={symbol} />
-          {!loading && bars.length > 10 && <Chips bars={bars} price={quote?.price ?? an?.price ?? null} />}
-          <Fundamentals symbol={symbol} />
-        </>
-      )}
+      {/* 每日 AI 解读与技术结论放在图表后面:先看图,再看解读 */}
+      <div id="note" className="anchor"><AINote symbol={symbol} /></div>
 
       {an && (
-        <>
+        <div id="verdict" className="anchor">
           <AnalysisVerdict an={an} />
           {ind.high_52w != null && ind.low_52w != null && quote?.price != null && (
             <Range52 high={ind.high_52w} low={ind.low_52w} price={quote.price} />
           )}
-          {bars.length >= 8 && <ChanNote bars={bars} />}
-          <IndicatorTable ind={ind} />
+        </div>
+      )}
+
+      {/* 缠论面板:背驰度、当前结构、买卖点历史 */}
+      <div id="chan" className="anchor">
+        <ChanPanel bars={bars} />
+        {an && bars.length >= 8 && <ChanNote bars={bars} />}
+      </div>
+
+      {/* 富途式看板:主力资金 + 筹码分布 + 基本面(指数无个股微观结构,不展示) */}
+      {!symbol.startsWith("IDX:") && (
+        <>
+          <div id="flow" className="anchor">
+            <MoneyFlow symbol={symbol} />
+            {!loading && bars.length > 10 && <Chips bars={bars} price={quote?.price ?? an?.price ?? null} />}
+          </div>
+          <div id="fundamentals" className="anchor"><Fundamentals symbol={symbol} /></div>
         </>
       )}
+
+      {/* 相关新闻(Yahoo RSS,失败自隐藏) */}
+      <div id="news" className="anchor"><News symbol={symbol} /></div>
+
+      {an && <div id="indicators" className="anchor"><IndicatorTable ind={ind} /></div>}
+
+      <PeerLinks symbol={symbol} />
 
       <div className="disclaimer">{disclaimerBefore}<strong>{t("symbol.disclaimer.strong")}</strong>{disclaimerAfter}</div>
     </div>

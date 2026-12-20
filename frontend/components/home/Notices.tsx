@@ -37,7 +37,8 @@ export function StaleNotice({ asof }: { asof: string | null }) {
 
 export function FreeSourceHint() {
   const t = useT();
-  return <div className="hint">⚠️ {t("home.notice.freeSource")}</div>;
+  // 常驻的数据源说明,不是告警:放在页尾,不占第一屏
+  return <p className="disclaimer" style={{ marginBottom: -12 }}>{t("home.notice.freeSource")}</p>;
 }
 
 export function Disclaimer() {

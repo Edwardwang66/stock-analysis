@@ -34,7 +34,7 @@ export default function ChartSection(props: Props) {
   const levels = useMemo(() => pivotLevels(bars, interval, t), [bars, interval, t]);
 
   return (
-    <div className="section">
+    <div className="section anchor" id="chart" style={{ marginTop: 12 }}>
       <div className="chart-bar">
         <Segmented<IntervalKey> label={t("symbol.chart.intervalLabel")} value={interval} onChange={onInterval} size="sm"
           options={INTERVALS.map((it) => ({ value: it.k, label: t(it.label) }))} />
@@ -58,9 +58,9 @@ export default function ChartSection(props: Props) {
       {compareErr && <p className="src" style={{ color: "var(--down)" }}>{compareErr.message || t("symbol.error.compare")}</p>}
       {loading ? <LoadingState rows={6} /> : (
         <>
-          <SignalRadar symbol={symbol} bars={bars} />
           <Chart bars={bars} levels={levels}
             compare={compareBars.length ? { name: nameOf(compareSym, lang), bars: compareBars } : null} />
+          <SignalRadar symbol={symbol} bars={bars} />
         </>
       )}
     </div>

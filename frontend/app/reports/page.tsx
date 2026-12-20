@@ -1,12 +1,11 @@
 "use client";
 // 📜 报告中心:盘前与收盘前简报、当日个股汇总(以及 6 月以前的盘中滚动报告)站内阅读。
 // 数据 = feed/screener/analysis-*.md(raw GitHub 即时可见);最近 N 个交易日探测存在性。
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getAnalysisMd } from "@/lib/feed";
 import { useT, type Key } from "@/lib/i18n";
 import { useUrlState } from "@/lib/urlState";
-import Disclosure from "@/components/ui/Disclosure";
+import Markdown from "@/components/ui/Markdown";
 import { EmptyState, LoadingState } from "@/components/ui/State";
 
 const DAYS = 5;
@@ -58,13 +57,17 @@ export default function ReportsPage() {
   }, []);
 
   const todayKey = new Date().toISOString().slice(0, 10);
+  const idOf = (i: Item) => `${i.date}-${i.kind}`;
+  const picked = items.find((i) => idOf(i) === open) ?? null;
+  // 宽屏上左边是列表、右边是正文,没选时默认显示最新一篇;手机上先看列表,点开一篇后只显示正文
+  const shown = picked ?? items[0] ?? null;
+  const dates = Array.from(new Set(items.map((i) => i.date)));
 
   return (
     <div className="container">
       <div className="header">
         <h1>{t("reports.header.title")}</h1>
         <span className="tag">{t("reports.header.tag", { n: DAYS })}</span>
-        <span style={{ marginLeft: "auto" }} />
       </div>
 
       {loading && items.length === 0 && <LoadingState rows={5} label={t("reports.list.scanning")} />}
@@ -72,31 +75,38 @@ export default function ReportsPage() {
         <EmptyState title={t("reports.list.emptyTitle")}>{t("reports.list.empty", { n: DAYS })}</EmptyState>
       )}
 
-      {Array.from(new Set(items.map((i) => i.date))).map((date) => (
-        <div className="section" key={date}>
-          <h2>{date}{date === todayKey && <span className="badge" style={{ marginLeft: 8, fontSize: 11 }}>{t("reports.list.today")}</span>}
-            <span className="src" style={{ marginLeft: 10 }}>
-              {KINDS.map((kk) => {
-                const has = items.some((i) => i.date === date && i.kind === kk.k);
-                return <span key={kk.k} style={{ marginRight: 10, opacity: has ? 1 : 0.4 }}>{kk.icon} {t(kk.label)} {has ? "✅" : "—"}</span>;
-              })}
-            </span>
-          </h2>
-          {items.filter((i) => i.date === date).map((i) => {
-            const id = `${i.date}-${i.kind}`;
-            const isOpen = open === id;
-            return (
-              <Disclosure key={id} open={isOpen} onToggle={(next) => setOpen(next ? id : "")}
-                summary={<>{i.icon} {t(i.label)}
-                  <span className="src" style={{ marginLeft: 8 }}>
-                    {t("reports.list.stats", { chars: i.text.length.toLocaleString(), lines: i.text.split("\n").filter(Boolean).length })}
-                  </span></>}>
-                <pre className="report-text">{i.text.trim()}</pre>
-              </Disclosure>
-            );
-          })}
+      {items.length > 0 && (
+        <div className="reports" data-open={picked ? "true" : "false"}>
+          <nav className="reports-list" aria-label={t("reports.list.label")}>
+            {dates.map((date) => (
+              <div key={date} className="reports-day">
+                <div className="reports-date">
+                  {date}{date === todayKey && <span className="badge" style={{ marginLeft: 8, fontSize: 11 }}>{t("reports.list.today")}</span>}
+                </div>
+                {items.filter((i) => i.date === date).map((i) => (
+                  <button key={idOf(i)} type="button" className="reports-item" aria-current={shown && idOf(shown) === idOf(i) ? "true" : undefined}
+                    onClick={() => setOpen(idOf(i))}>
+                    <span aria-hidden="true">{i.icon}</span>
+                    <span className="reports-item-label">{t(i.label)}</span>
+                    <span className="src">{t("reports.list.lines", { lines: i.text.split("\n").filter(Boolean).length })}</span>
+                  </button>
+                ))}
+              </div>
+            ))}
+          </nav>
+
+          {shown && (
+            <article className="reports-article" aria-labelledby="report-title">
+              <button type="button" className="linklike reports-back" onClick={() => setOpen("")}>← {t("reports.list.all")}</button>
+              <header className="reports-head">
+                <h2 id="report-title">{shown.icon} {t(shown.label)}</h2>
+                <span className="src">{shown.date} · {t("reports.list.stats", { chars: shown.text.length.toLocaleString(), lines: shown.text.split("\n").filter(Boolean).length })}</span>
+              </header>
+              <Markdown text={shown.text.trim()} />
+            </article>
+          )}
         </div>
-      ))}
+      )}
 
       <div className="disclaimer">{t("reports.disclaimer.lead")}<strong>{t("reports.disclaimer.strong")}</strong>{t("reports.disclaimer.tail")}</div>
     </div>

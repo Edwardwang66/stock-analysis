@@ -104,6 +104,7 @@ const zh: Shape<typeof desk> = {
     sub: "池内美股 {n} 只 · x=RS分位 y=63日动量 · ⭐金 🦅青 80+绿 · 点击进个股",
   },
   chanActive: { label: "缠论进行中:", winRates: "胜率表 →" },
+  nav: { label: "本页区块", today: "今日要点", pool: "标的池", intraday: "盘中", briefs: "简报", overnight: "夜盘", heat: "最活跃", rotation: "轮动" },
   toolbar: {
     poolsTitle: "标签池:可多选组合,都不选则显示全部",
     clear: "清除筛选",
@@ -118,6 +119,8 @@ const zh: Shape<typeof desk> = {
     rsDelta: "7日前 RS {old} → 今 {now}",
     nightTitle: "Hyperliquid {symbol} · 24h {chg} · 费率 {funding}",
     empty: "当前过滤条件下没有标的。",
+    showAll: "显示全部 {n} 行",
+    showFewer: "只显示前 {n} 行",
   },
   pipeline: {
     summary: "数据链路状态(实时 vs Routine)· AI 今日覆盖 {n} 只 · 快照 {date} · feed {state}",

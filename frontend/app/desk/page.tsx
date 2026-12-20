@@ -23,6 +23,7 @@ import { useDeskBriefing } from "@/components/desk/useDeskBriefing";
 import { useDeskData } from "@/components/desk/useDeskData";
 import { useDeskFeeds } from "@/components/desk/useDeskFeeds";
 import { useDeskFilters } from "@/components/desk/useDeskFilters";
+import SectionNav, { type SectionItem } from "@/components/ui/SectionNav";
 import { LoadingState } from "@/components/ui/State";
 import { useT } from "@/lib/i18n";
 import { useNightQuotes } from "@/lib/nightquotes";
@@ -49,6 +50,19 @@ export default function DeskPage() {
     [rows, pools, sector, sort, quotes, rs],
   );
 
+  const hasNight = !!hl?.equity_perps?.stocks?.length;
+  const hasRepair = !night.usClosed && ovn?.date === today() && !!ovn?.perp_movers?.length;
+  // 页内目录:没有数据的区块不渲染,目录里也就不出现
+  const sections = useMemo<SectionItem[]>(() => [
+    { id: "today", label: t("desk.nav.today") },
+    { id: "pool", label: t("desk.nav.pool") },
+    { id: "intraday", label: t("desk.nav.intraday") },
+    { id: "briefs", label: t("desk.nav.briefs") },
+    { id: "overnight", label: t("desk.nav.overnight") },
+    { id: "heat", label: t("desk.nav.heat") },
+    { id: "rotation", label: t("desk.nav.rotation") },
+  ], [t]);
+
   const lastSnap = mh.length ? mh[mh.length - 1] : null;
   const notesFresh = (notes?.symbols ?? []).filter((n) => n.date === today() || n.date === scr?.date).length;
 
@@ -58,26 +72,45 @@ export default function DeskPage() {
 
       {loading ? <LoadingState rows={8} /> : (
         <>
-          {briefing.length > 0 && <BriefingCard items={briefing} />}
-          <SectorWind rows={rows} quotes={quotes} />
-          <ScoreBuckets rows={rows} />
-          <BreadthBar rows={rows} quotes={quotes} />
-          {live && <LiveFeed live={live} evFilter={evFilter} setEvFilter={setEvFilter} tzKey={tzKey} nowTick={nowTick} />}
-          <ReportCadence mdPre={mdPre} mdIntra={mdIntra} mdClose={mdClose} ovn={ovn} />
-          {hl?.equity_perps?.stocks && hl.equity_perps.stocks.length > 0 && (
-            <NightProxy hl={hl} quotes={quotes} pipo={pipo} nowTick={nowTick} />
-          )}
-          {!night.usClosed && ovn?.date === today() && !!ovn?.perp_movers?.length && (
-            <OpenRepair ovn={ovn} quotes={quotes} />
-          )}
-          {!!heat?.items?.length && <HeatBoard heat={heat} />}
-          <RotationQuadrant rows={rows} rs={rs} />
-          {chanA.length > 0 && <ChanSignals items={chanA} />}
+          <SectionNav label={t("desk.nav.label")} items={sections} />
 
-          <DeskToolbar pools={pools} togglePool={togglePool} sector={sector} setSector={setSector} sectors={sectors}
-            active={active} onReset={reset} view={view} quotes={quotes} rs={rs} noteMap={noteMap} />
-          <DeskTable view={view} quotes={quotes} rs={rs} rsHist={rsHist} night={night} localWl={localWl}
-            noteMap={noteMap} scrDate={scr?.date} sort={sort} setSort={setSort} />
+          {/* 今日要点与池内概况 */}
+          <div id="today" className="anchor">
+            {briefing.length > 0 && <BriefingCard items={briefing} />}
+            <SectorWind rows={rows} quotes={quotes} />
+            <ScoreBuckets rows={rows} />
+            <BreadthBar rows={rows} quotes={quotes} />
+          </div>
+
+          {/* 主表紧跟在要点后面:筛选、排序、点进个股是这一页的主要操作 */}
+          <div id="pool" className="anchor">
+            <DeskToolbar pools={pools} togglePool={togglePool} sector={sector} setSector={setSector} sectors={sectors}
+              active={active} onReset={reset} view={view} quotes={quotes} rs={rs} noteMap={noteMap} />
+            <DeskTable view={view} quotes={quotes} rs={rs} rsHist={rsHist} night={night} localWl={localWl}
+              noteMap={noteMap} scrDate={scr?.date} sort={sort} setSort={setSort} />
+          </div>
+
+          {live && (
+            <div id="intraday" className="anchor">
+              <LiveFeed live={live} evFilter={evFilter} setEvFilter={setEvFilter} tzKey={tzKey} nowTick={nowTick} />
+            </div>
+          )}
+          <div id="briefs" className="anchor">
+            <ReportCadence mdPre={mdPre} mdIntra={mdIntra} mdClose={mdClose} ovn={ovn} />
+          </div>
+          {(hasNight || hasRepair) && (
+            <div id="overnight" className="anchor">
+              {hasNight && hl && <NightProxy hl={hl} quotes={quotes} pipo={pipo} nowTick={nowTick} />}
+              {hasRepair && ovn && <OpenRepair ovn={ovn} quotes={quotes} />}
+            </div>
+          )}
+          {!!heat?.items?.length && (
+            <div id="heat" className="anchor"><HeatBoard heat={heat} /></div>
+          )}
+          <div id="rotation" className="anchor">
+            <RotationQuadrant rows={rows} rs={rs} />
+            {chanA.length > 0 && <ChanSignals items={chanA} />}
+          </div>
 
           <DataPipeline notesFresh={notesFresh} snapDate={lastSnap?.date} stale={idx?.freshness?.stale}
             notesUpdatedAt={notes?.updated_at} />

@@ -24,6 +24,8 @@ interface Props {
 }
 
 const NIGHT_INDICES = ["SP500", "USTECH", "MAG7"];
+const COLLAPSED = 8;       // 单一市场视图默认展开的卡片数
+const COLLAPSED_ALL = 4;   // 「全部」视图每个市场默认展开的卡片数
 
 export default function QuoteGroups({ tab, symbols, groups, quotes, errors, loading, night, onRetry }: Props) {
   const t = useT();
@@ -31,11 +33,11 @@ export default function QuoteGroups({ tab, symbols, groups, quotes, errors, load
   // 开休市状态取决于当前时间和语言,挂载前(静态 HTML 与水合)不显示,之后每分钟刷新
   const mounted = useNow(60_000) > 0;
   const status = (market: string) => (mounted ? marketStatus(market, lang) : { open: false, label: "" });
-  // 大分组默认 12 张卡,可展开全部(250 代表票时代的页面长度控制)
+  // 默认只展开前几张卡(热力图已经给了全貌),可展开全部
   const [expandedMkts, setExpandedMkts] = useState<Set<string>>(new Set());
-  const renderCards = (list: string[], collapseKey?: string) => {
-    const isExp = !collapseKey || expandedMkts.has(collapseKey) || list.length <= 14;
-    const shown = isExp ? list : list.slice(0, 12);
+  const renderCards = (list: string[], collapseKey?: string, limit = COLLAPSED) => {
+    const isExp = !collapseKey || expandedMkts.has(collapseKey) || list.length <= limit + 2;
+    const shown = isExp ? list : list.slice(0, limit);
     return (
       <>
         <div className="grid">{shown.map((s) => (
@@ -45,13 +47,13 @@ export default function QuoteGroups({ tab, symbols, groups, quotes, errors, load
         {!isExp && (
           <button type="button" className="linklike" aria-expanded={false} style={{ margin: "10px 0 4px", fontSize: 13 }}
             onClick={() => setExpandedMkts((prev) => new Set(prev).add(collapseKey))}>
-            ▼ {t("home.quotes.showAll", { n: list.length })}
+            {t("home.quotes.showAll", { n: list.length })}
           </button>
         )}
-        {isExp && collapseKey && list.length > 14 && expandedMkts.has(collapseKey) && (
+        {isExp && collapseKey && list.length > limit + 2 && expandedMkts.has(collapseKey) && (
           <button type="button" className="linklike" aria-expanded style={{ margin: "10px 0 4px", fontSize: 13 }}
             onClick={() => setExpandedMkts((prev) => { const n = new Set(prev); n.delete(collapseKey); return n; })}>
-            ▲ {t("home.quotes.collapse")}
+            {t("home.quotes.collapse")}
           </button>
         )}
       </>
@@ -101,7 +103,7 @@ export default function QuoteGroups({ tab, symbols, groups, quotes, errors, load
                 })}
               </p>
             )}
-            {renderCards(g.symbols, g.mkt)}
+            {renderCards(g.symbols, g.mkt, COLLAPSED_ALL)}
           </div>
         );
       })}

@@ -13,6 +13,7 @@ import { Icon } from "@/components/shell/icons";
 import Dialog from "@/components/ui/Dialog";
 import Toaster from "@/components/ui/Toaster";
 import { useT } from "@/lib/i18n";
+import { markAppLoaded } from "@/lib/navHistory";
 import { OPEN_PALETTE, OPEN_SETTINGS } from "@/lib/shellBus";
 
 export default function AppShell({ children }: { children: ReactNode }) {
@@ -24,6 +25,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const [searchKey, setSearchKey] = useState("Ctrl K");
 
   useEffect(() => {
+    markAppLoaded();
     if (/Mac|iPhone|iPad/.test(navigator.platform)) setSearchKey("⌘K");
     const openPalette = () => { setMore(false); setSettings(false); setPalette(true); };
     const openSettings = () => { setMore(false); setPalette(false); setSettings(true); };

@@ -1,7 +1,9 @@
 // symbol 的文案。键按界面区块分组;加键时两种语言一起加。
 const symbol = {
   doc: { site: "Multi-Market Workbench" },
+  nav: { label: "Sections on this page", chart: "Chart", note: "AI note", verdict: "Verdict", chan: "Chan", flow: "Money flow", fundamentals: "Fundamentals", news: "News", indicators: "Indicators" },
   header: {
+    back: "Back",
     nightTitle: "Hyperliquid perp {symbol} · measured corr 0.965 · funding rate {funding}",
     night: "Overnight {price}",
     watching: "Watching",

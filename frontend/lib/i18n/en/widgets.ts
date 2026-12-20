@@ -178,6 +178,8 @@ const widgets = {
   heatmap: {
     loading: "Loading heatmap…",
     modeLabel: "Colour tiles by",
+    showAll: "Show all {n}",
+    showExtremes: "Show strongest and weakest only",
     modePct: "Change",
     modeRs: "RS strength",
     tagNight: "(🌙overnight 24h)",

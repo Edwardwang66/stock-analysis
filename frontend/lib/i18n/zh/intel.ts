@@ -2,6 +2,7 @@ import type { Shape } from "../shape";
 import type intel from "../en/intel";
 
 const zh: Shape<typeof intel> = {
+  nav: { label: "本页区块", freshness: "新鲜度", engine: "市场与引擎", book: "持仓簿", derivatives: "衍生品", funds: "基金", research: "研究简报", factory: "因子工厂", reports: "报告" },
   header: {
     title: "市场情报看板",
     tagline: "例行任务 + 外部报告接入 → feed/ → 本页 · 做多做空引擎(流 B 残差统计套利)",

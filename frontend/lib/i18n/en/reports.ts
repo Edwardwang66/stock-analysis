@@ -10,6 +10,9 @@ const reports = {
     emptyTitle: "No reports yet",
     empty: "No reports in the last {n} trading days. Scheduled jobs write the pre-market brief at 12:55 UTC, the pre-close brief at 19:45 UTC and the daily stock summary at 01:00 UTC.",
     today: "Today",
+    label: "Reports by day",
+    all: "All reports",
+    lines: "{lines} lines",
     stats: "{chars} chars · {lines} lines",
   },
   disclaimer: {
