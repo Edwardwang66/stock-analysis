@@ -36,7 +36,7 @@ export default function Fundamentals({ symbol }: { symbol: string }) {
 
   return (
     <div className="section">
-      <h2>{t("widgets.fundamentals.title")} <span className="badge" style={{ marginLeft: 8, fontSize: 11, borderColor: UP, color: UP }}>{t("widgets.fundamentals.badge")}</span></h2>
+      <h2>{t("widgets.fundamentals.title")} <span className="badge ml-2 text-xs" style={{ borderColor: UP, color: UP }}>{t("widgets.fundamentals.badge")}</span></h2>
       {state === "load" ? <LoadingState rows={3} label={t("widgets.fundamentals.loading")} /> : data && (
         <>
           <table>
@@ -56,7 +56,7 @@ export default function Fundamentals({ symbol }: { symbol: string }) {
               ))}
             </tbody>
           </table>
-          <p className="src" style={{ marginTop: 8 }}>
+          <p className="src mt-2">
             {t("widgets.fundamentals.note")}
           </p>
         </>

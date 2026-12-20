@@ -35,7 +35,7 @@ export default function RrgChart({ items }: { items: RrgItem[] }) {
   const midY = H - PAD - (40 / 80) * (H - PAD * 2);
 
   return (
-    <div style={{ overflowX: "auto" }}>
+    <div className="scroll-x">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: 880, display: "block" }}>
         {/* 象限底色 */}
         <rect x={midX} y={PAD} width={W - PAD - midX} height={midY - PAD} fill="var(--up-soft)" />

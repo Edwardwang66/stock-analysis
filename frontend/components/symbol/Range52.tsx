@@ -9,7 +9,7 @@ export default function Range52({ high, low, price }: { high: number; low: numbe
   return (
     <div className="section">
       <h2>{t("symbol.range52.title")}
-        <span className="badge" style={{ marginLeft: 10, fontSize: 12 }}>
+        <span className="badge ml-3 text-sm">
           {t("symbol.range52.fromHigh", { pct: (((price / high) - 1) * 100).toFixed(1) })}
           {price / high >= 0.95 ? ` · ${t("symbol.range52.nearHigh")}` : ""}
         </span>

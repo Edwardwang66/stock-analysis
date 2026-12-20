@@ -49,7 +49,7 @@ export default function ChanPanel({ bars }: { bars: Bar[] }) {
           {t(last.dir === "up" ? "widgets.chan.strokeUp" : "widgets.chan.strokeDown")}
         </span>
         {piv && price != null && (
-          <span className="badge" style={{ marginLeft: 6, fontSize: 11 }}>
+          <span className="badge ml-2 text-xs">
             {t("widgets.chan.pivot", {
               zd: piv.zd.toFixed(2), zg: piv.zg.toFixed(2),
               where: t(price > piv.zg ? "widgets.chan.above" : price < piv.zd ? "widgets.chan.below" : "widgets.chan.inside"),
@@ -76,7 +76,7 @@ export default function ChanPanel({ bars }: { bars: Bar[] }) {
         </p>
       )}
       {rows.length > 0 && (
-        <div style={{ overflowX: "auto" }}>
+        <div className="scroll-x">
           <table>
             <thead><tr><th>{t("widgets.chan.cols.date")}</th><th>{t("widgets.chan.cols.point")}</th><th>{t("widgets.chan.cols.price")}</th><th>{t("widgets.chan.cols.bars5")}</th><th>{t("widgets.chan.cols.bars20")}</th><th>{t("widgets.chan.cols.basis")}</th></tr></thead>
             <tbody>
@@ -94,7 +94,7 @@ export default function ChanPanel({ bars }: { bars: Bar[] }) {
           </table>
         </div>
       )}
-      <p className="src" style={{ marginTop: 8 }}>
+      <p className="src mt-2">
         {t("widgets.chan.footer")}
       </p>
     </div>

@@ -17,7 +17,7 @@ export function FiredAlerts({ alerts, onDismiss }: { alerts: PriceAlert[]; onDis
   return (
     <div className="hint" style={{ borderColor: "var(--up)", background: "var(--up-soft)" }}>
       ⏰ {t("home.alerts.fired", { items })}
-      <button className="btn subtle" style={{ marginLeft: 10, padding: "2px 10px", fontSize: 12 }}
+      <button className="btn subtle ml-3 text-sm" style={{ padding: "2px 10px" }}
         onClick={onDismiss}>{t("home.alerts.dismiss")}</button>
     </div>
   );
@@ -29,7 +29,7 @@ export function StaleNotice({ asof }: { asof: string | null }) {
   return (
     <div className="hint">
       🛰️ <Rich text={text} parts={{
-        link: <Link href="/intel/" style={{ color: "var(--accent)" }}>{t("home.stale.link")}</Link>,
+        link: <Link href="/intel/" className="c-accent">{t("home.stale.link")}</Link>,
       }} />
     </div>
   );

@@ -27,7 +27,7 @@ export default function EngineSection({ rep, idx }: { rep: FullReport | null; id
           </div>
           {/* 真 holdout 切分(R5):裁决以从未据其调参的终检段为准 */}
           {rep.engine.holdout && (
-            <table style={{ marginTop: 10 }}>
+            <table className="mt-3">
               <thead><tr><th>{t("intel.engine.segment")}</th><th>{t("intel.engine.netSharpe")}</th><th>{t("intel.engine.annReturn")}</th><th>{t("intel.engine.drawdown")}</th><th>{t("intel.engine.days")}</th></tr></thead>
               <tbody>
                 <tr>
@@ -47,9 +47,9 @@ export default function EngineSection({ rep, idx }: { rep: FullReport | null; id
               </tbody>
             </table>
           )}
-          <p className="src" style={{ marginTop: 10, lineHeight: 1.6 }}>{rep.engine.verdict}</p>
+          <p className="src mt-3" style={{ lineHeight: 1.6 }}>{rep.engine.verdict}</p>
           {/* 净值曲线 + 历次报告净 Sharpe 趋势 */}
-          <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 10 }}>
+          <div className="grid mt-3" style={{ gridTemplateColumns: "1fr 1fr", gap: 8 }}>
             {(rep.engine.equity_curve?.length ?? 0) >= 2 && (
               <Spark label={t("intel.engine.equityCurve", { date: rep.engine.equity_curve[0].d })}
                 values={rep.engine.equity_curve.map((p: { d: string; v: number }) => p.v)}

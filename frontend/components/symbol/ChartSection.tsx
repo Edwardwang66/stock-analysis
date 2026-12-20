@@ -34,7 +34,7 @@ export default function ChartSection(props: Props) {
   const levels = useMemo(() => pivotLevels(bars, interval, t), [bars, interval, t]);
 
   return (
-    <div className="section anchor" id="chart" style={{ marginTop: 12 }}>
+    <div className="section anchor mt-3" id="chart">
       <div className="chart-bar">
         <Segmented<IntervalKey> label={t("symbol.chart.intervalLabel")} value={interval} onChange={onInterval} size="sm"
           options={INTERVALS.map((it) => ({ value: it.k, label: t(it.label) }))} />
@@ -52,10 +52,10 @@ export default function ChartSection(props: Props) {
           ))}
         </datalist>
         {compareSym && <button type="button" className="linklike" onClick={() => onCompareSym("")}>✕ {t("symbol.chart.clearCompare")}</button>}
-        <button type="button" className="btn subtle btn-sm" style={{ marginLeft: "auto" }} disabled={!bars.length}
+        <button type="button" className="btn subtle btn-sm ml-auto" disabled={!bars.length}
           onClick={() => exportCSV(symbol, range, interval, bars)} title={t("symbol.chart.exportCsv")}>⬇ CSV</button>
       </div>
-      {compareErr && <p className="src" style={{ color: "var(--down)" }}>{compareErr.message || t("symbol.error.compare")}</p>}
+      {compareErr && <p className="src down">{compareErr.message || t("symbol.error.compare")}</p>}
       {loading ? <LoadingState rows={6} /> : (
         <>
           <Chart bars={bars} levels={levels}

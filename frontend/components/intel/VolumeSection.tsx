@@ -25,17 +25,17 @@ export default function VolumeSection({ idx }: { idx: FeedIndex | null }) {
         <Stat label={t("intel.volume.last7d")} value={String(idx?.stats.last_7d ?? "—")} />
         <Stat label={t("intel.volume.producers")} value={String(Object.keys(idx?.stats.by_producer || {}).length || "—")} />
       </div>
-      <p className="src" style={{ marginTop: 10 }}>{t("intel.volume.breakdown", {
+      <p className="src mt-3">{t("intel.volume.breakdown", {
         kinds: Object.entries(idx?.stats.by_kind || {}).map(([k, v]) => `${kindLabel(t, k)} ${v}`).join(" · ") || "—",
         producers: Object.entries(idx?.stats.by_producer || {}).map(([k, v]) => `${k}(${v})`).join(" · ") || "—",
       })}</p>
       {/* 每日投递时间线 */}
-      <div style={{ display: "flex", alignItems: "flex-end", gap: 4, height: 80, marginTop: 12 }}>
+      <div className="row gap-1 mt-3" style={{ alignItems: "flex-end", height: 80 }}>
         {tl.length === 0 && <span className="src">{t("intel.volume.timelineEmpty")}</span>}
         {tl.map(([day, n]) => (
-          <div key={day} title={t("intel.volume.dayCount", { day, n })} style={{ flex: 1, textAlign: "center" }}>
+          <div key={day} title={t("intel.volume.dayCount", { day, n })} className="grow text-center">
             <div style={{ background: "var(--accent)", height: `${(n / tlMax) * 64}px`, borderRadius: 3, minHeight: 3 }} />
-            <div style={{ fontSize: 9, color: MUT, marginTop: 3, transform: "rotate(-45deg)", whiteSpace: "nowrap" }}>{day.slice(5)}</div>
+            <div className="muted nowrap" style={{ fontSize: 9, marginTop: 3, transform: "rotate(-45deg)" }}>{day.slice(5)}</div>
           </div>
         ))}
       </div>

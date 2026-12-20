@@ -113,13 +113,13 @@ export default function TrackerPage() {
       {wr?.windows && (
         <div className="section">
           <h2>🏆 {t("tracker.winrate.title")}
-            <span className="src" style={{ marginLeft: 10 }}>
+            <span className="src ml-3">
               {wr.holding === "trading_days"
                 ? t("tracker.winrate.captionHolding", { n: wr.picks_total ?? "", date: String(wr.generated_at ?? "").slice(0, 10) })
                 : t("tracker.winrate.captionLegacy", { date: String(wr.generated_at ?? "").slice(0, 10) })}
             </span>
           </h2>
-          <div style={{ overflowX: "auto" }}>
+          <div className="scroll-x">
             <table>
               <thead><tr><th>{t("tracker.winrate.cols.group")}</th><th>{t("tracker.winrate.cols.samples")}</th><th>{t("tracker.winrate.cols.winRate")}</th><th>{t("tracker.winrate.cols.avgRet")}</th><th>{t("tracker.winrate.cols.best")}</th><th>{t("tracker.winrate.cols.worst")}</th></tr></thead>
               <tbody>
@@ -145,14 +145,14 @@ export default function TrackerPage() {
               </tbody>
             </table>
           </div>
-          <p className="src" style={{ marginTop: 8 }}>{t("tracker.winrate.footnote")}</p>
+          <p className="src mt-2">{t("tracker.winrate.footnote")}</p>
         </div>
       )}
 
       {cs?.stats && Object.keys(cs.stats).length > 0 && (
         <div className="section">
           <h2>☯ {t("tracker.chan.title")}
-            <span className="src" style={{ marginLeft: 10 }}>
+            <span className="src ml-3">
               {t("tracker.chan.caption", {
                 n: cs.universe ?? "—",
                 date: String(cs.generated_at ?? "").slice(0, 10),
@@ -160,7 +160,7 @@ export default function TrackerPage() {
               })}
             </span>
           </h2>
-          <div style={{ overflowX: "auto" }}>
+          <div className="scroll-x">
             <table>
               <thead><tr><th>{t("tracker.chan.cols.kind")}</th><th>{t("tracker.chan.cols.samples")}</th><th>{t("tracker.chan.cols.win5")}</th><th>{t("tracker.chan.cols.avg5")}</th><th>{t("tracker.chan.cols.win20")}</th><th>{t("tracker.chan.cols.avg20")}</th></tr></thead>
               <tbody>
@@ -187,15 +187,15 @@ export default function TrackerPage() {
             </table>
           </div>
           {!!cs.active?.length && (
-            <p className="src" style={{ marginTop: 8 }}>
-              ⚡ {t("tracker.chan.active")}{cs.active.slice(0, 15).map((a, i) => (
-                <span key={i}>{i > 0 && " · "}
-                  <Link href={`/symbol/?s=${encodeURIComponent("US:" + a.symbol)}`} style={{ color: a.kind.endsWith("B") ? "var(--up)" : "var(--down)" }}>
-                    {a.symbol} {a.kind}
-                  </Link>
-                </span>
+            <div className="chips link-chips">
+              <span className="src">{t("tracker.chan.active")}</span>
+              {cs.active.slice(0, 15).map((a, i) => (
+                <Link key={i} href={`/symbol/?s=${encodeURIComponent("US:" + a.symbol)}`} className="badge"
+                  style={{ color: a.kind.endsWith("B") ? "var(--up)" : "var(--down)" }}>
+                  {a.symbol} {a.kind}
+                </Link>
               ))}
-            </p>
+            </div>
           )}
         </div>
       )}
@@ -210,27 +210,27 @@ export default function TrackerPage() {
         <div className="section" key={d.date}>
           <h2>
             {d.date} <span className="src">{t("tracker.days.subtitle", { n: d.items.length })}</span>
-            {di === 0 && <span className="badge" style={{ marginLeft: 8, fontSize: 11 }}>{t("tracker.days.latest")}</span>}
+            {di === 0 && <span className="badge ml-2 text-xs">{t("tracker.days.latest")}</span>}
             {d.valued && d.n > 0 && (
-              <span className="src" style={{ marginLeft: 10 }}>
+              <span className="src ml-3">
                 {t("tracker.days.hits", { wins: d.wins, n: d.n })} <span className={d.avg! >= 0 ? "up" : "down"}>{d.avg! >= 0 ? "+" : ""}{d.avg!.toFixed(2)}%</span>
               </span>
             )}
             {!d.valued && (
-              <button className="btn subtle" style={{ marginLeft: 10, padding: "3px 12px", fontSize: 12 }}
+              <button className="btn subtle ml-3 text-sm" style={{ padding: "3px 12px" }}
                 disabled={loadingDays.has(d.date)} onClick={() => valueDay(d)}>
                 {loadingDays.has(d.date) ? t("tracker.days.valuing") : `⚡ ${t("tracker.days.valueNow")}`}
               </button>
             )}
           </h2>
-          <div style={{ overflowX: "auto" }}>
+          <div className="scroll-x">
             <table>
               <thead><tr><th>#</th><th>{t("tracker.days.cols.code")}</th><th>{t("tracker.days.cols.name")}</th><th>{t("tracker.days.cols.score")}</th><th>RS</th><th>{t("tracker.days.cols.pick")}</th><th>{t("tracker.days.cols.now")}</th><th>{t("tracker.days.cols.ret")}</th></tr></thead>
               <tbody>
                 {d.rows.slice().sort((a, b) => (b.ret ?? -999) - (a.ret ?? -999)).map((r, i) => (
                   <tr key={r.symbol}>
                     <td className="muted">{i + 1}</td>
-                    <td><Link href={`/symbol/?s=${encodeURIComponent(r.symbol)}`} style={{ color: "var(--accent)" }}>{r.symbol.replace(/^US:/, "")}</Link></td>
+                    <td><Link href={`/symbol/?s=${encodeURIComponent(r.symbol)}`} className="c-accent">{r.symbol.replace(/^US:/, "")}</Link></td>
                     <td>{r.name ?? ""}</td>
                     <td>{r.score ?? "—"}</td>
                     <td>{(() => { const v = rsT?.ranks?.[r.symbol.replace(/^US:/, "")]?.rs; return v == null ? "—" : <span className={v >= 80 ? "up" : v < 40 ? "down" : undefined}>{v}</span>; })()}</td>
@@ -248,7 +248,7 @@ export default function TrackerPage() {
       ))}
 
       {!showAllDays && dayStats.length > 5 && (
-        <button className="linklike" style={{ margin: "4px 0 12px", fontSize: 13 }} onClick={() => setShowAllDays(true)}>
+        <button className="linklike text-md" style={{ margin: "4px 0 12px" }} onClick={() => setShowAllDays(true)}>
           ▼ {t("tracker.days.showMore", { n: dayStats.length - 5 })}
         </button>
       )}

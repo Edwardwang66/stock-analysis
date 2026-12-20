@@ -237,9 +237,12 @@ html { scroll-behavior: smooth; }
 .section-nav a:hover { color: var(--text); background: color-mix(in srgb, var(--text) 7%, transparent); }
 .section-nav a[aria-current="true"] { background: var(--accent-soft); color: var(--text); font-weight: 600; }
 @media (max-width: 640px) { .section-nav { margin: 0 -12px 10px; padding: 6px 12px; } }
-@media (pointer: coarse) { .section-nav a { min-height: 40px; } }
 
 /* 表格首列固定:横向滚动时始终看得到是哪只标的 */
+/* 固定列是单独的合成层,行高带小数时它的 1px 边框会和其他列错开或被下一行盖住。
+   所以这类表格不用边框,改用单元格内侧的阴影画分隔线。 */
+.table-sticky { border-collapse: separate; border-spacing: 0; }
+.table-sticky th, .table-sticky td { border-bottom: 0; box-shadow: inset 0 -1px 0 var(--border); }
 .table-sticky th:first-child, .table-sticky td:first-child { position: sticky; left: 0; z-index: 1; background: var(--panel); }
 /* 总览页的筛选栏:桌面上随滚动固定在页内目录下面 */
 .desk-toolbar { margin: 8px 0 0; }
@@ -382,7 +385,7 @@ th { color: var(--muted); font-weight: 500; }
 .ranges button.active { color: var(--text); border-color: var(--accent); background: var(--accent-soft); }
 .disclaimer { color: var(--muted); font-size: 12px; margin-top: 24px; line-height: 1.6; }
 .loading { color: var(--muted); padding: 20px 0; }
-.block-title { font-size: 14px; color: var(--muted); margin: 22px 0 10px; font-weight: 500; }
+.block-title { font-size: 14px; color: var(--muted); margin: 22px 0 10px; font-weight: 500; flex-wrap: wrap; row-gap: 2px; }
 .group-title { font-size: 13px; color: var(--muted); margin: 16px 0 8px; font-weight: 600;
   display: flex; align-items: baseline; gap: 8px; }
 @keyframes flashUp { 0% { background: color-mix(in srgb, var(--up) 35%, transparent); } 100% { background: transparent; } }
@@ -430,18 +433,16 @@ th { color: var(--muted); font-weight: 500; }
   .toolbar { gap: 6px; }
   .index-pill { padding: 5px 9px; font-size: 11px; gap: 5px; }
   .index-pill svg { display: none; }               /* 窄屏隐藏 sparkline,省横向空间 */
+  /* 指数与异动在手机上排成一行横向滑动,不再折成很多行占掉第一屏 */
+  .indices, .movers { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: -12px; margin-right: -12px; padding: 0 12px; }
+  .indices::-webkit-scrollbar, .movers::-webkit-scrollbar { display: none; }
+  .indices > *, .movers > * { flex: none; }
   .segmented button { padding: 6px 8px; font-size: 11px; }
   table { font-size: 12px; }
   th, td { padding: 6px 6px; white-space: nowrap; } /* 配合 section 横滚,不挤压换行 */
   .signal { flex-wrap: wrap; }
 }
 /* 触控设备:点击目标加大,去 hover 缩放抖动 */
-@media (pointer: coarse) {
-  .btn, .seg button, .segmented button, .tabs button, .ranges button, .nav-link, .icon-btn, .field, .chip, .disclosure-summary, .th-sort, details > summary { min-height: 44px; }
-  .icon-btn { min-width: 44px; }
-  .tile:hover { transform: none; }
-  .star { font-size: 18px; padding: 6px; }
-}
 .chart-legend { position: absolute; top: 8px; left: 10px; z-index: 3; font-size: 12px;
   color: var(--text); background: color-mix(in srgb, var(--panel) 84%, transparent); padding: 4px 8px; border-radius: 6px;
   border: 1px solid var(--border); pointer-events: none; white-space: nowrap; max-width: 100%; overflow: hidden; }
@@ -468,3 +469,47 @@ th { color: var(--muted); font-weight: 500; }
 /* 全屏时退出按钮和图例跟着浮到最上层:触屏上没有 Esc,必须有看得见的出口 */
 .chart-exit { position: fixed; top: 12px; right: 12px; z-index: 62; background: var(--panel); }
 .chart-legend-full { position: fixed; z-index: 61; top: 12px; left: 12px; max-width: calc(100vw - 190px); }
+
+.link-chips { margin: 8px 2px; }
+.link-chips .badge { font-size: 12px; padding: 4px 10px; }
+
+/* ============ 工具类 ============
+   代替零散的内联样式:间距只有 4 / 8 / 12 / 16 四档,字号只有 11 / 12 / 13 三档小字。
+   带 !important 是为了保持原先内联样式的优先级(组件自己的规则不应盖过它们)。 */
+.mt-1 { margin-top: 4px !important; } .mt-2 { margin-top: 8px !important; } .mt-3 { margin-top: 12px !important; } .mt-4 { margin-top: 16px !important; }
+.mb-1 { margin-bottom: 4px !important; } .mb-2 { margin-bottom: 8px !important; } .mb-3 { margin-bottom: 12px !important; } .mb-4 { margin-bottom: 16px !important; }
+.ml-1 { margin-left: 4px !important; } .ml-2 { margin-left: 8px !important; } .ml-3 { margin-left: 12px !important; } .ml-4 { margin-left: 16px !important; }
+.ml-auto { margin-left: auto !important; }
+.mr-1 { margin-right: 4px !important; } .mr-2 { margin-right: 8px !important; } .mr-3 { margin-right: 12px !important; }
+.row { display: flex !important; } .col { flex-direction: column !important; } .wrap { flex-wrap: wrap !important; } .grow { flex: 1 !important; }
+.gap-1 { gap: 4px !important; } .gap-2 { gap: 8px !important; } .gap-3 { gap: 12px !important; } .gap-4 { gap: 16px !important; }
+.items-center { align-items: center !important; } .items-baseline { align-items: baseline !important; }
+.justify-center { justify-content: center !important; } .justify-between { justify-content: space-between !important; }
+.text-xs { font-size: 11px !important; } .text-sm { font-size: 12px !important; } .text-md { font-size: 13px !important; }
+.text-right { text-align: right !important; } .text-center { text-align: center !important; }
+.fw-600 { font-weight: 600 !important; } .nowrap { white-space: nowrap !important; }
+.scroll-x { overflow-x: auto !important; } .pointer { cursor: pointer !important; }
+.c-accent { color: var(--accent) !important; } .c-warn { color: var(--warn) !important; } .c-text { color: var(--text) !important; }
+.c-green { color: var(--green) !important; } .c-red { color: var(--red) !important; }
+
+/* ============ 触屏:可点元素不小于 44px(U5) ============
+   放在样式表末尾,覆盖前面各组件自己的尺寸。句子里的行内链接不在此列。 */
+@media (pointer: coarse) {
+  .btn, .seg button, .segmented button, .tabs button, .ranges button, .nav-link, .icon-btn, .field, .chip, .disclosure-summary,
+  .th-sort, details > summary, .search-trigger, .section-nav a, select,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]) { min-height: 44px; }
+  .icon-btn, .seg button, .chip, .th-sort, .brand-compact { min-width: 44px; }
+  .brand-compact { min-height: 44px; justify-content: center; }
+  /* 胶囊样式的链接 */
+  a.badge, .mover, .index-pill { display: inline-flex; align-items: center; min-height: 44px; }
+  /* 文字样式的按钮、标题里的链接 */
+  .linklike, h2 a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+  /* 卡片上的星标、提醒标签上的删除 */
+  .card .star { display: inline-flex; align-items: center; justify-content: center; top: 0; right: 0; min-width: 44px; min-height: 44px;
+    padding: 0; font-size: 18px; }
+  .alert-bar .badge .x { min-width: 44px; min-height: 44px; margin-left: 0; }
+  /* 表格里的链接与按钮:行高随之加大 */
+  /* vertical-align: middle 让行高是整数像素:按基线对齐会多出零点几像素,固定列的分隔线就会和其他列错开 */
+  td a, td button { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; vertical-align: middle; }
+  .tile:hover { transform: none; }
+}

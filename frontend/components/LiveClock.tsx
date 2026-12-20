@@ -6,7 +6,7 @@ export default function LiveClock() {
   const now = useNow(1000);
   const tz = useTz();
   return (
-    <span className="src" style={{ fontVariantNumeric: "tabular-nums", fontWeight: 600 }}>
+    <span className="src fw-600" style={{ fontVariantNumeric: "tabular-nums" }}>
       {now ? fmtTime(now, tz, true) : "--:--:--"}
     </span>
   );

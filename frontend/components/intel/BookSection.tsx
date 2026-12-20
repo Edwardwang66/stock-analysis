@@ -18,7 +18,7 @@ export default function BookSection({ sig }: { sig: Signals | null }) {
         <BookTable title={t("intel.book.longs")} rows={longs} color={UP} />
         <BookTable title={t("intel.book.shorts")} rows={shorts} color={DOWN} />
       </div>
-      <p className="src" style={{ marginTop: 8 }}>{t("intel.book.legend")}</p>
+      <p className="src mt-2">{t("intel.book.legend")}</p>
     </div>
   );
 }
@@ -27,14 +27,14 @@ function BookTable({ title, rows, color }: { title: string; rows: Position[]; co
   const t = useT();
   return (
     <div>
-      <div className="src" style={{ color, fontWeight: 600, marginBottom: 6 }}>{title}</div>
+      <div className="src fw-600 mb-2" style={{ color }}>{title}</div>
       <table>
         <thead><tr><th>{t("intel.book.ticker")}</th><th>{t("intel.book.weight")}</th><th>s</th><th>hl</th><th>H</th><th>{t("intel.book.sector")}</th></tr></thead>
         <tbody>
           {rows.length === 0 && <tr><td colSpan={6} className="src">—</td></tr>}
           {rows.map((p) => (
             <tr key={p.ticker}>
-              <td style={{ fontWeight: 600 }}>{p.ticker}</td>
+              <td className="fw-600">{p.ticker}</td>
               <td style={{ color }}>{(p.weight * 100).toFixed(2)}%</td>
               <td>{p.s_score?.toFixed(2)}</td>
               <td>{p.halflife_days}</td>

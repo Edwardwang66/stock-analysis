@@ -81,7 +81,7 @@ export default function ReportsPage() {
             {dates.map((date) => (
               <div key={date} className="reports-day">
                 <div className="reports-date">
-                  {date}{date === todayKey && <span className="badge" style={{ marginLeft: 8, fontSize: 11 }}>{t("reports.list.today")}</span>}
+                  {date}{date === todayKey && <span className="badge ml-2 text-xs">{t("reports.list.today")}</span>}
                 </div>
                 {items.filter((i) => i.date === date).map((i) => (
                   <button key={idOf(i)} type="button" className="reports-item" aria-current={shown && idOf(shown) === idOf(i) ? "true" : undefined}

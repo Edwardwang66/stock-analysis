@@ -23,7 +23,7 @@ export default function Chips({ bars, price }: { bars: Bar[]; price: number | nu
   return (
     <div className="section">
       <h2>{t("widgets.chips.title")}</h2>
-      <table style={{ marginBottom: 12 }}>
+      <table className="mb-3">
         <tbody>
           <tr>
             <th>{t("widgets.chips.profitRatio")}</th>
@@ -48,23 +48,23 @@ export default function Chips({ bars, price }: { bars: Bar[]; price: number | nu
         {rows.map((l, i) => {
           const here = Math.abs(l.price - price) <= (chips.levels[1].price - chips.levels[0].price) / 2;
           return (
-            <div key={i} style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, height: 9 }}>
+            <div key={i} className="row items-center gap-2 text-xs" style={{ height: 9 }}>
               <span style={{ width: 56, textAlign: "right", color: here ? "var(--text)" : "var(--muted)" }}>
                 {l.price.toFixed(2)}{here ? " ◄" : ""}
               </span>
-              <div style={{ flex: 1 }}>
+              <div className="grow">
                 <div style={{ height: 7, width: `${(l.volume / maxV) * 100}%`, background: l.profit ? UP : DOWN, opacity: 0.85, borderRadius: 2 }} />
               </div>
             </div>
           );
         })}
       </div>
-      <div style={{ display: "flex", gap: 16, fontSize: 11, color: "var(--muted)", marginTop: 8 }}>
+      <div className="row gap-4 text-xs muted mt-2">
         <span><span style={{ color: UP }}>■</span> {t("widgets.chips.legendProfit")}</span>
         <span><span style={{ color: DOWN }}>■</span> {t("widgets.chips.legendLoss")}</span>
         <span>◄ {t("widgets.chips.current", { price: fmt(price) })}</span>
       </div>
-      <p className="src" style={{ marginTop: 8 }}>{chips.note} {t("widgets.chips.note")}</p>
+      <p className="src mt-2">{chips.note} {t("widgets.chips.note")}</p>
     </div>
   );
 }

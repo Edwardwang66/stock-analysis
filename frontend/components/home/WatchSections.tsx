@@ -24,7 +24,7 @@ export function CloudPool({ symbols, quotes, loading, open, onToggle }: CloudPoo
   const t = useT();
   return (
     <>
-      <h2 className="block-title" style={{ display: "flex", alignItems: "center", gap: 10 }}>
+      <h2 className="block-title row items-center gap-3">
         {t("home.cloud.title", { n: symbols.length })}
         <button type="button" className="linklike" aria-expanded={open} onClick={onToggle}>{open ? `▲ ${t("home.cloud.collapse")}` : `▼ ${t("home.cloud.expand")}`}</button>
         <span className="src">{t("home.cloud.note")}</span>
@@ -59,10 +59,10 @@ export function Watchlist({ watch, cloudWatch, quotes, errors, loading, onRetry 
   const t = useT();
   return (
     <>
-      <h2 className="block-title" style={{ display: "flex", alignItems: "center", gap: 10 }}>
+      <h2 className="block-title row items-center gap-3">
         {t("home.watchlist.title")}
         <button className="linklike" onClick={() => exportUserData()}>{t("home.watchlist.export")}</button>
-        <label className="linklike" style={{ cursor: "pointer" }}>
+        <label className="linklike pointer">
           {t("home.watchlist.import")}
           <input type="file" accept="application/json" style={{ display: "none" }}
             onChange={async (e) => {

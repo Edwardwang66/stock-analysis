@@ -25,7 +25,7 @@ export default function Spark({ label, values, last, lastText }: {
       <svg viewBox={`0 0 ${w} ${h}`} width="100%" height={h} preserveAspectRatio="none">
         {path && <path d={path} fill="none" stroke={up ? UP : DOWN} strokeWidth="1.8" />}
       </svg>
-      <div style={{ fontSize: 13, fontWeight: 600 }}>
+      <div className="text-md fw-600">
         {lastText ?? (last?.close != null ? last.close.toLocaleString(undefined, { maximumFractionDigits: 2 }) : "—")}
         {last?.change_pct != null && (
           <span style={{ color: last.change_pct >= 0 ? UP : DOWN, marginLeft: 6, fontWeight: 400 }}>

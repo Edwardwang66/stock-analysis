@@ -30,13 +30,13 @@ export default function NightProxy({ hl, quotes, pipo, nowTick }: Props) {
   const perps = hl.equity_perps;
   if (!perps?.stocks) return null;
   return (
-    <div className="section" style={{ marginTop: 4 }}>
+    <div className="section mt-1">
       <h2>🌙 {t("desk.night.title")}
-        <span className="src" style={{ marginLeft: 10 }}>
+        <span className="src ml-3">
           {t("desk.night.sub", { ago: agoShort(hl.updated_at ?? "", nowTick) })}
         </span>
       </h2>
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 8 }}>
+      <div className="row gap-2 wrap mb-2">
         {(perps.commodities ?? []).filter((x) => ["CL", "SILVER", "GOLD"].includes(x.symbol)).map((x) => (
           <span key={x.symbol} className="badge" style={{ fontSize: 12, padding: "5px 10px",
             color: (x.chg24h ?? 0) >= 0 ? UP : DOWN }}>
@@ -50,7 +50,7 @@ export default function NightProxy({ hl, quotes, pipo, nowTick }: Props) {
           </span>
         ))}
       </div>
-      <div style={{ overflowX: "auto" }}>
+      <div className="scroll-x">
         <table>
           <thead><tr><th>{t("desk.night.colPerp")}</th><th>{t("desk.night.colPrice")}</th><th>24h</th><th>{t("desk.night.colVsStock")}</th><th>{t("desk.night.colFunding")}</th><th>{t("desk.night.colVol")}</th></tr></thead>
           <tbody>
@@ -63,8 +63,8 @@ export default function NightProxy({ hl, quotes, pipo, nowTick }: Props) {
               return (
                 <tr key={x.symbol}>
                   <td>{x.symbol === "SPCX" ? <span>{label}</span> :
-                    <Link href={`/symbol/?s=${encodeURIComponent(local)}`} style={{ color: "var(--accent)" }}>{label}</Link>}
-                    <span className="src" style={{ marginLeft: 6 }}>{x.symbol}</span></td>
+                    <Link href={`/symbol/?s=${encodeURIComponent(local)}`} className="c-accent">{label}</Link>}
+                    <span className="src ml-2">{x.symbol}</span></td>
                   <td>{fmt(x.mark)}</td>
                   <td className={(x.chg24h ?? 0) >= 0 ? "up" : "down"}>{x.chg24h != null ? `${(x.chg24h * 100).toFixed(2)}%` : "—"}</td>
                   <td className={gap == null ? "muted" : gap >= 0 ? "up" : "down"}
@@ -80,7 +80,7 @@ export default function NightProxy({ hl, quotes, pipo, nowTick }: Props) {
       </div>
       {!!perps.private?.length && <PreIpoPerps items={perps.private} pipo={pipo} />}
       {hl.crypto && <CryptoSentiment crypto={hl.crypto} venues={hl.venues} />}
-      <p className="src" style={{ marginTop: 4 }}>
+      <p className="src mt-1">
         {t("desk.night.footer")}
       </p>
     </div>

@@ -14,13 +14,13 @@ interface Props {
 export default function DataPipeline({ notesFresh, snapDate, stale, notesUpdatedAt }: Props) {
   const t = useT();
   return (
-    <details className="section" style={{ marginTop: 12 }}>
-      <summary style={{ cursor: "pointer", fontSize: 14 }}>
+    <details className="section mt-3">
+      <summary className="pointer" style={{ fontSize: 14 }}>
         ⚙️ {t("desk.pipeline.summary", {
           n: notesFresh, date: snapDate ?? "—", state: stale ? t("desk.pipeline.stale") : t("desk.pipeline.fresh"),
         })}
       </summary>
-      <table style={{ marginTop: 10 }}>
+      <table className="mt-3">
         <tbody>
           <tr><td>🔴 {t("desk.pipeline.live")}</td><td className="src">{t("desk.pipeline.liveText")}</td></tr>
           <tr><td>🔁 {t("desk.pipeline.routine")}</td><td className="src">{t("desk.pipeline.routineText", { ago: ago(notesUpdatedAt, t) })}</td></tr>

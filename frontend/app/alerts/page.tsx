@@ -84,20 +84,20 @@ export default function AlertsPage() {
     const dist = cur ? ((a.target / cur - 1) * 100) : null;
     return (
       <tr key={a.id}>
-        <td><Link href={`/symbol/?s=${encodeURIComponent(a.symbol)}`} style={{ color: "var(--accent)" }}>{nameOf(a.symbol, lang)}</Link>
-          <span className="src" style={{ marginLeft: 6 }}>{a.symbol}</span></td>
+        <td><Link href={`/symbol/?s=${encodeURIComponent(a.symbol)}`} className="c-accent">{nameOf(a.symbol, lang)}</Link>
+          <span className="src ml-2">{a.symbol}</span></td>
         <td>{a.dir === "above" ? "≥" : "≤"} {a.target}</td>
         <td>{cur != null ? cur.toLocaleString(undefined, { maximumFractionDigits: 2 }) : "—"}
-          {nq && <span className="src" style={{ marginLeft: 6 }}>🌙 {nq.mark.toLocaleString(undefined, { maximumFractionDigits: 2 })}</span>}</td>
+          {nq && <span className="src ml-2">🌙 {nq.mark.toLocaleString(undefined, { maximumFractionDigits: 2 })}</span>}</td>
         <td className={dist == null ? "muted" : Math.abs(dist) < 2 ? "up" : undefined}>
           {dist == null ? "—" : `${dist >= 0 ? "+" : ""}${dist.toFixed(1)}%`}
         </td>
-        <td className="muted" style={{ fontSize: 12 }}>
+        <td className="muted text-sm">
           {a.triggeredAt
             ? t("alerts.list.fired", { price: String(a.triggeredPrice), time: new Date(a.triggeredAt).toLocaleString() })
             : t("alerts.list.watching")}
         </td>
-        <td><button type="button" className="linklike" style={{ color: "var(--red)" }} onClick={() => remove(a)}
+        <td><button type="button" className="linklike c-red" onClick={() => remove(a)}
           aria-label={`${t("alerts.list.remove")} ${a.symbol} ${a.target}`}>{t("alerts.list.remove")}</button></td>
       </tr>
     );
@@ -116,7 +116,7 @@ export default function AlertsPage() {
       <div className="header">
         <h1>{t("alerts.header.title")}</h1>
         <span className="tag">{t("alerts.header.tag")}</span>
-        <span style={{ marginLeft: "auto" }} />
+        <span className="ml-auto" />
       </div>
 
       <div className="section">
@@ -132,7 +132,7 @@ export default function AlertsPage() {
         <p className="src" style={{ margin: "10px 0 0" }}>{t("alerts.create.hint")}</p>
       </div>
 
-      <div className="section" style={{ overflowX: "auto" }}>
+      <div className="section scroll-x">
         <h2>{t("alerts.list.activeTitle", { n: active.length })}</h2>
         {active.length ? (
           <table>
@@ -143,9 +143,9 @@ export default function AlertsPage() {
       </div>
 
       {fired.length > 0 && (
-        <div className="section" style={{ overflowX: "auto" }}>
+        <div className="section scroll-x">
           <h2>{t("alerts.list.firedTitle", { n: fired.length })}
-            <button type="button" className="linklike" style={{ marginLeft: 10, fontSize: 12 }} onClick={clearFired}>{t("alerts.list.clearFired")}</button>
+            <button type="button" className="linklike ml-3 text-sm" onClick={clearFired}>{t("alerts.list.clearFired")}</button>
           </h2>
           <table>
             <thead>{head}</thead>

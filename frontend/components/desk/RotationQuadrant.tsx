@@ -26,11 +26,11 @@ export default function RotationQuadrant({ rows, rs }: { rows: Row[]; rs: RsTabl
   }, [rows, rs, lang]);
   if (rrgItems.length < 8) return null;
   return (
-    <div className="section" style={{ marginTop: 4 }}>
+    <div className="section mt-1">
       <details>
-        <summary style={{ cursor: "pointer" }}>
-          <span style={{ fontSize: 15, fontWeight: 600 }}>📡 {t("desk.rotation.title")}</span>
-          <span className="src" style={{ marginLeft: 10 }}>
+        <summary className="pointer">
+          <span className="fw-600" style={{ fontSize: 15 }}>📡 {t("desk.rotation.title")}</span>
+          <span className="src ml-3">
             {t("desk.rotation.sub", { n: rrgItems.length })}
           </span>
         </summary>

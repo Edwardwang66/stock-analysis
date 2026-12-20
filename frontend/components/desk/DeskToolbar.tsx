@@ -56,8 +56,8 @@ export default function DeskToolbar(p: Props) {
         {p.sectors.map((s) => <option key={s} value={s}>{s === ALL_SECTORS ? t("desk.toolbar.sectorAll") : sectorLabel(s, lang)}</option>)}
       </select>
       {p.active && <button type="button" className="linklike" onClick={p.onReset}>{t("desk.toolbar.clear")}</button>}
-      <span className="src" style={{ marginLeft: "auto" }}>{t("desk.toolbar.count", { n: p.view.length })}</span>
-      <button type="button" className="btn subtle" style={{ padding: "6px 12px", fontSize: 12 }}
+      <span className="src ml-auto">{t("desk.toolbar.count", { n: p.view.length })}</span>
+      <button type="button" className="btn subtle text-sm" style={{ padding: "6px 12px" }}
         onClick={() => downloadCsv(p.view, p.quotes, p.rs, p.noteMap, lang)}>⬇ CSV</button>
     </div>
   );

@@ -12,21 +12,21 @@ export default function HeatBoard({ heat }: { heat: EventHeatDoc }) {
   const t = useT();
   const lang = useLang();
   return (
-    <div className="section" style={{ marginTop: 4 }}>
+    <div className="section mt-1">
       <h2>🔥 {t("desk.heat.title")}
-        <span className="src" style={{ marginLeft: 10 }}>
+        <span className="src ml-3">
           {t("desk.heat.sub", { n: heat.window_days ?? 7 })}
         </span>
       </h2>
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+      <div className="row gap-2 wrap">
         {(heat.items ?? []).slice(0, 20).map((h) => (
           <Link key={h.symbol} href={`/symbol/?s=${encodeURIComponent(h.symbol)}`} className="badge"
             title={t("desk.heat.badgeTitle", { moves: h.moves, highs: h.highs, lows: h.lows })}
             style={{ fontSize: 12, padding: "5px 10px",
                      color: h.lows > h.highs ? DOWN : h.highs > h.lows ? UP : "var(--text)" }}>
             {nameOf(h.symbol, lang)} ×{h.total}
-            {h.highs > 0 && <span style={{ color: UP }}> ↑{h.highs}</span>}
-            {h.lows > 0 && <span style={{ color: DOWN }}> ↓{h.lows}</span>}
+            {h.highs > 0 && <span className="up"> ↑{h.highs}</span>}
+            {h.lows > 0 && <span className="down"> ↓{h.lows}</span>}
           </Link>
         ))}
       </div>

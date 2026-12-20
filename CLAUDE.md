@@ -6,9 +6,15 @@
 
 [`docs/refactor-plan.md`](docs/refactor-plan.md) 的阶段 0–6 已在 2026-12-16 全部完成，文件保留作记录。其中第 2 节已确认的决策 D1–D6 仍然有效，改变决策前先问用户；第 4 节记录了仍需用户处理的事项。新工作不再按那份清单推进。
 
-## 界面交互重构进行中
+## 界面约定
 
-前端正按 [`docs/ui-plan.md`](docs/ui-plan.md) 分阶段重构交互。改前端前先读它的第 3 节（决策 U1–U8）和第 4 节（清单），做完一项勾一项。新的界面代码用 `components/shell/` 的外壳、`components/ui/` 的基础组件和 `app/globals.css` 里的设计变量，不要再写死色值或自拼页眉导航。
+前端的交互重构（[`docs/ui-plan.md`](docs/ui-plan.md)，决策 U1–U8）已在 2026-12-20 完成。改前端时沿用这套约定，改变决策前先问用户：
+
+- 导航、搜索、设置由 `components/shell/` 的外壳统一提供，页面不要自拼页眉导航。
+- 单选用 `components/ui/Segmented`，多选用 `ToggleChip`，折叠用 `Disclosure`，表格排序用 `SortHeader`；加载、空、出错用 `components/ui/State`；提示用 `lib/toast`，不用 `alert()`；删除给撤销。
+- 视图状态（筛选、排序、周期等）用 `lib/urlState` 写进地址栏；个人偏好放 localStorage。
+- 颜色、间距、字号用 `app/globals.css` 里的设计变量和末尾的工具类，不要写死色值；涨跌用 `--up`/`--down`，状态用 `--green`/`--red`。
+- 触屏下可点元素不小于 44px；新页面要在浅色、深色和手机宽度下都看过。
 
 ## 必须遵守
 

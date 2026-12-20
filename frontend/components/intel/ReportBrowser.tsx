@@ -15,7 +15,7 @@ export default function ReportBrowser({ idx, tzKey }: { idx: FeedIndex | null; t
   return (
     <div className="section">
       <h2>🗂 {t("intel.reports.title", { n: idx?.reports.length ?? 0 })}</h2>
-      <div style={{ overflowX: "auto" }}>
+      <div className="scroll-x">
         <table>
           <thead><tr><th>{t("intel.reports.time")}</th><th>{t("intel.reports.kind")}</th><th>{t("intel.reports.producer")}</th><th>{t("intel.reports.netSharpe")}</th><th>{t("intel.reports.alerts")}</th><th>{t("intel.reports.candidates")}</th><th>{t("intel.reports.summary")}</th></tr></thead>
           <tbody>
@@ -47,7 +47,7 @@ function ReportRow({ r, open, detail, onClick, tzKey }: {
         <td style={{ color: (r.net_sharpe ?? 0) > 0 ? UP : r.net_sharpe == null ? MUT : DOWN }}>{r.net_sharpe == null ? "—" : r.net_sharpe.toFixed(2)}</td>
         <td>{r.n_alerts || "—"}</td>
         <td>{r.n_candidates || "—"}</td>
-        <td className="src" style={{ maxWidth: 360, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.contribution_summary || r.verdict || "—"}</td>
+        <td className="src nowrap" style={{ maxWidth: 360, overflow: "hidden", textOverflow: "ellipsis" }}>{r.contribution_summary || r.verdict || "—"}</td>
       </tr>
       {open && (
         <tr>
@@ -56,14 +56,14 @@ function ReportRow({ r, open, detail, onClick, tzKey }: {
               <div style={{ display: "grid", gap: 8 }}>
                 {detail.engine?.verdict && <div><b>{t("intel.reports.verdict")}</b><span className="src"> {detail.engine.verdict}</span></div>}
                 {(detail.alerts ?? []).map((a, i) => (
-                  <div key={i}><span className="badge" style={{ borderColor: LVL[a.level], color: LVL[a.level], marginRight: 6 }}>{levelLabel(t, a.level)}</span>
+                  <div key={i}><span className="badge mr-2" style={{ borderColor: LVL[a.level], color: LVL[a.level] }}>{levelLabel(t, a.level)}</span>
                     <span className="src">{a.message}</span></div>
                 ))}
                 {(detail.factory_candidates ?? []).slice(0, 4).map((c, i) => (
                   <div key={i} className="src">🏭 <code>{c.expr}</code> → {decisionLabel(t, c.decision)}{c.note ? ` · ${c.note}` : ""}</div>
                 ))}
                 {detail.contribution?.summary && <div className="src">📈 {detail.contribution.summary}</div>}
-                {detail.notes && <div className="src" style={{ color: MUT }}>{detail.notes}</div>}
+                {detail.notes && <div className="src muted">{detail.notes}</div>}
               </div>
             )}
           </td>

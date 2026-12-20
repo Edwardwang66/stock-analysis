@@ -97,9 +97,9 @@ export default function ScreenerPage() {
           .sort((x, y) => y.d - x.d);
         if (!moves.length) return null;
         return (
-          <div className="section" style={{ marginTop: 8 }}>
-            <h2>🧲 {t("screener.rsMoves.title")}<span className="src" style={{ marginLeft: 10 }}>{t("screener.rsMoves.caption", { n: rsH.length })}</span></h2>
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <div className="section mt-2">
+            <h2>🧲 {t("screener.rsMoves.title")}<span className="src ml-3">{t("screener.rsMoves.caption", { n: rsH.length })}</span></h2>
+            <div className="row gap-2 wrap">
               {moves.slice(0, 10).map((x) => (
                 <Link key={x.sym} href={`/symbol/?s=US:${x.sym}`} className="badge"
                   style={{ fontSize: 12, padding: "5px 10px", color: x.d > 0 ? "var(--up)" : "var(--down)" }}>
@@ -107,8 +107,8 @@ export default function ScreenerPage() {
                 </Link>
               ))}
               {moves.length > 10 && moves.slice(-4).map((x) => (
-                <Link key={x.sym} href={`/symbol/?s=US:${x.sym}`} className="badge"
-                  style={{ fontSize: 12, padding: "5px 10px", color: "var(--down)" }}>
+                <Link key={x.sym} href={`/symbol/?s=US:${x.sym}`} className="badge text-sm down"
+ style={{ padding: "5px 10px" }}>
                   {x.sym} ↘{Math.abs(x.d)} → RS{x.rs}
                 </Link>
               ))}
@@ -118,11 +118,11 @@ export default function ScreenerPage() {
       })()}
 
       {near52.length > 0 && (
-        <div className="section" style={{ marginTop: 8 }}>
+        <div className="section mt-2">
           <h2>🏔 {t("screener.near52.title")}
-            <span className="src" style={{ marginLeft: 10 }}>{t("screener.near52.caption")}</span>
+            <span className="src ml-3">{t("screener.near52.caption")}</span>
           </h2>
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <div className="row gap-2 wrap">
             {near52.map((x) => (
               <Link key={x.sym} href={`/symbol/?s=${encodeURIComponent("US:" + x.sym)}`} className="badge"
                 style={{ fontSize: 12, padding: "5px 10px", color: x.dd >= 0 ? "var(--up)" : "var(--text)" }}>
@@ -137,10 +137,10 @@ export default function ScreenerPage() {
         <div className="hint" style={{ background: "var(--accent-soft)", borderColor: "color-mix(in srgb, var(--accent) 35%, transparent)" }}>
           🤖 {t("screener.report.label")}
           <a href={`https://github.com/Edwardwang66/stock-analysis/blob/data/feed/screener/analysis-${data.date}.md`}
-            target="_blank" rel="noreferrer" style={{ color: "var(--accent)", marginLeft: 6 }}>
+            target="_blank" rel="noreferrer" className="c-accent ml-2">
             analysis-{data.date}.md →
           </a>
-          <span className="src" style={{ marginLeft: 8 }}>{t("screener.report.note")}</span>
+          <span className="src ml-2">{t("screener.report.note")}</span>
         </div>
       )}
 
@@ -163,7 +163,7 @@ export default function ScreenerPage() {
               options={FILTERS.map((f) => ({ value: f, label: t(f === "ALL" ? "screener.index.all" : IDX_KEYS[f]) }))} />
           </div>
 
-          <div className="section" style={{ overflowX: "auto" }}>
+          <div className="section scroll-x">
             <table>
               <thead>
                 <tr><th>#</th><th>{t("screener.table.code")}</th><th>{t("screener.table.name")}</th>
@@ -183,7 +183,7 @@ export default function ScreenerPage() {
                   return (
                     <tr key={r.symbol}>
                       <td className="muted">{i + 1}</td>
-                      <td><Link href={`/symbol/?s=US:${r.symbol}`} style={{ color: "var(--accent)" }}>{r.symbol}</Link></td>
+                      <td><Link href={`/symbol/?s=US:${r.symbol}`} className="c-accent">{r.symbol}</Link></td>
                       <td>{r.name}</td>
                       <td><strong>{r.score}</strong></td>
                       {(() => {
@@ -198,10 +198,10 @@ export default function ScreenerPage() {
                         );
                       })()}
                       <td><span className="badge">{term(t, r.verdict)}</span></td>
-                      <td>{typeof price === "number" ? price.toLocaleString(undefined, { maximumFractionDigits: 2 }) : price}{lq ? <span className="muted" style={{ fontSize: 10 }}> {t("screener.table.live")}</span> : null}</td>
+                      <td>{typeof price === "number" ? price.toLocaleString(undefined, { maximumFractionDigits: 2 }) : price}{lq ? <span className="muted text-xs"> {t("screener.table.live")}</span> : null}</td>
                       <td className={pct >= 0 ? "up" : "down"}>{pct >= 0 ? "+" : ""}{pct.toFixed(2)}</td>
                       <td>{r.rsi14}</td>
-                      <td className="muted" style={{ fontSize: 12 }}>{r.indices.map((x) => (IDX_KEYS[x] ? t(IDX_KEYS[x]) : x)).join("·")}</td>
+                      <td className="muted text-sm">{r.indices.map((x) => (IDX_KEYS[x] ? t(IDX_KEYS[x]) : x)).join("·")}</td>
                     </tr>
                   );
                 })}

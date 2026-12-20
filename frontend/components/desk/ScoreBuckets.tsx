@@ -13,7 +13,7 @@ export default function ScoreBuckets({ rows }: { rows: Row[] }) {
   const mx = Math.max(...b);
   const lbl = ["70+", "75+", "80+", "85+", "90+"];
   return (
-    <div className="src" style={{ display: "flex", gap: 10, alignItems: "flex-end", margin: "0 2px 6px", fontSize: 11 }}>
+    <div className="src row gap-3 text-xs" style={{ alignItems: "flex-end", margin: "0 2px 6px" }}>
       <span>{t("desk.scoreMix.label")}</span>
       {b.map((c, i) => (
         <span key={i} style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: 2 }}>

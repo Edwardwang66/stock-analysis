@@ -34,7 +34,7 @@ export default function AINote({ symbol }: { symbol: string }) {
     if (inPool) {
       return (
         <div className="section">
-          <h2>🤖 {t("widgets.aiNote.title")}<span className="badge" style={{ marginLeft: 8, fontSize: 11 }}>{t("widgets.aiNote.queued")}</span></h2>
+          <h2>🤖 {t("widgets.aiNote.title")}<span className="badge ml-2 text-xs">{t("widgets.aiNote.queued")}</span></h2>
           <p className="src">{t("widgets.aiNote.queuedNote")}</p>
         </div>
       );
@@ -47,23 +47,23 @@ export default function AINote({ symbol }: { symbol: string }) {
     <div className="section">
       <h2>
         🤖 {t("widgets.aiNote.title")}{" "}
-        <span className="badge" style={{ borderColor: STANCE[note.stance] || "var(--border)", color: STANCE[note.stance] || "var(--muted)", fontSize: 12 }}>
+        <span className="badge text-sm" style={{ borderColor: STANCE[note.stance] || "var(--border)", color: STANCE[note.stance] || "var(--muted)" }}>
           {term(t, note.stance)}
         </span>
-        {note._placeholder && <span className="badge" style={{ marginLeft: 8, fontSize: 11 }}>{t("widgets.aiNote.sample")}</span>}
-        {note.intraday_update && <span className="badge" style={{ marginLeft: 8, fontSize: 11, borderColor: "var(--warn)", color: "var(--warn)" }}>{t("widgets.aiNote.intraday")}</span>}
+        {note._placeholder && <span className="badge ml-2 text-xs">{t("widgets.aiNote.sample")}</span>}
+        {note.intraday_update && <span className="badge ml-2 text-xs c-warn" style={{ borderColor: "var(--warn)" }}>{t("widgets.aiNote.intraday")}</span>}
       </h2>
       {method && (
-        <div style={{ display: "flex", gap: 6, flexWrap: "wrap", margin: "2px 0 10px" }}>
-          {method.td9 && <span className="badge" style={{ fontSize: 11 }}>{t("widgets.aiNote.method.td9")} {method.td9}</span>}
-          {method.week52 && <span className="badge" style={{ fontSize: 11 }}>{t("widgets.aiNote.method.week52")} {method.week52}</span>}
-          {method.supertrend && <span className="badge" style={{ fontSize: 11 }}>ST {method.supertrend}</span>}
-          {method.chan && <span className="badge" style={{ fontSize: 11 }}>{t("widgets.aiNote.method.chan")} {method.chan}</span>}
+        <div className="row gap-2 wrap" style={{ margin: "2px 0 10px" }}>
+          {method.td9 && <span className="badge text-xs">{t("widgets.aiNote.method.td9")} {method.td9}</span>}
+          {method.week52 && <span className="badge text-xs">{t("widgets.aiNote.method.week52")} {method.week52}</span>}
+          {method.supertrend && <span className="badge text-xs">ST {method.supertrend}</span>}
+          {method.chan && <span className="badge text-xs">{t("widgets.aiNote.method.chan")} {method.chan}</span>}
           {note.methodology?.rs != null && <span className="badge" style={{ fontSize: 11, color: note.methodology.rs >= 80 ? "var(--up)" : undefined }}>RS {note.methodology.rs}</span>}
         </div>
       )}
       {note.intraday_update && (
-        <p className="src" style={{ color: "var(--warn)", marginTop: 0 }}>⚡ {note.intraday_update.at}:{note.intraday_update.note}</p>
+        <p className="src c-warn" style={{ marginTop: 0 }}>⚡ {note.intraday_update.at}:{note.intraday_update.note}</p>
       )}
       {trail.length >= 2 && (
         <p className="src" style={{ margin: "0 0 8px", letterSpacing: 2 }}>
@@ -74,7 +74,7 @@ export default function AINote({ symbol }: { symbol: string }) {
             </span>
           ))}
           {trail.length >= 2 && trail[trail.length - 2].stance !== trail[trail.length - 1].stance && (
-            <span style={{ marginLeft: 8, color: "var(--warn)", letterSpacing: 0 }}>
+            <span className="ml-2 c-warn" style={{ letterSpacing: 0 }}>
               {t("widgets.aiNote.trailChange", { prev: term(t, trail[trail.length - 2].stance), now: term(t, trail[trail.length - 1].stance) })}
             </span>
           )}
@@ -91,10 +91,10 @@ export default function AINote({ symbol }: { symbol: string }) {
       </table>
       {note.fundamentals && Object.values(note.fundamentals).some(Boolean) && (
         <>
-          <h3 style={{ fontSize: 13, margin: "12px 0 6px", color: "var(--muted)" }}>
+          <h3 className="text-md muted" style={{ margin: "12px 0 6px" }}>
             📊 {t("widgets.aiNote.fundamentals")}
             {note.fundamentals.verdict && (
-              <span className="badge" style={{ marginLeft: 8, fontSize: 11 }}>{term(t, note.fundamentals.verdict)}</span>
+              <span className="badge ml-2 text-xs">{term(t, note.fundamentals.verdict)}</span>
             )}
           </h3>
           <table>
@@ -108,13 +108,13 @@ export default function AINote({ symbol }: { symbol: string }) {
         </>
       )}
       {note.sources && note.sources.length > 0 && (
-        <p className="src" style={{ marginTop: 8 }}>
+        <p className="src mt-2">
           {t("widgets.aiNote.sources")}{note.sources.map((s, i) => (
-            <span key={i}>{i > 0 && " · "}<a href={s.url} target="_blank" rel="noreferrer" style={{ color: "var(--accent)" }}>{s.title}</a></span>
+            <span key={i}>{i > 0 && " · "}<a href={s.url} target="_blank" rel="noreferrer" className="c-accent">{s.title}</a></span>
           ))}
         </p>
       )}
-      <p className="src" style={{ marginTop: 8 }}>
+      <p className="src mt-2">
         {note.date} · {note.model || "rules"} · {t("widgets.aiNote.producedBy")} · <strong>{t("widgets.aiNote.disclaimer")}</strong>
       </p>
     </div>
