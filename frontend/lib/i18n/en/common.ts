@@ -57,10 +57,7 @@ const common = {
   lang: { title: "Language" },
   tz: { title: "Time zone for all timestamps", ET: "ET", CN: "Beijing", LOCAL: "Local", UTC: "UTC" },
   time: { justNow: "just now", secondsAgo: "{n}s ago", minutesAgo: "{n}m ago", hoursAgo: "{n}h ago" },
-  notFound: {
-    message: "This page does not exist. Try one of these:",
-    board: "Markets", desk: "Desk", reports: "Reports", tracker: "Tracker", help: "Feature map",
-  },
+  notFound: { message: "This page does not exist. The link may be out of date.", board: "Markets", help: "Feature map" },
   terms: {
     bullish: "Bullish", bearish: "Bearish", neutral: "Neutral",
     strongBullish: "Strong bullish", strongBearish: "Strong bearish",

@@ -1,5 +1,6 @@
 "use client";
 import { toast } from "@/lib/toast";
+import { EmptyState } from "@/components/ui/State";
 // 首页自选区:云端跟踪池(热力图,可折叠)和本地自选(报价卡片,带导出/导入)。
 import Link from "next/link";
 
@@ -24,12 +25,23 @@ export function CloudPool({ symbols, quotes, loading, open, onToggle }: CloudPoo
   return (
     <>
       <h2 className="block-title" style={{ display: "flex", alignItems: "center", gap: 10 }}>
-        ☁ {t("home.cloud.title", { n: symbols.length })}
+        {t("home.cloud.title", { n: symbols.length })}
         <button type="button" className="linklike" aria-expanded={open} onClick={onToggle}>{open ? `▲ ${t("home.cloud.collapse")}` : `▼ ${t("home.cloud.expand")}`}</button>
         <span className="src">{t("home.cloud.note")}</span>
         <Link href="/desk/" className="linklike">→ {t("home.cloud.deskLink")}</Link>
       </h2>
       {open && <Heatmap symbols={symbols} quotes={quotes} loading={loading} />}
+    </>
+  );
+}
+
+/** 还没有自选时的引导:告诉用户自选从哪来。 */
+export function WatchlistEmpty() {
+  const t = useT();
+  return (
+    <>
+      <h2 className="block-title">{t("home.watchlist.title")}</h2>
+      <EmptyState title={t("home.watchlist.emptyTitle")}>{t("home.watchlist.emptyHint")}</EmptyState>
     </>
   );
 }
@@ -48,7 +60,7 @@ export function Watchlist({ watch, cloudWatch, quotes, errors, loading, onRetry 
   return (
     <>
       <h2 className="block-title" style={{ display: "flex", alignItems: "center", gap: 10 }}>
-        ⭐ {t("home.watchlist.title")}
+        {t("home.watchlist.title")}
         <button className="linklike" onClick={() => exportUserData()}>{t("home.watchlist.export")}</button>
         <label className="linklike" style={{ cursor: "pointer" }}>
           {t("home.watchlist.import")}

@@ -46,7 +46,7 @@ export default function DeskToolbar(p: Props) {
   const t = useT();
   const lang = useLang();
   return (
-    <div className="toolbar" style={{ marginTop: 4 }}>
+    <div className="toolbar desk-toolbar">
       <div className="chips" role="group" aria-label={t("desk.toolbar.poolsTitle")}>
         {POOL_KEYS.map((k) => (
           <ToggleChip key={k} pressed={p.pools.has(k)} onToggle={() => p.togglePool(k)} size="sm">{poolLabel(t, k)}</ToggleChip>

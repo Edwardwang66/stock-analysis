@@ -1,5 +1,6 @@
 // intel 的文案。键按界面区块分组;加键时两种语言一起加。
 const intel = {
+  nav: { label: "Sections on this page", freshness: "Freshness", engine: "Market & engine", book: "Book", derivatives: "Derivatives", funds: "Funds", research: "Research", factory: "Factor factory", reports: "Reports" },
   header: {
     title: "Market intel",
     tagline: "Routine jobs + external report ingress → feed/ → this page · long/short engine (stream B residual stat-arb)",

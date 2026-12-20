@@ -317,7 +317,16 @@ export default function Chart({
 
   return (
     <>
-      <div className="chips" role="group" aria-label={t("widgets.chart.overlaysLabel")} style={{ justifyContent: "flex-end", marginBottom: 10 }}>
+      <div style={{ position: "relative" }}>
+        <div ref={legendRef} className={"chart-legend" + (full ? " chart-legend-full" : "")} />
+        {full && (
+          <button type="button" className="btn subtle chart-exit" onClick={() => setFull(false)}>
+            ✕ {t("widgets.chart.exitFullscreen")}
+          </button>
+        )}
+        <div ref={ref} className={"tv-chart" + (full ? " chart-full" : "")} style={{ width: "100%" }} />
+      </div>
+      <div className="chips" role="group" aria-label={t("widgets.chart.overlaysLabel")} style={{ margin: "10px 0 4px" }}>
         <ToggleChip size="sm" pressed={showTd} onToggle={() => toggleOverlay("td")}>{t("widgets.chart.toggles.td9")}</ToggleChip>
         <ToggleChip size="sm" pressed={showSt} onToggle={() => toggleOverlay("st")}>SuperTrend</ToggleChip>
         <ToggleChip size="sm" pressed={showAv} onToggle={() => toggleOverlay("av")}>AVWAP</ToggleChip>
@@ -332,15 +341,6 @@ export default function Chart({
         <button type="button" className="chip chip-sm" onClick={() => setFull(true)} title={t("widgets.chart.fullscreenTitle")}>
           ⛶ {t("widgets.chart.fullscreen")}
         </button>
-      </div>
-      <div style={{ position: "relative" }}>
-        <div ref={legendRef} className={"chart-legend" + (full ? " chart-legend-full" : "")} />
-        {full && (
-          <button type="button" className="btn subtle chart-exit" onClick={() => setFull(false)}>
-            ✕ {t("widgets.chart.exitFullscreen")}
-          </button>
-        )}
-        <div ref={ref} className={"tv-chart" + (full ? " chart-full" : "")} style={{ width: "100%" }} />
       </div>
       <div className="src" style={{ marginTop: 6 }}>
         {compare

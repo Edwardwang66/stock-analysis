@@ -1,6 +1,6 @@
 "use client";
 // 主表:标的、标签、行业、评分、RS、现价、当日涨跌、夜盘永续与 AI 解读状态。
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -15,6 +15,8 @@ import SortHeader from "@/components/ui/SortHeader";
 
 import { DOWN, MUT, TAG_STYLE, UP, fmt, nextSort, poolLabel, today, type NoteMap, type Quotes, type Row, type SortColumn, type SortKey } from "./helpers";
 import type { RsHistDay } from "./useDeskFeeds";
+
+const ROW_LIMIT = 30;
 
 interface Props {
   view: Row[];
@@ -84,9 +86,12 @@ export default function DeskTable({ view, quotes, rs, rsHist, night, localWl, no
   const t = useT();
   const lang = useLang();
   const showNight = night.usClosed && Object.keys(night.map).length > 0;
+  // 默认只列前 30 行:筛选或排序后要找的通常就在前面,下面的区块也不会被整张表推到很远
+  const [showAll, setShowAll] = useState(false);
+  const shown = showAll ? view : view.slice(0, ROW_LIMIT);
   return (
     <div className="section" style={{ overflowX: "auto", marginTop: 8 }}>
-      <table>
+      <table className="table-sticky">
         <thead><tr>
           <th>{t("desk.table.symbol")}</th><th>{t("desk.table.tags")}</th>
           <th>{t("desk.table.sector")}</th>
@@ -97,7 +102,7 @@ export default function DeskTable({ view, quotes, rs, rsHist, night, localWl, no
           {showNight && <th>🌙 {t("desk.table.night")}</th>}
           <th>AI</th></tr></thead>
         <tbody>
-          {view.map((r) => {
+          {shown.map((r) => {
             const q = quotes[r.symbol];
             const pc = q?.changePct ?? null;
             const lt = cnLimitTag(r.symbol, pc);
@@ -141,6 +146,12 @@ export default function DeskTable({ view, quotes, rs, rsHist, night, localWl, no
           {!view.length && <tr><td colSpan={9} className="src">{t("desk.table.empty")}</td></tr>}
         </tbody>
       </table>
+      {view.length > ROW_LIMIT && (
+        <button type="button" className="linklike" aria-expanded={showAll} style={{ margin: "10px 0 2px", fontSize: 13 }}
+          onClick={() => setShowAll((v) => !v)}>
+          {showAll ? t("desk.table.showFewer", { n: ROW_LIMIT }) : t("desk.table.showAll", { n: view.length })}
+        </button>
+      )}
     </div>
   );
 }

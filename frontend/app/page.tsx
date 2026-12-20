@@ -1,6 +1,6 @@
 "use client";
 // 首页路由入口:只做状态接线和区块拼装。取数在 components/home 的 hooks 里,各区块是独立组件。
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import Heatmap from "@/components/Heatmap";
 import Segmented from "@/components/ui/Segmented";
@@ -9,7 +9,7 @@ import { LiveTicker, NightMovers, TodayMovers } from "@/components/home/MoverBar
 import { Disclaimer, FiredAlerts, FreeSourceHint, StaleNotice } from "@/components/home/Notices";
 import QuoteGroups from "@/components/home/QuoteGroups";
 import Toolbar from "@/components/home/Toolbar";
-import { CloudPool, Watchlist } from "@/components/home/WatchSections";
+import { CloudPool, Watchlist, WatchlistEmpty } from "@/components/home/WatchSections";
 import { buildGroups, computeStats, makeSortFn, pickMovers, sortSymbols } from "@/components/home/helpers";
 import { useHomePrefs } from "@/components/home/useHomePrefs";
 import { useHomeQuotes, useRefreshTick } from "@/components/home/useHomeQuotes";
@@ -45,6 +45,9 @@ export default function Home() {
   const movers = useMemo(() => pickMovers(quotes, allVisibleSymbols), [quotes, allVisibleSymbols]);
 
   const heatmapLoading = loadingQuotes && marketStats.loaded === 0;
+  // 自选存在浏览器里,挂载后才读得到;在那之前不显示「还没有自选」
+  const [ready, setReady] = useState(false);
+  useEffect(() => { setReady(true); }, []);
   const onRetry = (s: string) => { void retryOne(s); };
 
   return (
@@ -54,20 +57,21 @@ export default function Home() {
         <span className="tag">{t("home.tagline")}</span>
       </div>
 
+      {/* 第一屏:大盘 → 需要马上知道的提示 → 我的自选 → 异动。各市场的全量卡片在下面,控件紧挨着它们 */}
       <IndexStrip fng={fng} idxList={idxList} idxQuotes={idxQuotes} history={history} />
-
-      {liveEvents.length > 0 && <LiveTicker events={liveEvents} />}
-
-      {liveEvents.length === 0 && night.usClosed && Object.keys(night.map).length > 0 && <NightMovers night={night} />}
 
       {firedAlerts.length > 0 && <FiredAlerts alerts={firedAlerts} onDismiss={dismissAlerts} />}
 
       {feedStale && <StaleNotice asof={feedStale.asof} />}
 
-      {tab !== "CRYPTO" && <FreeSourceHint />}
+      {watch.length > 0 ? (
+        <Watchlist watch={watch} cloudWatch={cloudWatch} quotes={quotes} errors={errors}
+          loading={loadingQuotes} onRetry={onRetry} />
+      ) : ready && <WatchlistEmpty />}
 
-      <Toolbar stats={marketStats} sortMode={sortMode} onSort={pickSort} loading={loadingQuotes}
-        onRefresh={refresh} lastUpdated={lastUpdated} tzKey={tzKey} now={nowTick} />
+      {liveEvents.length > 0 && <LiveTicker events={liveEvents} />}
+
+      {liveEvents.length === 0 && night.usClosed && Object.keys(night.map).length > 0 && <NightMovers night={night} />}
 
       {movers && <TodayMovers movers={movers} />}
 
@@ -75,13 +79,12 @@ export default function Home() {
         <CloudPool symbols={cloudWatch} quotes={quotes} loading={heatmapLoading} open={cloudOpen} onToggle={toggleCloud} />
       )}
 
-      {watch.length > 0 && (
-        <Watchlist watch={watch} cloudWatch={cloudWatch} quotes={quotes} errors={errors}
-          loading={loadingQuotes} onRetry={onRetry} />
-      )}
-
+      <h2 className="block-title anchor" id="markets">{t("home.markets.title")}</h2>
       <Segmented label={t("home.marketLabel")} value={tab} onChange={pickTab} className="seg-scroll home-markets"
         options={MARKETS.map((m) => ({ value: m.key as string, label: marketLabel(m.key, lang) }))} />
+
+      <Toolbar stats={marketStats} sortMode={sortMode} onSort={pickSort} loading={loadingQuotes}
+        onRefresh={refresh} lastUpdated={lastUpdated} tzKey={tzKey} now={nowTick} />
 
       <h2 className="block-title">{t("home.heatmap.title")}</h2>
       <Heatmap
@@ -98,6 +101,7 @@ export default function Home() {
       <QuoteGroups tab={tab} symbols={symbols} groups={groups} quotes={quotes} errors={errors}
         loading={loadingQuotes} night={night} onRetry={onRetry} />
 
+      {tab !== "CRYPTO" && <FreeSourceHint />}
       <Disclaimer />
     </div>
   );

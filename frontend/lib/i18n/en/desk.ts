@@ -102,6 +102,7 @@ const desk = {
     sub: "{n} US stocks in the pool · x = RS percentile, y = 63-day momentum · ⭐ gold, 🦅 cyan, 80+ green · click a dot to open the stock",
   },
   chanActive: { label: "Chan signals in play: ", winRates: "Win rates →" },
+  nav: { label: "Sections on this page", today: "Today", pool: "Pool", intraday: "Intraday", briefs: "Briefs", overnight: "Overnight", heat: "Most volatile", rotation: "Rotation" },
   toolbar: {
     poolsTitle: "Pools: select several to combine; none selected shows all",
     clear: "Clear filters",
@@ -116,6 +117,8 @@ const desk = {
     rsDelta: "RS 7 days ago {old} → now {now}",
     nightTitle: "Hyperliquid {symbol} · 24h {chg} · funding {funding}",
     empty: "No symbols match the current filters.",
+    showAll: "Show all {n} rows",
+    showFewer: "Show the first {n} rows",
   },
   pipeline: {
     summary: "Data pipeline status (live vs routine) · AI notes today: {n} · snapshot {date} · feed {state}",
