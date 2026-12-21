@@ -27,17 +27,17 @@ export default function Home() {
   const tzKey = useTz();
   const nowTick = useNow(1000);
 
-  const { tab, pickTab, sortMode, pickSort, cloudOpen, toggleCloud } = useHomePrefs();
+  const { tab, pickTab, phone, ready: prefsReady, sortMode, pickSort, cloudOpen, toggleCloud } = useHomePrefs();
   const { refreshId, refresh } = useRefreshTick();
   const { liveEvents, firedAlerts, dismissAlerts, feedStale } = useHomeNotices(refreshId, night);
   const { history, fng, idxList, idxQuotes } = useHomeIndices(night.usClosed);
   const {
     watch, cloudWatch, baseSymbols, allVisibleSymbols, quotes, errors, loadingQuotes, lastUpdated, retryOne,
-  } = useHomeQuotes(tab, refreshId);
+  } = useHomeQuotes(tab, refreshId, prefsReady);
 
   const sortFn = useMemo(() => makeSortFn(quotes, sortMode), [quotes, sortMode]);
   const symbols = useMemo(() => sortSymbols(baseSymbols, sortFn), [baseSymbols, sortFn]);
-  // 「全部」视图按市场分组渲染(美股/A股优先),排序在组内生效
+  // 「全部」视图按市场分组渲染(美股/A股优先),排序在组内生效。手机宽度下没有「全部」,tab 总是单个市场
   const groups = useMemo(() => buildGroups(tab, baseSymbols, sortFn), [tab, baseSymbols, sortFn]);
   // 看板统计与页面渲染同一个集合(自选 + 当前 tab),数字和卡片一一对应
   const marketStats = useMemo(() => computeStats(quotes, allVisibleSymbols), [quotes, allVisibleSymbols]);
@@ -81,7 +81,7 @@ export default function Home() {
 
       <h2 className="block-title anchor" id="markets">{t("home.markets.title")}</h2>
       <Segmented label={t("home.marketLabel")} value={tab} onChange={pickTab} className="seg-scroll home-markets"
-        options={MARKETS.map((m) => ({ value: m.key as string, label: marketLabel(m.key, lang) }))} />
+        options={MARKETS.filter((m) => !(phone && m.key === "ALL")).map((m) => ({ value: m.key as string, label: marketLabel(m.key, lang) }))} />
 
       <Toolbar stats={marketStats} sortMode={sortMode} onSort={pickSort} loading={loadingQuotes}
         onRefresh={refresh} lastUpdated={lastUpdated} tzKey={tzKey} now={nowTick} />
@@ -91,6 +91,7 @@ export default function Home() {
         symbols={symbols}
         quotes={quotes}
         loading={heatmapLoading}
+        limit={phone ? 18 : undefined}
         sections={groups?.map((g) => ({
           label: g.mkt === "CRYPTO" ? t("home.heatmap.label24h", { label: marketLabel(g.mkt, lang) }) : marketLabel(g.mkt, lang),
           symbols: g.symbols,

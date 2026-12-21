@@ -23,6 +23,14 @@ export const DEFAULT_SYMBOLS: Record<string, string[]> = {
   GB: ["GB:SHEL", "GB:HSBA", "GB:AZN", "GB:ULVR", "GB:RR", "GB:BP", "GB:GSK", "GB:RIO", "GB:GLEN", "GB:BARC", "GB:LLOY", "GB:VOD", "GB:BT-A", "GB:TSCO", "GB:REL"],
 };
 
+// 手机上不提供「全部」:八个市场连排太长。地址栏或上次的选择是「全部」时,落到这个市场。
+export const PHONE_DEFAULT_TAB = "US";
+
+/** 首页实际显示的市场标签:手机宽度下「全部」换成默认市场,其余原样。 */
+export function tabForViewport(tab: string, phone: boolean): string {
+  return phone && tab === "ALL" ? PHONE_DEFAULT_TAB : tab;
+}
+
 export function symbolsForTab(tab: string): string[] {
   if (tab === "ALL") return Object.values(DEFAULT_SYMBOLS).flat();
   return DEFAULT_SYMBOLS[tab] ?? [];
