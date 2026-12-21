@@ -93,12 +93,15 @@ export default function Heatmap({
   quotes,
   loading = false,
   sections = null,
+  limit,
 }: {
   symbols: string[];
   quotes: Record<string, Quote | null>;
   loading?: boolean;
   /** 分区渲染(如「全部」视图按市场拆分,避免 24h 与当日涨跌混排) */
   sections?: { label: string; symbols: string[] }[] | null;
+  /** 不分区时的瓦片上限(手机上的单一市场视图用);分区渲染固定每区 18 张 */
+  limit?: number;
 }) {
   const [mode, pickMode] = useUrlState<HeatMode>("heat", "pct", { allowed: HEAT_MODES, storageKey: "heatmap:mode" });
   const t = useT();
@@ -123,5 +126,5 @@ export default function Heatmap({
       </div>
     );
   }
-  return <div>{chips}<Tiles symbols={symbols} quotes={quotes} mode={mode} /></div>;
+  return <div>{chips}<Tiles symbols={symbols} quotes={quotes} mode={mode} limit={limit} /></div>;
 }

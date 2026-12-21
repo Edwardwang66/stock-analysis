@@ -14,7 +14,7 @@ const help = {
     title: "Home · multi-market board",
     tickers: {
       name: "Tickers per market",
-      desc: "US 50 / A-shares 49 / HK 50 / crypto 25 / Japan 20 / Korea 15 / Germany 15 / UK 15; the All view shows each market's strongest and weakest tiles and 4 cards, a single market shows 8 cards; everything can be expanded",
+      desc: "US 50 / A-shares 49 / HK 50 / crypto 25 / Japan 20 / Korea 15 / Germany 15 / UK 15; the All view shows each market's strongest and weakest tiles and 4 cards, a single market shows 8 cards; everything can be expanded. On a phone there is no All view: one market at a time, with its strongest and weakest tiles",
     },
     indices: {
       name: "Index strip + 30-day sparklines",

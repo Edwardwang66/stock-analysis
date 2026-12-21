@@ -25,7 +25,8 @@ export function useRefreshTick() {
   return { refreshId, refresh: () => setRefreshId((x) => x + 1) };
 }
 
-export function useHomeQuotes(tab: string, refreshId: number) {
+/** enabled 为 false 时只算出要显示的标的,不取报价(首页在知道屏幕宽度和地址栏里的市场之前用)。 */
+export function useHomeQuotes(tab: string, refreshId: number, enabled = true) {
   const [watch, setWatch] = useState<string[]>([]);
   const [quotes, setQuotes] = useState<Quotes>({});
   const [errors, setErrors] = useState<Record<string, QuoteError>>({});
@@ -57,7 +58,7 @@ export function useHomeQuotes(tab: string, refreshId: number) {
   );
 
   useEffect(() => {
-    if (!allVisibleSymbols.length) return;
+    if (!enabled || !allVisibleSymbols.length) return;
     let alive = true;
     // 先用上次会话的缓存即时渲染(秒开),再后台拉新
     const cached = getCachedQuotesSync(allVisibleSymbols);
@@ -81,16 +82,16 @@ export function useHomeQuotes(tab: string, refreshId: number) {
       }
     })();
     return () => { alive = false; };
-  }, [allVisibleSymbols, refreshId]);
+  }, [allVisibleSymbols, refreshId, enabled]);
 
   // 加密实时推送:可见的加密标的合并到一条 Binance WebSocket(~1s 跳动,零轮询)
   useEffect(() => {
-    const cryptos = allVisibleSymbols.filter((s) => s.startsWith("CRYPTO:"));
+    const cryptos = enabled ? allVisibleSymbols.filter((s) => s.startsWith("CRYPTO:")) : [];
     if (!cryptos.length) return;
     return subscribeCryptoLive(cryptos, (q) => {
       setQuotes((prev) => ({ ...prev, [q.symbol]: q }));
     });
-  }, [allVisibleSymbols]);
+  }, [allVisibleSymbols, enabled]);
 
   // 单卡重试:只拉这一只,成功后清除其错误(绕过 30s 内存缓存由 refreshId 整体刷新负责)
   const retryOne = async (s: string) => {
