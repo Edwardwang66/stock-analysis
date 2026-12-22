@@ -1,0 +1,65 @@
+{
+  "symbol": "US:CCI",
+  "date": "2026-12-22",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
+  "stance": "看多",
+  "thesis": "多头逻辑:趋势结构完整,最新价 89.96 站在 20 日均线 85.158、50 日均线 85.2546 和 200 日均线 82.1531 之上,近 20 日上涨 9.81%、近 60 日上涨 33.02%,技术评分 85 属强趋势区间,相对强度 73。SuperTrend(10,3) 为多头,约 50 个交易日前翻转,趋势已延续一段时间。TD9 当前为上行 3,离 7–9 的短线衰竭区还有距离。空头逻辑:52 周位置距高点 -5.4%、处于 83 分位,股价已接近年内高位区域,上方空间相对有限。缠论近似显示上行笔接近中枢上沿并有背驰迹象,说明上涨动能可能在减弱。RSI14 为 64.3,偏强但未到极端。",
+  "earnings": "最近一期 10-Q(截至 2026-09-30)显示营收 1.19 亿美元、净利润 5.28 亿美元、EPS 1.22 美元。净利润明显高于营收,口径上不太寻常。可能是营收字段只抓到了部分科目,也可能当期有非经常性收益(例如资产处置或已终止业务相关项目)。仅凭事实包无法判断是哪种情况,这组数字不宜直接用来衡量经营质量,需要回到原始财报核对营收口径和利润构成。",
+  "news": "近端新闻有三条。一是 Jefferies 将对该股的价格预期从 83 美元调至 86 美元。二是 Morgan Stanley 将其从 85 美元上调至 95 美元。两家券商同时上调说明卖方情绪在改善,但两者预期分歧较大,而且 Jefferies 的新数值低于当前价 89.96。三是一条关于 XLRE 持有 Welltower 的 Trefis 文章,与本公司关联有限,可视为 REIT 板块资金配置的背景信息。以上均为标题线索,未经核实。",
+  "risks": "第一,技术面上缠论近似显示上行笔接近中枢上沿且有背驰迹象,加上股价处于 52 周 83 分位、距高点仅 5.4%,短期存在冲高回落或进入震荡的风险。第二,财报数字中净利润高于营收,利润可能含一次性成分,持续性存疑,后续财报若回归常态可能影响市场预期。第三,作为特种 REIT,公司对利率环境较敏感(这是一般性行业认识,非当日数据),利率预期变化可能放大波动。第四,卖方预期分歧明显,其中一家的数值已低于现价,估值支撑存在争议。 本文仅信息参考,非投资建议。",
+  "view": "看多,均线多头排列、SuperTrend 多头且技术评分 85,趋势仍占优,但股价接近 52 周高位,缠论近似出现背驰迹象,财报利润口径异常也有待核实,短线宜关注动能衰减的信号。",
+  "sources": [
+    {
+      "title": "Yahoo Finance chart: CCI",
+      "url": "https://finance.yahoo.com/quote/CCI/chart/"
+    },
+    {
+      "title": "Yahoo Finance search/news: CCI",
+      "url": "https://finance.yahoo.com/quote/CCI/news/"
+    },
+    {
+      "title": "SEC companyfacts CIK0001051470",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001051470.json"
+    },
+    {
+      "title": "XLRE Holds $121,000 Of Welltower In Each $1 Million",
+      "url": "https://finance.yahoo.com/real-estate/articles/xlre-holds-121-000-welltower-132938688.html"
+    },
+    {
+      "title": "Jefferies Adjusts Crown Castle Price Target to $86 From $83",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/jefferies-adjusts-crown-castle-price-172123788.html"
+    }
+  ],
+  "methodology": {
+    "td9": "上行3",
+    "week52": "距高 -5.4% · 83分位",
+    "supertrend": "多头·约 50 个交易日前翻转",
+    "chan": "上行笔，接近中枢上沿，有背驰迹象",
+    "rs": 73,
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 3
+      },
+      "week52": {
+        "from_high_pct": -5.4,
+        "percentile": 83
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 50
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "upper",
+        "divergence": true
+      }
+    }
+  },
+  "fundamentals": {
+    "quality": "最近一期 10-Q 营收 1.19 亿美元、净利润 5.28 亿美元、EPS 1.22 美元,净利润高于营收,提示可能存在非经常性收益或营收口径不完整,盈利质量无法仅凭这组数字判断,需核对原始财报。",
+    "catalysts": "Morgan Stanley 与 Jefferies 先后上调对该股的价格预期,反映卖方情绪改善,可能对股价形成情绪支撑;后续财报能否说明利润构成,将影响基本面判断。",
+    "verdict": "仅有的财报数字存在口径疑点,基本面结论有限。当前看多倾向主要来自技术趋势和卖方情绪改善,而非已验证的盈利质量。"
+  }
+}

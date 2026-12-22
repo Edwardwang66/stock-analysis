@@ -1,14 +1,14 @@
 {
   "symbol": "US:TRGP",
-  "date": "2026-12-10",
-  "model": "OpenClaw notes (Actions)",
-  "producer": "openclaw-agent:stock-analyst",
+  "date": "2026-12-22",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "看多",
-  "thesis": "多头: Targa Resources 属于 Energy/Oil & Gas Midstream，当前进入看多清单，技术评分 85、RSI14 61.5；最新价约 311.02，20/50/200日均线约 295.91/292.77/271.30；TD9 下行1；52周位置 距高 -1.8%、96分位；SuperTrend(10,3) 多头·约 7 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰。；feed/watchlist.json 必析池；同时属于当日 >=80 v2 看多清单。；近20/60交易日收益约 6.6%/9.2%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Scotiabank Adjusts Targa Resources Price Target to $363 From $325(MT Newswires)；Raymond James Adjusts Price Target on Targa Resources to $372 From $344(MT Newswires)；Targa to buy Kinetik in $13.3bn midstream deal(IntelliNews)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "看多: TD9 下行1；52周位置 距高 -1.8%、96分位；SuperTrend(10,3) 多头·约 7 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "多头逻辑方面,TRGP 价格 308.51 站在 SMA20(296.681)、SMA50(293.9978)、SMA200(272.9754)之上,均线呈多头排列。近 20 日收益 8.09%,近 60 日收益 8.96%,技术评分 85,RS 为 89,属于强趋势区间。SuperTrend 为多头,约 11 个交易日前翻转。缠论近似为上行笔,暂未见明显 MACD 面积背驰。TD9 仅为上行2,远未到 7 以上的短线衰竭区,RSI14 为 57.6,也不算过热。空头或谨慎的一面主要有两点:52 周位置距高点 -2.6%、处于 94 分位,价格已贴近年内高位,上方空间受前高压制;缠论提示价格接近中枢上沿,若在此滞涨或后续出现背驰,可能转入震荡。",
+  "earnings": "最近一期 SEC 数据来自截至 2026-09-30 的 10-Q:营收 141.33 亿美元,净利润 19.02 亿美元,EPS 为 8.79。事实包没有给出上年同期或上一季数字,因此无法判断增长方向。10-Q 中的数字也可能是季度值或年初至今的累计值,解读时应留意口径。从绝对规模看,公司处于盈利状态,利润体量可观,但缺少指引与同比数据,不宜据此推断趋势。",
+  "news": "第一条标题称 Targa 将循环信贷承诺额度提高至 $4 Billion,并签署新的 $7 Billion 定期贷款。这可能与资本开支、并购或再融资安排有关,一方面显示融资渠道通畅,另一方面意味着潜在负债规模上升,具体用途需看公告原文。第二条是关于同业 ONEOK 较高点回落、股息率是否具吸引力的评论,反映市场在比较中游管道股的估值与股息。第三条是把管道股作为被动收入标的的泛泛推荐文章。后两条属于观点类内容,只能说明板块有一定关注度,不构成公司层面的事实。",
+  "risks": "一是新增大额定期贷款带来的杠杆与利息负担,若资金用于大型项目或收购,执行与整合风险将直接影响现金流。二是股价处于 52 周 94 分位、距高点仅 -2.6%,又接近缠论中枢上沿,若前高突破失败,容易出现回撤。三是中游业务与天然气及 NGL 的产量、价差相关,上游活动放缓会影响处理量;这是行业层面的一般性认识,并非来自当日数据。四是同业 ONEOK 已从高位回落,板块情绪若转弱,TRGP 可能被拖累。 本文仅信息参考,非投资建议。",
+  "view": "看多:均线多头排列、SuperTrend 多头、技术评分 85 且 TD9 仅上行2,趋势完好;但价格贴近 52 周高点与中枢上沿,需观察能否有效突破,并关注新增 $7 Billion 定期贷款对杠杆的影响。",
   "sources": [
     {
       "title": "Yahoo Finance chart: TRGP",
@@ -19,19 +19,47 @@
       "url": "https://finance.yahoo.com/quote/TRGP/news/"
     },
     {
-      "title": "Scotiabank Adjusts Targa Resources Price Target to $363 From $325",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/scotiabank-adjusts-targa-resources-price-130850291.html"
+      "title": "SEC companyfacts CIK0001389170",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001389170.json"
     },
     {
-      "title": "Raymond James Adjusts Price Target on Targa Resources to $372 From $344",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/raymond-james-adjusts-price-target-140635154.html"
+      "title": "Targa Resources Raises Revolving Credit Agreement Commitments to $4 Billion; Signs New $7 Billion Term Loan Facility",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/targa-resources-raises-revolving-credit-122144359.html"
+    },
+    {
+      "title": "ONEOK Is Down 11% From Its High. Is Its Dividend Yield a Bargain Now?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/oneok-down-11-high-dividend-145911912.html"
     }
   ],
   "methodology": {
-    "td9": "下行1",
-    "week52": "距高 -1.8% · 96分位",
-    "supertrend": "多头·约 7 个交易日前翻转",
+    "td9": "上行2",
+    "week52": "距高 -2.6% · 94分位",
+    "supertrend": "多头·约 11 个交易日前翻转",
     "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "rs": 88
+    "rs": 89,
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 2
+      },
+      "week52": {
+        "from_high_pct": -2.6,
+        "percentile": 94
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 11
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "upper",
+        "divergence": false
+      }
+    }
+  },
+  "fundamentals": {
+    "quality": "截至 2026-09-30 的 10-Q 显示营收 141.33 亿美元、净利润 19.02 亿美元、EPS 8.79,盈利规模较大。不过事实包缺少同比数据、现金流与负债数据,无法判断盈利质量与趋势。",
+    "catalysts": "循环信贷额度提高至 $4 Billion,并新签 $7 Billion 定期贷款,资金用途(扩张项目或并购等)若随后披露,可能成为基本面催化;具体内容待核实。",
+    "verdict": "现有财报数字显示公司盈利稳健,但缺乏增速、估值与负债细节,基本面判断以中性偏正面为宜,主要支撑仍来自技术面趋势。"
   }
 }

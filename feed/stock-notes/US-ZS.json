@@ -1,14 +1,14 @@
 {
   "symbol": "US:ZS",
-  "date": "2026-12-10",
-  "model": "OpenClaw notes (Actions)",
-  "producer": "openclaw-agent:stock-analyst",
+  "date": "2026-12-22",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "看多",
-  "thesis": "多头: ZS 属于 Technology/Software—Infrastructure，当前进入看多清单，技术评分 80、RSI14 61.2；最新价约 274.94，20/50/200日均线约 239.27/228.76/173.09；TD9 下行2；52周位置 距高 -11.2%、82分位；SuperTrend(10,3) 多头·约 13 个交易日前翻转；缠论近似: 当前震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰。；feed/watchlist.json 必析池；同时属于当日 >=80 v2 看多清单。；近20/60交易日收益约 41.9%/43.5%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Zscaler Is Up 13% in a Year. Baird Says That’s Enough(TIKR)；SASE Market Grows 23 Percent in 3Q 2026, With SD-WAN Reshaping Vendor Leadership, According to Dell'Oro Group(PR Newswire)；Zscaler (ZS) Unveils Broader AI Security Tools For Agents And Sensitive Data(Simply Wall St.)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "看多: TD9 下行2；52周位置 距高 -11.2%、82分位；SuperTrend(10,3) 多头·约 13 个交易日前翻转；缠论近似: 当前震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "多方逻辑：ZS 最新价 286.19 站在 20 日均线 259.665、50 日均线 235.4255 和 200 日均线 176.2741 之上，均线呈多头排列。近 20 日收益 39.12%，近 60 日收益 33.33%，技术评分 80，相对强度 RS 为 97，属于强趋势组。SuperTrend 为多头，约 18 个交易日前翻转。52 周位置距高点 -7.6%，处于 88 分位，接近区间上部。TD Setup 计数为上行2，离短线衰竭的提示区间还远。空方逻辑：缠论近似显示当前为上行笔，但已接近中枢上沿并出现背驰迹象，说明上攻动能可能在减弱。RSI14 为 63.5，尚未进入极端区域，但短期涨幅较大，均线乖离明显。基本面上，最近一期仍为净亏损。",
+  "earnings": "最近一期 SEC 10-Q（期末 2026-10-31）显示，营收约 9.49 亿美元，净利润约 -2743.50 万美元，EPS 为 -0.17。营收已有相当规模，但这一期仍未实现 GAAP 口径盈利。事实包中没有同比增速、毛利率、现金流或指引等数据，因此无法据此判断增长趋势和盈利改善的节奏。",
+  "news": "近端新闻都不直接针对 ZS，而是网络安全板块的线索。一是 CrowdStrike 接入 Perplexity Computer，并讨论其估值是否已充分反映。二是 Cloudflare 上涨，标题称微软 CEO 警告 AI 带来的网络安全成本可能成为「永久税」。三是后量子时代银行安全相关的网络安全股受到关注。这些标题可能意味着市场对 AI 驱动的安全支出叙事热度较高，对板块情绪构成支撑；同时同业估值是否过高的讨论也在升温。以上均为未经核实的标题线索。",
+  "risks": "一是技术面风险：缠论近似显示上行笔接近中枢上沿且有背驰迹象，叠加近 20 日 39.12% 的快速上涨，股价距 20 日和 50 日均线偏离较大，若板块情绪降温，回撤可能较剧烈。二是估值与情绪风险：板块热度部分来自 AI 安全支出的叙事，同业新闻已出现估值是否充分的讨论，若叙事退潮，高预期的个股更易承压。三是基本面风险：最近一期净利润约 -2743.50 万美元、EPS -0.17，仍处于 GAAP 亏损状态，市场对盈利兑现的容忍度可能随情绪变化。 本文仅信息参考,非投资建议。",
+  "view": "看多：ZS 均线多头排列，SuperTrend 为多头，RS 97，52 周处于 88 分位，TD 计数仅上行2，趋势结构偏强；但缠论背驰迹象和短期大幅上涨提示追高风险，需留意中枢上沿附近的动能变化。",
   "sources": [
     {
       "title": "Yahoo Finance chart: ZS",
@@ -19,19 +19,47 @@
       "url": "https://finance.yahoo.com/quote/ZS/news/"
     },
     {
-      "title": "Zscaler Is Up 13% in a Year. Baird Says That’s Enough",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/zscaler-13-baird-says-enough-131302828.html"
+      "title": "SEC companyfacts CIK0001713683",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json"
     },
     {
-      "title": "SASE Market Grows 23 Percent in 3Q 2026, With SD-WAN Reshaping Vendor Leadership, According to Dell'Oro Group",
-      "url": "https://finance.yahoo.com/technology/articles/sase-market-grows-23-percent-130000057.html"
+      "title": "CrowdStrike Holdings (CRWD) Joins Perplexity Computer, Is The Stock Fully Valued?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/crowdstrike-holdings-crwd-joins-perplexity-220603037.html"
+    },
+    {
+      "title": "Cloudflare Soars 6% as Microsoft CEO Warns AI Cyber Costs Could Be a “Permanent Tax”",
+      "url": "https://finance.yahoo.com/technology/ai/articles/cloudflare-soars-6-microsoft-ceo-215035945.html"
     }
   ],
   "methodology": {
-    "td9": "下行2",
-    "week52": "距高 -11.2% · 82分位",
-    "supertrend": "多头·约 13 个交易日前翻转",
-    "chan": "震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "rs": 98
+    "td9": "上行2",
+    "week52": "距高 -7.6% · 88分位",
+    "supertrend": "多头·约 18 个交易日前翻转",
+    "chan": "上行笔，接近中枢上沿，有背驰迹象",
+    "rs": 97,
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 2
+      },
+      "week52": {
+        "from_high_pct": -7.6,
+        "percentile": 88
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 18
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "upper",
+        "divergence": true
+      }
+    }
+  },
+  "fundamentals": {
+    "quality": "最近一期 10-Q（期末 2026-10-31）营收约 9.49 亿美元，净利润约 -2743.50 万美元，EPS -0.17。业务体量可观但仍处 GAAP 亏损；缺少现金流和利润率数据，无法进一步评估盈利质量。",
+    "catalysts": "从新闻线索看，AI 带来的网络安全成本上升被视为长期支出主题，加上后量子安全话题，可能为包括 ZS 在内的安全板块提供情绪催化；但这些线索均非 ZS 自身的公司事件。",
+    "verdict": "基本面数据有限，最近一期营收规模尚可但仍亏损，单凭这期数字无法判断基本面趋势；当前的强势更多由技术面和板块情绪驱动。"
   }
 }

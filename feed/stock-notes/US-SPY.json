@@ -1,14 +1,14 @@
 {
   "symbol": "US:SPY",
-  "date": "2026-12-19",
-  "model": "rules",
-  "producer": "rule-notes",
+  "date": "2026-12-22",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "中性",
-  "thesis": "多头: SPY 属于 unknown sector/unknown industry，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 727.39，20/50/200日均线约 717.51/742.93/735.65；TD9 上行1；52周位置 距高 -6.9%、64分位；SuperTrend(10,3) 空头·约 33 个交易日前翻转；缠论近似: 当前震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -0.4%/-5.3%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: $140 Billion of Stock Buying Could Be Coming Before Year-End, JPMorgan Says(24/7 Wall St.)；Christmas Tree Sales Offer Clues for Consumer Stocks This Holiday Season(Barrons.com)；QQQ Beat SPY In Five Years Despite 35% Fall(Trefis)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 上行1；52周位置 距高 -6.9%、64分位；SuperTrend(10,3) 空头·约 33 个交易日前翻转；缠论近似: 当前震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "偏多的一面是短线反弹已经展开。最新价 731.48 站上 20 日均线 718.0855,近 20 日收益 2.18%。缠论近似显示当前为上行笔,TD9 为上行 2,计数远未到 7 以上的衰竭区间,短线暂无衰竭信号。偏空的一面是中期结构尚未修复。价格仍低于 50 日均线 741.9984 和 200 日均线 735.8845,近 60 日收益为 -4.65%。SuperTrend 处于空头,约 34 个交易日前翻转后尚未翻多。52 周位置距高点 -6.4%,处于 67 分位。缠论上行笔已接近中枢上沿且有背驰迹象,反弹在上方均线一带可能受阻。事实包未提供技术评分。",
+  "earnings": "本次事实包没有取得 SEC 财报数字。SPY 是跟踪标普 500 指数的 ETF,本身没有公司意义上的财报,其基本面取决于成分股整体的盈利状况。这是一般性认识,不来自当日数据。",
+  "news": "近端新闻有三条。第一条标题称标普 500 在 AI 行情回暖下连涨数日,点名 NVDA、AMZN、UBER 等个股,提示近期反弹可能主要由 AI 相关权重股带动。第二条标题称摩根士丹利的 Wilson 对标普 500「非常」乐观,认为牛市已重新启动,这属于卖方观点,反映部分机构情绪转暖,并非已核实的事实。第三条是关于个人投资者长期持有现金的理财类文章,与 SPY 短期走势关系不大。",
+  "risks": "第一,反弹正逼近 50 日均线 741.9984 和 200 日均线 735.8845 构成的压力带,而缠论显示上行笔接近中枢上沿并有背驰迹象,存在冲高回落的可能。第二,SuperTrend 仍为空头,若反弹未能带动趋势翻转,中期弱势格局会延续。第三,新闻线索显示上涨集中于 AI 权重股,若这一板块情绪降温,指数整体容易受拖累。 本文仅信息参考,非投资建议。",
+  "view": "中性:短线反弹已站上 20 日均线,TD9 仅上行 2,尚无衰竭信号;但价格仍在 50 日和 200 日均线下方,SuperTrend 维持空头,缠论上行笔临近中枢上沿且有背驰迹象,能否收复长期均线是观察重点。",
   "sources": [
     {
       "title": "Yahoo Finance chart: SPY",
@@ -19,36 +19,36 @@
       "url": "https://finance.yahoo.com/quote/SPY/news/"
     },
     {
-      "title": "$140 Billion of Stock Buying Could Be Coming Before Year-End, JPMorgan Says",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/140-billion-stock-buying-could-213216963.html"
+      "title": "S&P 500 Jumps For Fourth Session Amid A Resurgence In AI Rally — NVDA, ANT, DKNG, AMZN, UBER In Focus",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-jumps-fourth-session-001746710.html"
     },
     {
-      "title": "Christmas Tree Sales Offer Clues for Consumer Stocks This Holiday Season",
-      "url": "https://finance.yahoo.com/m/1310816e-32af-378d-be85-911aa5771793/christmas-tree-sales-offer.html"
+      "title": "Morgan Stanley’s Wilson Is ‘Very’ Bullish On S&P 500, Thinks Bull Market ‘Has Resumed In Earnest’",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/morgan-stanley-wilson-very-bullish-221720203.html"
     }
   ],
   "methodology": {
-    "td9": "上行1",
-    "week52": "距高 -6.9% · 64分位",
-    "supertrend": "空头·约 33 个交易日前翻转",
-    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
+    "td9": "上行2",
+    "week52": "距高 -6.4% · 67分位",
+    "supertrend": "空头·约 34 个交易日前翻转",
+    "chan": "上行笔，接近中枢上沿，有背驰迹象",
     "data": {
       "td9": {
         "dir": "up",
-        "count": 1
+        "count": 2
       },
       "week52": {
-        "from_high_pct": -6.9,
-        "percentile": 64
+        "from_high_pct": -6.4,
+        "percentile": 67
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 33
+        "flip_bars": 34
       },
       "chan": {
-        "stroke": "range",
-        "zone": "inside",
-        "divergence": false
+        "stroke": "up",
+        "zone": "upper",
+        "divergence": true
       }
     }
   }
