@@ -1,124 +1,124 @@
 {
-  "updated_at": "2026-12-22T14:11:41Z",
+  "updated_at": "2026-12-22T16:11:48Z",
   "source": "hyperliquid api.hyperliquid.xyz/info",
   "crypto": {
     "n_perps": 235,
-    "n_liquid": 18,
+    "n_liquid": 19,
     "btc": {
       "coin": "BTC",
-      "funding_apr": -0.01,
-      "oi_usd": 2102319528,
-      "premium": -0.00056,
-      "chg24h": 0.0054,
-      "vol24h_usd": 3032455206
+      "funding_apr": 0.0733,
+      "oi_usd": 2119488382,
+      "premium": -0.00032,
+      "chg24h": 0.0038,
+      "vol24h_usd": 2690505501
     },
     "eth": {
       "coin": "ETH",
-      "funding_apr": -0.0067,
-      "oi_usd": 1021451656,
-      "premium": -0.00061,
-      "chg24h": -0.0093,
-      "vol24h_usd": 606264434
+      "funding_apr": 0.0548,
+      "oi_usd": 1024879253,
+      "premium": -0.00037,
+      "chg24h": -0.0066,
+      "vol24h_usd": 553105435
     },
-    "pct_positive_funding": 0.556,
-    "total_oi_usd": 5283410978,
-    "oi_change_since_last": -0.0041,
+    "pct_positive_funding": 0.684,
+    "total_oi_usd": 5299263015,
+    "oi_change_since_last": 0.003,
     "funding_extremes": [
       {
         "coin": "INIT",
-        "funding_apr": -36.118,
-        "oi_usd": 2028737,
-        "premium": -0.02807,
-        "chg24h": -0.0451,
-        "vol24h_usd": 24811280
-      },
-      {
-        "coin": "WLD",
-        "funding_apr": -0.6917,
-        "oi_usd": 26480497,
-        "premium": -0.00143,
-        "chg24h": 0.055,
-        "vol24h_usd": 17325853
-      },
-      {
-        "coin": "ONDO",
-        "funding_apr": -0.6373,
-        "oi_usd": 11878369,
-        "premium": -0.00059,
-        "chg24h": -0.0453,
-        "vol24h_usd": 45593894
+        "funding_apr": -10.1282,
+        "oi_usd": 1925242,
+        "premium": -0.00783,
+        "chg24h": 0.0847,
+        "vol24h_usd": 25099699
       },
       {
         "coin": "STRK",
-        "funding_apr": -0.2959,
-        "oi_usd": 14685976,
-        "premium": -0.00065,
-        "chg24h": -0.0709,
-        "vol24h_usd": 9504066
+        "funding_apr": -0.5572,
+        "oi_usd": 16368274,
+        "premium": 0.0,
+        "chg24h": 0.0252,
+        "vol24h_usd": 9630914
+      },
+      {
+        "coin": "WLD",
+        "funding_apr": -0.5304,
+        "oi_usd": 25585041,
+        "premium": -0.0005,
+        "chg24h": 0.0152,
+        "vol24h_usd": 17780324
+      },
+      {
+        "coin": "ONDO",
+        "funding_apr": -0.4456,
+        "oi_usd": 11736492,
+        "premium": -0.00097,
+        "chg24h": -0.0246,
+        "vol24h_usd": 40004148
       },
       {
         "coin": "HYPE",
         "funding_apr": 0.1095,
-        "oi_usd": 1252860713,
-        "premium": 0.00035,
-        "chg24h": -0.0021,
-        "vol24h_usd": 239685981
+        "oi_usd": 1235745755,
+        "premium": 4e-05,
+        "chg24h": -0.028,
+        "vol24h_usd": 227732019
       }
     ],
     "crowding_flag": false
   },
   "venues": {
     "n_compared": 235,
-    "n_dislocated": 75,
+    "n_dislocated": 68,
     "threshold_apr": 0.1,
     "top": [
       {
         "coin": "INIT",
-        "hl_apr": -36.7704,
+        "hl_apr": -10.663,
         "binance_apr": 0.0548,
-        "spread_apr": -36.8252
+        "spread_apr": -10.7178
       },
       {
-        "coin": "MEME",
-        "hl_apr": -43.8,
-        "binance_apr": -18.3898,
-        "spread_apr": -25.4102
+        "coin": "RUNE",
+        "hl_apr": -5.9583,
+        "binance_apr": -0.5521,
+        "spread_apr": -5.4062
       },
       {
         "coin": "LAYER",
-        "hl_apr": -11.563,
-        "binance_apr": -0.3781,
-        "spread_apr": -11.1849
-      },
-      {
-        "coin": "FET",
-        "hl_apr": -2.8263,
-        "binance_apr": -0.3525,
-        "spread_apr": -2.4738
-      },
-      {
-        "coin": "NOT",
-        "hl_apr": -2.2452,
-        "binance_apr": -0.84,
-        "spread_apr": -1.4052
+        "hl_apr": -1.1122,
+        "binance_apr": -6.2404,
+        "spread_apr": 5.1282
       },
       {
         "coin": "kLUNC",
-        "hl_apr": -1.0331,
-        "binance_apr": -0.1756,
-        "spread_apr": -0.8575
+        "hl_apr": -2.8248,
+        "binance_apr": 0.0778,
+        "spread_apr": -2.9025
+      },
+      {
+        "coin": "MEME",
+        "hl_apr": -13.5132,
+        "binance_apr": -11.4783,
+        "spread_apr": -2.0349
+      },
+      {
+        "coin": "CC",
+        "hl_apr": -1.8168,
+        "binance_apr": -0.2443,
+        "spread_apr": -1.5725
       },
       {
         "coin": "RESOLV",
         "hl_apr": 0.1095,
-        "binance_apr": -0.6221,
-        "spread_apr": 0.7316
+        "binance_apr": -1.0352,
+        "spread_apr": 1.1447
       },
       {
-        "coin": "BIGTIME",
-        "hl_apr": -1.7302,
-        "binance_apr": -0.9992,
-        "spread_apr": -0.7309
+        "coin": "BERA",
+        "hl_apr": -2.0662,
+        "binance_apr": -0.9391,
+        "spread_apr": -1.1271
       }
     ]
   },
@@ -136,19 +136,19 @@
         "symbol": "XYZ100",
         "dex": "xyz",
         "kind": "index",
-        "mark": 27539.0,
-        "chg24h": -0.0138,
-        "vol24h_usd": 369720821,
-        "funding_apr": -0.1042
+        "mark": 27388.0,
+        "chg24h": -0.0142,
+        "vol24h_usd": 336254945,
+        "funding_apr": -0.0129
       },
       {
         "symbol": "SP500",
         "dex": "xyz",
         "kind": "index",
-        "mark": 7315.6,
-        "chg24h": -0.0032,
-        "vol24h_usd": 283261683,
-        "funding_apr": -0.003
+        "mark": 7297.9,
+        "chg24h": -0.0068,
+        "vol24h_usd": 251302744,
+        "funding_apr": -0.0101
       }
     ],
     "stocks": [
@@ -156,91 +156,91 @@
         "symbol": "ANT",
         "dex": "xyz",
         "kind": "stock",
-        "mark": 143.7,
-        "chg24h": -0.0493,
-        "vol24h_usd": 729824826,
-        "funding_apr": -0.0201
-      },
-      {
-        "symbol": "NVDA",
-        "dex": "xyz",
-        "kind": "stock",
-        "mark": 134.79,
-        "chg24h": -0.0608,
-        "vol24h_usd": 196605774,
-        "funding_apr": 0.109
+        "mark": 138.52,
+        "chg24h": -0.0104,
+        "vol24h_usd": 585184024,
+        "funding_apr": -0.1736
       },
       {
         "symbol": "SOXL",
         "dex": "xyz",
         "kind": "stock",
-        "mark": 37.745,
-        "chg24h": -0.148,
-        "vol24h_usd": 154721272,
-        "funding_apr": 0.1483
+        "mark": 36.778,
+        "chg24h": -0.1291,
+        "vol24h_usd": 219233389,
+        "funding_apr": 0.0548
+      },
+      {
+        "symbol": "NVDA",
+        "dex": "xyz",
+        "kind": "stock",
+        "mark": 135.31,
+        "chg24h": -0.0469,
+        "vol24h_usd": 186239813,
+        "funding_apr": 0.0548
       },
       {
         "symbol": "SKHX",
         "dex": "xyz",
         "kind": "stock",
-        "mark": 868.68,
-        "chg24h": -0.0649,
-        "vol24h_usd": 114749562,
-        "funding_apr": 1.1488
+        "mark": 876.5,
+        "chg24h": -0.04,
+        "vol24h_usd": 115894486,
+        "funding_apr": 0.491
       },
       {
         "symbol": "MU",
         "dex": "xyz",
         "kind": "stock",
-        "mark": 759.13,
-        "chg24h": -0.0564,
-        "vol24h_usd": 98806604,
+        "mark": 769.42,
+        "chg24h": -0.0308,
+        "vol24h_usd": 84419864,
         "funding_apr": 0.0548
       },
       {
         "symbol": "GOOGL",
         "dex": "xyz",
         "kind": "stock",
-        "mark": 288.69,
-        "chg24h": -0.0144,
-        "vol24h_usd": 73734982,
-        "funding_apr": 0.0919
-      },
-      {
-        "symbol": "SPCX",
-        "dex": "xyz",
-        "kind": "stock",
-        "mark": 151.64,
-        "chg24h": -0.0188,
-        "vol24h_usd": 66664161,
+        "mark": 288.5,
+        "chg24h": -0.0174,
+        "vol24h_usd": 59321288,
         "funding_apr": 0.0548
       },
       {
         "symbol": "SNDK",
         "dex": "xyz",
         "kind": "stock",
-        "mark": 85.581,
-        "chg24h": -0.0637,
-        "vol24h_usd": 51781850,
+        "mark": 85.623,
+        "chg24h": -0.0341,
+        "vol24h_usd": 49462924,
+        "funding_apr": 0.0548
+      },
+      {
+        "symbol": "SPCX",
+        "dex": "xyz",
+        "kind": "stock",
+        "mark": 147.95,
+        "chg24h": -0.0262,
+        "vol24h_usd": 46454286,
         "funding_apr": 0.0548
       },
       {
         "symbol": "SMSN",
         "dex": "xyz",
         "kind": "stock",
-        "mark": 131.77,
-        "chg24h": -0.047,
-        "vol24h_usd": 48036925,
-        "funding_apr": 1.641
+        "mark": 132.49,
+        "chg24h": -0.0295,
+        "vol24h_usd": 39340210,
+        "funding_apr": 0.0548
       },
       {
         "symbol": "SKHY",
         "dex": "xyz",
         "kind": "stock",
-        "mark": 123.25,
-        "chg24h": -0.062,
-        "vol24h_usd": 40778261,
-        "funding_apr": 0.0548
+        "mark": 124.45,
+        "chg24h": -0.0318,
+        "vol24h_usd": 36756628,
+        "funding_apr": -0.1246
       }
     ],
     "commodities": [
@@ -248,55 +248,55 @@
         "symbol": "CL",
         "dex": "xyz",
         "kind": "commodity",
-        "mark": 84.35,
-        "chg24h": 0.0304,
-        "vol24h_usd": 64393860,
-        "funding_apr": -0.0066
+        "mark": 84.608,
+        "chg24h": 0.0419,
+        "vol24h_usd": 67674941,
+        "funding_apr": 0.0548
       },
       {
         "symbol": "SILVER",
         "dex": "xyz",
         "kind": "commodity",
-        "mark": 40.908,
-        "chg24h": -0.0346,
-        "vol24h_usd": 46534955,
+        "mark": 41.429,
+        "chg24h": -0.0175,
+        "vol24h_usd": 46785660,
         "funding_apr": 0.0548
       },
       {
         "symbol": "GOLD",
         "dex": "xyz",
         "kind": "commodity",
-        "mark": 3591.6,
-        "chg24h": -0.0092,
-        "vol24h_usd": 43178456,
+        "mark": 3601.4,
+        "chg24h": -0.0084,
+        "vol24h_usd": 41339636,
         "funding_apr": 0.0548
       },
       {
         "symbol": "BRENTOIL",
         "dex": "xyz",
         "kind": "commodity",
-        "mark": 91.3,
-        "chg24h": 0.0282,
-        "vol24h_usd": 28293475,
-        "funding_apr": -0.0048
+        "mark": 91.304,
+        "chg24h": 0.0374,
+        "vol24h_usd": 33839733,
+        "funding_apr": 0.0548
       },
       {
         "symbol": "NATGAS",
         "dex": "xyz",
         "kind": "commodity",
-        "mark": 3.1836,
-        "chg24h": 0.0201,
-        "vol24h_usd": 9063219,
-        "funding_apr": -0.0513
+        "mark": 3.2044,
+        "chg24h": 0.0255,
+        "vol24h_usd": 7890277,
+        "funding_apr": -0.0266
       },
       {
         "symbol": "PLATINUM",
         "dex": "xyz",
         "kind": "commodity",
-        "mark": 1303.7,
-        "chg24h": -0.0159,
-        "vol24h_usd": 2471232,
-        "funding_apr": 0.1666
+        "mark": 1324.1,
+        "chg24h": -0.0004,
+        "vol24h_usd": 3317482,
+        "funding_apr": -0.1634
       }
     ],
     "private": [],
