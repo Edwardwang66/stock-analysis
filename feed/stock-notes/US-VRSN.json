@@ -1,14 +1,14 @@
 {
   "symbol": "US:VRSN",
-  "date": "2026-12-10",
-  "model": "OpenClaw notes (Actions)",
-  "producer": "openclaw-agent:stock-analyst",
+  "date": "2026-12-23",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "看多",
-  "thesis": "多头: Verisign 属于 Technology/Software—Infrastructure，当前进入看多清单，技术评分 80、RSI14 57.6；最新价约 325.39，20/50/200日均线约 319.52/310.18/283.31；TD9 下行1；52周位置 距高 -5.4%、86分位；SuperTrend(10,3) 多头·约 44 个交易日前翻转；缠论近似: 当前震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰。；feed/watchlist.json 必析池；同时属于当日 >=80 v2 看多清单。；近20/60交易日收益约 3.6%/9.0%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: The Internet Has a Landlord. The Rent Is Due Every Time a .com Renews.(Motley Fool)；VeriSign Shares Jump on Record Registrations, Institutional Buying(FX Empire)；Microsoft Stock Faces A Quantum Security Test Alongside Cloud And AI Infrastructure(Simply Wall St.)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "看多: TD9 下行1；52周位置 距高 -5.4%、86分位；SuperTrend(10,3) 多头·约 44 个交易日前翻转；缠论近似: 当前震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "多方逻辑:趋势结构完整。最新价 337.92 位于 20 日均线 325.9575、50 日均线 314.8342 和 200 日均线 286.5668 之上,呈多头排列。近 20 日涨 10.12%,近 60 日涨 17.64%,技术评分 85,相对强度 RS 为 91,属于强趋势区间。方法论上,SuperTrend 为多头,约 102 个交易日前翻转,趋势已持续较长时间。缠论近似为上行笔,暂未见明显 MACD 面积背驰。TD9 计数为上行2,尚未进入 7–9 的短线衰竭区。空方逻辑:股价距 52 周高点仅 -1.7%,处于 96 分位,贴近前高,上方空间需要靠突破来打开。缠论显示价格接近中枢上沿,这一位置容易出现震荡或回踩。RSI14 为 62.9,虽未过热,但动能已不低。",
+  "earnings": "事实包中最近一期 SEC 数据来自截至 2026-09-30 的 10-Q:营收 130650.00 万美元,净利润 64360.00 万美元,净利润在营收中的占比很高,与市场对该公司高利润率业务模式的一般认识一致(这是定性判断,并非当日数据给出)。需要注意,EPS 6.24 取自截至 2022-12-31 的 10-K,与营收、净利润不是同一期,不能直接放在一起比较,也不能据此推断当前每股盈利水平。事实包未提供同比增速与指引。",
+  "news": "近端新闻有三条线索。Barchart 讨论 VRSN 是否跑赢科技板块,这与 RS 91 的相对强势相互呼应。Motley Fool 以「互联网的房东」为题,强调 .com 续费带来的收费模式,属于对商业模式的看好型评论。FX Empire 标题称股价因注册量创纪录和机构增持而上涨,可能提示基本面与资金面同时有所支撑。以上均为标题线索,尚未核实,具体注册数据和持仓变化需要看原文。",
+  "risks": "第一是位置风险:价格已处于 52 周 96 分位、距高点仅 -1.7%,又接近缠论中枢上沿,若无法有效突破前高,可能回踩 20 日均线附近。第二,公司收入高度依赖 .com 等域名注册与续费,注册量趋势一旦放缓,或与注册管理相关的合同、定价安排出现变化,都会直接冲击其核心逻辑(这是一般性认识,不来自当日数据)。第三,本次 EPS 数据停留在 2022 年,口径过旧,对盈利的判断存在信息缺口。 本文仅信息参考,非投资建议。",
+  "view": "看多:均线多头排列、SuperTrend 多头、缠论上行笔且无背驰,TD9 仅上行2,趋势仍占优,但股价贴近 52 周高点和中枢上沿,短期需关注能否放量突破。",
   "sources": [
     {
       "title": "Yahoo Finance chart: VRSN",
@@ -19,19 +19,47 @@
       "url": "https://finance.yahoo.com/quote/VRSN/news/"
     },
     {
-      "title": "The Internet Has a Landlord. The Rent Is Due Every Time a .com Renews.",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/internet-landlord-rent-due-every-173502025.html"
+      "title": "SEC companyfacts CIK0001014473",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001014473.json"
     },
     {
-      "title": "VeriSign Shares Jump on Record Registrations, Institutional Buying",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/verisign-shares-jump-record-registrations-130041906.html"
+      "title": "VeriSign Stock: Is VRSN Outperforming the Technology Sector?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/verisign-stock-vrsn-outperforming-technology-101945697.html"
+    },
+    {
+      "title": "The Internet Has a Landlord. The Rent Is Due Every Time a .com Renews.",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/internet-landlord-rent-due-every-173502025.html"
     }
   ],
   "methodology": {
-    "td9": "下行1",
-    "week52": "距高 -5.4% · 86分位",
-    "supertrend": "多头·约 44 个交易日前翻转",
-    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
-    "rs": 83
+    "td9": "上行2",
+    "week52": "距高 -1.7% · 96分位",
+    "supertrend": "多头·约 102 个交易日前翻转",
+    "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
+    "rs": 91,
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 2
+      },
+      "week52": {
+        "from_high_pct": -1.7,
+        "percentile": 96
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 102
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "upper",
+        "divergence": false
+      }
+    }
+  },
+  "fundamentals": {
+    "quality": "截至 2026-09-30 的 10-Q 显示营收 130650.00 万美元、净利润 64360.00 万美元,盈利能力突出。EPS 仅有 2022 年 10-K 的 6.24,与上述两项不同期,对每股层面的判断有限。",
+    "catalysts": "新闻标题提到注册量创纪录和机构增持,若得到证实,可能对续费收入和资金面形成支撑。另有媒体讨论其是否跑赢科技板块,关注度在上升。",
+    "verdict": "已有财报数字显示公司利润率很高,与技术面的强势相互印证。但事实包缺少估值和可比数据,基本面结论只能停留在定性层面。"
   }
 }

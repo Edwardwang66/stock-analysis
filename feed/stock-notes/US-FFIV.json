@@ -1,14 +1,14 @@
 {
   "symbol": "US:FFIV",
-  "date": "2026-10-15",
-  "model": "OpenClaw notes (Actions)",
-  "producer": "openclaw-agent:stock-analyst",
+  "date": "2026-12-23",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "看多",
-  "thesis": "多头: F5, Inc. 属于 Technology/Software—Infrastructure，当前进入看多清单，技术评分 80、RSI14 55.5；最新价约 457.26，20/50/200日均线约 453.78/422.27/353.41；TD9 下行1；52周位置 距高 -5.4%、90分位；SuperTrend(10,3) 多头·约 22 个交易日前翻转；缠论近似: 当前震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰。；feed/watchlist.json 必析池；同时属于当日 >=80 v2 看多清单。；近20/60交易日收益约 7.9%/11.9%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: VTEX or FFIV: Which Is the Better Value Stock Right Now?(Zacks)；3 Reasons FFIV is Risky and 1 Stock to Buy Instead(StockStory)；Should FFIV Stock's New High Stop You From Buying?(Trefis)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "看多: TD9 下行1；52周位置 距高 -5.4%、90分位；SuperTrend(10,3) 多头·约 22 个交易日前翻转；缠论近似: 当前震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "多方逻辑：F5 当前价 444.89 明显高于 20 日均线 382.329、50 日均线 379.0974 与 200 日均线 377.094，均线呈多头排列；近 20 日收益 46.35%，技术评分 80，相对强度 RS 为 89，说明趋势和相对表现都处于强势端。SuperTrend 约 13 个交易日前翻为多头，缠论近似为上行笔，暂未见明显 MACD 面积背驰。52 周位置距高点 -7.9%，处于 83 分位，离前高已不远。空方逻辑：近 60 日收益只有 0.41%，与近 20 日的 46.35% 反差很大，说明此前有过一段明显回落，这轮上涨更像是急速修复。修复之后价格与各条均线的距离拉得较大，RSI14 为 68.8，已接近超买区。缠论笔已接近中枢上沿，前高附近可能有压力。TD9 当前为上行 5，尚未进入 7–9 的衰竭区间，但如果再连续上涨几根，就需要留意短线衰竭信号。",
+  "earnings": "本次取得的最新 SEC 数据来自截至 2026-09-30 的 10-K 年报：营收 34.17 亿美元，净利润 7.22 亿美元，EPS 12.52 美元。单看这几项，公司处于盈利状态，利润相对营收的规模可观，属于有实际利润支撑的基础设施软件公司。事实包没有给出上年同期数据，也没有给出业绩指引，所以无法判断增速和趋势变化。",
+  "news": "近端新闻标题有三条。Simply Wall St. 一条问利润率改善是否改变了 F5 的股票叙事，Trefis 一条讨论 FFIV 涨幅的真实来源，两条都指向市场正在重新解读其盈利质量与估值逻辑，可能与近期急涨有关，但标题本身不构成已核实的事实。另一条 TIKR 标题提到 William Blair 关于数据中心抗量子攻击防护的赢家名单，名列首位的是 Arista；标题里没有直接说明 F5 的位置，只能看作安全与数据中心网络主题的行业热度线索。",
+  "risks": "第一，短期涨幅过快：20 日涨 46.35%，而 60 日仅 0.41%，价格与 20 日均线的偏离较大，若市场对利润率改善的叙事有所降温，回吐空间不小。第二，RSI14 为 68.8，缠论笔接近中枢上沿，52 周距前高 -7.9%，前高区域可能形成阻力。第三，TD9 已计到上行 5，若继续推进到 7–9，短线衰竭风险会上升。第四，基本面判断只依赖单期年报数字，缺少同比与指引，难以确认这轮上涨是否有足够的业绩增速支撑。 本文仅信息参考,非投资建议。",
+  "view": "看多：F5 趋势、均线结构和相对强度都处于强势，SuperTrend 为多头，缠论上行笔也未见背驰，但 20 日急涨后乖离偏大，且接近中枢上沿与 52 周前高，宜关注 TD9 是否进入 7 以上的衰竭区间以及前高附近的承接情况。",
   "sources": [
     {
       "title": "Yahoo Finance chart: FFIV",
@@ -19,19 +19,47 @@
       "url": "https://finance.yahoo.com/quote/FFIV/news/"
     },
     {
-      "title": "VTEX or FFIV: Which Is the Better Value Stock Right Now?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/vtex-ffiv-better-value-stock-144005851.html"
+      "title": "SEC companyfacts CIK0001048695",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001048695.json"
     },
     {
-      "title": "3 Reasons FFIV is Risky and 1 Stock to Buy Instead",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/3-reasons-ffiv-risky-1-150704059.html"
+      "title": "Arista Tops William Blair’s List of Winners in the Race to Protect Data Centers From Quantum Attacks",
+      "url": "https://finance.yahoo.com/technology/ai/articles/arista-tops-william-blair-list-062456549.html"
+    },
+    {
+      "title": "Did Margin Gains Just Shift F5's (FFIV) Stock Narrative?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/did-margin-gains-just-shift-032118481.html"
     }
   ],
   "methodology": {
-    "td9": "下行1",
-    "week52": "距高 -5.4% · 90分位",
-    "supertrend": "多头·约 22 个交易日前翻转",
-    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
-    "rs": 92
+    "td9": "上行5",
+    "week52": "距高 -7.9% · 83分位",
+    "supertrend": "多头·约 13 个交易日前翻转",
+    "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
+    "rs": 89,
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 5
+      },
+      "week52": {
+        "from_high_pct": -7.9,
+        "percentile": 83
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 13
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "upper",
+        "divergence": false
+      }
+    }
+  },
+  "fundamentals": {
+    "quality": "截至 2026-09-30 的 10-K 显示营收 34.17 亿美元、净利润 7.22 亿美元、EPS 12.52 美元，盈利能力扎实。新闻标题也围绕利润率改善展开，但事实包没有历史对比数据，无法验证利润率的变化幅度。",
+    "catalysts": "潜在催化来自市场对利润率改善的重新定价，以及数据中心安全、抗量子防护等主题的行业关注度；两者目前都只是新闻标题层面的线索。",
+    "verdict": "基本面显示公司具备稳定的盈利体量，能为当前的强势技术形态提供一定支撑，但缺少增速、估值与同业对比数据，只能做有限度的正面判断。"
   }
 }
