@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-22T22:32:43Z",
-  "source_report": "routine-2026-12-22T2232Z",
+  "updated_at": "2026-12-23T14:21:34Z",
+  "source_report": "routine-2026-12-23T1421Z",
   "asof": "2026-12-21",
   "n_long": 19,
   "n_short": 27,
   "gross_leverage": 0.407,
-  "net_exposure": 0.0097,
+  "net_exposure": 0.0066,
   "positions": [
     {
       "ticker": "NEM",
       "side": "SHORT",
-      "weight": -0.0236,
+      "weight": -0.0238,
       "s_score": 0.979,
       "halflife_days": 6.0,
       "kappa": 28.89,
@@ -20,7 +20,7 @@
     {
       "ticker": "BAC",
       "side": "SHORT",
-      "weight": -0.0216,
+      "weight": -0.0217,
       "s_score": 1.634,
       "halflife_days": 11.3,
       "kappa": 15.41,
@@ -30,7 +30,7 @@
     {
       "ticker": "IBM",
       "side": "SHORT",
-      "weight": -0.0203,
+      "weight": -0.0204,
       "s_score": 0.45,
       "halflife_days": 6.4,
       "kappa": 27.09,
@@ -40,7 +40,7 @@
     {
       "ticker": "CHTR",
       "side": "SHORT",
-      "weight": -0.0173,
+      "weight": -0.0175,
       "s_score": -0.02,
       "halflife_days": 4.9,
       "kappa": 35.47,
@@ -50,7 +50,7 @@
     {
       "ticker": "GS",
       "side": "SHORT",
-      "weight": -0.0153,
+      "weight": -0.0154,
       "s_score": 0.253,
       "halflife_days": 9.2,
       "kappa": 19.0,
@@ -60,7 +60,7 @@
     {
       "ticker": "GE",
       "side": "SHORT",
-      "weight": -0.0119,
+      "weight": -0.0118,
       "s_score": 1.057,
       "halflife_days": 8.3,
       "kappa": 21.12,
@@ -70,7 +70,7 @@
     {
       "ticker": "CSCO",
       "side": "SHORT",
-      "weight": -0.011,
+      "weight": -0.0111,
       "s_score": 0.93,
       "halflife_days": 18.6,
       "kappa": 9.37,
@@ -100,7 +100,7 @@
     {
       "ticker": "O",
       "side": "SHORT",
-      "weight": -0.0072,
+      "weight": -0.0071,
       "s_score": -0.621,
       "halflife_days": 5.3,
       "kappa": 32.91,
@@ -120,7 +120,7 @@
     {
       "ticker": "LRCX",
       "side": "SHORT",
-      "weight": -0.0054,
+      "weight": -0.0053,
       "s_score": -0.544,
       "halflife_days": 9.3,
       "kappa": 18.82,
@@ -140,7 +140,7 @@
     {
       "ticker": "TSLA",
       "side": "SHORT",
-      "weight": -0.0048,
+      "weight": -0.0049,
       "s_score": 0.14,
       "halflife_days": 3.1,
       "kappa": 56.28,
@@ -208,39 +208,9 @@
       "sector": "Financials"
     },
     {
-      "ticker": "ADP",
-      "side": "SHORT",
-      "weight": -0.0021,
-      "s_score": -1.163,
-      "halflife_days": 6.0,
-      "kappa": 29.03,
-      "hurst": 0.304,
-      "sector": "Industrials"
-    },
-    {
-      "ticker": "AMAT",
-      "side": "SHORT",
-      "weight": -0.002,
-      "s_score": -0.731,
-      "halflife_days": 9.1,
-      "kappa": 19.09,
-      "hurst": 0.548,
-      "sector": "Information Technology"
-    },
-    {
-      "ticker": "VZ",
-      "side": "SHORT",
-      "weight": -0.002,
-      "s_score": 0.648,
-      "halflife_days": 2.0,
-      "kappa": 85.79,
-      "hurst": 0.196,
-      "sector": "Communication Services"
-    },
-    {
       "ticker": "TXN",
       "side": "SHORT",
-      "weight": -0.002,
+      "weight": -0.0022,
       "s_score": -0.817,
       "halflife_days": 8.3,
       "kappa": 21.08,
@@ -248,9 +218,39 @@
       "sector": "Information Technology"
     },
     {
+      "ticker": "ADP",
+      "side": "SHORT",
+      "weight": -0.0022,
+      "s_score": -1.163,
+      "halflife_days": 6.0,
+      "kappa": 29.03,
+      "hurst": 0.304,
+      "sector": "Industrials"
+    },
+    {
+      "ticker": "VZ",
+      "side": "SHORT",
+      "weight": -0.0021,
+      "s_score": 0.648,
+      "halflife_days": 2.0,
+      "kappa": 85.79,
+      "hurst": 0.196,
+      "sector": "Communication Services"
+    },
+    {
+      "ticker": "AMAT",
+      "side": "SHORT",
+      "weight": -0.0021,
+      "s_score": -0.731,
+      "halflife_days": 9.1,
+      "kappa": 19.09,
+      "hurst": 0.548,
+      "sector": "Information Technology"
+    },
+    {
       "ticker": "ADI",
       "side": "SHORT",
-      "weight": -0.0019,
+      "weight": -0.002,
       "s_score": -1.092,
       "halflife_days": 6.6,
       "kappa": 26.42,
@@ -260,7 +260,7 @@
     {
       "ticker": "EQIX",
       "side": "SHORT",
-      "weight": -0.0018,
+      "weight": -0.0019,
       "s_score": 0.502,
       "halflife_days": 4.4,
       "kappa": 39.77,
@@ -280,7 +280,7 @@
     {
       "ticker": "ETN",
       "side": "LONG",
-      "weight": 0.0015,
+      "weight": 0.0014,
       "s_score": 0.86,
       "halflife_days": 3.3,
       "kappa": 53.36,
@@ -300,7 +300,7 @@
     {
       "ticker": "UNP",
       "side": "LONG",
-      "weight": 0.002,
+      "weight": 0.0019,
       "s_score": -1.519,
       "halflife_days": 9.0,
       "kappa": 19.48,
@@ -320,7 +320,7 @@
     {
       "ticker": "ABBV",
       "side": "LONG",
-      "weight": 0.0041,
+      "weight": 0.004,
       "s_score": -0.429,
       "halflife_days": 6.5,
       "kappa": 26.89,
@@ -340,7 +340,7 @@
     {
       "ticker": "PM",
       "side": "LONG",
-      "weight": 0.0055,
+      "weight": 0.0056,
       "s_score": -0.248,
       "halflife_days": 8.9,
       "kappa": 19.6,
@@ -370,7 +370,7 @@
     {
       "ticker": "CB",
       "side": "LONG",
-      "weight": 0.01,
+      "weight": 0.0099,
       "s_score": -1.226,
       "halflife_days": 5.9,
       "kappa": 29.44,
@@ -380,7 +380,7 @@
     {
       "ticker": "MSFT",
       "side": "LONG",
-      "weight": 0.0115,
+      "weight": 0.0117,
       "s_score": -0.896,
       "halflife_days": 5.6,
       "kappa": 31.3,
@@ -390,7 +390,7 @@
     {
       "ticker": "COST",
       "side": "LONG",
-      "weight": 0.016,
+      "weight": 0.0159,
       "s_score": -0.693,
       "halflife_days": 8.6,
       "kappa": 20.3,
@@ -400,7 +400,7 @@
     {
       "ticker": "CVX",
       "side": "LONG",
-      "weight": 0.0164,
+      "weight": 0.0163,
       "s_score": -0.571,
       "halflife_days": 8.8,
       "kappa": 19.95,
@@ -420,7 +420,7 @@
     {
       "ticker": "APD",
       "side": "LONG",
-      "weight": 0.0167,
+      "weight": 0.0166,
       "s_score": -1.575,
       "halflife_days": 9.9,
       "kappa": 17.65,
@@ -430,7 +430,7 @@
     {
       "ticker": "CRM",
       "side": "LONG",
-      "weight": 0.0187,
+      "weight": 0.0188,
       "s_score": -1.684,
       "halflife_days": 5.0,
       "kappa": 34.8,
@@ -440,7 +440,7 @@
     {
       "ticker": "USB",
       "side": "LONG",
-      "weight": 0.0209,
+      "weight": 0.0207,
       "s_score": -1.031,
       "halflife_days": 7.7,
       "kappa": 22.63,
@@ -450,7 +450,7 @@
     {
       "ticker": "XOM",
       "side": "LONG",
-      "weight": 0.0227,
+      "weight": 0.0214,
       "s_score": -1.021,
       "halflife_days": 7.5,
       "kappa": 23.28,
