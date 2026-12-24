@@ -1,14 +1,14 @@
 {
   "symbol": "IDX:^DJI",
-  "date": "2026-12-23",
-  "model": "claude-opus-5-5",
-  "producer": "model-notes",
+  "date": "2026-12-24",
+  "model": "rules",
+  "producer": "rule-notes",
   "stance": "中性",
-  "thesis": "看多的一面是短线有修复迹象。道琼斯指数近20日上涨3.43%,缠论近似显示当前为上行笔,暂未见明显的 MACD 面积背驰。TD9 只计到上行2,离7至9的短线衰竭区还远,短期上行节奏没有过热信号。看空的一面是中期结构仍偏弱。最新价49799.8低于20日均线49901.0359,更低于50日均线51051.3948和200日均线50840.1598,而且50日线仍在200日线之上,说明价格是从高位回落后在均线下方运行。近60日累计下跌3.91%。SuperTrend(10,3)约24个交易日前翻为空头,至今未翻回。52周位置距高点回撤9.0%,处于区间49分位,正好在中间,方向不明。缠论的上行笔位于中枢内部,更像区间内的反弹,还不是向上突破。",
-  "earnings": "本标的是指数,事实包中没有 SEC 财报数字,本次没有取得可供摘录的财务数据。",
-  "news": "近端三条标题都指向同一事件线索:美国国会(标题提到众议院)通过针对中国的芯片出口管制立法,半导体与 AI 相关股票随之下挫,带动美股主要指数走低。另有标题提到市场在等待 PCE 通胀数据,期货一度走强。这些只是标题层面的线索,立法的具体内容与实际影响尚未核实。道指成分股对半导体的权重通常不如纳指高,受到的直接冲击可能相对有限,但政策不确定性引发的风险偏好下降仍可能波及整体指数。这一点是一般性认识,并非来自当日数据。",
-  "risks": "一是芯片出口管制立法若进一步落地或引发反制,科技与工业成分股可能承压,压制指数反弹。二是 PCE 数据若高于预期,可能改变利率预期,对指数估值形成压力。三是技术上指数仍在20日、50日、200日三条均线下方,SuperTrend 维持空头,本轮上行笔若在中枢内受阻回落,可能重新测试区间下沿。四是事实包未提供技术评分,无法用评分确认当前强弱排序。 本文仅信息参考,非投资建议。",
-  "view": "中性:道指短线在上行笔中修复,TD9 仅为上行2,未见衰竭,但价格仍处三条均线下方,SuperTrend 约24个交易日前翻空后未扭转,52周位置居中;叠加芯片出口管制与 PCE 数据等事件不确定性,暂以区间震荡看待,需等站回均线、SuperTrend 翻多后再提升倾向。",
+  "thesis": "多头: ^DJI 属于 unknown sector/unknown industry，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 50106.46，20/50/200日均线约 49914.72/50978.74/50862.36；TD9 上行4；52周位置 距高 -8.5%、52分位；SuperTrend(10,3) 空头·约 26 个交易日前翻转；缠论近似: 当前上行笔，位于中枢内部，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 0.2%/-2.4%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "earnings": "本轮未从 IDX 交易所/公司公告源 可靠取得最近一季核心字段；不编造财报数字。",
+  "news": "近端公开新闻标题: Stocks Rise as Consumer Spending Offsets Hot Inflation; Super Micro, Disney Gain and Hub Group Sinks(InvestorsHub)；Dow Closes Above 50,000 as Nvidia Rebounds and U.S.-China Truce Is Extended(InvestorsHub)；Stock Market Today, Dec. 23: Dow Tops 50,000, Nasdaq Surges as Falling Oil Prices Fuel a Holiday Market Rebound(Motley Fool)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
+  "view": "中性: TD9 上行4；52周位置 距高 -8.5%、52分位；SuperTrend(10,3) 空头·约 26 个交易日前翻转；缠论近似: 当前上行笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: ^DJI",
@@ -19,31 +19,31 @@
       "url": "https://finance.yahoo.com/quote/^DJI/news/"
     },
     {
-      "title": "S&P 500, Nasdaq Drop On Chip Export Jitters, While Futures Gain Ahead Of PCE Data — NVDA, SPCX, BAC, INFQ, COHR In Focus",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-nasdaq-drop-chip-003020319.html"
+      "title": "Stocks Rise as Consumer Spending Offsets Hot Inflation; Super Micro, Disney Gain and Hub Group Sinks",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/stocks-rise-consumer-spending-offsets-234045472.html"
     },
     {
-      "title": "Stock Market Today, Dec. 22: AI Stocks Tumble as Congress Passes Sweeping China Chip Restrictions",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-22-231402774.html"
+      "title": "Dow Closes Above 50,000 as Nvidia Rebounds and U.S.-China Truce Is Extended",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/dow-closes-above-50-000-231032945.html"
     }
   ],
   "methodology": {
-    "td9": "上行2",
-    "week52": "距高 -9.0% · 49分位",
-    "supertrend": "空头·约 24 个交易日前翻转",
+    "td9": "上行4",
+    "week52": "距高 -8.5% · 52分位",
+    "supertrend": "空头·约 26 个交易日前翻转",
     "chan": "上行笔，位于中枢内部，暂未见明显 MACD 面积背驰",
     "data": {
       "td9": {
         "dir": "up",
-        "count": 2
+        "count": 4
       },
       "week52": {
-        "from_high_pct": -9.0,
-        "percentile": 49
+        "from_high_pct": -8.5,
+        "percentile": 52
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 24
+        "flip_bars": 26
       },
       "chan": {
         "stroke": "up",
