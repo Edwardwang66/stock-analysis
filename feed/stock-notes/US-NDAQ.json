@@ -1,14 +1,14 @@
 {
   "symbol": "US:NDAQ",
-  "date": "2026-12-14",
-  "model": "rules",
-  "producer": "rule-notes",
+  "date": "2026-12-25",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "看多",
-  "thesis": "多头: Nasdaq, Inc. 属于 Financial Services/Financial Data & Stock Exchanges，当前进入看多清单，技术评分 80、RSI14 56.4；最新价约 111.33，20/50/200日均线约 109.34/103.99/93.44；TD9 下行1；52周位置 距高 -5.6%、84分位；SuperTrend(10,3) 多头·约 57 个交易日前翻转；缠论近似: 当前上行笔，位于中枢内部，有背驰迹象。；feed/watchlist.json 必析池；同时属于当日 >=80 v2 看多清单。；近20/60交易日收益约 2.5%/21.9%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: You Can Now Trade Stocks at 3 a.m. Please Don't.(Motley Fool)；Nasdaq Announces Annual Reconstitution of the Nasdaq-100 Index®(GlobeNewswire)；Nasdaq Insider Sold Shares Worth $258,885, According to a Recent SEC Filing(MT Newswires)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "看多: TD9 下行1；52周位置 距高 -5.6%、84分位；SuperTrend(10,3) 多头·约 57 个交易日前翻转；缠论近似: 当前上行笔，位于中枢内部，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "多方逻辑:股价 115.11 站在 20 日均线 111.5355、50 日均线 106.9828 和 200 日均线 94.3676 之上,均线呈多头排列。近 20 日涨 8.17%,近 60 日涨 25.32%,技术评分 85,相对强度 RS 为 90,趋势强度处于强势股区间。SuperTrend 为多头,约 44 个交易日前翻转,趋势已延续一段时间。缠论近似为上行笔,暂未见明显 MACD 面积背驰。TD9 计数为上行4,尚未进入 7–9 的短线衰竭区。空方逻辑:52 周位置距高点仅 -2.4%,处于 93 分位,上方空间受前高约束。缠论笔已接近中枢上沿,RSI14 为 64.6,偏热但未超买。若在前高附近放缓,短线回到 20 日均线一带整理的可能性不低。",
+  "earnings": "最近一期 SEC 数据来自截至 2026-09-30 的 10-Q:营收 70.63 亿美元,净利润 15.66 亿美元,EPS 2.76。10-Q 披露的口径可能是单季,也可能是年初至今累计,事实包未注明,因此不宜直接与年度数据比较。事实包没有同比增速、指引或估值倍数,本次无法判断业绩趋势的方向,只能看到公司处于盈利状态、利润规模可观。",
+  "news": "近端新闻有三条线索。其一,纳斯达克例行发布截至 2026 年 12 月 15 日结算日的月中未平仓空头头寸数据,属常规公告,对基本面影响有限。其二,一家汽车厂商、一家酒店集团和一家家用品牌巨头加入纳斯达克100指数,这是年度指数调整的常规事件,可能体现其指数与上市业务的品牌影响力,但标题未涉及具体财务影响。其三,竞争对手洲际交易所(ICE)据报道大手笔押注债券交易的未来,意味着交易所与金融数据行业在固定收益电子化领域的竞争可能加剧,对纳斯达克是需要留意的同业动向。以上均为标题线索,未经核实。",
+  "risks": "一是位置风险:股价距 52 周高点仅 -2.4%、处于 93 分位,近 60 日已涨 25.32%,且缠论笔接近中枢上沿,前高附近若出现 MACD 背驰或量能衰减,易引发获利回吐。二是与 200 日均线 94.3676 的距离较大,一旦趋势松动,回撤空间可观。三是同业竞争:ICE 加码债券交易布局,可能在固定收益与数据业务上形成竞争压力。四是交易所收入通常与市场成交活跃度相关,若市场波动和成交回落,相关收入可能承压(此为一般性行业认识,并非当日数据)。 本文仅信息参考,非投资建议。",
+  "view": "看多:均线多头排列,SuperTrend 多头已延续约 44 个交易日,技术评分 85、RS 90,TD9 仅上行4、尚无衰竭信号,趋势面偏强;但股价位于 52 周 93 分位、接近前高与中枢上沿,宜关注前高附近的背驰迹象。",
   "sources": [
     {
       "title": "Yahoo Finance chart: NDAQ",
@@ -19,38 +19,47 @@
       "url": "https://finance.yahoo.com/quote/NDAQ/news/"
     },
     {
-      "title": "You Can Now Trade Stocks at 3 a.m. Please Don't.",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/now-trade-stocks-3-m-193502210.html"
+      "title": "SEC companyfacts CIK0001120193",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001120193.json"
     },
     {
-      "title": "Nasdaq Announces Annual Reconstitution of the Nasdaq-100 Index®",
-      "url": "https://finance.yahoo.com/markets/world-indices/articles/nasdaq-announces-annual-reconstitution-nasdaq-010000347.html"
+      "title": "Nasdaq Announces Mid-Month Open Short Interest Positions in Nasdaq Stocks as of Settlement Date December 15, 2026",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-announces-mid-month-open-192200515.html"
+    },
+    {
+      "title": "A Carmaker, a Hotel Group and a Household Brands Giant Join the Nasdaq-100",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/carmaker-hotel-group-household-brands-140000451.html"
     }
   ],
   "methodology": {
-    "td9": "下行1",
-    "week52": "距高 -5.6% · 84分位",
-    "supertrend": "多头·约 57 个交易日前翻转",
-    "chan": "上行笔，位于中枢内部，有背驰迹象",
+    "td9": "上行4",
+    "week52": "距高 -2.4% · 93分位",
+    "supertrend": "多头·约 44 个交易日前翻转",
+    "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
     "rs": 90,
     "data": {
       "td9": {
-        "dir": "down",
-        "count": 1
+        "dir": "up",
+        "count": 4
       },
       "week52": {
-        "from_high_pct": -5.6,
-        "percentile": 84
+        "from_high_pct": -2.4,
+        "percentile": 93
       },
       "supertrend": {
         "dir": "up",
-        "flip_bars": 57
+        "flip_bars": 44
       },
       "chan": {
         "stroke": "up",
-        "zone": "inside",
-        "divergence": true
+        "zone": "upper",
+        "divergence": false
       }
     }
+  },
+  "fundamentals": {
+    "quality": "截至 2026-09-30 的 10-Q 显示营收 70.63 亿美元、净利润 15.66 亿美元、EPS 2.76,盈利能力稳健。由于缺少历史对比和现金流数据,无法评估质量变化趋势。",
+    "catalysts": "纳斯达克100年度成分调整等指数业务事件,体现其指数品牌影响力;同业 ICE 在债券交易领域的动作,可能带动市场重新审视交易所板块的竞争格局。",
+    "verdict": "最近一期财报显示公司保持可观盈利,但缺少增速、估值与同业可比数据,基本面只能作为趋势判断的辅助,结论以技术面为主。"
   }
 }

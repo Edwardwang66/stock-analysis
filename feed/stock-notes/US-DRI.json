@@ -1,14 +1,14 @@
 {
   "symbol": "US:DRI",
-  "date": "2026-12-05",
-  "model": "OpenClaw notes (Actions)",
-  "producer": "openclaw-agent:stock-analyst",
+  "date": "2026-12-25",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "看多",
-  "thesis": "多头: Darden Restaurants 属于 Consumer Cyclical/Restaurants，当前进入看多清单，技术评分 80、RSI14 64.5；最新价约 243.13，20/50/200日均线约 235.29/220.00/208.72；TD9 下行1；52周位置 距高 -1.5%、95分位；SuperTrend(10,3) 多头·约 36 个交易日前翻转；缠论近似: 当前震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰。；feed/watchlist.json 必析池；同时属于当日 >=80 v2 看多清单。；近20/60交易日收益约 6.3%/17.2%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: UBS Adjusts Price Target on Darden Restaurants to $276 From $240, Maintains Buy Rating(MT Newswires)；How Many Shares of Starbucks, McDonald’s or Darden Pay $1,000 a Month in Dividends?(TIKR)；Four Corners Property Trust: 3 Key Takeaways for Long-Term Investors(Motley Fool)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "看多: TD9 下行1；52周位置 距高 -1.5%、95分位；SuperTrend(10,3) 多头·约 36 个交易日前翻转；缠论近似: 当前震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "多方逻辑:最新价 244.86 位于 20 日均线 238.7、50 日均线 229.5956 和 200 日均线 210.4455 之上,均线呈多头排列。近 60 日涨幅 25.5%,技术评分 80,相对强度 84,属于强趋势股。SuperTrend 为多头,约 48 个交易日前翻转,趋势已延续一段时间。缠论近似显示上行笔,暂未见明显 MACD 面积背驰。TD9 当前为上行 4,尚未进入 7–9 的短线衰竭区。空方逻辑:近 20 日仅涨 1.94%,动能较前期明显放缓。52 周位置距高点 -2.3%、处于 92 分位,缠论笔接近中枢上沿,说明股价已贴近区间顶部、面临前高压力。RSI14 为 61.2,虽未超买,但向上空间需要新的催化来打开。",
+  "earnings": "最近一期 SEC 数据来自截至 2026-08-30 的 10-Q:营收约 32.00 亿美元,净利润约 2.33 亿美元,EPS 为 2.04。这说明公司在该季度保持盈利。事实包没有同比数据、管理层指引或分业务品牌拆分,因此无法据此判断增速和利润率的变化方向。",
+  "news": "近端三条标题与达登本身的直接关联都较弱。TipRanks 的《3 Trending Stocks Analysts Are Watching Today and Why, Dec. 24》是泛泛的热门股盘点,未确认是否涉及达登的具体事件。Zacks 关于 Uber 与 Zoomcar 合作的文章与本公司无关。Trefis 讨论 Chipotle 估值是否偏高,只能间接反映市场对餐饮板块估值的关注。整体上没有看到公司层面的新增催化或利空线索。",
+  "risks": "第一,股价已处 52 周 92 分位、距高点仅 -2.3%,缠论笔又接近中枢上沿,若前高附近量能不足,容易出现回落或横盘消化。第二,20 日涨幅仅 1.94%,远低于 60 日的 25.5%,趋势动能在减弱,若跌破 20 日均线 238.7 一带,短线结构会转弱。第三,作为休闲正餐连锁,公司对消费者可支配支出、食材与人工成本较敏感(属一般性认识,非当日数据)。第四,下一份季报若不及市场预期,高位股价的回撤幅度可能放大。 本文仅信息参考,非投资建议。",
+  "view": "看多:均线多头排列、SuperTrend 多头延续、技术评分 80,且 TD9 仅上行 4、暂无背驰,趋势结构仍偏强;但股价已贴近 52 周高点与中枢上沿,短期更可能在前高附近震荡蓄势,需观察能否放量突破。",
   "sources": [
     {
       "title": "Yahoo Finance chart: DRI",
@@ -19,19 +19,47 @@
       "url": "https://finance.yahoo.com/quote/DRI/news/"
     },
     {
-      "title": "UBS Adjusts Price Target on Darden Restaurants to $276 From $240, Maintains Buy Rating",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/ubs-adjusts-price-target-darden-145532520.html"
+      "title": "SEC companyfacts CIK0000940944",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000940944.json"
     },
     {
-      "title": "How Many Shares of Starbucks, McDonald’s or Darden Pay $1,000 a Month in Dividends?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/many-shares-starbucks-mcdonald-darden-202030872.html"
+      "title": "3 Trending Stocks Analysts Are Watching Today and Why, Dec. 24",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/3-trending-stocks-analysts-watching-213434210.html"
+    },
+    {
+      "title": "Will Uber's Partnership With India's Zoomcar Be a Growth Catalyst?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/ubers-partnership-indias-zoomcar-growth-125800497.html"
     }
   ],
   "methodology": {
-    "td9": "下行1",
-    "week52": "距高 -1.5% · 95分位",
-    "supertrend": "多头·约 36 个交易日前翻转",
-    "chan": "震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "rs": 82
+    "td9": "上行4",
+    "week52": "距高 -2.3% · 92分位",
+    "supertrend": "多头·约 48 个交易日前翻转",
+    "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
+    "rs": 84,
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 4
+      },
+      "week52": {
+        "from_high_pct": -2.3,
+        "percentile": 92
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 48
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "upper",
+        "divergence": false
+      }
+    }
+  },
+  "fundamentals": {
+    "quality": "截至 2026-08-30 的 10-Q 显示,营收约 32.00 亿美元、净利润约 2.33 亿美元、EPS 2.04,单季盈利为正。事实包缺乏现金流、负债和历史对比数据,无法进一步评估盈利质量的趋势。",
+    "catalysts": "事实包中没有公司层面的明确催化新闻。一般而言,后续季报中的同店销售表现和成本控制情况会是市场关注重点,这一点属于一般性认识,并非来自当日数据。",
+    "verdict": "现有财报仅能确认公司处于盈利状态,缺乏增速与估值数据支撑更深入的基本面判断。当前的偏多倾向主要依据技术面与趋势强度。"
   }
 }

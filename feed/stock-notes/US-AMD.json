@@ -1,14 +1,14 @@
 {
   "symbol": "US:AMD",
-  "date": "2026-12-24",
-  "model": "rules",
-  "producer": "rule-notes",
+  "date": "2026-12-25",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "中性",
-  "thesis": "多头: AMD 属于 Technology/Semiconductors，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 487.62，20/50/200日均线约 446.36/489.60/455.27；TD9 上行5；52周位置 距高 -26.0%、64分位；SuperTrend(10,3) 多头·约 28 个交易日前翻转；缠论近似: 当前上行笔，位于中枢内部，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 7.5%/-19.8%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "最近 SEC 10-Q(2026-09-26) revenue=35.17B；net income=6.11B；diluted/basic EPS=3.69。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: Stock Market Today, Dec. 23: Nvidia Rises on Reports of $250 Billion SpaceX Chip Order(Motley Fool)；SpaceX Eyes $250 Billion Nvidia Chip Purchase in 2027(GuruFocus.com)；Trump Warns Chip Export Bill Could Trigger Major Trade War(GuruFocus.com)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 上行5；52周位置 距高 -26.0%、64分位；SuperTrend(10,3) 多头·约 28 个交易日前翻转；缠论近似: 当前上行笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "多方逻辑：最新价 481.1 已站上 20 日均线 450.078 和 200 日均线 456.6966，近 20 日上涨 16.41%，SuperTrend(10,3) 处于多头，约 29 个交易日前翻转。缠论近似显示当前为上行笔，暂未见明显的 MACD 面积背驰，相对强度字段 rs 为 96，说明短期修复动能较强。TD9 仅为下行1，远未到 7–9 的衰竭区间，短线计数层面没有衰竭提示。空方逻辑：股价仍低于 50 日均线 487.2388，近 60 日下跌 20.82%，中期跌幅尚未修复。52 周位置为距高点 -26.9%、处于 62 分位，离前高仍有明显距离。缠论上行笔已接近中枢上沿，这一带容易遇阻、出现反复，50 日均线也构成直接压力。",
+  "earnings": "最近一期 SEC 财报为截至 2026-09-26 的 10-Q：营收 351.66 亿美元，净利润 61.08 亿美元，每股收益 3.69 美元。单季营收已达数百亿美元级别，并保持可观的盈利，说明公司处在规模化盈利阶段。事实包里没有同比或环比数据，也没有管理层指引，所以无法据此判断增速方向。",
+  "news": "第一条标题称 SpaceX 据报计划大规模投入 AI 芯片，带动英伟达走高。这条线索指向 AI 算力需求的景气叙事，对 AMD 所在的 AI 加速器赛道可能有情绪层面的外溢，但标题并未提到 AMD 本身获得订单。第二条标题说 Jim Cramer 在英伟达与 AMD 之间做了区分，并对 CEO 提出直白的警示，具体内容和指向不明，暗示市场评论人对两家的看法存在分化。第三条为路透社的解读文章，介绍特朗普将签署的对华芯片限制法案的内容，这可能影响美国半导体公司在中国市场的销售空间，对 AMD 属于潜在的政策变量。以上均为标题线索，细节未经核实。",
+  "risks": "一是对华芯片限制法案落地后，AMD 面向中国的产品出货可能受到约束，具体影响要看法案条款。二是 AI 芯片叙事目前由英伟达主导，资金和订单若继续向龙头集中，AMD 的相对表现可能承压，标题中评论人对两家的区分也反映了这种分化。三是技术面上，股价仍在 50 日均线 487.2388 下方，缠论上行笔又接近中枢上沿，若在此受阻回落，60 日跌幅 20.82% 所代表的中期弱势可能延续。 本文仅信息参考,非投资建议。",
+  "view": "中性：短期修复动能强（SuperTrend 多头、上行笔、rs 96、TD9 仅下行1 无衰竭），但股价仍受 50 日均线压制、距 52 周高点 -26.9%，加上对华芯片限制的政策不确定性，倾向等待站稳 50 日均线后再确认趋势。",
   "sources": [
     {
       "title": "Yahoo Finance chart: AMD",
@@ -23,38 +23,43 @@
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json"
     },
     {
-      "title": "Stock Market Today, Dec. 23: Nvidia Rises on Reports of $250 Billion SpaceX Chip Order",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-23-231010383.html"
+      "title": "Stock Market Today, Dec. 24: Nvidia Stock Climbs as SpaceX Reportedly Plans $250 Billion AI Chip Spending Spree",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-24-222447302.html"
     },
     {
-      "title": "SpaceX Eyes $250 Billion Nvidia Chip Purchase in 2027",
-      "url": "https://finance.yahoo.com/technology/ai/articles/spacex-eyes-250-billion-nvidia-211814304.html"
+      "title": "Jim Cramer splits Nvidia and AMD stocks with blunt CEO warning",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/jim-cramer-splits-nvidia-amd-221700566.html"
     }
   ],
   "methodology": {
-    "td9": "上行5",
-    "week52": "距高 -26.0% · 64分位",
-    "supertrend": "多头·约 28 个交易日前翻转",
-    "chan": "上行笔，位于中枢内部，暂未见明显 MACD 面积背驰",
+    "td9": "下行1",
+    "week52": "距高 -26.9% · 62分位",
+    "supertrend": "多头·约 29 个交易日前翻转",
+    "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
     "rs": 96,
     "data": {
       "td9": {
-        "dir": "up",
-        "count": 5
+        "dir": "down",
+        "count": 1
       },
       "week52": {
-        "from_high_pct": -26.0,
-        "percentile": 64
+        "from_high_pct": -26.9,
+        "percentile": 62
       },
       "supertrend": {
         "dir": "up",
-        "flip_bars": 28
+        "flip_bars": 29
       },
       "chan": {
         "stroke": "up",
-        "zone": "inside",
+        "zone": "upper",
         "divergence": false
       }
     }
+  },
+  "fundamentals": {
+    "quality": "截至 2026-09-26 的 10-Q 显示，营收 351.66 亿美元，净利润 61.08 亿美元，每股收益 3.69 美元，盈利能力扎实。由于缺少历史期数据，无法评估增长趋势与利润率变化。",
+    "catalysts": "潜在催化来自 AI 芯片资本开支的景气叙事，例如标题提到的 SpaceX 大规模 AI 芯片投入计划。对华芯片限制法案则可能是负面变量。两者均为新闻线索，尚未核实。",
+    "verdict": "单季盈利规模可观，基本面支撑存在，但缺少增速、估值和同业对比数据，难以形成更强的基本面结论，宜结合政策进展和后续财报再做判断。"
   }
 }

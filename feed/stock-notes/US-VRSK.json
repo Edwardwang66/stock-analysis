@@ -1,0 +1,65 @@
+{
+  "symbol": "US:VRSK",
+  "date": "2026-12-25",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
+  "stance": "看多",
+  "thesis": "多头逻辑方面,价格 215.45 站在 20 日均线 206.4845、50 日均线 201.6976 和 200 日均线 187.1697 之上,均线呈多头排列。近 20 日涨 5.63%,近 60 日涨 29.84%,技术评分 80、相对强度 75,处在强趋势股区间。SuperTrend 为多头,约 49 个交易日前翻转,趋势已延续一段时间。52 周位置为距高点 -4.8%、84 分位,接近区间上部但尚未创新高。TD9 当前为上行 2,远未到 7–9 的短线衰竭区,计数层面没有过热信号。空头逻辑方面,缠论近似显示上行笔已接近中枢上沿并出现背驰迹象,说明上涨动能可能在减弱。60 日涨幅较大、RSI14 为 63.2,叠加距 52 周高点仅 -4.8% 的位置,前高附近可能出现震荡或回撤。",
+  "earnings": "最近一期 SEC 数据来自截至 2026-09-30 的 10-Q:营收 23.98 亿美元,净利润 6.82 亿美元,EPS 为 5.18。事实包没有给出这些数字是单季还是年初至今的累计口径,也没有同比数据,因此无法判断增速。仅从绝对值看,净利润相对营收的体量较大,符合市场对这类数据与分析服务公司高利润率的一般认识,但这一点是定性印象,并非来自当日数据的计算。",
+  "news": "近端新闻有三条。Zacks 的行业展望点名了 FactSet、Verisk 和 TransUnion,另一篇 Zacks 文章列出商业信息行业中值得关注的 3 只股票,说明该板块在卖方和媒体层面受到一定关注。Simply Wall St. 的文章以「Verisk 是否相对现金流存在折价」为题,讨论的是估值问题,标题本身并不构成结论。这几条都属于常规的评论或筛选类内容,并非公司层面的实质事件,只能作为情绪线索参考。",
+  "risks": "第一是技术面风险:缠论近似显示上行笔接近中枢上沿并有背驰迹象,而 60 日已上涨 29.84%,股价距 52 周高点仅 -4.8%,在前高附近存在动能衰减、转入震荡的可能。第二是数据限制:财报数字缺少同比与口径说明,基本面改善能否支撑这轮涨幅,本次无法验证。第三是业务层面的一般性认识(非当日数据):公司收入较依赖保险行业客户的数据与分析需求,保险业预算或监管变化可能影响其增长预期。 本文仅信息参考,非投资建议。",
+  "view": "看多:均线多头排列、SuperTrend 维持多头、技术评分 80,且 TD9 仅为上行 2,趋势结构完好;但缠论背驰迹象叠加接近 52 周高点,短期宜留意动能放缓。",
+  "sources": [
+    {
+      "title": "Yahoo Finance chart: VRSK",
+      "url": "https://finance.yahoo.com/quote/VRSK/chart/"
+    },
+    {
+      "title": "Yahoo Finance search/news: VRSK",
+      "url": "https://finance.yahoo.com/quote/VRSK/news/"
+    },
+    {
+      "title": "SEC companyfacts CIK0001442145",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001442145.json"
+    },
+    {
+      "title": "Zacks Industry Outlook Highlights FactSet, Verisk and TransUnion",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/zacks-industry-outlook-highlights-factset-070000324.html"
+    },
+    {
+      "title": "Is Verisk Analytics (VRSK) Trading At A Discount To Cash Flow?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/verisk-analytics-vrsk-trading-discount-051126343.html"
+    }
+  ],
+  "methodology": {
+    "td9": "上行2",
+    "week52": "距高 -4.8% · 84分位",
+    "supertrend": "多头·约 49 个交易日前翻转",
+    "chan": "上行笔，接近中枢上沿，有背驰迹象",
+    "rs": 75,
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 2
+      },
+      "week52": {
+        "from_high_pct": -4.8,
+        "percentile": 84
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 49
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "upper",
+        "divergence": true
+      }
+    }
+  },
+  "fundamentals": {
+    "quality": "截至 2026-09-30 的 10-Q 显示营收 23.98 亿美元、净利润 6.82 亿美元、EPS 5.18,盈利规模可观。由于缺少同比数据和口径说明,无法评估增长趋势与盈利质量的变化。",
+    "catalysts": "近端新闻以行业展望和个股筛选文章为主,另有一篇讨论现金流估值的文章,可能提升市场关注度,但均不是公司层面的实质催化事件。",
+    "verdict": "现有 SEC 数字显示公司盈利能力扎实,但缺少增速与估值数据,基本面只能作为趋势判断的辅助,无法单独支撑结论。"
+  }
+}

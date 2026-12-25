@@ -1,14 +1,14 @@
 {
   "symbol": "US:KMI",
-  "date": "2026-07-25",
-  "model": "OpenClaw notes (Actions)",
-  "producer": "openclaw-agent:stock-analyst",
+  "date": "2026-12-25",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "看多",
-  "thesis": "多头: Kinder Morgan 属于 Energy/Oil & Gas Midstream，当前进入看多清单，技术评分 80、RSI14 57.1；最新价约 32.86，20/50/200日均线约 32.36/32.30/30.35；TD9 上行2；52周位置 距高 -5.6%、79分位；SuperTrend(10,3) 空头·约 40 个交易日前翻转；缠论近似: 当前震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰。；feed/watchlist.json 必析池；同时属于当日 >=80 v2 看多清单。；近20/60交易日收益约 -0.5%/3.4%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Kinder Morgan (KMI) Q2 2026 Earnings Call Transcript(Motley Fool)；Kinder Morgan (KMI) Q2 Earnings: Taking a Look at Key Metrics Versus Estimates(Zacks)；Kinder Morgan (KMI) Stock Still Looks Undervalued Following Its 141% Run(Simply Wall St.)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "看多: TD9 上行2；52周位置 距高 -5.6%、79分位；SuperTrend(10,3) 空头·约 40 个交易日前翻转；缠论近似: 当前震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "看多一面,趋势结构完整:最新价 34.06 站在 20 日线 32.386、50 日线 32.3694 和 200 日线 32.1813 之上,近 20 日上涨 9.59%、近 60 日上涨 11.86%,技术评分 85 属强趋势区间,并在当日 80 分以上的看多清单中。方法论上,SuperTrend 为多头且约 1 个交易日前刚翻转,缠论近似为上行笔、暂未见明显 MACD 面积背驰,TD9 为上行5,尚未进入 7 及以上的短线衰竭区。看空或谨慎一面,52 周位置距高点仅 -2.2%、处于 91 分位,缠论显示已接近中枢上沿,上方空间可能受前高与中枢压制;RSI14 为 64.7,偏热但未超买。相对强度 RS 为 58,只是中等水平,说明这轮上涨的领先程度并不突出。另外,SuperTrend 刚翻转不久,多头信号尚待确认。",
+  "earnings": "事实包中最近一期 SEC 财报为 10-Q,截止日 2026-09-30:营收 127.34 亿美元,净利润 26.07 亿美元,EPS 1.17。数据没有说明这些数字是单季口径还是年初至今的累计口径,也没有提供同比或环比数据,因此无法据此判断增长趋势,只能确认这一期处于盈利状态。按一般认识,中游管道业务以收费型合同为主,利润波动通常小于上游油气公司,但这一点并非来自本次数据。",
+  "news": "近端新闻有三条,都不是直接针对 Kinder Morgan 的公司事件。第一条来自 Trefis,讨论同业 Energy Transfer 约 7% 的股息率在 19 美元附近是否值得逢低布局,反映市场对中游高股息标的的关注,可以视为板块情绪线索。第二条来自 Motley Fool,称国会可能在 2027 年给 AI 热潮踩刹车;由于市场常把天然气管道与数据中心电力需求联系起来,若这一叙事降温,可能影响相关题材的估值情绪。第三条来自 CNW Group,称天然气是今冬家庭取暖预算中的亮点,侧面指向天然气需求与价格环境。以上均为标题线索,未经核实。",
+  "risks": "第一,价格已接近 52 周高点(距高 -2.2%、91 分位),且缠论显示接近中枢上沿,若突破失败,容易回落到 32 附近的均线密集区,即 20 日、50 日、200 日线所在的位置;SuperTrend 刚翻转约 1 个交易日,也存在假突破的可能。第二,若市场对 AI 数据中心带动天然气需求的预期降温(参见国会可能限制 AI 的新闻线索),这部分题材溢价可能回吐。第三,天然气需求的季节性和政策监管变化会影响管道运量与情绪。第四,本次财报数据缺少增速和口径信息,难以判断基本面是否支撑当前的趋势强度。 本文仅信息参考,非投资建议。",
+  "view": "看多:KMI 均线多头排列、技术评分 85、SuperTrend 刚转多,TD9 上行5 尚未到衰竭区,趋势占优;但股价已逼近 52 周高点和中枢上沿,需观察能否有效突破。",
   "sources": [
     {
       "title": "Yahoo Finance chart: KMI",
@@ -19,19 +19,47 @@
       "url": "https://finance.yahoo.com/quote/KMI/news/"
     },
     {
-      "title": "Kinder Morgan (KMI) Q2 2026 Earnings Call Transcript",
-      "url": "https://finance.yahoo.com/m/67abf82f-9236-3e7f-b9b1-7bf41584444c/kinder-morgan-%28kmi%29-q2-2026.html"
+      "title": "SEC companyfacts CIK0001506307",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001506307.json"
     },
     {
-      "title": "Kinder Morgan (KMI) Q2 Earnings: Taking a Look at Key Metrics Versus Estimates",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/kinder-morgan-kmi-q2-earnings-223002193.html"
+      "title": "Is Energy Transfer's 7% Yield Worth Buying At $19?",
+      "url": "https://finance.yahoo.com/energy/articles/energy-transfers-7-yield-worth-153912687.html"
+    },
+    {
+      "title": "Congress Could Slam the Brakes on the AI Boom in 2027. Here's What That Means for These 3 Stocks.",
+      "url": "https://finance.yahoo.com/technology/ai/articles/congress-could-slam-brakes-ai-183501688.html"
     }
   ],
   "methodology": {
-    "td9": "上行2",
-    "week52": "距高 -5.6% · 79分位",
-    "supertrend": "空头·约 40 个交易日前翻转",
-    "chan": "震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "rs": 62
+    "td9": "上行5",
+    "week52": "距高 -2.2% · 91分位",
+    "supertrend": "多头·约 1 个交易日前翻转",
+    "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
+    "rs": 58,
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 5
+      },
+      "week52": {
+        "from_high_pct": -2.2,
+        "percentile": 91
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 1
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "upper",
+        "divergence": false
+      }
+    }
+  },
+  "fundamentals": {
+    "quality": "最近一期 10-Q(截止 2026-09-30)显示营收 127.34 亿美元、净利润 26.07 亿美元、EPS 1.17,公司处于盈利状态。由于缺少历史对比和口径说明,无法判断盈利质量的变化方向。",
+    "catalysts": "按一般认识而非当日数据,天然气需求(冬季取暖、发电及数据中心用电)是中游管道公司的潜在支撑;新闻中天然气取暖相关的标题与这一方向一致。",
+    "verdict": "财报数字显示公司盈利稳健,但缺少增速、估值与同业对比数据,基本面只能作为趋势判断的辅助;当前的看多倾向主要依据技术面。"
   }
 }

@@ -1,14 +1,14 @@
 {
   "symbol": "US:COR",
-  "date": "2026-12-15",
-  "model": "rules",
-  "producer": "rule-notes",
+  "date": "2026-12-25",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "看多",
-  "thesis": "多头: Cencora 属于 Healthcare/Medical Distribution，当前进入看多清单，技术评分 80、RSI14 56.8；最新价约 357.74，20/50/200日均线约 352.28/341.11/316.01；TD9 上行1；52周位置 距高 -5.1%、85分位；SuperTrend(10,3) 多头·约 43 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，有背驰迹象。；feed/watchlist.json 必析池；同时属于当日 >=80 v2 看多清单。；近20/60交易日收益约 2.4%/15.6%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Cencora Completes EyeSouth Partners Deal; Fiscal 2027 Guidance Reaffirmed(MT Newswires)；Cencora Completes EyeSouth Partners Transaction(Business Wire)；Barclays Adjusts Cencora Price Target to $425 From $415(MT Newswires)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "看多: TD9 上行1；52周位置 距高 -5.1%、85分位；SuperTrend(10,3) 多头·约 43 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "多头逻辑方面，股价 363.28 位于 20 日均线 354.74、50 日均线 346.5956 和 200 日均线 315.5912 之上，均线呈多头排列，近 20 日上涨 3.89%，近 60 日上涨 18.1%。技术评分 80，相对强度 RS 为 75，RSI14 为 60.9，尚未进入过热区。方法论上，SuperTrend 为多头，约 51 个交易日前翻转，趋势已延续一段时间；52 周位置为距高点 -3.6%、处于 90 分位，属于贴近年内高位的强势形态；TD9 当前为上行 2，远未到 7–9 的短线衰竭区间；缠论近似显示为上行笔，暂未见明显的 MACD 面积背驰。空头逻辑方面，缠论笔已接近中枢上沿，加上 52 周位置处于 90 分位、距高点仅 3.6%，上方可能面临前高附近的整理压力，短线追高的空间相对有限。",
+  "earnings": "最近一期 SEC 财报为截至 2026-09-30 的 10-K 年报：营收 3373.97 亿美元，净利润 34.84 亿美元，每股收益 17.95 美元。营收规模很大而净利润相对较小，这符合医药分销行业一般被认为是高周转、薄利润的商业模式（此为行业常识，并非当日数据）。本次事实包只有单期数字，没有同比数据，因此无法判断增长趋势。",
+  "news": "近端新闻线索有三条。其一，MT Newswires 标题称 Argus 将其对 Cencora 的预期价位由 380 美元上调至 410 美元，显示有卖方机构态度转积极，但这只是标题，具体理由未知。其二，Simply Wall St. 的文章讨论同业 Cardinal Health 上调 2027 年盈利指引后投资者可能如何反应，可视为医药分销行业景气度的侧面线索，可能对同板块情绪有带动作用，但并非 Cencora 自身的指引信息。其三，Motley Fool 比较 AbbVie 与 Vertex 在 2027 年哪只更值得看好，与 Cencora 关联较弱，仅反映医药板块的关注度。",
+  "risks": "第一，股价已处于 52 周 90 分位、距高点仅 3.6%，缠论笔又接近中枢上沿，若在前高附近放量受阻，可能出现回踩 20 日均线一带的整理。第二，医药分销业务利润率较薄，财报显示净利润相对营收规模很小，药品定价、主要客户合同或监管政策的变化可能对盈利造成较大影响（此为行业一般认识）。第三，当前积极情绪部分来自同业 Cardinal Health 上调指引带来的板块联动，如果同业或行业数据不及预期，板块情绪可能反向传导。第四，本次没有同比财报数据，基本面增长判断缺乏依据。 本文仅信息参考,非投资建议。",
+  "view": "看多：均线多头排列、SuperTrend 维持多头且 TD9 仅上行 2、缠论上行笔未见背驰，趋势结构健康，但股价贴近 52 周高位且接近中枢上沿，短线需留意前高附近的整理。",
   "sources": [
     {
       "title": "Yahoo Finance chart: COR",
@@ -19,38 +19,47 @@
       "url": "https://finance.yahoo.com/quote/COR/news/"
     },
     {
-      "title": "Cencora Completes EyeSouth Partners Deal; Fiscal 2027 Guidance Reaffirmed",
-      "url": "https://finance.yahoo.com/healthcare/articles/cencora-completes-eyesouth-partners-deal-224949614.html"
+      "title": "SEC companyfacts CIK0001140859",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001140859.json"
     },
     {
-      "title": "Cencora Completes EyeSouth Partners Transaction",
-      "url": "https://finance.yahoo.com/healthcare/articles/cencora-completes-eyesouth-partners-transaction-213000588.html"
+      "title": "Argus Adjusts Price Target on Cencora to $410 From $380",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/argus-adjusts-price-target-cencora-144000837.html"
+    },
+    {
+      "title": "How Investors May Respond To Cardinal Health (CAH) Raised 2027 Earnings Guidance",
+      "url": "https://finance.yahoo.com/healthcare/articles/investors-may-respond-cardinal-health-031236300.html"
     }
   ],
   "methodology": {
-    "td9": "上行1",
-    "week52": "距高 -5.1% · 85分位",
-    "supertrend": "多头·约 43 个交易日前翻转",
-    "chan": "上行笔，接近中枢上沿，有背驰迹象",
-    "rs": 73,
+    "td9": "上行2",
+    "week52": "距高 -3.6% · 90分位",
+    "supertrend": "多头·约 51 个交易日前翻转",
+    "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
+    "rs": 75,
     "data": {
       "td9": {
         "dir": "up",
-        "count": 1
+        "count": 2
       },
       "week52": {
-        "from_high_pct": -5.1,
-        "percentile": 85
+        "from_high_pct": -3.6,
+        "percentile": 90
       },
       "supertrend": {
         "dir": "up",
-        "flip_bars": 43
+        "flip_bars": 51
       },
       "chan": {
         "stroke": "up",
         "zone": "upper",
-        "divergence": true
+        "divergence": false
       }
     }
+  },
+  "fundamentals": {
+    "quality": "截至 2026-09-30 的 10-K 显示，营收 3373.97 亿美元，净利润 34.84 亿美元，EPS 17.95 美元，公司保持盈利，营收体量巨大但净利润占比较低，体现分销行业薄利多销的特征（行业特征为一般认识）；缺少多期数据，无法评估盈利趋势与稳定性。",
+    "catalysts": "近端线索包括 Argus 将预期价位由 380 美元上调至 410 美元，以及同业 Cardinal Health 上调 2027 年盈利指引可能带动的板块情绪，两者均来自新闻标题，尚待核实。",
+    "verdict": "在仅有单期财报数字的情况下，可确认公司盈利且规模庞大，配合强势的技术结构，倾向偏积极；但缺乏增速和估值数据，基本面结论的把握度有限。"
   }
 }

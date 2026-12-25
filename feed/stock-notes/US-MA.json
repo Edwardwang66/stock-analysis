@@ -1,14 +1,14 @@
 {
   "symbol": "US:MA",
-  "date": "2026-12-10",
-  "model": "OpenClaw notes (Actions)",
-  "producer": "openclaw-agent:stock-analyst",
+  "date": "2026-12-25",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "看多",
-  "thesis": "多头: Mastercard 属于 Financial Services/Credit Services，当前进入看多清单，技术评分 80、RSI14 64.1；最新价约 669.71，20/50/200日均线约 657.86/632.94/553.48；TD9 上行5；52周位置 距高 -1.8%、94分位；SuperTrend(10,3) 多头·约 44 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，有背驰迹象。；feed/watchlist.json 必析池；同时属于当日 >=80 v2 看多清单。；近20/60交易日收益约 1.4%/18.0%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: A Fintech VC Says AI and Stablecoins Make “a Perfect Storm” for Incumbents. Bad Sign for JPMorgan and Visa?(TIKR)；Which Dates Could Move Mastercard Stock The Most?(Trefis)；5 Best Wide Moat Stocks to Buy for 2027(Insider Monkey)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "看多: TD9 上行5；52周位置 距高 -1.8%、94分位；SuperTrend(10,3) 多头·约 44 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "多头逻辑方面,股价 685.49 位于 20 日均线 662.7265、50 日均线 647.534 和 200 日均线 559.5635 之上,均线呈多头排列。近 20 日涨 5.88%,近 60 日涨 21.63%,技术评分 80,相对强度 RS 为 88,属于强趋势区间。方法论上,52 周位置为距高点 0.0%、100 分位,即处在一年新高;SuperTrend 为多头,约 53 个交易日前翻转,趋势已延续一段时间;缠论近似为上行笔,暂未见明显 MACD 面积背驰。TD9 当前为上行 3,尚未进入 7–9 的短线衰竭区间。空头逻辑方面,缠论显示价格已接近中枢上沿,RSI14 为 65.2,接近偏热区域。处在 52 周高点意味着上方缺少参照,一旦动能放缓容易出现回踩;如果后续 TD9 计数推进到 7 以上,需要警惕短线衰竭。",
+  "earnings": "本次取得的 SEC 数据来自 10-Q:截至 2026-09-30 的一期营收为 274.82 亿美元,EPS 为 14.59。需要注意,净利润一项为 8.70 亿美元,但对应的期末日期是 2014-03-31,与营收、EPS 并非同一期,应视为数据错配,不能用来评估当期盈利或推算利润率。另外,10-Q 中的数字可能是单季口径,也可能是年初至今累计口径,事实包没有注明,因此本次无法据此判断增速或单季表现,只能说明数据显示公司营收规模与每股收益处于较高水平。",
+  "news": "近端标题有三条。Zacks 的「MasterCard (MA) Surpasses Market Returns」提示该股近期跑赢大盘,与技术面的强势相互印证,但属于常规的行情点评。Motley Fool 讨论美国运通信用卡违约率是否上升,是一条行业层面的线索,反映市场在关注消费信贷质量。不过 Mastercard 以支付网络业务为主,一般认为它受信用损失的直接影响小于发卡机构,更多是通过消费支出间接受影响。Trefis 关于 QUAL 质量因子 ETF 的文章与个股关联较弱,可能反映质量型资产受到关注。以上都只是标题线索,内容未经核实。",
+  "risks": "一是位置风险:股价位于 52 周最高点、100 分位,并接近缠论中枢上沿,短期涨幅已不小(60 日 21.63%),获利盘回吐可能带来回踩至 20 日均线附近的波动。二是消费信贷周期风险:新闻中关于信用卡违约率的讨论如果演变为消费放缓,可能拖累支付交易量预期。三是数据层面的风险:本次 SEC 净利润数据与当期错配,基本面判断的依据不完整。四是一般性认识中的监管与费率风险:支付网络长期面临交换费监管和反垄断审查,但当日数据并未涉及。 本文仅信息参考,非投资建议。",
+  "view": "看多:均线多头排列、SuperTrend 多头、处于 52 周新高且未见背驰,TD9 仅为上行 3,趋势仍完整;但价格已接近中枢上沿、RSI 偏高,短线追高的性价比下降,需留意回踩与后续 TD9 计数的变化。",
   "sources": [
     {
       "title": "Yahoo Finance chart: MA",
@@ -19,19 +19,47 @@
       "url": "https://finance.yahoo.com/quote/MA/news/"
     },
     {
-      "title": "A Fintech VC Says AI and Stablecoins Make “a Perfect Storm” for Incumbents. Bad Sign for JPMorgan and Visa?",
-      "url": "https://finance.yahoo.com/markets/crypto/articles/fintech-vc-says-ai-stablecoins-132236705.html"
+      "title": "SEC companyfacts CIK0001141391",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json"
     },
     {
-      "title": "Which Dates Could Move Mastercard Stock The Most?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/dates-could-move-mastercard-stock-131818085.html"
+      "title": "American Express Stock: Are Credit Card Delinquencies Rising?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/american-express-stock-credit-card-225002491.html"
+    },
+    {
+      "title": "MasterCard (MA) Surpasses Market Returns: Some Facts Worth Knowing",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/mastercard-ma-surpasses-market-returns-214503455.html"
     }
   ],
   "methodology": {
-    "td9": "上行5",
-    "week52": "距高 -1.8% · 94分位",
-    "supertrend": "多头·约 44 个交易日前翻转",
-    "chan": "上行笔，接近中枢上沿，有背驰迹象",
-    "rs": 88
+    "td9": "上行3",
+    "week52": "距高 0.0% · 100分位",
+    "supertrend": "多头·约 53 个交易日前翻转",
+    "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
+    "rs": 88,
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 3
+      },
+      "week52": {
+        "from_high_pct": 0.0,
+        "percentile": 100
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 53
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "upper",
+        "divergence": false
+      }
+    }
+  },
+  "fundamentals": {
+    "quality": "事实包显示最近一期 10-Q 营收 274.82 亿美元、EPS 14.59,规模与每股盈利水平较高。净利润数据与当期错配(期末为 2014-03-31),无法据此评估利润率。一般性认识上,支付网络商业模式轻资产、利润率高,但这一点并非来自当日数据。",
+    "catalysts": "短期线索来自跑赢大盘的市场关注度,以及行业对信用卡违约率的讨论;下一期财报能否提供口径一致的营收与净利润数据,是验证基本面的关键。",
+    "verdict": "现有 SEC 数据只能部分支持基本面向好的判断,营收与 EPS 规模可观,但净利润数据错配、口径不明,基本面结论需要等待完整数据确认,当前倾向主要由技术面驱动。"
   }
 }

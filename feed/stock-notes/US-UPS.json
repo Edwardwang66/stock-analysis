@@ -1,14 +1,14 @@
 {
   "symbol": "US:UPS",
-  "date": "2026-12-09",
-  "model": "OpenClaw notes (Actions)",
-  "producer": "openclaw-agent:stock-analyst",
+  "date": "2026-12-25",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "看多",
-  "thesis": "多头: United Parcel Service 属于 Industrials/Integrated Freight & Logistics，当前进入看多清单，技术评分 80、RSI14 57.3；最新价约 114.55，20/50/200日均线约 112.68/105.31/104.55；TD9 下行1；52周位置 距高 -6.4%、75分位；SuperTrend(10,3) 多头·约 35 个交易日前翻转；缠论近似: 当前震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰。；feed/watchlist.json 必析池；同时属于当日 >=80 v2 看多清单。；近20/60交易日收益约 3.2%/11.8%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: United Parcel Service (UPS) Stock Drops Despite Market Gains: Important Facts to Note(Zacks)；UPS Is Handling About 70% More Packages Than Normal. CEO Says Holiday Orders Are Meeting Retailers’ Forecasts(Benzinga)；Nike at $35 or UPS at $119: Which Beaten-Down Dividend Stock Could Make You Richer by 2031?(Motley Fool)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "看多: TD9 下行1；52周位置 距高 -6.4%、75分位；SuperTrend(10,3) 多头·约 35 个交易日前翻转；缠论近似: 当前震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "多方逻辑:最新价 115.13 站在 20 日均线 112.713、50 日均线 108.9738 和 200 日均线 104.59 之上,均线呈多头排列;近 20 日涨 3.88%、近 60 日涨 22.57%,技术评分 80,相对强度 75,在强趋势区间内。RSI14 为 60.3,尚未过热。TD9 当前为上行 4,还没到 7 及以上的短线衰竭区。52 周位置距高点 -5.9%,处在 76 分位,接近区间上沿但没有贴顶。缠论近似为上行笔,暂未见明显 MACD 面积背驰。空方逻辑:SuperTrend(10,3) 显示空头,约 10 个交易日前翻转,与均线结构的多头信号相互矛盾,说明近期出现过一段足以触发翻转的回落,趋势确认度打了折扣。缠论笔位于中枢内部,价格尚未有效脱离震荡区间,向上空间未经确认。",
+  "earnings": "最近一期 SEC 数据来自截至 2026-09-30 的 10-Q:营收 668.89 亿美元,净利润 26.31 亿美元,EPS 3.09。季度报告中的数字可能是单季口径,也可能是年初至今的累计口径,事实包没有注明。由于缺少上年同期数据和公司指引,本次无法判断增速和利润率的变化方向。目前只能确认公司在该期处于盈利状态。",
+  "news": "近端新闻有三条。Zacks 的标题称 UPS 跑赢大盘,与近期的价格强势相互印证,属于跟踪型报道。Motley Fool 讨论 UPS 股票在 2027 年是否比一年期国债更值得配置,TIKR 则把 UPS 与星巴克放在一起,比较哪只更适合退休人士作为股息股。后两条说明市场关注点集中在股息收益属性,也暗示有人在拿它和无风险收益比较。这些只是标题线索,不代表已核实的结论,也没有涉及具体的经营事件。",
+  "risks": "第一个风险是信号分歧:SuperTrend 约 10 个交易日前翻为空头,而均线和缠论偏多。如果价格回落跌破 20 日均线 112.713 附近,空头信号可能得到强化。第二,近 60 日已涨 22.57%,且仍处在缠论中枢内部,短期获利回吐的压力不容忽视。第三,新闻焦点落在股息与国债的比较上,意味着利率环境变化可能直接影响这类收益型股票的吸引力。第四,作为综合物流企业,包裹量和大客户结构变化等行业因素属于一般性认识,本次数据没有提供相关信息,需要另行跟踪。 本文仅信息参考,非投资建议。",
+  "view": "看多:均线多头排列、技术评分 80、TD9 仅上行 4 且未见背驰,中期趋势偏强;但 SuperTrend 空头翻转和价格仍在中枢内部提示确认不足,宜视作谨慎偏多。",
   "sources": [
     {
       "title": "Yahoo Finance chart: UPS",
@@ -19,19 +19,47 @@
       "url": "https://finance.yahoo.com/quote/UPS/news/"
     },
     {
-      "title": "United Parcel Service (UPS) Stock Drops Despite Market Gains: Important Facts to Note",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/united-parcel-ups-stock-drops-220002495.html"
+      "title": "SEC companyfacts CIK0001090727",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001090727.json"
     },
     {
-      "title": "UPS Is Handling About 70% More Packages Than Normal. CEO Says Holiday Orders Are Meeting Retailers’ Forecasts",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/ups-handling-70-more-packages-164048389.html"
+      "title": "United Parcel Service (UPS) Exceeds Market Returns: Some Facts to Consider",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/united-parcel-ups-exceeds-market-220003055.html"
+    },
+    {
+      "title": "Is UPS Stock a Better Buy Than a 1-Year Treasury for 2027?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/ups-stock-better-buy-1-213802738.html"
     }
   ],
   "methodology": {
-    "td9": "下行1",
-    "week52": "距高 -6.4% · 75分位",
-    "supertrend": "多头·约 35 个交易日前翻转",
-    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
-    "rs": 72
+    "td9": "上行4",
+    "week52": "距高 -5.9% · 76分位",
+    "supertrend": "空头·约 10 个交易日前翻转",
+    "chan": "上行笔，位于中枢内部，暂未见明显 MACD 面积背驰",
+    "rs": 75,
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 4
+      },
+      "week52": {
+        "from_high_pct": -5.9,
+        "percentile": 76
+      },
+      "supertrend": {
+        "dir": "down",
+        "flip_bars": 10
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "inside",
+        "divergence": false
+      }
+    }
+  },
+  "fundamentals": {
+    "quality": "截至 2026-09-30 的 10-Q 显示营收 668.89 亿美元、净利润 26.31 亿美元、EPS 3.09,公司保持盈利;缺少历史对比,无法评价质量趋势。",
+    "catalysts": "新闻线索集中在跑赢大盘和股息吸引力上,没有具体的经营催化事件;下一期财报是可观察的节点。",
+    "verdict": "仅凭单期数字只能确认盈利,基本面判断依据有限,当前倾向主要由技术面驱动。"
   }
 }
