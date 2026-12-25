@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-24T23:36:31+00:00",
+  "generated_at": "2026-12-25T23:35:00+00:00",
   "method": "deterministic",
   "counts": {
     "confirmed": 10,
@@ -9,27 +9,26 @@
   },
   "alerts": [
     "cost-vs-signal",
-    "deflated-sharpe",
-    "notes-coverage"
+    "deflated-sharpe"
   ],
   "results": [
     {
       "id": "book-identity",
       "question": "持仓簿的自报汇总能否由逐仓权重复算",
       "status": "confirmed",
-      "claim": "逐仓复算:毛杠杆 0.3595(自报 0.359)、净敞口 0.0121(自报 0.0121),多/空 19/28(自报 19/28)。自报与复算一致。",
+      "claim": "逐仓复算:毛杠杆 0.3567(自报 0.357)、净敞口 0.0229(自报 0.0229),多/空 19/28(自报 19/28)。自报与复算一致。",
       "evidence": [
         {
           "artifact": "signals/latest.json",
           "field": "positions[].weight",
           "value": "47 条",
-          "asof": "2026-12-23"
+          "asof": "2026-12-24"
         },
         {
           "artifact": "signals/latest.json",
           "field": "gross_leverage",
-          "value": 0.359,
-          "asof": "2026-12-23"
+          "value": 0.357,
+          "asof": "2026-12-24"
         }
       ],
       "sample": null,
@@ -39,10 +38,10 @@
       "id": "book-vs-breaker",
       "question": "被熔断的标的是否还在持仓簿里",
       "status": "confirmed",
-      "claim": "来源报告列出 66 只被熔断的标的;其中 19 只的存量仍在持仓簿里 ['ADI', 'AEP', 'AMAT', 'AVGO', 'BKNG', 'BMY', 'CHTR', 'COST', 'CSCO', 'EOG', 'EQIX', 'ETN', 'O', 'PEP', 'PSA', 'TSLA', 'TXN', 'UNP', 'VZ'],合计毛权重 0.0697。熔断只把目标仓位置零,存量按交易速率逐日退出,不会当天清零。与报告披露的一致。",
+      "claim": "来源报告列出 68 只被熔断的标的;其中 20 只的存量仍在持仓簿里 ['ADI', 'AEP', 'AMAT', 'AMGN', 'AVGO', 'BMY', 'CHTR', 'COST', 'CSCO', 'EOG', 'ETN', 'MSFT', 'O', 'PEP', 'PSA', 'SBUX', 'TSLA', 'TXN', 'UNP', 'VZ'],合计毛权重 0.0613。熔断只把目标仓位置零,存量按交易速率逐日退出,不会当天清零。与报告披露的一致。",
       "evidence": [
         {
-          "artifact": "reports/routine-2026-12-24T2231Z",
+          "artifact": "reports/routine-2026-12-25T2234Z",
           "field": "alerts[code=cointegration_breaker].all_tickers",
           "value": [
             "AAPL",
@@ -51,11 +50,11 @@
             "ADI",
             "AEP",
             "AMAT",
+            "AMGN",
             "AMZN",
             "AVGO",
             "AXP",
             "BA",
-            "BKNG",
             "BMY",
             "C",
             "CAT",
@@ -71,9 +70,9 @@
             "ECL",
             "EMR",
             "EOG",
-            "EQIX",
             "ETN",
             "GOOGL",
+            "HD",
             "INTU",
             "ISRG",
             "JPM",
@@ -83,8 +82,8 @@
             "MDLZ",
             "MO",
             "MRK",
+            "MSFT",
             "MU",
-            "NEE",
             "NKE",
             "NVDA",
             "O",
@@ -97,7 +96,9 @@
             "PLD",
             "PNC",
             "PSA",
+            "PSX",
             "RTX",
+            "SBUX",
             "SCHW",
             "SO",
             "SPGI",
@@ -112,7 +113,7 @@
             "VZ",
             "WFC"
           ],
-          "asof": "2026-12-23"
+          "asof": "2026-12-24"
         },
         {
           "artifact": "signals/latest.json",
@@ -121,24 +122,25 @@
             "ADI",
             "AEP",
             "AMAT",
+            "AMGN",
             "AVGO",
-            "BKNG",
             "BMY",
             "CHTR",
             "COST",
             "CSCO",
             "EOG",
-            "EQIX",
             "ETN",
+            "MSFT",
             "O",
             "PEP",
             "PSA",
+            "SBUX",
             "TSLA",
             "TXN",
             "UNP",
             "VZ"
           ],
-          "asof": "2026-12-23"
+          "asof": "2026-12-24"
         }
       ],
       "sample": null,
@@ -148,13 +150,13 @@
       "id": "book-mean-reversion",
       "question": "持仓簿里有多少敞口按自身指标并不均值回归",
       "status": "confirmed",
-      "claim": "47 个带 hurst 的仓位里 12 个 hurst ≥ 0.5,占毛杠杆 25%。半衰期中位数 6.8 天,即这本簿的自然持有期。",
+      "claim": "47 个带 hurst 的仓位里 12 个 hurst ≥ 0.5,占毛杠杆 18%。半衰期中位数 6.9 天,即这本簿的自然持有期。",
       "evidence": [
         {
           "artifact": "signals/latest.json",
           "field": "positions[].hurst",
           "value": "12/47 ≥ 0.5",
-          "asof": "2026-12-23"
+          "asof": "2026-12-24"
         }
       ],
       "sample": 47,
@@ -164,16 +166,16 @@
       "id": "cost-vs-signal",
       "question": "引擎是没有信号,还是信号扛不住成本",
       "status": "confirmed",
-      "claim": "最近 40 份例行报告里 40 份毛 Sharpe 为正而净 Sharpe ≤ 0。最新一份:毛 0.017、净 -0.347、年化成本 0.0111。换手与成本的秩相关 +0.98(n=40),是相关不是因果。",
+      "claim": "最近 40 份例行报告里 40 份毛 Sharpe 为正而净 Sharpe ≤ 0。最新一份:毛 0.021、净 -0.343、年化成本 0.0111。换手与成本的秩相关 +0.96(n=40),是相关不是因果。",
       "evidence": [
         {
-          "artifact": "reports/routine-2026-12-24T2231Z.json",
+          "artifact": "reports/routine-2026-12-25T2234Z.json",
           "field": "engine.gross.sharpe / engine.net.sharpe",
           "value": [
-            0.017162804055929685,
-            -0.3468305678426989
+            0.020898114819661816,
+            -0.34271719446273463
           ],
-          "asof": "2026-12-23"
+          "asof": "2026-12-24"
         }
       ],
       "sample": 40,
@@ -183,21 +185,21 @@
       "id": "deflated-sharpe",
       "question": "引擎的 Sharpe 能否与零技巧区分",
       "status": "confirmed",
-      "claim": "最近 40 份报告里 40 份 dsr < 0.05(最新 0.00015),即这些期的 Sharpe 与「零真实技巧」不可区分。最新一份扣成本后的年化 Sharpe 是 -0.35。n_trials 只出现过 [200]:试验次数是固定值,不随实际搜索规模变化。",
+      "claim": "最近 40 份报告里 40 份 dsr < 0.05(最新 0.00016),即这些期的 Sharpe 与「零真实技巧」不可区分。最新一份扣成本后的年化 Sharpe 是 -0.34。n_trials 只出现过 [200]:试验次数是固定值,不随实际搜索规模变化。",
       "evidence": [
         {
-          "artifact": "reports/routine-2026-12-24T2231Z.json",
+          "artifact": "reports/routine-2026-12-25T2234Z.json",
           "field": "engine.deflated_sharpe.dsr",
-          "value": 0.0001499834119051413,
-          "asof": "2026-12-23"
+          "value": 0.00015618764287422815,
+          "asof": "2026-12-24"
         },
         {
-          "artifact": "reports/routine-2026-12-24T2231Z.json",
+          "artifact": "reports/routine-2026-12-25T2234Z.json",
           "field": "engine.deflated_sharpe.n_trials",
           "value": [
             200
           ],
-          "asof": "2026-12-23"
+          "asof": "2026-12-24"
         }
       ],
       "sample": 40,
@@ -207,13 +209,13 @@
       "id": "holdout-gap",
       "question": "holdout 相对训练段的表现差距",
       "status": "confirmed",
-      "claim": "最新一份 holdout − train 的 Sharpe 差为 -0.3656(train -0.2004 → holdout -0.5660,holdout 起点 2025-01-01)。最近 40 份的线性趋势 +0.00058/份。holdout 起点是事后指定的切点,不是预注册的真 holdout。",
+      "claim": "最新一份 holdout − train 的 Sharpe 差为 -0.3763(train -0.1914 → holdout -0.5677,holdout 起点 2025-01-01)。最近 40 份的线性趋势 +0.00064/份。holdout 起点是事后指定的切点,不是预注册的真 holdout。",
       "evidence": [
         {
-          "artifact": "reports/routine-2026-12-24T2231Z.json",
+          "artifact": "reports/routine-2026-12-25T2234Z.json",
           "field": "engine.holdout.sharpe - engine.train.sharpe",
-          "value": -0.365587,
-          "asof": "2026-12-23"
+          "value": -0.376315,
+          "asof": "2026-12-24"
         }
       ],
       "sample": 40,
@@ -233,13 +235,13 @@
             "shadow": 0,
             "reject": 120
           },
-          "asof": "2026-12-24T22:31:29Z"
+          "asof": "2026-12-25T22:34:57Z"
         },
         {
           "artifact": "factory/candidates.json",
           "field": "candidates[].t_stat",
           "value": "120/120 有值",
-          "asof": "2026-12-24T22:31:29Z"
+          "asof": "2026-12-25T22:34:57Z"
         }
       ],
       "sample": 120,
@@ -271,7 +273,7 @@
       "id": "notes-coverage",
       "question": "个股解读覆盖到哪天,由谁撰写",
       "status": "confirmed",
-      "claim": "自选池 126 只里 109 只有最新日 2026-12-24 的解读(87%),没跟上的:['US:ANET', 'US:CAH', 'US:COR', 'US:CTAS', 'US:DHR', 'US:DRI', 'US:GD', 'US:KMI', 'US:MA', 'US:MCK']…。最新解读的来源:{'model-notes': 105, 'rule-notes': 4}。索引里另有 321 份解读的标的已不在自选池,最早停在 2026-06-16,个股页仍会显示这些旧解读。",
+      "claim": "自选池 126 只里 126 只有最新日 2026-12-25 的解读(100%)。最新解读的来源:{'model-notes': 123, 'rule-notes': 3}。索引里另有 321 份解读的标的已不在自选池,最早停在 2026-06-16,个股页仍会显示这些旧解读。",
       "evidence": [
         {
           "artifact": "watchlist.json",
@@ -282,78 +284,78 @@
         {
           "artifact": "stock-notes/index.json",
           "field": "symbols[].date",
-          "value": "109 只为 2026-12-24",
-          "asof": "2026-12-24T01:13:51Z"
+          "value": "126 只为 2026-12-25",
+          "asof": "2026-12-25T01:15:51Z"
         }
       ],
       "sample": null,
-      "alert": true
+      "alert": false
     },
     {
       "id": "freshness",
       "question": "各数据面板实际有多旧",
       "status": "confirmed",
-      "claim": "10 个可判断日期的面板里 1 个超过 4 天(已留出周末):{'funds_13f': 38.98}。13F 按季度披露,不按这条线判断。",
+      "claim": "10 个可判断日期的面板里 1 个超过 4 天(已留出周末):{'funds_13f': 39.98}。13F 按季度披露,不按这条线判断。",
       "evidence": [
         {
           "artifact": "(面板 crypto_state)",
           "field": "age_days",
           "value": 0.06,
-          "asof": "2026-12-24T22:14:12Z"
+          "asof": "2026-12-25T22:12:15Z"
         },
         {
           "artifact": "(面板 funds_13f)",
           "field": "age_days",
-          "value": 38.98,
+          "value": 39.98,
           "asof": "2026-11-16"
         },
         {
           "artifact": "(面板 intraday)",
           "field": "age_days",
           "value": 0.45,
-          "asof": "2026-12-24T12:42:53+00:00"
+          "asof": "2026-12-25T12:41:49+00:00"
         },
         {
           "artifact": "(面板 market_history)",
           "field": "age_days",
           "value": 0.03,
-          "asof": "2026-12-24T22:46:41+00:00"
+          "asof": "2026-12-25T22:49:52+00:00"
         },
         {
           "artifact": "(面板 market_state)",
           "field": "age_days",
           "value": 1.98,
-          "asof": "2026-12-23"
+          "asof": "2026-12-24"
         },
         {
           "artifact": "(面板 research)",
           "field": "age_days",
           "value": 1.0,
-          "asof": "2026-12-23T23:36:00+00:00"
+          "asof": "2026-12-24T23:36:31+00:00"
         },
         {
           "artifact": "(面板 rs_ranks)",
           "field": "age_days",
-          "value": 0.98,
+          "value": 1.98,
           "asof": "2026-12-24"
         },
         {
           "artifact": "(面板 screener)",
           "field": "age_days",
-          "value": 0.98,
+          "value": 1.98,
           "asof": "2026-12-24"
         },
         {
           "artifact": "(面板 signals_book)",
           "field": "age_days",
           "value": 1.98,
-          "asof": "2026-12-23"
+          "asof": "2026-12-24"
         },
         {
           "artifact": "(面板 stock_notes)",
           "field": "age_days",
           "value": 0.93,
-          "asof": "2026-12-24T01:13:51Z"
+          "asof": "2026-12-25T01:15:51Z"
         }
       ],
       "sample": null,
