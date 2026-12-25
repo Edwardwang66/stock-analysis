@@ -1,32 +1,32 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-25T18:13:06Z",
+  "updated_at": "2026-12-25T18:24:27Z",
   "freshness": {
-    "last_report_at": "2026-12-25T18:13:05Z",
+    "last_report_at": "2026-12-25T18:24:26Z",
     "market_data_asof": "2026-12-24",
     "report_age_hours": 0.0,
-    "data_age_days": 1.76,
+    "data_age_days": 1.77,
     "stale": false,
     "sources": {
       "signals_book": {
         "exists": true,
         "asof": "2026-12-24",
-        "age_days": 1.76
+        "age_days": 1.77
       },
       "market_state": {
         "exists": true,
         "asof": "2026-12-24",
-        "age_days": 1.76
+        "age_days": 1.77
       },
       "screener": {
         "exists": true,
         "asof": "2026-12-24",
-        "age_days": 1.76
+        "age_days": 1.77
       },
       "rs_ranks": {
         "exists": true,
         "asof": "2026-12-24",
-        "age_days": 1.76
+        "age_days": 1.77
       },
       "stock_notes": {
         "exists": true,
@@ -36,22 +36,22 @@
       "intraday": {
         "exists": true,
         "asof": "2026-12-25T12:41:49+00:00",
-        "age_days": 0.23
+        "age_days": 0.24
       },
       "market_history": {
         "exists": true,
         "asof": "2026-12-25T07:33:16+00:00",
-        "age_days": 0.44
+        "age_days": 0.45
       },
       "funds_13f": {
         "exists": true,
         "asof": "2026-11-16",
-        "age_days": 39.76
+        "age_days": 39.77
       },
       "crypto_state": {
         "exists": true,
         "asof": "2026-12-25T18:13:04Z",
-        "age_days": 0.0
+        "age_days": 0.01
       },
       "research": {
         "exists": true,
@@ -61,24 +61,24 @@
     }
   },
   "latest": {
-    "report": "reports/routine-2026-12-25T1724Z.json",
+    "report": "reports/routine-2026-12-25T1824Z.json",
     "signals": "signals/latest.json",
     "market": "market/state.json",
     "factory": "factory/candidates.json",
-    "net_sharpe": -0.3427171944627343,
+    "net_sharpe": -0.3427171944627344,
     "verdict": "holdout(2025-01-01起)净 Sharpe=-0.57≤0 —— 终检不过,按 R4/R5 应淘汰;全样本净 Sharpe=-0.34≤0(净成本是唯一货币 R4)"
   },
   "stats": {
-    "total_reports": 516,
+    "total_reports": 517,
     "archived_reports": 1539,
     "by_kind": {
-      "routine": 450,
+      "routine": 451,
       "manual": 55,
       "openclaw": 11
     },
     "by_producer": {
+      "github-actions-routine": 160,
       "hyperliquid-monitor": 291,
-      "github-actions-routine": 159,
       "factor-factory-local": 38,
       "study-downshift": 7,
       "study-pbo": 7,
@@ -91,7 +91,7 @@
       "openclaw-agent:crowding-monitor": 2,
       "openclaw-agent:residual-analyst": 3
     },
-    "last_24h": 23,
+    "last_24h": 22,
     "last_7d": 138
   },
   "timeline": {
@@ -156,9 +156,24 @@
     "2026-12-22": 22,
     "2026-12-23": 22,
     "2026-12-24": 22,
-    "2026-12-25": 14
+    "2026-12-25": 15
   },
   "reports": [
+    {
+      "id": "routine-2026-12-25T1824Z",
+      "kind": "routine",
+      "produced_at": "2026-12-25T18:24:26Z",
+      "asof_data": "2026-12-24",
+      "producer": "github-actions-routine",
+      "agent_role": "engine",
+      "net_sharpe": -0.3427171944627344,
+      "verdict": "holdout(2025-01-01起)净 Sharpe=-0.57≤0 —— 终检不过,按 R4/R5 应淘汰;全样本净 Sharpe=-0.34≤0(净成本是唯一货币 R4)",
+      "n_alerts": 1,
+      "n_candidates": 0,
+      "contribution_type": "signal_refresh",
+      "contribution_summary": "刷新做多做空簿(多 19/空 28),净 Sharpe -0.34;市场 neutral、广度 0.461、拥挤 0.246。",
+      "path": "reports/routine-2026-12-25T1824Z.json"
+    },
     {
       "id": "hl-monitor-2026-12-25T1813Z",
       "kind": "routine",
@@ -1043,24 +1058,19 @@
       "contribution_type": "new_factor",
       "contribution_summary": "本仓公式因子工厂实跑:预注册 N=304,0 过 train 门控,0 过 holdout 终检进 shadow。",
       "path": "reports/factory-local-2026-12-22T2232Z.json"
-    },
-    {
-      "id": "routine-2026-12-22T2232Z",
-      "kind": "routine",
-      "produced_at": "2026-12-22T22:32:43Z",
-      "asof_data": "2026-12-21",
-      "producer": "github-actions-routine",
-      "agent_role": "engine",
-      "net_sharpe": -0.3550065532466031,
-      "verdict": "holdout(2025-01-01起)净 Sharpe=-0.59≤0 —— 终检不过,按 R4/R5 应淘汰;全样本净 Sharpe=-0.36≤0(净成本是唯一货币 R4)",
-      "n_alerts": 1,
-      "n_candidates": 0,
-      "contribution_type": "signal_refresh",
-      "contribution_summary": "刷新做多做空簿(多 19/空 27),净 Sharpe -0.36;市场 risk_off、广度 0.322、拥挤 0.242。",
-      "path": "reports/routine-2026-12-22T2232Z.json"
     }
   ],
   "contributions": [
+    {
+      "at": "2026-12-25T18:24:26Z",
+      "producer": "github-actions-routine",
+      "id": "routine-2026-12-25T1824Z",
+      "type": "signal_refresh",
+      "summary": "刷新做多做空簿(多 19/空 28),净 Sharpe -0.34;市场 neutral、广度 0.461、拥挤 0.246。",
+      "candidates_proposed": 0,
+      "candidates_accepted": 0,
+      "net_sharpe_delta": -0.0
+    },
     {
       "at": "2026-12-25T18:13:05Z",
       "producer": "hyperliquid-monitor",
@@ -1712,13 +1722,6 @@
       "id": "hl-monitor-2026-12-22T0214Z",
       "type": "regime_update",
       "summary": "HL 衍生品情报:20 流动永续持仓面,跨所错位 79,HIP-3 24/7 资产 129。"
-    },
-    {
-      "at": "2026-12-22T00:15:19Z",
-      "producer": "hyperliquid-monitor",
-      "id": "hl-monitor-2026-12-22T0015Z",
-      "type": "regime_update",
-      "summary": "HL 衍生品情报:20 流动永续持仓面,跨所错位 81,HIP-3 24/7 资产 129。"
     }
   ]
 }
