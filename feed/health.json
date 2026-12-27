@@ -1,18 +1,28 @@
 {
-  "checked_at": "2026-12-26T21:00:53Z",
+  "checked_at": "2026-12-27T09:01:48Z",
   "ok": true,
   "critical": 0,
-  "warn": 2,
+  "warn": 4,
   "issues": [
     {
       "level": "warn",
       "code": "aging",
-      "message": "screener 已 2.9 天未更新(SLA 2d)"
+      "message": "signals_book 已 3.4 天未更新(SLA 3d)"
     },
     {
       "level": "warn",
       "code": "aging",
-      "message": "rs_ranks 已 2.9 天未更新(SLA 2d)"
+      "message": "market_state 已 3.4 天未更新(SLA 3d)"
+    },
+    {
+      "level": "warn",
+      "code": "aging",
+      "message": "screener 已 3.4 天未更新(SLA 2d)"
+    },
+    {
+      "level": "warn",
+      "code": "aging",
+      "message": "rs_ranks 已 3.4 天未更新(SLA 2d)"
     },
     {
       "level": "info",
@@ -24,52 +34,52 @@
     "signals_book": {
       "exists": true,
       "asof": "2026-12-24",
-      "age_days": 2.88
+      "age_days": 3.38
     },
     "market_state": {
       "exists": true,
       "asof": "2026-12-24",
-      "age_days": 2.88
+      "age_days": 3.38
     },
     "screener": {
       "exists": true,
       "asof": "2026-12-24",
-      "age_days": 2.88
+      "age_days": 3.38
     },
     "rs_ranks": {
       "exists": true,
       "asof": "2026-12-24",
-      "age_days": 2.88
+      "age_days": 3.38
     },
     "stock_notes": {
       "exists": true,
       "asof": "2026-12-26T01:18:26Z",
-      "age_days": 0.82
+      "age_days": 1.32
     },
     "intraday": {
       "exists": true,
       "asof": "2026-12-25T12:41:49+00:00",
-      "age_days": 1.35
+      "age_days": 1.85
     },
     "market_history": {
       "exists": true,
       "asof": "2026-12-25T22:49:52+00:00",
-      "age_days": 0.92
+      "age_days": 1.42
     },
     "funds_13f": {
       "exists": true,
       "asof": "2026-11-16",
-      "age_days": 40.88
+      "age_days": 41.38
     },
     "crypto_state": {
       "exists": true,
-      "asof": "2026-12-26T20:12:20Z",
+      "asof": "2026-12-27T08:12:50Z",
       "age_days": 0.03
     },
     "research": {
       "exists": true,
       "asof": "2026-12-25T23:35:00+00:00",
-      "age_days": 0.89
+      "age_days": 1.39
     }
   }
 }
