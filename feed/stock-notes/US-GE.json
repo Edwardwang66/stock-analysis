@@ -1,14 +1,14 @@
 {
   "symbol": "US:GE",
-  "date": "2026-08-12",
-  "model": "OpenClaw notes (Actions)",
-  "producer": "openclaw-agent:stock-analyst",
+  "date": "2026-12-29",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "看多",
-  "thesis": "多头: GE Aerospace 属于 Industrials/Aerospace & Defense，当前进入看多清单，技术评分 80、RSI14 55.7；最新价约 368.06，20/50/200日均线约 358.93/353.68/317.59；TD9 下行2；52周位置 距高 -5.3%、83分位；SuperTrend(10,3) 多头·约 6 个交易日前翻转；缠论近似: 当前震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰。；feed/watchlist.json 必析池；同时属于当日 >=80 v2 看多清单。；近20/60交易日收益约 4.1%/26.2%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Move Over, GE Aerospace: This Aerospace Stock Deserves Your Attention Instead(Motley Fool)；GD vs. GE: Which Stock Is the Better Value Option?(Zacks)；Global Gas Turbine Orders Hit Record High as Power Demand Surges(Oilprice.com)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "看多: TD9 下行2；52周位置 距高 -5.3%、83分位；SuperTrend(10,3) 多头·约 6 个交易日前翻转；缠论近似: 当前震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "多方逻辑：股价359.23高于20日均线338.708、50日均线324.7092和200日均线324.9579，近20日涨13.33%、近60日涨15.03%，技术评分80，RS为65，趋势结构偏强。SuperTrend为多头，约37个交易日前翻转。缠论近似显示上行笔，暂未见明显MACD面积背驰。TD9为上行5，尚未进入7及以上的短线衰竭区。52周位置距高点-7.6%、处于75分位，上方仍有回补高点的空间。空方逻辑：缠论笔已接近中枢上沿，能否有效突破有待确认。RSI14为62.9，虽未超买，但短期涨幅已较集中。TD9若继续计数到7–9，需要留意短线衰竭。此外，新闻线索中有机构给出罕见的看空评级，市场分歧值得关注。",
+  "earnings": "最近一期SEC数据来自截至2026-09-30的10-Q：营收398.59亿美元，净利润65.62亿美元，EPS为6.27。从绝对规模看，盈利体量可观，对当前偏强的走势构成基本面支撑。不过事实包没有提供上年同期或上一季度数据，无法判断增速与趋势。10-Q口径是单季还是年初至今累计，也需要对照原始报表确认。",
+  "news": "近端有三条标题线索。第一条来自Motley Fool，讨论AI拉动电力需求、看好2027年的电力与公用事业股，与GE Aerospace的直接关联有限，更多是行业情绪背景。第二条来自GuruFocus，称一家老牌银行给出罕见的看空评级，认为股价可能下跌18%，说明部分机构对当前估值或预期存在保留。第三条来自Zacks，讨论防务航空市场强劲带动同业Howmet，侧面反映航空产业链景气。以上均为标题，具体内容未经核实。",
+  "risks": "一是机构分歧风险：有银行给出罕见看空评级，若其观点获得更多认同，可能压制这类高位强势股的估值。二是技术位置风险：缠论笔已接近中枢上沿，股价相对50日和200日均线的偏离较大，若突破失败，回撤可能较明显。三是基本面信息不完整：事实包只有单期财报数字、没有增速或指引，难以验证盈利动能能否支撑目前涨幅。四是航空产业链的供应链与交付节奏是行业层面的一般性关注点，并非来自当日数据。 本文仅信息参考,非投资建议。",
+  "view": "看多：均线多头排列、SuperTrend多头、缠论上行笔且未见背驰，TD9上行5尚未到衰竭区，52周位置距高点-7.6%；但需留意中枢上沿的压力和机构看空评级带来的分歧。",
   "sources": [
     {
       "title": "Yahoo Finance chart: GE",
@@ -19,19 +19,47 @@
       "url": "https://finance.yahoo.com/quote/GE/news/"
     },
     {
-      "title": "Move Over, GE Aerospace: This Aerospace Stock Deserves Your Attention Instead",
-      "url": "https://finance.yahoo.com/m/2fcdb072-b064-3319-919c-1e7f3149b4cf/move-over%2C-ge-aerospace%3A-this.html"
+      "title": "SEC companyfacts CIK0000040545",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000040545.json"
     },
     {
-      "title": "GD vs. GE: Which Stock Is the Better Value Option?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/gd-vs-ge-stock-better-154002478.html"
+      "title": "AI Is Gobbling Up Electricity. 3 Power and Utility Stocks to Buy for 2027",
+      "url": "https://finance.yahoo.com/energy/articles/ai-gobbling-electricity-3-power-203902341.html"
+    },
+    {
+      "title": "Veteran Bank Warns GE Aerospace Stock Could Fall 18% With Rare 'Sell' Rating",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/veteran-bank-warns-ge-aerospace-165828473.html"
     }
   ],
   "methodology": {
-    "td9": "下行2",
-    "week52": "距高 -5.3% · 83分位",
-    "supertrend": "多头·约 6 个交易日前翻转",
-    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
-    "rs": 76
+    "td9": "上行5",
+    "week52": "距高 -7.6% · 75分位",
+    "supertrend": "多头·约 37 个交易日前翻转",
+    "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
+    "rs": 65,
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 5
+      },
+      "week52": {
+        "from_high_pct": -7.6,
+        "percentile": 75
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 37
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "upper",
+        "divergence": false
+      }
+    }
+  },
+  "fundamentals": {
+    "quality": "截至2026-09-30的10-Q显示营收398.59亿美元、净利润65.62亿美元、EPS为6.27，盈利规模较大；由于缺少历史对比数据，无法评估增长质量与利润率趋势。",
+    "catalysts": "从一般性认识看，民航售后服务与防务航空景气可能是潜在支撑，Zacks关于防务航空市场强劲的标题可作为行业侧线索，但并非当日数据中的公司具体催化剂。",
+    "verdict": "现有财报数字显示盈利体量扎实，与偏强的技术面方向一致；但缺乏增速和估值数据，基本面判断只能停留在定性层面。"
   }
 }

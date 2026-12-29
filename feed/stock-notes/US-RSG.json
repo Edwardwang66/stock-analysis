@@ -1,14 +1,14 @@
 {
   "symbol": "US:RSG",
-  "date": "2026-11-18",
-  "model": "OpenClaw notes (Actions)",
-  "producer": "openclaw-agent:stock-analyst",
-  "stance": "中性",
-  "thesis": "多头: Republic Services 属于 Industrials/Waste Management，当前进入看多清单，技术评分 85、RSI14 68.0；最新价约 252.93，20/50/200日均线约 244.60/228.92/218.82；TD9 上行4；52周位置 距高 -1.5%、94分位；SuperTrend(10,3) 多头·约 27 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，有背驰迹象。；feed/watchlist.json 必析池；同时属于当日 >=80 v2 看多清单。；近20/60交易日收益约 8.6%/13.4%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Bill Gates Has Earned $2.6 Billion in Dividends From a Landfill Stock the EPA Keeps Citing for Methane Leaks, and a Filing Shows He Just Bought 3.7M More Shares(Barchart)；RSG Shares Jump 18.7% in Three Months: Here's What You Should Know(Zacks)；3 Dividend Stocks That Don’t Need a Booming Economy to Keep Paying(24/7 Wall St.)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 上行4；52周位置 距高 -1.5%、94分位；SuperTrend(10,3) 多头·约 27 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "date": "2026-12-29",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
+  "stance": "看多",
+  "thesis": "多方逻辑在于趋势结构完整:最新价 250.81 站在 20 日均线 246.7525、50 日均线 244.9318 和 200 日均线 221.8849 之上,均线呈多头排列;近 60 日上涨 19.51%,技术评分 80,相对强度 RS 为 74;SuperTrend 处于多头,约 53 个交易日前翻转后一直维持;52 周位置距高点 -2.3%,处于区间 90 分位,贴近年内高位。TD9 当前为上行 4,尚未进入 7 以上的短线衰竭区,RSI14 为 60.2,也未到过热区间。空方逻辑在于短线动能放缓:近 20 日回落 1.32%,价格在高位横盘;缠论近似显示当前为震荡笔,位于中枢内部,虽暂未见明显 MACD 面积背驰,但方向尚未选择,高位区间可能继续消化。",
+  "earnings": "本次取得的最近一期 SEC 财报为截至 2026-09-30 的 10-Q:营收 131.03 亿美元,净利润 16.83 亿美元,EPS 为 5.47。数据显示公司处于稳定盈利状态。需要提醒的是,事实包未提供上年同期或上一季度数据,无法判断增速与利润率变化方向,10-Q 口径下的数字是单季还是年初至今累计也需读者对照原始文件确认。",
+  "news": "近端新闻以行业与主题类文章为主,没有公司专属的重大事件。24/7 Wall St. 有一篇标题称经济衰退不影响垃圾收运、相关派息股持续提高分红,另一篇则围绕同行 Waste Management 的大股东持仓与分红增长展开,两者都指向市场把垃圾处理板块视为防御型、分红稳定的品种,这对估值情绪偏正面,但属于主题评论而非基本面新信息。Waste Dive 关于 2026 年回收趋势的数据回顾,可作为观察回收业务景气的线索,标题本身未透露对公司的具体影响。",
+  "risks": "一是位置风险:股价处于 52 周 90 分位、距高点仅 -2.3%,且高于 200 日均线较多,若防御板块资金轮出,高位回撤空间相对明显。二是结构风险:缠论近似显示价格在中枢内部震荡,近 20 日已小幅走弱,若跌破 20 日和 50 日均线一带,短线趋势评分可能下修。三是基本面信息不足:本次没有可比期财报数据,无法确认盈利增长能否支撑当前高位,此外作为防御型分红股,利率上行时这类品种的相对吸引力通常会受压,这属于一般性认识而非当日数据。 本文仅信息参考,非投资建议。",
+  "view": "看多:均线多头排列、SuperTrend 维持多头且 TD9 仅上行 4、未见衰竭信号,趋势仍偏强,但价格贴近 52 周高位、缠论处于中枢震荡,短线更可能以高位整理为主。",
   "sources": [
     {
       "title": "Yahoo Finance chart: RSG",
@@ -19,19 +19,47 @@
       "url": "https://finance.yahoo.com/quote/RSG/news/"
     },
     {
-      "title": "Bill Gates Has Earned $2.6 Billion in Dividends From a Landfill Stock the EPA Keeps Citing for Methane Leaks, and a Filing Shows He Just Bought 3.7M More Shares",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/bill-gates-earned-2-6-003003630.html"
+      "title": "SEC companyfacts CIK0001060391",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001060391.json"
     },
     {
-      "title": "RSG Shares Jump 18.7% in Three Months: Here's What You Should Know",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/rsg-shares-jump-18-7-134400623.html"
+      "title": "Recessions Don’t Stop Trash Collection and These 3 Dividend Stocks Keep Giving Investors a Raise",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/recessions-don-t-stop-trash-121712977.html"
+    },
+    {
+      "title": "By the numbers: Recycling trends from 2026",
+      "url": "https://finance.yahoo.com/economy/policy/articles/numbers-recycling-trends-2026-170453698.html"
     }
   ],
   "methodology": {
     "td9": "上行4",
-    "week52": "距高 -1.5% · 94分位",
-    "supertrend": "多头·约 27 个交易日前翻转",
-    "chan": "上行笔，接近中枢上沿，有背驰迹象",
-    "rs": 79
+    "week52": "距高 -2.3% · 90分位",
+    "supertrend": "多头·约 53 个交易日前翻转",
+    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
+    "rs": 74,
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 4
+      },
+      "week52": {
+        "from_high_pct": -2.3,
+        "percentile": 90
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 53
+      },
+      "chan": {
+        "stroke": "range",
+        "zone": "inside",
+        "divergence": false
+      }
+    }
+  },
+  "fundamentals": {
+    "quality": "截至 2026-09-30 的 10-Q 显示营收 131.03 亿美元、净利润 16.83 亿美元、EPS 5.47,盈利能力稳定;垃圾收运业务需求刚性较强属于一般性认识,事实包未提供现金流、负债或增速数据。",
+    "catalysts": "近端新闻多把垃圾处理行业定位为抗衰退、分红持续增长的防御品种,板块情绪偏正面;回收趋势数据可作为后续业务景气的观察线索,但均非公司专属催化。",
+    "verdict": "财报显示公司盈利稳健,但缺少同比数据与估值可比信息,基本面判断只能定性为稳定,当前倾向主要依据技术趋势。"
   }
 }

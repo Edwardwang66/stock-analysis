@@ -1,14 +1,14 @@
 {
   "symbol": "US:V",
-  "date": "2026-12-10",
-  "model": "OpenClaw notes (Actions)",
-  "producer": "openclaw-agent:stock-analyst",
+  "date": "2026-12-29",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "看多",
-  "thesis": "多头: Visa Inc. 属于 Financial Services/Credit Services，当前进入看多清单，技术评分 80、RSI14 65.7；最新价约 434.51，20/50/200日均线约 424.11/410.47/356.23；TD9 上行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -1.7%、95分位；SuperTrend(10,3) 多头·约 7 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，有背驰迹象。；feed/watchlist.json 必析池；同时属于当日 >=80 v2 看多清单。；近20/60交易日收益约 2.1%/17.1%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: A Fintech VC Says AI and Stablecoins Make “a Perfect Storm” for Incumbents. Bad Sign for JPMorgan and Visa?(TIKR)；Which Dates Could Move Mastercard Stock The Most?(Trefis)；5 Best Wide Moat Stocks to Buy for 2027(Insider Monkey)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "看多: TD9 上行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -1.7%、95分位；SuperTrend(10,3) 多头·约 7 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "多方逻辑在于趋势结构完整：股价 447.08 位于 20 日均线 431.225、50 日均线 421.0974 和 200 日均线 361.8632 之上，均线多头排列；近 20 日上涨 5.35%、近 60 日上涨 24.42%；技术评分 80，相对强度 RS 为 91。方法论上，SuperTrend 处于多头，约 167 个交易日前翻转，趋势持续时间较长；缠论近似为上行笔，暂未见明显 MACD 面积背驰；TD9 为上行 4，尚未进入 7 及以上的短线衰竭区间。空方需要关注的是位置偏高：52 周位置距高点仅 -0.3%、处于 99 分位，基本贴着区间顶部；缠论显示接近中枢上沿，RSI14 为 66.2，接近偏热区域。短线追高后出现回落或横盘消化的可能性不小。",
+  "earnings": "本次取得的是截至 2026-09-30 的 10-K 年报数据：营业收入 459.03 亿美元，净利润 235.04 亿美元。从这两项数字看，净利润约占收入的一半以上，体现出支付网络业务一般性的轻资产、高利润特征。事实包没有提供上年同期数据、分业务拆分或管理层指引，因此无法判断增速和趋势变化。",
+  "news": "近端有三条标题线索。第一条是 Zacks 的分析师报告汇总，把 Visa 与 Apple、Cisco 并列，只说明它在卖方关注范围内，标题本身不含结论。第二条是 Simply Wall St. 的报道，称 Visa 瞄准远程医疗支付场景，推出新的风险与身份验证套件，可视为在细分垂直场景拓展增值服务的线索，实际规模和影响有待核实。第三条是 Trefis 关于 Mastercard 配置比例的文章，涉及同业的估值或仓位讨论，可间接反映市场对支付网络板块是否偏贵存在分歧。",
+  "risks": "最直接的风险是位置风险：股价处于 52 周 99 分位、距高点仅 -0.3%，又接近缠论中枢上沿，短期上方没有明显的消化空间，一旦动能减弱容易回撤至 20 日均线 431.225 附近。其次，股价与 200 日均线 361.8632 的距离较大，均值回归压力不小。基本面方面，作为卡组织，Visa 长期面临针对交换费和反垄断的监管与诉讼不确定性，这属于一般性认识，并非来自当日数据。同业 Mastercard 被讨论是否估值过高，说明板块层面的估值分歧也可能拖累股价。 本文仅信息参考,非投资建议。",
+  "view": "看多：均线多头排列、SuperTrend 多头、上行笔未见背驰、TD9 仅上行 4，趋势健康；但 52 周 99 分位且接近中枢上沿，短线追高的性价比下降，更适合在回踩确认后再观察。",
   "sources": [
     {
       "title": "Yahoo Finance chart: V",
@@ -19,19 +19,47 @@
       "url": "https://finance.yahoo.com/quote/V/news/"
     },
     {
-      "title": "A Fintech VC Says AI and Stablecoins Make “a Perfect Storm” for Incumbents. Bad Sign for JPMorgan and Visa?",
-      "url": "https://finance.yahoo.com/markets/crypto/articles/fintech-vc-says-ai-stablecoins-132236705.html"
+      "title": "SEC companyfacts CIK0001403161",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001403161.json"
     },
     {
-      "title": "Which Dates Could Move Mastercard Stock The Most?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/dates-could-move-mastercard-stock-131818085.html"
+      "title": "Top Analyst Reports for Apple, Visa & Cisco",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/top-analyst-reports-apple-visa-202500132.html"
+    },
+    {
+      "title": "Visa (V) Targets Telehealth Payments With A New Risk And Authentication Suite",
+      "url": "https://finance.yahoo.com/healthcare/articles/visa-v-targets-telehealth-payments-180543969.html"
     }
   ],
   "methodology": {
-    "td9": "上行9(防衰竭)",
-    "week52": "距高 -1.7% · 95分位",
-    "supertrend": "多头·约 7 个交易日前翻转",
-    "chan": "上行笔，接近中枢上沿，有背驰迹象",
-    "rs": 92
+    "td9": "上行4",
+    "week52": "距高 -0.3% · 99分位",
+    "supertrend": "多头·约 167 个交易日前翻转",
+    "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
+    "rs": 91,
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 4
+      },
+      "week52": {
+        "from_high_pct": -0.3,
+        "percentile": 99
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 167
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "upper",
+        "divergence": false
+      }
+    }
+  },
+  "fundamentals": {
+    "quality": "最近一期 10-K（截至 2026-09-30）显示收入 459.03 亿美元、净利润 235.04 亿美元，净利润占收入的比例很高，符合支付网络业务高利润率、轻资本的一般特征。由于缺少历史对比数据，无法评估增长质量。",
+    "catalysts": "潜在催化包括远程医疗支付风险与身份验证套件等增值服务的拓展，以及卖方报告带来的关注度。以上均基于新闻标题线索，尚未核实。",
+    "verdict": "已取得的年报数字反映出较强的盈利能力，与当前强势的技术结构大体一致；但缺少估值和增速数据，基本面判断只能停留在定性层面。"
   }
 }
