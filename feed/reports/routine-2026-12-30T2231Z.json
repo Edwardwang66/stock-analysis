@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "id": "routine-2026-12-30T2231Z",
+  "kind": "routine",
+  "produced_at": "2026-12-30T22:31:15Z",
+  "asof_data": "2026-12-30",
+  "producer": {
+    "name": "github-actions-routine",
+    "agent_role": "market-state",
+    "run_url": "https://github.com/Edwardwang66/stock-analysis/actions/runs/52853454573"
+  },
+  "market_state": {
+    "regime": "risk_off",
+    "spy_above_200dma": false,
+    "spy_vol_20d_annual": 0.2052,
+    "breadth_pct_above_50dma": 0.391,
+    "crowding_proxy": 0.254,
+    "crowding_alert": false,
+    "residual_dispersion": 0.0224
+  },
+  "alerts": [],
+  "contribution": {
+    "type": "regime_update",
+    "summary": "市场 risk_off、广度 0.391、拥挤 0.254。"
+  },
+  "notes": "样本 115/115 只,取自当前流动性好的美股大盘股;只描述市场状态,不含持仓或交易信号。",
+  "signature": {
+    "alg": "HMAC-SHA256",
+    "key_id": "default",
+    "value": "ccced51d6d3bf0e766e2871530a5bce646030e2cc3d3fe97ff23361b4e5c3f24"
+  }
+}
