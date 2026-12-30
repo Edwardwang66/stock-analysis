@@ -3,6 +3,7 @@
 
 规则按「家族」定义:文件名里带日期,日期早于「(今天 - 保留天数) 所在月的 1 号」的文件进入归档,
 因此总是按整月归档,保留期是下限。每个 (月份, 家族) 打成一个固定名字的 tar.gz,重跑幂等。
+已经没有任务维护的文件列在 RETIRED,下一次归档时打包进家族 retired(月份记归档当月)并移除。
 
 子命令
   pack   --root R --out DIR [--today YYYY-MM-DD]
@@ -36,6 +37,10 @@ RULES = [
     ("screener", re.compile(rf"^{DATE}\.json$"), "screener-daily", 90),
     ("screener", re.compile(rf"^analysis-(?:[a-z]+-)?{DATE}\.md$"), "screener-analysis", 90),
 ]
+RETIRED = [
+    "signals/latest.json",      # 统计套利引擎的持仓簿;引擎 2026-12-30 停用
+    "signals/event-heat.json",  # 2026-06 的旧热度榜;现在由心跳写在 live 分支的 intraday/event-heat.json
+]
 ARCHIVE_INDEX = "feed/archive/index.json"
 INDEX = "feed/index.json"
 
@@ -58,6 +63,10 @@ def plan(root: Path, today: date) -> dict[tuple[str, str], list[str]]:
             d = date.fromisoformat(m.group(1))
             if d < cutoff:
                 groups.setdefault((d.strftime("%Y-%m"), family), []).append(f"feed/{directory}/{path.name}")
+    for rel in RETIRED:
+        path = root / "feed" / rel
+        if path.is_file() and not path.is_symlink():
+            groups.setdefault((today.strftime("%Y-%m"), "retired"), []).append(f"feed/{rel}")
     return groups
 
 

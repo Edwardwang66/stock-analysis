@@ -9,7 +9,7 @@ export default function AlertsSection({ alerts }: { alerts: Alert[] }) {
   const t = useT();
   return (
     <div className="section">
-      <h2>⑧ {t("intel.alerts.title")}</h2>
+      <h2>⑦ {t("intel.alerts.title")}</h2>
       <div className="signal-list">
         {alerts.map((a, i) => (
           <div className="signal" key={i}>

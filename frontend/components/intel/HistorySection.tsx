@@ -13,7 +13,7 @@ export default function HistorySection({ hist }: { hist: MarketSnapshot[] }) {
   const lang = useLang();
   return (
     <div className="section">
-      <h2>⑤+ {t("intel.history.title")}</h2>
+      <h2>④ {t("intel.history.title")}</h2>
       {hist.length < 2 ? (
         <p className="src">{t("intel.history.collecting", { n: hist.length })}</p>
       ) : (

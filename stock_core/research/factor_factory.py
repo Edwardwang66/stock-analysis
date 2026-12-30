@@ -23,6 +23,7 @@ LLM 接入后只需替换「提案器」(propose_candidates),门控管线不变�
 通过全部 → decision="shadow"(60 日影子,绝不直接 accept);否则 "reject"。
 
 用法: python -m stock_core.research.factor_factory [--publish] [--top 8]
+行情读本地缓存,先运行 python -m stock_core.jobs.market_state 下载(同一份样本加 SPY)。
 运行 ~1-2 分钟(月度重平衡,横截面计算量小)。
 """
 from __future__ import annotations
@@ -39,13 +40,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 from . import data as datamod        # noqa: E402
 from . import factors_xs as fx       # noqa: E402
-from . import statarb as sa          # noqa: E402
 from . import validation as val      # noqa: E402
+from .universe import LARGE_CAPS     # noqa: E402
 
 SEED = 20260610               # 预注册随机种子(抽样可复现)
 BUDGET_2TERM = 264            # 2 项式抽样预算(与 1 项式合计 N=300,全部计入多重检验)
 H = 21                        # 持有期(月度)
-TRAIN_END = "2025-01-01"      # 与引擎同一 holdout 切点(R5)
+TRAIN_END = "2025-01-01"      # holdout 切点(R5):此日(含)之后只做一次终检
 COST_BPS = 5.0                # 单边价差
 IMPACT_FRAC = 0.0008          # decile 组合换手的近似冲击(保守常数,容量小时偏高估)
 
@@ -92,7 +93,7 @@ def build_panel(start_year=2021, pit_filter: bool = True, tickers: list | None =
     rebal_idx = list(range(260, len(cal) - H, H))
 
     panel = {}
-    for tk in (tickers or sa.DEMO_UNIVERSE):
+    for tk in (tickers or LARGE_CAPS):
         d = datamod.load(tk)
         if not d or len(d.get("adjclose", [])) < 400:
             continue

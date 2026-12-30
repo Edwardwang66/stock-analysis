@@ -10,14 +10,11 @@
     "freshness": {"$ref": "#/$defs/FeedFreshness"},
     "latest": {
       "type": "object",
-      "required": ["report", "signals", "market", "factory", "net_sharpe", "verdict"],
+      "required": ["report", "market", "factory"],
       "properties": {
-        "report": {"type": ["string", "null"]},
-        "signals": {"type": "string"},
+        "report": {"description": "最近一份带市场状态的报告", "type": ["string", "null"]},
         "market": {"type": "string"},
-        "factory": {"type": "string"},
-        "net_sharpe": {"type": ["number", "null"]},
-        "verdict": {"type": ["string", "null"]}
+        "factory": {"type": "string"}
       },
       "additionalProperties": true
     },
@@ -93,8 +90,6 @@
         "asof_data",
         "producer",
         "agent_role",
-        "net_sharpe",
-        "verdict",
         "n_alerts",
         "n_candidates",
         "contribution_type",
@@ -108,8 +103,6 @@
         "asof_data": {"type": ["string", "null"]},
         "producer": {"type": ["string", "null"]},
         "agent_role": {"type": ["string", "null"]},
-        "net_sharpe": {"type": ["number", "null"]},
-        "verdict": {"type": ["string", "null"]},
         "n_alerts": {"type": "number"},
         "n_candidates": {"type": "number"},
         "contribution_type": {"type": ["string", "null"]},
@@ -128,8 +121,7 @@
         "type": {"type": "string"},
         "summary": {"type": "string"},
         "candidates_proposed": {"type": "number"},
-        "candidates_accepted": {"type": "number"},
-        "net_sharpe_delta": {"type": ["number", "null"]}
+        "candidates_accepted": {"type": "number"}
       },
       "additionalProperties": true
     }

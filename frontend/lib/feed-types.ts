@@ -23,8 +23,6 @@ export interface ReportSummary {
   asof_data: string | null;
   producer: string | null;
   agent_role: string | null;
-  net_sharpe: number | null;
-  verdict: string | null;
   n_alerts: number;
   n_candidates: number;
   contribution_type: string | null;
@@ -40,7 +38,6 @@ export interface Contribution {
   summary?: string;
   candidates_proposed?: number;
   candidates_accepted?: number;
-  net_sharpe_delta?: number | null;
 }
 
 /** feed 的目录页:最新报告、新鲜度、统计。发布脚本每次发布后重建。 */
@@ -49,12 +46,10 @@ export interface FeedIndex {
   updated_at: string;
   freshness: FeedFreshness;
   latest: {
+    /** 最近一份带市场状态的报告 */
     report: string | null;
-    signals: string;
     market: string;
     factory: string;
-    net_sharpe: number | null;
-    verdict: string | null;
   };
   stats: {
     total_reports: number;
@@ -327,29 +322,6 @@ export interface MarketState {
   crowding_proxy?: number | null;
   crowding_alert?: boolean;
   residual_dispersion?: number | null;
-}
-
-export interface Position {
-  ticker: string;
-  side: "LONG" | "SHORT";
-  weight: number;
-  s_score?: number;
-  halflife_days?: number;
-  kappa?: number;
-  hurst?: number;
-  sector?: string;
-}
-
-/** 统计套利模型的最新多空账本。 */
-export interface Signals {
-  updated_at: string;
-  source_report: string;
-  asof: string;
-  n_long: number;
-  n_short: number;
-  gross_leverage: number;
-  net_exposure: number;
-  positions: Position[];
 }
 
 export interface ChanStatCell {

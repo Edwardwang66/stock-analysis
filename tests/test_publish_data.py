@@ -149,11 +149,11 @@ class PublishDataTests(unittest.TestCase):
 
     def test_manifest_paths_are_published(self) -> None:
         self.call("checkout")
-        write(self.ws / "feed" / "signals" / "latest.json", {"asof": "2026-12-09"})
+        write(self.ws / "feed" / "market" / "state.json", {"asof_data": "2026-12-09"})
         manifest = Path(self.tmp.name) / "manifest.json"
-        manifest.write_text(json.dumps({"schema_version": "1.0", "paths": ["feed/inbox/x.json", "feed/signals/latest.json"]}))
+        manifest.write_text(json.dumps({"schema_version": "1.0", "paths": ["feed/inbox/x.json", "feed/market/state.json"]}))
         self.assertEqual(self.call("publish", "-m", "routine", "--manifest", str(manifest)), 0)
-        self.assertEqual(json.loads(self.data_file("feed/signals/latest.json")), {"asof": "2026-12-09"})
+        self.assertEqual(json.loads(self.data_file("feed/market/state.json")), {"asof_data": "2026-12-09"})
 
     def test_missing_manifest_means_nothing_to_publish(self) -> None:
         self.assertEqual(self.call("publish", "-m", "x", "--manifest", "/nonexistent/manifest.json"), 0)

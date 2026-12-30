@@ -125,8 +125,8 @@ const zh: Shape<typeof help> = {
   intel: {
     title: "情报 /intel + 选股 /screener + 数据源 /sources",
     quant: {
-      name: "量化引擎(例行报告)",
-      desc: "残差统计套利净值/holdout 终检/因子工厂/PBO 研究/健康审计/Hyperliquid 持仓面",
+      name: "市场情报(例行报告)",
+      desc: "市场状态/因子工厂/研究简报/健康审计/Hyperliquid 持仓面/13F 持仓",
     },
     screener: {
       name: "每日选股",
