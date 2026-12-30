@@ -9,7 +9,7 @@ feed 数据契约：存放位置、数据家族与生产者/消费者、写入�
 | `data` 分支 `feed/` | 自动化任务生成的全部数据，是读取方的主源 |
 | `main` 分支 `feed/schema/`、`feed/inbox/`、本说明 | 由代码维护：各家族的 schema、外部投递入口 |
 | `live` 分支 `feed/intraday/latest.json` | 盘中 5 分钟快照（心跳工作流产出） |
-| `live` 分支 `feed/intraday/event-heat.json` | 近 7 天盘中事件热度榜，心跳每轮累计；`data` 上的 `signals/event-heat.json` 是 2026-06 的旧文件，不再更新 |
+| `live` 分支 `feed/intraday/event-heat.json` | 近 7 天盘中事件热度榜，心跳每轮累计 |
 | GitHub Release `feed-archive-YYYY-MM` | 超出保留期、已打包归档的历史文件 |
 
 `main` 上不放 feed 数据，`.gitignore` 会挡住 `feed/` 下除 `schema/`、`inbox/` 与本说明以外的文件；任务运行时由 `publish checkout` 把 `data` 分支的数据放进工作区。
@@ -23,16 +23,15 @@ feed 数据契约：存放位置、数据家族与生产者/消费者、写入�
 | `index.json` | 报告摘要、最新指针、统计、贡献、新鲜度 | `feed_lib.rebuild_index()`（报告发布、接入合并、归档后） | 首页、desk、intel；不是快照清单 |
 | `health.json` | 审计结果与各数据源新鲜度 | feed watchdog 的 `audit_feed.py --write` | intel 与运维；`ok` 只表示没有 critical |
 | `watchlist.json` | 自选池分层 | 维护者；daily screener 轮换其中的 screener 层 | 界面、个股解读、日报 |
-| `reports/` | 例行、研究、外部接入的报告 | 例行任务、研究发布、Hyperliquid、外部接入 | 报告与 intel 页面；`schema/report.schema.json` 加上 `validate.py` 的语义校验 |
-| `signals/` | 报告派生的持仓簿、RS 排名与历史、缠论统计 | 报告发布、daily screener、chan-stats | 信号与个股页；各自约定 |
+| `reports/` | 例行、研究、外部接入的报告 | market-state、Hyperliquid、研究发布、外部接入 | 报告与 intel 页面；`schema/report.schema.json` 加上 `validate.py` 的语义校验 |
+| `signals/` | RS 排名与历史、缠论统计 | daily screener、chan-stats | 信号与个股页；各自约定 |
 | `market/` | 报告派生的市场状态与市场历史 | 报告发布、market-snapshot | 首页、desk、intel |
 | `factory/` | 因子候选与来源 | 报告发布 | intel；不检查六门控语义 |
 | `screener/` | 评分、历史、胜率、当日汇总与盘前、收盘前简报 Markdown | daily screener、daily digest、stock-notes、market-brief | screener、tracker、reports、watchdog |
 | `stock-notes/` | 个股解读（方法论字段同时有中文说明与结构化的 `methodology.data`）、索引、立场历史、模型用量（`model-usage.json`） | 个股解读任务、日报 | 个股页与日常任务；仓库内任务直写，不经报告接入 |
 | `intraday/` | 盘前要素包与盘中快照的每日副本 | premarket-pack | 首页、desk |
 | `crypto/`、`funds/` | Hyperliquid 状态与 Pre-IPO 历史、13F 持仓 | hyperliquid-monitor、funds-13f | intel 与报告页 |
-| `studies/` | 月度研究 Markdown 与 S&P600 成分股缓存 | monthly-studies | 研究索引 |
-| `research/latest.json` | 研究简报：对 feed 自身数据的交叉核对（引擎、持仓簿、因子账本、看板一致性），每条结论带证据，被驳回的保留原因 | daily digest（`stock_core/research/deep_research.py`） | intel 页面 |
+| `research/latest.json` | 研究简报：对 feed 自身数据的交叉核对（因子账本、评分与 RS 一致性、解读覆盖、看板新鲜度），每条结论带证据，被驳回的保留原因 | daily digest（`stock_core/research/deep_research.py`） | intel 页面 |
 | `archive/index.json` | 已归档附件清单（月份、家族、Release 地址、SHA-256、文件数） | `jobs.yml` 的 `data-archive` 任务 | 运维、intel 的归档计数 |
 
 ## 写入：只经过 `stock_core/feed/publish.py`
@@ -57,6 +56,7 @@ feed 数据契约：存放位置、数据家族与生产者/消费者、写入�
 | `reports/hl-monitor-*` | 14 天 |
 | `reports/routine-*`、`reports/factory-local-*` | 30 天 |
 | `screener/<日期>.json`、`screener/analysis-*.md` | 90 天 |
+| 已停用、不再有任务维护的文件（`archive.py` 的 `RETIRED` 列表） | 不保留，下一次归档时移除 |
 
 处理流程：
 - 早于「（今天 − 保留天数）所在月 1 号」的文件，按「月份 × 家族」打包为 `feed-YYYY-MM-<家族>.tar.gz`。

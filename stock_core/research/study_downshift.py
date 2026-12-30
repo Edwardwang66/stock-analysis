@@ -13,7 +13,8 @@
   - 数据源 Yahoo,部分小盘历史短(<10y 自动剔除不足 260 bar 者)。
 
 用法: python -m stock_core.research.study_downshift [--publish] [--sample 120]
-首次运行会从 Wikipedia 拉 S&P600 成分(缓存到 sp600_universe.json)并下载行情(~2-3 分钟)。
+研究对象(统计套利引擎)已于 2026-12-30 停用,不再每月自动运行。小盘股、行业 ETF 与 SPY 由脚本下载(约 2–3 分钟);
+大盘股要先下载,命令见 README.md 的「停用的统计套利引擎」。S&P600 成分读 sp600_universe.json,没有时才从 Wikipedia 拉取。
 """
 from __future__ import annotations
 

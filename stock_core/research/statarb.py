@@ -106,7 +106,7 @@ def load_market(tickers: list[str], start_year: int, sector_map: dict | None = N
     下沉 universe(如 S&P600)由调用方传入,保证行业 ETF 残差化仍生效。"""
     spy = datamod.load("SPY")
     if not spy:
-        raise SystemExit("缺少 SPY 缓存,请先 `python data.py` 或运行 build_demo_cache()。")
+        raise SystemExit("缺少 SPY 日线,请先下载行情,命令见 stock_core/research/README.md 的「停用的统计套利引擎」。")
     sts = np.asarray(spy["ts"], dtype=np.int64)
     import datetime as _dt
     keep = np.array([_dt.datetime.utcfromtimestamp(int(t)).year >= start_year - 1 for t in sts])

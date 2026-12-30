@@ -10,6 +10,7 @@
 产出: feed/studies/study-pbo-<date>.md(data 分支) + (可选 --publish) feed 报告(kind=manual)。
 
 用法: python -m stock_core.research.study_pbo [--publish] [--fast]
+研究对象(统计套利引擎)已于 2026-12-30 停用,不再每月自动运行;先下载行情,命令见 README.md 的「停用的统计套利引擎」。
 注意: 全量约 8-10 分钟(10 配置 × ~45s)。--fast 用 2024 起的短样本(~2 分钟,结论仅供冒烟)。
 """
 from __future__ import annotations
