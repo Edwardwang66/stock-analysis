@@ -17,16 +17,16 @@ LAST_DAY = datetime(2026, 12, 29, 14, 30, tzinfo=timezone.utc)
 
 @pytest.fixture()
 def bars(tmp_path, monkeypatch):
-    """把日线写进临时缓存;传入的是逐日对数收益。"""
+    """把日线写进临时缓存;传入的是逐日对数收益,missing_last 表示缺最后一根。"""
     monkeypatch.setattr(datamod, "CACHE", str(tmp_path / "cache"))
     os.makedirs(tmp_path / "cache")
 
-    def write(ticker, returns):
+    def write(ticker, returns, missing_last=False):
         prices = 100 * np.exp(np.cumsum(returns))
         with open(tmp_path / "cache" / f"{ticker}.csv", "w", newline="") as fh:
             w = csv.writer(fh)
             w.writerow(["ts", "open", "high", "low", "close", "adjclose", "volume"])
-            for i, p in enumerate(prices):
+            for i, p in enumerate(prices[:-1] if missing_last else prices):
                 ts = int((LAST_DAY - timedelta(days=len(prices) - 1 - i)).timestamp())
                 w.writerow([ts, p, p, p, p, p, 1000])
         return len(prices)
@@ -55,15 +55,15 @@ def test_regime_and_breadth(bars):
     tickers = [f"T{i}" for i in range(8)]
     for i, t in enumerate(tickers):
         bars(t, (0.002 if i < 6 else -0.002) + noise(i + 1))
-    out = ms.market_state(tickers)
+    out = ms.market_state(ms.aligned_closes(tickers))
     assert out["regime"] == "risk_on" and out["spy_above_200dma"] is True
     assert out["breadth_pct_above_50dma"] == 0.75
     assert abs(out["crowding_proxy"]) < 0.2 and out["crowding_alert"] is False     # 各走各的,不拥挤
 
     bars("SPY", -0.001 + noise(0))
-    assert ms.market_state(tickers)["regime"] == "risk_off"
+    assert ms.market_state(ms.aligned_closes(tickers))["regime"] == "risk_off"
     bars("SPY", 0.004 + noise(0, scale=0.015))          # 站上均线但年化波动约 24%
-    assert ms.market_state(tickers)["regime"] == "neutral"
+    assert ms.market_state(ms.aligned_closes(tickers))["regime"] == "neutral"
 
 
 def test_crowding_alert_only_when_stocks_move_together(bars):
@@ -72,7 +72,7 @@ def test_crowding_alert_only_when_stocks_move_together(bars):
     tickers = [f"T{i}" for i in range(8)]
     for i, t in enumerate(tickers):
         bars(t, common + noise(i + 1))
-    out = ms.market_state(tickers)
+    out = ms.market_state(ms.aligned_closes(tickers))
     assert out["crowding_proxy"] > 0.9 and out["crowding_alert"] is True
     now = datetime(2026, 12, 29, 22, 35, tzinfo=timezone.utc)
     alerts = ms.build_report(out, "2026-12-29", now, 8)["alerts"]
@@ -80,21 +80,37 @@ def test_crowding_alert_only_when_stocks_move_together(bars):
     assert ms.build_report({**out, "crowding_alert": False}, "2026-12-29", now, 8)["alerts"] == []
 
 
-def fake_download(monkeypatch, bars, missing=()):
+def test_stocks_missing_a_day_are_left_out_instead_of_shifted(bars):
+    """按位置取最近 60 个收益时,缺一根的股票会整体错开一天,同涨同跌的样本也会算成不拥挤。"""
+    bars("SPY", 0.001 + noise(0))
+    common = noise(99, scale=0.01)
+    tickers = [f"T{i}" for i in range(10)]
+    for i, t in enumerate(tickers):
+        bars(t, common + noise(i + 1), missing_last=i < 4)
+    closes = ms.aligned_closes(tickers)
+    assert list(closes) == tickers[4:]
+    assert ms.market_state(closes)["crowding_proxy"] > 0.9
+
+    bars("SPY", 0.001 + noise(0), missing_last=True)     # SPY 自己缺最后一根:都算到它有的那一天
+    assert list(ms.aligned_closes(tickers)) == tickers
+    assert ms.market_state(ms.aligned_closes(tickers))["crowding_proxy"] > 0.9
+
+
+def fake_download(monkeypatch, bars, missing=(), missing_last=()):
     def fetch(tickers, **_):
-        return {t: 0 if t in missing else bars(t, 0.001 + noise(i)) for i, t in enumerate(tickers)}
+        return {t: 0 if t in missing else bars(t, 0.001 + noise(i), t in missing_last) for i, t in enumerate(tickers)}
     monkeypatch.setattr(datamod, "fetch_universe", fetch)
 
 
-@pytest.mark.parametrize("missing", [["SPY"], ms.LARGE_CAPS[:24]])
-def test_incomplete_prices_are_not_published(bars, feed, monkeypatch, missing):
-    fake_download(monkeypatch, bars, missing)
+@pytest.mark.parametrize("gaps", [{"missing": ["SPY"]}, {"missing": ms.LARGE_CAPS[:24]}, {"missing_last": ms.LARGE_CAPS[:24]}])
+def test_incomplete_prices_are_not_published(bars, feed, monkeypatch, gaps):
+    fake_download(monkeypatch, bars, **gaps)
     assert ms.main() == 1
     assert not feed.exists()
 
 
 def test_published_report_feeds_index_state_and_audit(bars, feed, monkeypatch):
-    fake_download(monkeypatch, bars, ms.LARGE_CAPS[:5])      # 缺几只仍然发布
+    fake_download(monkeypatch, bars, ms.LARGE_CAPS[:3], ms.LARGE_CAPS[3:5])      # 缺几只仍然发布
     assert ms.main() == 0
     state = read(feed, "market/state.json")
     assert state["asof_data"] == "2026-12-29" and state["regime"] == "risk_on"
