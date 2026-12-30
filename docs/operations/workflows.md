@@ -6,7 +6,7 @@ GitHub Actions 清单、写入目标、权限、手动操作与故障排查。
 
 GitHub Actions 负责 CI、Pages 部署、生成 feed 数据、维护 `live` 分支的盘中快照，以及管理机器人 Issue 和 Dependabot PR。
 
-- **feed 写入**：所有写入任务都按「`publish_data.py checkout` → 运行生产者 → `publish_data.py publish`」三步，只写 `data` 分支（详见 [feed README](../../feed/README.md#写入只经过-stock_corefeedpublishpy)）。各任务的并发组互相独立；跨任务冲突由发布脚本处理：以 `data` 最新提交为基础重新叠加，必要时重建索引，最多重试 5 次，仍失败则任务失败。
+- **feed 写入**：所有写入任务都按「`stock_core.feed.publish checkout` → 运行生产者 → `stock_core.feed.publish publish`」三步，只写 `data` 分支（详见 [feed README](../../feed/README.md#写入只经过-stock_corefeedpublishpy)）。各任务的并发组互相独立；跨任务冲突由发布脚本处理：以 `data` 最新提交为基础重新叠加，必要时重建索引，最多重试 5 次，仍失败则任务失败。
 - **`main` 写入**：只有 `feed-validate` 在并入外部 push 投递后，删除 `main` 上对应的 inbox 文件。
 - **`live` 写入**：心跳工作流 `intraday-report.yml` 与 `feed-watchdog` 任务的补跑，写 `feed/intraday/latest.json`；心跳另外把每轮事件累计进 `feed/intraday/event-heat.json`（近 7 天事件热度榜）。
 
@@ -74,11 +74,12 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 
 ## 故障排查
 
-- **feed-watchdog**：直接捕获 `audit_feed.py` 的退出码；即使审计报告 critical，也照常发布 `health.json`。盘中补跑失败时这一步仍退出 0，绿色运行不代表 `live` 快照是新的。
+- **feed-watchdog**：直接捕获 `stock_core.feed.audit` 的退出码；即使审计报告 critical，也照常发布 `health.json`。盘中补跑失败时这一步仍退出 0，绿色运行不代表 `live` 快照是新的。
 - **funds-13f**：发布失败时任务失败、不开 Issue；没有新数据时也不开 Issue。
 - **stock-notes**：单个标的失败会重试一次，最后打印失败清单；可能以退出码 0 发布部分覆盖。模型调用失败、拒答、被截断或输出没通过校验时，该只保留规则版并在日志里说明原因；每次运行的调用次数、失败次数、token 与估算费用写在运行摘要和 `stock-notes/model-usage.json`。
 - **market-brief**：数据部分总是发布；模型不可用、拒答、输出含交易指令用词或有数字与数据对不上时，只发布数据部分并在日志里说明原因。收盘前简报读 `live` 分支的盘中快照，取不到时用 `data` 上的每日副本，快照超过 30 分钟会在简报里标明。
-- **Hyperliquid、研究与因子工厂的报告发布**：报告没通过校验时任务失败（退出码 1）。
+- **Hyperliquid、市场状态与因子工厂的报告发布**：报告没通过校验时任务失败（退出码 1）。
+- **market-state**：SPY 取不到或样本不足八成时任务失败，什么都不发布，`market/state.json` 停在上一份。只有因子工厂失败时，任务也显示失败，但市场状态已经发布。
 - **心跳与 watchdog 的 `live` 推送**：尽力而为；以 `live` 上的 `at` 和 `producer` 字段为准。
 - **任务没有按时运行**：先看心跳工作流最近一次运行的日志里「到点」和「时钟」两行；心跳本身停了就手动运行一次。Actions 页里 `Scheduled jobs` 的每次运行以任务名为标题。
 
@@ -88,7 +89,7 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 
 - 工作流或任务的触发、权限、并发、命令或写入目标变了，同步更新上面的清单。
 - 新的定时任务：在 `jobs.yml` 加一个 job（`if: inputs.task == '<任务名>'`，单独声明权限），把任务名加进 `task` 的选项，时间写进 `.github/schedule.json`。
-- 新的写入任务必须走 `publish_data.py`，并列出确切路径或子目录。
+- 新的写入任务必须走 `stock_core.feed.publish`，并列出确切路径或子目录。
 - `tests/test_workflow_policy.py` 只加真正的安全不变量（权限、写入目标、不可信输入）；语法和常见陷阱交给 actionlint 和 zizmor。
 - 提交前运行：
 

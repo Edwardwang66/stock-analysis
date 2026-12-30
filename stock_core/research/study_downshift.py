@@ -165,7 +165,7 @@ def main():
             "alerts": [{"level": "info", "code": "downshift-study",
                         "message": f"D5 下沉实验:小盘毛SR {rows[1]['gross_sharpe']:+.2f} vs 大盘 {rows[0]['gross_sharpe']:+.2f}"
                                    f"(增益 {gross_gain:+.2f});净SR {rows[1]['net_sharpe']:+.2f} vs {rows[0]['net_sharpe']:+.2f}。"
-                                   f"详见 data 分支 feed/studies/study-downshift-{date}.md", "tickers": []}],
+                                   f"详见 feed/studies/study-downshift-{date}.md", "tickers": []}],
             "contribution": {"type": "regime_update",
                              "summary": f"Universe 下沉实验:毛SR增益 {gross_gain:+.2f},净SR增益 {net_gain:+.2f};"
                                         f"容量地板将小盘实现杠杆压至 {rows[1]['realized_gross_lev']:.2f}。"},

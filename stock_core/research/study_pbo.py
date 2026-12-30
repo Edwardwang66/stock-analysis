@@ -7,7 +7,7 @@
   PBO  > 0.5 → IS 最优系统性地 OOS 反转 → 网格本身在过拟合
 
 同时输出每个配置 train/holdout 净 Sharpe,直接回答「vol-scaling/更宽半衰期等变体是否更好」。
-产出: feed/studies/study-pbo-<date>.md(data 分支) + (可选 --publish) feed 报告(kind=manual)。
+产出(只写工作区): feed/studies/study-pbo-<date>.md + (可选 --publish) feed 报告(kind=manual)。
 
 用法: python -m stock_core.research.study_pbo [--publish] [--fast]
 研究对象(统计套利引擎)已于 2026-12-30 停用,不再每月自动运行;先下载行情,命令见 README.md 的「停用的统计套利引擎」。
@@ -140,7 +140,7 @@ def main():
             "alerts": [{
                 "level": "info" if pbo["pbo"] < 0.5 else "warning", "code": "pbo-study",
                 "message": f"参数网格({len(GRID)}配置)CSCV PBO={pbo['pbo']:.2f};"
-                           f"全部配置净SR≤0={all(r['net_sharpe'] <= 0 for r in rows)};详见 data 分支 feed/studies/study-pbo-{date}.md",
+                           f"全部配置净SR≤0={all(r['net_sharpe'] <= 0 for r in rows)};详见 feed/studies/study-pbo-{date}.md",
                 "tickers": [],
             }],
             "contribution": {
