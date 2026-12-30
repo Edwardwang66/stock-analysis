@@ -5,8 +5,7 @@
     {"task": "premarket-pack", "cron": "40 12 * * 1-5", "grace_minutes": 90},
     {"task": "brief-premarket", "cron": "55 12 * * 1-5", "grace_minutes": 60},
     {"task": "brief-close", "cron": "45 19 * * 1-5", "grace_minutes": 60},
-    {"task": "alpha-routine", "cron": "20 14-21 * * 1-5", "grace_minutes": 45},
-    {"task": "alpha-routine", "cron": "30 22 * * 1-5", "grace_minutes": 120, "inputs": {"eod": "true"}},
+    {"task": "market-state", "cron": "30 22 * * 1-5", "grace_minutes": 120},
     {"task": "daily-screener", "cron": "30 22 * * 1-5", "grace_minutes": 180},
     {"task": "market-snapshot", "cron": "30 7 * * 1-5", "grace_minutes": 120},
     {"task": "market-snapshot", "cron": "45 22 * * 1-5", "grace_minutes": 120},
@@ -17,7 +16,6 @@
     {"task": "feed-watchdog", "cron": "25 0-20 * * 1-5", "grace_minutes": 45},
     {"task": "funds-13f", "cron": "0 10 * * 1,4", "grace_minutes": 360},
     {"task": "chan-stats", "cron": "30 0 * * 6", "grace_minutes": 360},
-    {"task": "monthly-studies", "cron": "0 23 1 * *", "grace_minutes": 720},
     {"task": "data-archive", "cron": "17 3 1 * *", "grace_minutes": 720}
   ]
 }

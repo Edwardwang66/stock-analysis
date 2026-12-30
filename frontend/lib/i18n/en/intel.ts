@@ -1,9 +1,9 @@
 // intel 的文案。键按界面区块分组;加键时两种语言一起加。
 const intel = {
-  nav: { label: "Sections on this page", freshness: "Freshness", engine: "Market & engine", book: "Book", derivatives: "Derivatives", funds: "Funds", research: "Research", factory: "Factor factory", reports: "Reports" },
+  nav: { label: "Sections on this page", freshness: "Freshness", market: "Market state", derivatives: "Derivatives", funds: "Funds", research: "Research", factory: "Factor factory", reports: "Reports" },
   header: {
     title: "Market intel",
-    tagline: "Routine jobs + external report ingress → feed/ → this page · long/short engine (stream B residual stat-arb)",
+    tagline: "Routine jobs + external report ingress → feed/ → this page",
     refresh: "Refresh",
   },
   loadFailed: "Could not load feed/index.json (the remote feed and the bundled snapshot both failed).",
@@ -26,7 +26,7 @@ const intel = {
     audit: "Audit", auditOk: "Passed ✓ ({n} warnings)", auditBad: "{n} critical ✗",
     missing: "Missing",
     source: {
-      signalsBook: "Book", marketState: "Market state", screener: "Screener", rsRanks: "RS ranks",
+      marketState: "Market state", screener: "Screener", rsRanks: "RS ranks",
       stockNotes: "AI notes", intraday: "Intraday", marketHistory: "Snapshots", funds13f: "13F",
       cryptoState: "HL derivatives",
       research: "Research brief",
@@ -48,22 +48,6 @@ const intel = {
     breadth: "Breadth (% above 50-day MA)",
     crowding: "Crowding proxy (avg correlation)",
     dispersion: "Residual dispersion",
-  },
-  engine: {
-    title: "Long/short engine verdict (net of costs)",
-    netSharpe: "Net Sharpe", grossSharpe: "Gross Sharpe", annNet: "Ann. return (net)",
-    maxDrawdown: "Max drawdown", costDrag: "Cost drag / yr", deflatedSr: "Deflated SR",
-    segment: "Segment", annReturn: "Ann. return", drawdown: "Drawdown", days: "Days",
-    train: "Research (train)", holdout: "Final check (holdout ≥{start})",
-    equityCurve: "Equity curve (since {date}, net of costs)",
-    sharpeTrend: "Net Sharpe by report (last {n})",
-  },
-  book: {
-    title: "Current long/short book",
-    summary: "@ {asof} · {long} long / {short} short · gross leverage {gross} · net exposure {net}",
-    longs: "Longs (top)", shorts: "Shorts (top)",
-    legend: "s = OU standardized deviation (s<0 long / s>0 short); hl = half-life (trading days); H = Hurst (>0.55 trips the cointegration-break circuit breaker).",
-    ticker: "Ticker", weight: "Weight", sector: "Sector",
   },
   history: {
     title: "Market snapshot history (auto-collected, twice per weekday)",
@@ -89,27 +73,23 @@ const intel = {
     holding: "Holding", type: "Type", value: "Value ($M)", weight: "Weight", theme: "Theme",
   },
   factory: {
-    title: "LLM hypothesis factory candidates (gated; the LLM does not decide)",
-    stats: "Incremental IC {ic} · PBO {pbo} · t {t} · post-cutoff {postCutoff} · gates {gates} · source {source}",
-    yes: "yes", no: "no",
-    empty: "No candidates yet. The LLM factory is off by default; once enabled it produces auditable formula factors (each must pass six gates, see docs/operations/alpha-routine.md).",
+    title: "Factor factory candidates (gated)",
+    stats: "Incremental IC {ic} · PBO {pbo} · t {t} · gates {gates} · source {source}",
+    empty: "No candidates yet. The factor factory searches formula factors once after each US close; each one must pass its gates (see docs/operations/market-state.md).",
   },
   contrib: {
     title: "Contribution log — how did the intel help?",
-    time: "Time", producer: "Source", type: "Type", summary: "Summary", sharpeDelta: "Net SR change",
+    time: "Time", producer: "Source", type: "Type", summary: "Summary",
     empty: "Nothing yet.",
   },
   alerts: { title: "Risk alerts (latest report)" },
   reports: {
     title: "Report browser (latest {n}, click a row to expand)",
-    time: "Time", kind: "Kind", producer: "Source", netSharpe: "Net SR", alerts: "Alerts",
+    time: "Time", kind: "Kind", producer: "Source", alerts: "Alerts",
     candidates: "Candidates", summary: "Summary",
-    verdict: "Verdict:",
   },
   disclaimer: {
-    body: "This dashboard reads {feed} (GitHub raw first, bundled snapshot as fallback, refreshed every 5 minutes). The long/short engine is {engine}, always {costs}. On the free data available (liquid large caps with survivorship bias) net alpha is ≈0 or negative — in line with chapter 10 of the design doc: real alpha sits in capacity-constrained, neglected names that free data cannot reach. {notAdvice}",
-    engine: "stream B conditional-factor stat-arb on residual mean reversion",
-    costs: "net of costs (stressed net cost is the only unit of account)",
+    body: "This dashboard reads {feed} (GitHub raw first, bundled snapshot as fallback, refreshed every 5 minutes). Market state covers about 115 liquid US large caps and updates once after each US close. {notAdvice}",
     notAdvice: "For research and demo use only. Not financial advice.",
   },
   research: {

@@ -1,4 +1,7 @@
-"""流 B —— 条件因子统计套利 残差均值回归 做多/做空引擎(系统核心 alpha)。
+"""流 B —— 条件因子统计套利 残差均值回归 做多/做空引擎。
+
+已于 2026-12-30 停用:扣成本后全样本与 holdout 的净 Sharpe 都为负。没有任何定时任务再运行它,
+代码留着只为复现历史结论;手动运行的方法与停用依据见 README.md 的「停用的统计套利引擎」。
 
 严格对齐设计文档(US Equity Mid-Frequency Hybrid Quant System v1.0):
   §3.1 Alpha 三分法    : 真 alpha 来自定价错误(残差均值回归),不是风险溢价 beta。
@@ -24,6 +27,7 @@ import numpy as np
 from . import costs
 from . import data as datamod
 from . import validation as val
+from .universe import LARGE_CAPS as DEMO_UNIVERSE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -35,34 +39,6 @@ SECTOR_ETF = {
     "Utilities": "XLU", "Real Estate": "XLRE", "Materials": "XLB",
 }
 SECTOR_ETFS = sorted(set(SECTOR_ETF.values()))
-
-# 演示用流动大盘 universe(跨行业、ADV 大,容量地板下仍可成交);可被 run() 覆盖。
-# 广度是绑定约束(§3.2 基本定律),故取 ~120 只以获得有效广度 ~50–150 的下限。
-DEMO_UNIVERSE = [
-    # Information Technology
-    "AAPL", "MSFT", "NVDA", "AVGO", "ORCL", "CRM", "ADBE", "AMD", "CSCO", "ACN",
-    "INTC", "QCOM", "TXN", "IBM", "AMAT", "MU", "ADI", "LRCX", "KLAC", "NOW", "INTU",
-    # Communication Services
-    "GOOGL", "META", "DIS", "VZ", "T", "NFLX", "TMUS", "CMCSA", "CHTR",
-    # Consumer Discretionary
-    "AMZN", "HD", "MCD", "NKE", "LOW", "SBUX", "TSLA", "BKNG", "TJX", "ORLY", "MAR",
-    # Consumer Staples
-    "PG", "KO", "PEP", "WMT", "COST", "MDLZ", "CL", "MO", "PM", "TGT",
-    # Financials
-    "JPM", "BAC", "WFC", "GS", "MS", "C", "AXP", "BLK", "SCHW", "SPGI", "CB", "PGR", "PNC", "USB",
-    # Health Care
-    "UNH", "JNJ", "LLY", "ABBV", "MRK", "PFE", "TMO", "ABT", "DHR", "BMY", "AMGN", "MDT", "GILD", "CVS", "ISRG",
-    # Energy
-    "XOM", "CVX", "COP", "SLB", "EOG", "MPC", "PSX",
-    # Industrials
-    "CAT", "GE", "HON", "UNP", "BA", "RTX", "DE", "LMT", "UPS", "ADP", "ETN", "EMR",
-    # Materials
-    "LIN", "SHW", "APD", "FCX", "NEM", "ECL",
-    # Utilities
-    "NEE", "DUK", "SO", "D", "AEP",
-    # Real Estate
-    "AMT", "PLD", "EQIX", "PSA", "O",
-]
 
 
 @dataclass
@@ -130,7 +106,7 @@ def load_market(tickers: list[str], start_year: int, sector_map: dict | None = N
     下沉 universe(如 S&P600)由调用方传入,保证行业 ETF 残差化仍生效。"""
     spy = datamod.load("SPY")
     if not spy:
-        raise SystemExit("缺少 SPY 缓存,请先 `python data.py` 或运行 build_demo_cache()。")
+        raise SystemExit("缺少 SPY 日线,请先下载行情,命令见 stock_core/research/README.md 的「停用的统计套利引擎」。")
     sts = np.asarray(spy["ts"], dtype=np.int64)
     import datetime as _dt
     keep = np.array([_dt.datetime.utcfromtimestamp(int(t)).year >= start_year - 1 for t in sts])

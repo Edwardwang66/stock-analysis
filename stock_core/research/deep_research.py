@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""深度研究简报:用仓库自己产出的数据,对引擎、持仓簿、因子工厂与看板做一轮交叉核对。
+"""深度研究简报:用仓库自己产出的数据,对因子工厂、选股评分、个股解读与各数据面板做一轮交叉核对。
 
 每个问题由一个函数回答,只读 feed/ 里的文件,不访问网络、不调用模型。回答分三种:
   confirmed  数据足够,计算结果成立(只说明对已记录数据的计算可复现,不说明分析正确)
@@ -14,7 +14,6 @@
 from __future__ import annotations
 
 import argparse
-import glob
 import json
 import os
 import statistics
@@ -26,25 +25,12 @@ OUT_REL = os.path.join("research", "latest.json")
 STALE_DAYS = 7          # 依据的数据超过这么多天,结论按「数据太旧」驳回
 MIN_SAMPLE = 10         # 统计类结论的样本少于这个数,按「样本不足」驳回(核对类结论不设样本量)
 FRESH_DAYS = 4          # 面板超过这么多天算旧(留出周末)
-ROUTINE_WINDOW = 40     # 引擎类问题取最近这么多份例行报告
 
 
 # ── 读数据 ──────────────────────────────────────────────────────────────
 
 def _feed(rel: str, default=None):
     return fl.load_json(os.path.join(fl.FEED, rel), default)
-
-
-def routine_reports(limit: int = ROUTINE_WINDOW) -> list[dict]:
-    """最近的例行报告(按文件名即时间排序),只保留带 engine 的。"""
-    paths = sorted(glob.glob(os.path.join(fl.FEED, "reports", "routine-*.json")))[-limit:]
-    out = []
-    for path in paths:
-        doc = fl.load_json(path, None)
-        if isinstance(doc, dict) and isinstance(doc.get("engine"), dict):
-            doc["_path"] = os.path.relpath(path, fl.FEED)
-            out.append(doc)
-    return out
 
 
 def ev(artifact: str, field: str, value, asof: str | None = None) -> dict:
@@ -75,128 +61,6 @@ def _spearman(xs: list[float], ys: list[float]) -> float | None:
 
 # ── 问题 ────────────────────────────────────────────────────────────────
 # 每个函数返回 {claim, evidence, sample?} 或 {open: 缺什么}。
-
-def q_book_identity() -> dict:
-    """持仓簿自报的毛杠杆、净敞口、多空只数,能否由逐仓权重复算出来。"""
-    book = _feed("signals/latest.json")
-    if not book or not book.get("positions"):
-        return {"open": "signals/latest.json 缺失或没有持仓"}
-    pos = book["positions"]
-    gross = sum(abs(p["weight"]) for p in pos)
-    net = sum(p["weight"] for p in pos)
-    longs = sum(1 for p in pos if p["side"] == "LONG")
-    diff = max(abs(gross - book["gross_leverage"]), abs(net - book["net_exposure"]))
-    ok = diff <= 0.001 and longs == book["n_long"] and len(pos) - longs == book["n_short"]
-    claim = (f"逐仓复算:毛杠杆 {gross:.4f}(自报 {book['gross_leverage']})、净敞口 {net:.4f}(自报 {book['net_exposure']}),"
-             f"多/空 {longs}/{len(pos) - longs}(自报 {book['n_long']}/{book['n_short']})。"
-             + ("自报与复算一致。" if ok else f"自报与复算不一致,最大偏差 {diff:.4f}。"))
-    return {"claim": claim, "alert": not ok,
-            "evidence": [ev("signals/latest.json", "positions[].weight", f"{len(pos)} 条", book.get("asof")),
-                         ev("signals/latest.json", "gross_leverage", book["gross_leverage"], book.get("asof"))]}
-
-
-def q_book_vs_breaker() -> dict:
-    """来源报告里被协整断裂熔断的标的,是否还留在持仓簿里。"""
-    book = _feed("signals/latest.json")
-    if not book or not book.get("source_report"):
-        return {"open": "signals/latest.json 缺失或没有 source_report"}
-    rel = book["source_report"] if book["source_report"].startswith("reports/") else f"reports/{book['source_report']}"
-    report = _feed(rel if rel.endswith(".json") else rel + ".json")
-    if not report:
-        return {"open": f"来源报告 {rel} 不在 feed 里"}
-    breaker = next((a for a in report.get("alerts") or [] if a.get("code") == "cointegration_breaker"), None)
-    if not breaker:
-        return {"open": "来源报告没有 cointegration_breaker 告警"}
-    disclosed = breaker.get("still_held")
-    named = set(breaker.get("all_tickers") or breaker.get("tickers") or [])
-    held = {p["ticker"]: abs(p["weight"]) for p in book.get("positions") or [] if p["ticker"] in named}
-    claim = f"来源报告列出 {len(named)} 只被熔断的标的;" + (
-        f"其中 {len(held)} 只的存量仍在持仓簿里 {sorted(held)},合计毛权重 {sum(held.values()):.4f}。"
-        "熔断只把目标仓位置零,存量按交易速率逐日退出,不会当天清零。" if held else "这些标的都不在持仓簿里。")
-    if disclosed is None:
-        # 旧报告的文案写「已自动排除」,数组也只列前 10 只:簿里还有就提示
-        claim += "这份报告没有披露仍在簿里的标的,告警文案与簿不一致。" if held else ""
-        alert = bool(held)
-    else:
-        alert = set(disclosed) != set(held)
-        claim += ("与报告披露的一致。" if not alert else
-                  f"报告披露的是 {sorted(disclosed)},与簿不一致。")
-    return {"claim": claim, "alert": alert,
-            "evidence": [ev(rel, "alerts[code=cointegration_breaker].all_tickers", sorted(named), report.get("asof_data")),
-                         ev("signals/latest.json", "positions[].ticker", sorted(held), book.get("asof"))]}
-
-
-def q_book_mean_reversion() -> dict:
-    """残差套利的前提是均值回归;簿里 hurst ≥ 0.5(按自身指标不回归)的仓位占多少权重。"""
-    book = _feed("signals/latest.json")
-    pos = [p for p in (book or {}).get("positions") or [] if p.get("hurst") is not None]
-    if not pos:
-        return {"open": "持仓簿没有 hurst 字段"}
-    trending = [p for p in pos if p["hurst"] >= 0.5]
-    gross = sum(abs(p["weight"]) for p in pos)
-    share = sum(abs(p["weight"]) for p in trending) / gross if gross else 0
-    halflives = [p["halflife_days"] for p in pos if p.get("halflife_days") is not None]
-    claim = (f"{len(pos)} 个带 hurst 的仓位里 {len(trending)} 个 hurst ≥ 0.5,占毛杠杆 {share:.0%}。"
-             + (f"半衰期中位数 {statistics.median(halflives):.1f} 天,即这本簿的自然持有期。" if halflives else ""))
-    return {"claim": claim, "sample": len(pos), "alert": share >= 0.3,
-            "evidence": [ev("signals/latest.json", "positions[].hurst", f"{len(trending)}/{len(pos)} ≥ 0.5", book.get("asof"))]}
-
-
-def q_cost_vs_signal() -> dict:
-    """引擎的问题是没有信号,还是信号扛不住成本:毛 Sharpe 为正而净 Sharpe ≤ 0 的报告有多少。"""
-    reps = [r for r in routine_reports() if (r["engine"].get("gross") or {}).get("sharpe") is not None]
-    if not reps:
-        return {"open": "最近的例行报告没有 gross / net 两种口径"}
-    eaten = [r for r in reps if r["engine"]["gross"]["sharpe"] > 0 and r["engine"]["net"]["sharpe"] <= 0]
-    last = reps[-1]["engine"]
-    turnover = [r["engine"].get("turnover", {}).get("ann_2way") for r in reps]
-    costs = [r["engine"].get("cost_drag_ann") for r in reps]
-    pairs = [(t, c) for t, c in zip(turnover, costs) if t is not None and c is not None]
-    rho = _spearman([p[0] for p in pairs], [p[1] for p in pairs]) if pairs else None
-    claim = (f"最近 {len(reps)} 份例行报告里 {len(eaten)} 份毛 Sharpe 为正而净 Sharpe ≤ 0。"
-             f"最新一份:毛 {last['gross']['sharpe']:.3f}、净 {last['net']['sharpe']:.3f}、年化成本 {last.get('cost_drag_ann', 0):.4f}。"
-             + (f"换手与成本的秩相关 {rho:+.2f}(n={len(pairs)}),是相关不是因果。" if rho is not None else ""))
-    return {"claim": claim, "sample": len(reps), "asof": reps[-1].get("asof_data"), "alert": len(eaten) == len(reps),
-            "evidence": [ev(reps[-1]["_path"], "engine.gross.sharpe / engine.net.sharpe",
-                            [last["gross"]["sharpe"], last["net"]["sharpe"]], reps[-1].get("asof_data"))]}
-
-
-def q_deflated_sharpe() -> dict:
-    """按 deflated Sharpe 看,引擎的 Sharpe 能否和「零真实技巧」区分开;试验次数是否随搜索规模变化。"""
-    reps = [r for r in routine_reports() if (r["engine"].get("deflated_sharpe") or {}).get("dsr") is not None]
-    if not reps:
-        return {"open": "例行报告没有 deflated_sharpe"}
-    weak = [r for r in reps if r["engine"]["deflated_sharpe"]["dsr"] < 0.05]
-    trials = sorted({r["engine"]["deflated_sharpe"].get("n_trials") for r in reps})
-    last = reps[-1]["engine"]["deflated_sharpe"]
-    claim = (f"最近 {len(reps)} 份报告里 {len(weak)} 份 dsr < 0.05(最新 {last['dsr']:.5f}),"
-             "即这些期的 Sharpe 与「零真实技巧」不可区分。"
-             + (f"最新一份扣成本后的年化 Sharpe 是 {last['sr_annual']:+.2f}。" if last.get("sr_annual") is not None else "")
-             + f"n_trials 只出现过 {trials}:试验次数是固定值,不随实际搜索规模变化。")
-    return {"claim": claim, "sample": len(reps), "asof": reps[-1].get("asof_data"), "alert": len(weak) > len(reps) / 2,
-            "evidence": [ev(reps[-1]["_path"], "engine.deflated_sharpe.dsr", last["dsr"], reps[-1].get("asof_data")),
-                         ev(reps[-1]["_path"], "engine.deflated_sharpe.n_trials", trials, reps[-1].get("asof_data"))]}
-
-
-def q_holdout_gap() -> dict:
-    """引擎在 holdout 段相对训练段的 Sharpe 差,以及这个差值近期是在扩大还是收窄。"""
-    reps = [r for r in routine_reports() if r["engine"].get("holdout") and r["engine"].get("train")]
-    if not reps:
-        return {"open": "例行报告没有 train / holdout 分段"}
-    gaps = [r["engine"]["holdout"]["sharpe"] - r["engine"]["train"]["sharpe"] for r in reps]
-    slope = None
-    if len(gaps) >= 3:
-        xs = list(range(len(gaps)))
-        mx, my = statistics.mean(xs), statistics.mean(gaps)
-        slope = sum((x - mx) * (y - my) for x, y in zip(xs, gaps)) / sum((x - mx) ** 2 for x in xs)
-    last = reps[-1]["engine"]
-    claim = (f"最新一份 holdout − train 的 Sharpe 差为 {gaps[-1]:+.4f}"
-             f"(train {last['train']['sharpe']:.4f} → holdout {last['holdout']['sharpe']:.4f},holdout 起点 {last['holdout'].get('start')})。"
-             + (f"最近 {len(gaps)} 份的线性趋势 {slope:+.5f}/份。" if slope is not None else "")
-             + "holdout 起点是事后指定的切点,不是预注册的真 holdout。")
-    return {"claim": claim, "sample": len(reps), "asof": reps[-1].get("asof_data"),
-            "evidence": [ev(reps[-1]["_path"], "engine.holdout.sharpe - engine.train.sharpe", round(gaps[-1], 6), reps[-1].get("asof_data"))]}
-
 
 def q_factory_gates() -> dict:
     """因子候选账本里有没有过门控的候选,被放行的候选有没有对得上的 t 值证据。"""
@@ -287,12 +151,6 @@ def q_freshness() -> dict:
 
 
 QUESTIONS = [
-    ("book-identity", "持仓簿的自报汇总能否由逐仓权重复算", q_book_identity),
-    ("book-vs-breaker", "被熔断的标的是否还在持仓簿里", q_book_vs_breaker),
-    ("book-mean-reversion", "持仓簿里有多少敞口按自身指标并不均值回归", q_book_mean_reversion),
-    ("cost-vs-signal", "引擎是没有信号,还是信号扛不住成本", q_cost_vs_signal),
-    ("deflated-sharpe", "引擎的 Sharpe 能否与零技巧区分", q_deflated_sharpe),
-    ("holdout-gap", "holdout 相对训练段的表现差距", q_holdout_gap),
     ("factory-gates", "因子账本里有没有过门控的候选,证据可不可查", q_factory_gates),
     ("score-vs-rs", "技术评分与相对强度是否同向", q_score_vs_rs),
     ("notes-coverage", "个股解读覆盖到哪天,由谁撰写", q_notes_coverage),

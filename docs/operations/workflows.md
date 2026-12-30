@@ -6,7 +6,7 @@ GitHub Actions 清单、写入目标、权限、手动操作与故障排查。
 
 GitHub Actions 负责 CI、Pages 部署、生成 feed 数据、维护 `live` 分支的盘中快照，以及管理机器人 Issue 和 Dependabot PR。
 
-- **feed 写入**：所有写入任务都按「`publish_data.py checkout` → 运行生产者 → `publish_data.py publish`」三步，只写 `data` 分支（详见 [feed README](../../feed/README.md#写入只经过-stock_corefeedpublishpy)）。各任务的并发组互相独立；跨任务冲突由发布脚本处理：以 `data` 最新提交为基础重新叠加，必要时重建索引，最多重试 5 次，仍失败则任务失败。
+- **feed 写入**：所有写入任务都按「`stock_core.feed.publish checkout` → 运行生产者 → `stock_core.feed.publish publish`」三步，只写 `data` 分支（详见 [feed README](../../feed/README.md#写入只经过-stock_corefeedpublishpy)）。各任务的并发组互相独立；跨任务冲突由发布脚本处理：以 `data` 最新提交为基础重新叠加，必要时重建索引，最多重试 5 次，仍失败则任务失败。
 - **`main` 写入**：只有 `feed-validate` 在并入外部 push 投递后，删除 `main` 上对应的 inbox 文件。
 - **`live` 写入**：心跳工作流 `intraday-report.yml` 与 `feed-watchdog` 任务的补跑，写 `feed/intraday/latest.json`；心跳另外把每轮事件累计进 `feed/intraday/event-heat.json`（近 7 天事件热度榜）。
 
@@ -43,7 +43,7 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 |---|---|---|---|---|
 | `premarket-pack` | 盘前要素包，并把 `live` 盘中快照存一份每日副本 | `40 12 * * 1-5` | `data`（`intraday/overnight.json`、`intraday/latest.json`） | `contents: write` |
 | `brief-premarket`、`brief-close` | 盘前与收盘前简报：代码整理数据，模型写解读（可缺） | `55 12 * * 1-5`、`45 19 * * 1-5` | `data`（`screener/analysis-premarket-*.md`、`analysis-close-*.md`） | `contents: write`；Secret `ANTHROPIC_API_KEY`（可缺） |
-| `alpha-routine` | 例行报告；`eod=true` 时加跑公式因子工厂（[例行报告](alpha-routine.md)） | `20 14-21 * * 1-5`、`30 22 * * 1-5`（eod） | `data`（报告、信号、市场、因子、索引） | `contents: write` |
+| `market-state` | 收盘后的市场状态，再跑一轮公式因子工厂（[市场状态与因子工厂](market-state.md)） | `30 22 * * 1-5` | `data`（报告、市场状态、因子候选、索引） | `contents: write` |
 | `daily-screener` | 技术评分选股、RS 排名、当日 Issue；输入 `threshold` | `30 22 * * 1-5` | `data`（`screener/`、`watchlist.json`、RS 文件）；Issue | `contents: write`、`issues: write` |
 | `market-snapshot` | 指数、FNG、BTC 历史 | `30 7 * * 1-5`、`45 22 * * 1-5` | `data`（`market/history.json`） | `contents: write` |
 | `daily-digest` | 选股前瞻胜率、研究简报、选股追踪入库、日报 Issue | `30 23 * * 1-5` | `data`（`screener/history.json`、`screener/winrate.json`、`research/latest.json`、`stock-notes/stance-history.json`）；Issue | `contents: write`、`issues: write` |
@@ -52,8 +52,7 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 | `feed-watchdog` | 审计新鲜度与一致性；盘中快照断流时补跑；critical 时开 Issue | `0 9,21 * * *`、`25 0-20 * * 1-5` | `data`（`health.json`）；`live`；Issue | `contents: write`、`issues: write` |
 | `funds-13f` | 13F 持仓；有新披露才开 Issue | `0 10 * * 1,4` | `data`（`funds/`）；Issue | `contents: write`、`issues: write` |
 | `chan-stats` | 缠论买卖点统计 | `30 0 * * 6` | `data`（`signals/chan-stats.json`） | `contents: write` |
-| `monthly-studies` | 月度 PBO 与下沉对照研究 | `0 23 1 * *` | `data`（研究报告、`studies/`） | `contents: write` |
-| `data-archive` | 每月归档超期 feed 文件 | `17 3 1 * *` | `data`；Release `feed-archive-YYYY-MM` | `contents: write` |
+| `data-archive` | 每月归档超期与已停用的 feed 文件 | `17 3 1 * *` | `data`；Release `feed-archive-YYYY-MM` | `contents: write` |
 
 合并前，选股、缠论统计、盘前要素包、市场快照会在相关脚本 push 到 `main` 时自动跑一次；合并后不再自动跑，改了这些脚本要手动运行对应任务确认。
 
@@ -75,11 +74,12 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 
 ## 故障排查
 
-- **feed-watchdog**：直接捕获 `audit_feed.py` 的退出码；即使审计报告 critical，也照常发布 `health.json`。盘中补跑失败时这一步仍退出 0，绿色运行不代表 `live` 快照是新的。
+- **feed-watchdog**：直接捕获 `stock_core.feed.audit` 的退出码；即使审计报告 critical，也照常发布 `health.json`。盘中补跑失败时这一步仍退出 0，绿色运行不代表 `live` 快照是新的。
 - **funds-13f**：发布失败时任务失败、不开 Issue；没有新数据时也不开 Issue。
 - **stock-notes**：单个标的失败会重试一次，最后打印失败清单；可能以退出码 0 发布部分覆盖。模型调用失败、拒答、被截断或输出没通过校验时，该只保留规则版并在日志里说明原因；每次运行的调用次数、失败次数、token 与估算费用写在运行摘要和 `stock-notes/model-usage.json`。
 - **market-brief**：数据部分总是发布；模型不可用、拒答、输出含交易指令用词或有数字与数据对不上时，只发布数据部分并在日志里说明原因。收盘前简报读 `live` 分支的盘中快照，取不到时用 `data` 上的每日副本，快照超过 30 分钟会在简报里标明。
-- **Hyperliquid、研究与因子工厂的报告发布**：报告没通过校验时任务失败（退出码 1）。
+- **Hyperliquid、市场状态与因子工厂的报告发布**：报告没通过校验时任务失败（退出码 1）。
+- **market-state**：SPY 取不到，或日线齐全的样本不足八成时任务失败，什么都不发布，`market/state.json` 停在上一份。只有因子工厂失败时，任务也显示失败，但市场状态已经发布。
 - **心跳与 watchdog 的 `live` 推送**：尽力而为；以 `live` 上的 `at` 和 `producer` 字段为准。
 - **任务没有按时运行**：先看心跳工作流最近一次运行的日志里「到点」和「时钟」两行；心跳本身停了就手动运行一次。Actions 页里 `Scheduled jobs` 的每次运行以任务名为标题。
 
@@ -89,7 +89,7 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 
 - 工作流或任务的触发、权限、并发、命令或写入目标变了，同步更新上面的清单。
 - 新的定时任务：在 `jobs.yml` 加一个 job（`if: inputs.task == '<任务名>'`，单独声明权限），把任务名加进 `task` 的选项，时间写进 `.github/schedule.json`。
-- 新的写入任务必须走 `publish_data.py`，并列出确切路径或子目录。
+- 新的写入任务必须走 `stock_core.feed.publish`，并列出确切路径或子目录。
 - `tests/test_workflow_policy.py` 只加真正的安全不变量（权限、写入目标、不可信输入）；语法和常见陷阱交给 actionlint 和 zizmor。
 - 提交前运行：
 

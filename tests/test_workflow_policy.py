@@ -170,7 +170,7 @@ class WorkflowPolicyTests(unittest.TestCase):
         self.assertIn('.head.sha == env.HEAD_SHA', script)
 
     def test_feed_data_only_reaches_the_data_branch(self) -> None:
-        """feed 数据只能经 publish_data.py 进入 data 分支;main 只接受 inbox 清理,live 只接受盘中快照。"""
+        """feed 数据只能经 stock_core.feed.publish 进入 data 分支;main 只接受 inbox 清理,live 只接受盘中快照。"""
         for name, wf in self.wfs.items():
             for job_name, _, step, script in run_scripts(wf):
                 for tokens in shell_commands(script):

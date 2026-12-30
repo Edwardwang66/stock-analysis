@@ -131,6 +131,25 @@ class FeedArchiveTests(unittest.TestCase):
         self.assertEqual(self.prune(empty), 1)
         self.assertTrue((self.root / "feed/reports/routine-2026-10-15T1400Z.json").exists())
 
+    def test_retired_files_are_packed_then_removed(self) -> None:
+        signals = self.root / "feed" / "signals"
+        signals.mkdir()
+        (signals / "latest.json").write_text('{"asof": "2026-12-28"}')
+        (signals / "chan-stats.json").write_text("{}")          # 仍有任务维护的文件不动
+        manifest = self.pack()
+        entry = next(e for e in manifest["entries"] if e["family"] == "retired")
+        self.assertEqual((entry["month"], entry["files"]), ("2026-12", ["feed/signals/latest.json"]))
+        downloaded = Path(self.tmp.name) / "dl"
+        shutil.copytree(self.out, downloaded)
+        self.assertEqual(self.prune(downloaded), 0)
+        self.assertFalse((signals / "latest.json").exists())
+        self.assertTrue((signals / "chan-stats.json").exists())
+        self.assertIn("feed/signals/latest.json", (self.out / "touched.txt").read_text().split())
+        with tarfile.open(downloaded / entry["asset"]) as tar:
+            self.assertEqual(tar.extractfile("feed/signals/latest.json").read(), b'{"asof": "2026-12-28"}')
+        # 移除之后再归档,不再产生 retired 这一组
+        self.assertNotIn("retired", {family for _, family in feed_archive.plan(self.root, date(2027, 1, 1))})
+
     def test_nothing_to_archive(self) -> None:
         self.assertEqual(feed_archive.main(["pack", "--root", str(self.root), "--out", str(self.out), "--today", "2026-06-01"]), 0)
         self.assertEqual(json.loads((self.out / "pack.json").read_text())["entries"], [])

@@ -21,8 +21,8 @@ const home = {
     dismiss: "Got it",
   },
   stale: {
-    text: "Intel feed data is stale, so strategy and screener calls may lag — see {link}. Quote cards are not affected (fetched live).",
-    textAsOf: "Intel feed data is stale (latest data {asof}), so strategy and screener calls may lag — see {link}. Quote cards are not affected (fetched live).",
+    text: "Intel feed data is stale, so the market state and screener results may be out of date — see {link}. Quote cards are not affected (fetched live).",
+    textAsOf: "Intel feed data is stale (latest data {asof}), so the market state and screener results may be out of date — see {link}. Quote cards are not affected (fetched live).",
     link: "Intel board",
   },
   notice: {

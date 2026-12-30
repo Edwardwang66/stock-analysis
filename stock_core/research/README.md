@@ -4,7 +4,7 @@ Python 研究子系统的安装、入口、输出与局限。
 
 ## 范围
 
-本包（`stock_core.research`）包含美股、统计套利、加密货币因子、时点成分实验和带日期研究生成的可执行研究代码。它不是生产交易引擎。下面列出当前的代码入口；实测结果留在历史结果快照里，这里不重复。
+本包（`stock_core.research`）包含美股因子、加密货币因子、时点成分实验和带日期研究的可执行代码，以及已停用的统计套利引擎。它不是生产交易引擎。下面列出当前的代码入口；实测结果留在历史结果快照里，这里只写停用引擎的依据。
 
 ## 依赖与安装
 
@@ -39,22 +39,56 @@ python3.11 -m venv .venv
 | [`crypto_pnl.py`](crypto_pnl.py) | Hyperliquid 因子组合与 Ridge 盈亏诊断 | 只读缓存；需要已跟踪的标的池和被忽略的 Hyperliquid 缓存 | 标准输出；历史页 [`backtest-crypto.md`](../../docs/research/history/backtest-crypto.md) | 同样有不随周期调整的 purge 边界，且不模拟交易成本。 |
 | [`cryptodata.py`](cryptodata.py) | Hyperliquid K 线与资金费率加载器 | 命令行每次运行都实时选标的池并重写已跟踪的标的池文件；已存在的被忽略缓存文件无限期复用，只有缺失的文件才访问实时 API。要刷新就删除文件，或调用 `fetch_candles(..., force=True)` 和 `fetch_funding(..., force=True)` | 缓存生产者；历史页 [`backtest-crypto.md`](../../docs/research/history/backtest-crypto.md) 和 [`backtest-crypto_pipeline.md`](../../docs/research/history/backtest-crypto_pipeline.md) | 实时选出的标的池可能配上过旧的逐品种缓存；历史短且会漂移，也无法逐字节复现旧快照。 |
 | [`data.py`](data.py) | Yahoo 日线 OHLCV 下载 | 访问 Yahoo 网络；写入被忽略的股票缓存 | 缓存生产者；使用方见下表各行 | 非官方数据源，只能取到当前仍可用的代码；默认的标的池下载不含 `statarb.py` 需要的行业 ETF。 |
-| [`deep_research.py`](deep_research.py) | 用 feed 自身数据对引擎、持仓簿、因子工厂与看板做确定性交叉核对，结论分 confirmed、refuted、open 三种 | 只读 `feed/` 文件，不访问网络、不调用模型；工作流里先运行 `python -m stock_core.feed.publish checkout`；`jobs.yml` 的 `daily-digest` 任务 每个交易日运行一次 | 写 `feed/research/latest.json`（schema 为 `feed/schema/research-brief.schema.json`）；`--print` 只打印不写文件 | confirmed 只说明对已记录数据的计算可复现，不说明分析正确；样本少于 10 或依据的数据超过 7 天的结论会被驳回。 |
+| [`deep_research.py`](deep_research.py) | 用 feed 自身数据对因子工厂、选股评分、解读覆盖与看板新鲜度做确定性交叉核对，结论分 confirmed、refuted、open 三种 | 只读 `feed/` 文件，不访问网络、不调用模型；工作流里先运行 `python -m stock_core.feed.publish checkout`；`jobs.yml` 的 `daily-digest` 任务 每个交易日运行一次 | 写 `feed/research/latest.json`（schema 为 `feed/schema/research-brief.schema.json`）；`--print` 只打印不写文件 | confirmed 只说明对已记录数据的计算可复现，不说明分析正确；样本少于 10 或依据的数据超过 7 天的结论会被驳回。 |
 | [`experiment_regime.py`](experiment_regime.py) | TQM regime 与阈值敏感性 | 只读缓存；需要股票与 SPY 缓存 | 标准输出；历史页 [`backtest-tqm.md`](../../docs/research/history/backtest-tqm.md) | 事后的敏感性演示，不是留出期上的策略估计。 |
-| [`factor_factory.py`](factor_factory.py) | 带统计与成本闸门的确定性公式候选因子工厂 | 只读缓存；工作流预取股票价格、SPY 基准和行业 ETF。PIT 读已跟踪的 `pit_sp500.json`，不会自动刷新；文件缺失或无效时打印警告后跳过过滤 | 标准输出；可选的 feed 报告；没有专门的 Markdown 结果 | 广度闸门明确未实现；切分是事后的；PIT 快照缺失或过旧会削弱成分过滤，但不会中止运行。 |
+| [`factor_factory.py`](factor_factory.py) | 带统计与成本闸门的确定性公式候选因子工厂 | 只读缓存；`market_state.py` 预先下载大盘样本与 SPY 的日线。PIT 读已跟踪的 `pit_sp500.json`，不会自动刷新；文件缺失或无效时打印警告后跳过过滤 | 标准输出；可选的 feed 报告；没有专门的 Markdown 结果 | 广度闸门明确未实现；切分是事后的；PIT 快照缺失或过旧会削弱成分过滤，但不会中止运行。 |
 | [`factor_pipeline.py`](factor_pipeline.py) | 中性化股票因子 IC、分层与滚动 holdout | 只读缓存；需要股票、行业映射与 SPY 缓存 | 标准输出；历史页 [`backtest-pipeline.md`](../../docs/research/history/backtest-pipeline.md) | 展示的滚动重建除最后滚动的那个月外，都与选因子的样本重叠；不是独立的多月 OOS 检验。 |
 | [`pit_membership.py`](pit_membership.py) | S&P 成分重建与缺失价格估计 | 默认复用已跟踪的 `pit_sp500.json`；Wikipedia 刷新和 Yahoo 可得性检查走网络或缓存 | 写一份带日期的研究；历史页 [`study-pit-membership-2026-06-10.md`](../../docs/study-pit-membership-2026-06-10.md) | Yahoo 或数据源失败与证券不可得计为同一类；成分历史无法补回已退市股票的价格。 |
 | [`run.py`](run.py) | TQM 多持有期阈值评估 | 只读缓存；需要股票与 SPY 缓存 | 覆盖 [`results/backtest_report.json`](results/backtest_report.json)；历史页 [`backtest-tqm.md`](../../docs/research/history/backtest-tqm.md) | 评估是在当前幸存股上的样本内结果，没有成本；JSON 没有生成时间和数据截止日。实际的命令行选项是 `--horizons`（复数）。 |
-| [`statarb.py`](statarb.py) | 残差/OU 统计套利，含模型化成本 | 只读缓存。在仓库根目录用 `.venv/bin/python -c "from stock_core.research import data, statarb as sa; data.fetch_universe(sa.DEMO_UNIVERSE+sa.SECTOR_ETFS+['SPY'])"` 预取 | 标准输出；历史页 [`backtest-statarb.md`](../../docs/research/history/backtest-statarb.md) | 2025 年之后的切分是事后选定的；没有借券/locate，成本是模型估计而非实际成交。代码提示里的 `build_demo_cache()` 并不存在。 |
-| [`study_downshift.py`](study_downshift.py) | 大盘股与抽样的当前小盘股统计套利对照 | 使用已跟踪的 S&P 样本加 Yahoo；会下载小盘股、行业 ETF 与 SPY，但假定大标的池缓存已存在 | 写带日期的研究；历史页 [`2026-06-10`](../../docs/study-downshift-2026-06-10.md) 和 [`2026-07-02`](../../docs/study-downshift-2026-07-02.md) | 在干净检出上单独运行时，缺少另行预取的大标的池就不完整；幸存者偏差和借券成本依然存在。 |
+| [`statarb.py`](statarb.py)（已停用） | 残差/OU 统计套利，含模型化成本 | 只读缓存；先按 [停用的统计套利引擎](#停用的统计套利引擎) 里的命令下载 | 标准输出；历史页 [`backtest-statarb.md`](../../docs/research/history/backtest-statarb.md) | 2025 年之后的切分是事后选定的；没有借券/locate，成本是模型估计而非实际成交。 |
+| [`study_downshift.py`](study_downshift.py)（已停用） | 大盘股与抽样的当前小盘股统计套利对照 | 使用已跟踪的 S&P 样本加 Yahoo；会下载小盘股、行业 ETF 与 SPY，但假定大标的池缓存已存在 | 写带日期的研究；历史页 [`2026-06-10`](../../docs/study-downshift-2026-06-10.md) 和 [`2026-07-02`](../../docs/study-downshift-2026-07-02.md) | 在干净检出上单独运行时，缺少另行预取的大标的池就不完整；幸存者偏差和借券成本依然存在。 |
 | [`study_overnight_gap.py`](study_overnight_gap.py) | HIP-3 隔夜代理信息研究 | 总是使用实时 Hyperliquid 数据加 Yahoo 缓存或网络；原始 Hyperliquid 输入没有冻结 | 写一份带日期的研究；历史页 [`2026-06-10`](../../docs/study-overnight-gap-2026-06-10.md) | 代理指标一致不等于可交易的前瞻 alpha；样本短且会漂移，可能只拿到部分配对也照常完成。 |
-| [`study_pbo.py`](study_pbo.py) | 统计套利参数网格与 CSCV-PBO | 只读缓存；需要预取的大标的池、行业 ETF 与 SPY 缓存 | 写带日期的研究；历史页 [`2026-06-10`](../../docs/study-pbo-2026-06-10.md) 和 [`2026-07-02`](../../docs/study-pbo-2026-07-02.md) | CSCV 使用整段序列，包括名义上事后指定的 holdout；只衡量这一组声明的网格，不涵盖项目的所有试验。 |
+| [`study_pbo.py`](study_pbo.py)（已停用） | 统计套利参数网格与 CSCV-PBO | 只读缓存；需要预取的大标的池、行业 ETF 与 SPY 缓存 | 写带日期的研究；历史页 [`2026-06-10`](../../docs/study-pbo-2026-06-10.md) 和 [`2026-07-02`](../../docs/study-pbo-2026-07-02.md) | CSCV 使用整段序列，包括名义上事后指定的 holdout；只衡量这一组声明的网格，不涵盖项目的所有试验。 |
 | [`study_pit_bite.py`](study_pit_bite.py) | 因子工厂开/关 PIT 对照 | 使用已跟踪的 PIT 与标的池输入，加 Yahoo 缓存或网络 | 写一份带日期的研究；历史页 [`2026-06-10`](../../docs/study-pit-bite-2026-06-10.md) | 把 S&P 成分套用到整个 S&P 与 NDX 并集上，对照中也剔除了只属于 NDX 的股票；已退市历史仍然缺失。 |
 | [`walkforward.py`](walkforward.py) | 年度 TQM 网格与带 embargo 的逻辑回归时间切分 | 只读缓存；需要股票缓存 | 标准输出；历史页 [`backtest-tqm.md`](../../docs/research/history/backtest-tqm.md) | 按时间切分的 fold 是在当前幸存股上的事后研究，不是未触碰过的前瞻检验。 |
 | [`xs_backtest.py`](xs_backtest.py) | 股票横截面 Rank-IC、分层与滚动 IC 合成 | 只读缓存；需要股票与 SPY 缓存 | 标准输出；历史页 [`backtest-xs.md`](../../docs/research/history/backtest-xs.md) | 单因子和等权合成表是全样本样本内结果；只有滚动 IC 权重只用过去数据。 |
 | [`xs_portfolio.py`](xs_portfolio.py) | 股票十分位多空盈亏 | 只读缓存；需要股票与 SPY 缓存 | 标准输出；历史页 [`backtest-xs.md`](../../docs/research/history/backtest-xs.md) | 毛收益、不含成本；换手比较的是行索引而不是代码；排序和成交都用调仓日收盘价。 |
 
-没有 `__main__` 的文件——`costs.py`、`engine.py`、`factors.py`、`factors_xs.py`、`crypto_factors.py`、`validation.py`——是被导入的辅助模块，不是独立入口。
+没有 `__main__` 的文件——`costs.py`、`engine.py`、`factors.py`、`factors_xs.py`、`crypto_factors.py`、`universe.py`、`validation.py`——是被导入的辅助模块，不是独立入口。
+
+## 停用的统计套利引擎
+
+`statarb.py` 和在它上面做的 `study_pbo.py`、`study_downshift.py` 从 2026-12-30 起停用：没有定时任务再运行它们，也不再更新持仓簿。代码留着只为复现历史结论。
+
+停用依据是扣成本后不赚钱。换成小盘股没有扭转；换参数只有一组小幅为正，扣掉试验次数后不显著：
+
+| 检验 | 结果 | 出处 |
+|---|---|---|
+| 全样本 Sharpe | 毛 0.02，扣成本后 −0.34；成本每年吃掉约 1.1% | `routine-2026-12-29T2235Z` 报告 |
+| 分段净 Sharpe | 2025-01-01 之前 −0.20，之后 −0.55 | 同上 |
+| Deflated Sharpe | 0.0002（按 200 次试验折算），门槛是 0.95 | 同上 |
+| 10 组参数，2026 年 6 月至 12 月每月重跑 | 9 组的全样本净 Sharpe 每次都为负（−0.56 到 −0.10）。波动目标 4% 那组每次都小幅为正（全样本 0.08 到 0.19，2025 年以后 −0.07 到 0.34），但 Deflated Sharpe 只有 0.01（2026-12-30 手动运行）。PBO 在 0.27 到 0.59 之间 | [研究索引](../../docs/research/index.md#统计套利已停用) 里的七份 `study-pbo` |
+| 换成小盘股，同样每月重跑 | 净 Sharpe 每次都为负（−0.27 到 −0.19），同期大盘股 −0.35 到 −0.28 | [研究索引](../../docs/research/index.md#统计套利已停用) 里的七份 `study-downshift` |
+
+`routine-2026-12-29T2235Z` 报告在 `data` 分支的 `feed/reports/`，2027 年 2 月起归档到 Release `feed-archive-2026-12`。
+
+手动运行：先下载大盘样本、行业 ETF 与 SPY 的日线，再运行要复现的那一个。
+
+```bash
+python -c "from stock_core.research import data, statarb as sa; data.fetch_universe(sa.DEMO_UNIVERSE + sa.SECTOR_ETFS + ['SPY'])"
+```
+
+```bash
+python -m stock_core.research.statarb
+```
+
+```bash
+python -m stock_core.research.study_pbo
+```
+
+```bash
+python -m stock_core.research.study_downshift
+```
 
 ## 输出
 

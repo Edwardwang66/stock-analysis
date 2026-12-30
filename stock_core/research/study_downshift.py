@@ -13,7 +13,8 @@
   - 数据源 Yahoo,部分小盘历史短(<10y 自动剔除不足 260 bar 者)。
 
 用法: python -m stock_core.research.study_downshift [--publish] [--sample 120]
-首次运行会从 Wikipedia 拉 S&P600 成分(缓存到 sp600_universe.json)并下载行情(~2-3 分钟)。
+研究对象(统计套利引擎)已于 2026-12-30 停用,不再每月自动运行。小盘股、行业 ETF 与 SPY 由脚本下载(约 2–3 分钟);
+大盘股要先下载,命令见 README.md 的「停用的统计套利引擎」。S&P600 成分读 sp600_universe.json,没有时才从 Wikipedia 拉取。
 """
 from __future__ import annotations
 
@@ -164,7 +165,7 @@ def main():
             "alerts": [{"level": "info", "code": "downshift-study",
                         "message": f"D5 下沉实验:小盘毛SR {rows[1]['gross_sharpe']:+.2f} vs 大盘 {rows[0]['gross_sharpe']:+.2f}"
                                    f"(增益 {gross_gain:+.2f});净SR {rows[1]['net_sharpe']:+.2f} vs {rows[0]['net_sharpe']:+.2f}。"
-                                   f"详见 data 分支 feed/studies/study-downshift-{date}.md", "tickers": []}],
+                                   f"详见 feed/studies/study-downshift-{date}.md", "tickers": []}],
             "contribution": {"type": "regime_update",
                              "summary": f"Universe 下沉实验:毛SR增益 {gross_gain:+.2f},净SR增益 {net_gain:+.2f};"
                                         f"容量地板将小盘实现杠杆压至 {rows[1]['realized_gross_lev']:.2f}。"},

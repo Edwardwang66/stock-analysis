@@ -4,12 +4,12 @@ import { useT } from "@/lib/i18n";
 
 import { decisionLabel, DOWN, MUT, num, UP, WARN } from "./helpers";
 
-/** LLM 假设工厂候选。 */
+/** 公式因子工厂的候选。 */
 export default function FactorySection({ fac }: { fac: FactoryStore | null }) {
   const t = useT();
   return (
     <div className="section">
-      <h2>⑥ {t("intel.factory.title")}</h2>
+      <h2>⑤ {t("intel.factory.title")}</h2>
       {fac && fac.candidates.length ? (
         <div className="signal-list">
           {fac.candidates.slice(0, 8).map((c, i) => {
@@ -23,7 +23,6 @@ export default function FactorySection({ fac }: { fac: FactoryStore | null }) {
                 <span className="src">{c.hypothesis}</span>
                 <span className="src">{t("intel.factory.stats", {
                   ic: num(c.incremental_ic, 3), pbo: num(c.pbo, 2), t: num(c.t_stat, 1),
-                  postCutoff: c.post_cutoff ? t("intel.factory.yes") : t("intel.factory.no"),
                   gates: c.passed_gates ? "✓" : "✗", source: c._source || "—",
                 })}</span>
                 {c.note && <span className="src muted">{c.note}</span>}

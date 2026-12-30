@@ -17,6 +17,9 @@ const apiChecks = [
   ["/api/ohlcv?symbol=BAD:X", "unsupported market BAD"],
 ];
 
+// How long a failed probe waits for the child's exit event before assuming the child is still alive.
+const EXIT_GRACE_MS = 500;
+
 function errorFromExit({ code, signal }) {
   return new Error(`next start exited unexpectedly with code=${code} signal=${signal}`);
 }
@@ -140,9 +143,12 @@ export async function runSmoke({
     );
   }
 
-  async function cleanup() {
+  async function cleanup(probeFailed) {
     // Let an exit scheduled by the last completed probe become observable first.
-    await drainQueuedEvents();
+    // A crashing child can drop its connections well before its exit event arrives, so a failed
+    // probe waits a little longer: otherwise the crash is reported as a bare "fetch failed".
+    if (probeFailed) await Promise.race([exitObserved, delay(Math.min(EXIT_GRACE_MS, shutdownTimeoutMs))]);
+    else await drainQueuedEvents();
     if (exited) throw errorFromExit(exited);
     shutdownInitiated = true;
     let killError;
@@ -205,7 +211,7 @@ export async function runSmoke({
   }
 
   try {
-    await cleanup();
+    await cleanup(primaryError !== undefined);
   } catch (cleanupError) {
     if (primaryError) throw new AggregateError([primaryError, cleanupError], "smoke failed and cleanup failed");
     throw cleanupError;

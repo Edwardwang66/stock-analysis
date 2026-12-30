@@ -194,7 +194,7 @@ def main():
             "alerts": [{"level": "info", "code": "overnight-gap-study",
                         "message": f"HIP-3 盘后代理质量 corr={avg_proxy:+.2f}(6 资产对);"
                                    f"盘后走势→开盘后盘中 corr={pooled_corr:+.3f}(t≈{t_stat:.1f},n={n_pool})。"
-                                   f"详见 data 分支 feed/studies/study-overnight-gap-{date}.md", "tickers": []}],
+                                   f"详见 feed/studies/study-overnight-gap-{date}.md", "tickers": []}],
             "contribution": {"type": "regime_update",
                              "summary": f"隔夜缺口研究:代理质量 {avg_proxy:+.2f},信号价值 t≈{t_stat:.1f}。"},
             "notes": "信息质量测量,非策略回测;样本短,1 次试验已登记。",

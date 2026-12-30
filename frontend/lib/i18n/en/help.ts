@@ -124,8 +124,8 @@ const help = {
   intel: {
     title: "Intel /intel + Screener /screener + Sources /sources",
     quant: {
-      name: "Quant engine (routine reports)",
-      desc: "Residual stat-arb equity curve / final holdout check / factor factory / PBO study / health audit / Hyperliquid positioning",
+      name: "Market intel (routine reports)",
+      desc: "Market state / factor factory / research brief / health audit / Hyperliquid positioning / 13F holdings",
     },
     screener: {
       name: "Daily screener",

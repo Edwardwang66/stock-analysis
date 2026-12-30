@@ -3,7 +3,7 @@
 ## 从这里开始
 
 - [`../README.md`](../README.md)：仓库入口、运行方式与已知限制。
-- [`refactor-plan.md`](refactor-plan.md)：正在执行的重构计划、已确认决策与语言规范。
+- [`refactor-plan.md`](refactor-plan.md)：重构计划与执行记录（已完成）、已确认决策、语言规范。
 - [`../CLAUDE.md`](../CLAUDE.md)：给后续会话的仓库须知：从哪里接着做、必须遵守的约定、提交前检查。
 
 ## 当前系统
@@ -17,12 +17,12 @@
 | [`compliance.md`](compliance.md) | 数据许可与使用限制 |
 | [`../feed/README.md`](../feed/README.md) | feed 数据契约：存放位置、家族、写入读取、外部接入 |
 | [`../stock_core/research/README.md`](../stock_core/research/README.md) | 研究与回测入口 |
-| [`methodology.md`](methodology.md)、[`operations/alpha-routine.md`](operations/alpha-routine.md) | 技术评分与方法论口径；例行报告流程 |
+| [`methodology.md`](methodology.md)、[`operations/market-state.md`](operations/market-state.md) | 技术评分与方法论口径；市场状态与因子工厂 |
 
 ## 研究
 
 - [`research/index.md`](research/index.md)：研究方向、带日期的研究页、证据等级与限制。
-- `docs/study-*.md`：2026-12 之前的月度研究快照；之后的结果由 `monthly-studies` 任务写到 `data` 分支的 `feed/studies/`。
+- `docs/study-*.md`：2026-06 至 2026-12 的研究快照。每月重跑的 PBO 与下沉研究已随统计套利引擎在 2026-12-30 停用。
 - [`research/history/`](research/history/)：历史研究记录（各回测方向的结论、外部调研），只作溯源，不代表当前行为。
 
 ## 维护规则

@@ -2,13 +2,11 @@
 
 逐项检查(级别: critical / warn / info):
   实效性(每个数据面板有自己的 SLA):
-    - 引擎簿 asof 落后引擎数据末日 → critical(显示「当前簿」却是旧仓位)
     - market_state / screener / stock-notes / rs-ranks / intraday 超龄 → warn
     - 13F:季度报告期+135天仍未见新 filing → warn(Q1 截止 5/15)
   连贯性(跨文件交叉核对):
-    - index.latest.report / signals.source_report / market.source_report 指向的报告必须存在
-    - 报告 asof_data 不得晚于 produced_at(不许声称未来数据)
-    - 引擎报告: asof_data == engine.period.end == equity_curve 末点日期
+    - index.latest.report / market.source_report 指向的报告必须存在
+    - 报告 asof_data 不得晚于 produced_at(不许声称未来数据;最新的市场状态报告违反 → critical)
     - screener latest/scores/rs-ranks 三者日期一致
     - stock-notes index 里的 symbol 文件必须存在,且 ≥70% 覆盖到最新日期
   结构契约:
@@ -44,16 +42,14 @@ def _j(path):
     return fl.load_json(os.path.join(fl.FEED, path))
 
 
-def check_engine_coherence():
+def check_report_coherence():
     idx = _j("index.json")
-    sig = _j("signals/latest.json")
     mkt = _j("market/state.json")
     if not idx:
         flag("critical", "index-missing", "feed/index.json 缺失")
         return
     # 指向的报告存在性
     for label, ref in [("index.latest.report", (idx.get("latest") or {}).get("report")),
-                       ("signals.source_report", (sig or {}).get("source_report")),
                        ("market.source_report", (mkt or {}).get("source_report"))]:
         if ref:
             p = ref if ref.startswith("reports/") else f"reports/{ref}.json"
@@ -61,28 +57,11 @@ def check_engine_coherence():
                 p += ".json"
             if not os.path.exists(os.path.join(fl.FEED, p)):
                 flag("critical", "dangling-ref", f"{label} 指向不存在的报告: {ref}")
-    # 引擎报告内部连贯性
+    # 看板上的「最新数据日期」取自这份报告,不许晚于生成时间
     rep_path = (idx.get("latest") or {}).get("report")
     rep = _j(rep_path) if rep_path else None
-    if rep and rep.get("engine"):
-        eng = rep["engine"]
-        period_end = (eng.get("period") or {}).get("end")
-        ec = eng.get("equity_curve") or []
-        if period_end and rep.get("asof_data") and rep["asof_data"] != period_end:
-            flag("warn", "asof-mismatch",
-                 f"引擎报告 asof_data={rep['asof_data']} ≠ period.end={period_end}")
-        if ec and period_end and ec[-1].get("d") != period_end:
-            flag("warn", "equity-curve-tail",
-                 f"净值曲线末点 {ec[-1].get('d')} ≠ period.end={period_end}")
-        if sig and period_end and sig.get("asof"):
-            lag = (datetime.strptime(period_end, "%Y-%m-%d")
-                   - datetime.strptime(sig["asof"], "%Y-%m-%d")).days
-            if lag > 1:
-                flag("critical", "book-lag",
-                     f"持仓簿 asof={sig['asof']} 落后引擎数据末日 {period_end} 共 {lag} 天(应在最后一根 bar 上构簿)")
-        if rep.get("produced_at") and rep.get("asof_data"):
-            if rep["asof_data"] > rep["produced_at"][:10]:
-                flag("critical", "future-asof", f"报告声称 asof_data={rep['asof_data']} 晚于生成时间(未来数据)")
+    if rep and rep.get("produced_at") and rep.get("asof_data") and rep["asof_data"] > rep["produced_at"][:10]:
+        flag("critical", "future-asof", f"报告声称 asof_data={rep['asof_data']} 晚于生成时间(未来数据)")
     # 全部报告:asof 不得超前 produced_at
     rdir = os.path.join(fl.FEED, "reports")
     for fn in sorted(os.listdir(rdir)) if os.path.isdir(rdir) else []:
@@ -94,7 +73,7 @@ def check_engine_coherence():
 def check_freshness():
     src = fl._artifact_freshness()
     SLA = {  # (warn天数, critical天数);None=只查存在性
-        "signals_book": (3, 6), "market_state": (3, 6), "screener": (2, 5),
+        "market_state": (3, 6), "screener": (2, 5),
         "crypto_state": (0.5, 2),
         "rs_ranks": (2, 5), "stock_notes": (2, 5), "intraday": (2, 5),
         "market_history": (3, 7), "funds_13f": (135, 200),
@@ -171,7 +150,7 @@ def main():
     ap.add_argument("--write", action="store_true", help="写 feed/health.json")
     args = ap.parse_args()
 
-    check_engine_coherence()
+    check_report_coherence()
     check_freshness()
     check_screener_coherence()
     check_stock_notes()

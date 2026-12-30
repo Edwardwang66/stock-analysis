@@ -14,7 +14,7 @@ LLM 接入后只需替换「提案器」(propose_candidates),门控管线不变�
     gap_oc       隔夜跳空均值(21日)
 
 六门控(对齐 §6.2.3;在 train 段执行,holdout 仅一次终检):
-  ① 预注册预算:1 项式穷举(36) + 2 项式抽样 ≤264 → N=300 全部计数
+  ① 预注册预算:1 项式穷举 40 条 + 2 项式抽样 264 条,N=304 全部计数
   ② 增量正交 IC:对现有 4 因子(mom_12_1/reversal/hi52/lowvol)横截面回归取残差后的 IC
   ③ 多重检验:Benjamini-Yekutieli 相依 FDR(q<0.10)+ |t|≥3
   ④ 广度:报告 IC 序列有效期数(特征值参与率版未实现,诚实标注)
@@ -23,6 +23,7 @@ LLM 接入后只需替换「提案器」(propose_candidates),门控管线不变�
 通过全部 → decision="shadow"(60 日影子,绝不直接 accept);否则 "reject"。
 
 用法: python -m stock_core.research.factor_factory [--publish] [--top 8]
+行情读本地缓存,先运行 python -m stock_core.jobs.market_state 下载(同一份样本加 SPY)。
 运行 ~1-2 分钟(月度重平衡,横截面计算量小)。
 """
 from __future__ import annotations
@@ -39,13 +40,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 from . import data as datamod        # noqa: E402
 from . import factors_xs as fx       # noqa: E402
-from . import statarb as sa          # noqa: E402
 from . import validation as val      # noqa: E402
+from .universe import LARGE_CAPS     # noqa: E402
 
 SEED = 20260610               # 预注册随机种子(抽样可复现)
-BUDGET_2TERM = 264            # 2 项式抽样预算(与 1 项式合计 N=300,全部计入多重检验)
+BUDGET_2TERM = 264            # 2 项式抽样预算(与 1 项式合计 N=304,全部计入多重检验)
 H = 21                        # 持有期(月度)
-TRAIN_END = "2025-01-01"      # 与引擎同一 holdout 切点(R5)
+TRAIN_END = "2025-01-01"      # holdout 切点(R5):此日(含)之后只做一次终检
 COST_BPS = 5.0                # 单边价差
 IMPACT_FRAC = 0.0008          # decile 组合换手的近似冲击(保守常数,容量小时偏高估)
 
@@ -92,7 +93,7 @@ def build_panel(start_year=2021, pit_filter: bool = True, tickers: list | None =
     rebal_idx = list(range(260, len(cal) - H, H))
 
     panel = {}
-    for tk in (tickers or sa.DEMO_UNIVERSE):
+    for tk in (tickers or LARGE_CAPS):
         d = datamod.load(tk)
         if not d or len(d.get("adjclose", [])) < 400:
             continue
@@ -257,7 +258,7 @@ def main():
     print(f"重平衡期 {len(dates)}(train {len(train_idx)} / holdout {len(ho_idx)})")
 
     cands = propose_candidates()
-    print(f"预注册候选 N={len(cands)}(1项式36 + 2项式抽样{len(cands)-36},seed={SEED})")
+    print(f"预注册候选 N={len(cands)}(1项式{len(cands)-BUDGET_2TERM} + 2项式抽样{BUDGET_2TERM},seed={SEED})")
     import math
     for c in cands:
         c["train"] = score_candidate(c, cross, train_idx)

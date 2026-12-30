@@ -1,10 +1,8 @@
 "use client";
 import { useMemo } from "react";
 import AlertsSection from "@/components/intel/AlertsSection";
-import BookSection from "@/components/intel/BookSection";
 import ContributionsSection from "@/components/intel/ContributionsSection";
 import DerivativesSection from "@/components/intel/DerivativesSection";
-import EngineSection from "@/components/intel/EngineSection";
 import FactorySection from "@/components/intel/FactorySection";
 import ResearchSection from "@/components/intel/ResearchSection";
 import FreshnessSection from "@/components/intel/FreshnessSection";
@@ -20,13 +18,12 @@ import { useTz } from "@/lib/timefmt";
 import SectionNav, { type SectionItem } from "@/components/ui/SectionNav";
 
 export default function IntelDashboard() {
-  const { idx, sig, mkt, fac, rep, hist, fund, health, hl, failed, load, research } = useIntelData();
+  const { idx, mkt, fac, rep, hist, fund, health, hl, failed, load, research } = useIntelData();
   const tzKey = useTz();
   const t = useT();
   const sections = useMemo<SectionItem[]>(() => [
     { id: "freshness", label: t("intel.nav.freshness") },
-    { id: "engine", label: t("intel.nav.engine") },
-    { id: "book", label: t("intel.nav.book") },
+    { id: "market", label: t("intel.nav.market") },
     { id: "derivatives", label: t("intel.nav.derivatives") },
     { id: "funds", label: t("intel.nav.funds") },
     { id: "research", label: t("intel.nav.research") },
@@ -51,14 +48,9 @@ export default function IntelDashboard() {
         <VolumeSection idx={idx} />
       </div>
 
-      {/* 市场状态 + 做多做空引擎裁决 */}
-      <div id="engine" className="anchor grid" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: 16 }}>
+      {/* 桌面上约 1:2 并排,放不下时上下堆叠(行距由 .section 的上边距给) */}
+      <div id="market" className="anchor row wrap" style={{ columnGap: 16 }}>
         <MarketStateSection mkt={mkt} />
-        <EngineSection rep={rep} idx={idx} />
-      </div>
-
-      <div id="book" className="anchor">
-        <BookSection sig={sig} />
         <HistorySection hist={hist} />
       </div>
       {hl && <div id="derivatives" className="anchor"><DerivativesSection hl={hl} tzKey={tzKey} /></div>}
@@ -76,8 +68,6 @@ export default function IntelDashboard() {
       <div className="disclaimer">
         {rich(t("intel.disclaimer.body"), {
           feed: <code>feed/</code>,
-          engine: <strong>{t("intel.disclaimer.engine")}</strong>,
-          costs: <strong>{t("intel.disclaimer.costs")}</strong>,
           notAdvice: <strong>{t("intel.disclaimer.notAdvice")}</strong>,
         })}
       </div>

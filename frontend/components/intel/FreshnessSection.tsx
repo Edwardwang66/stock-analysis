@@ -8,7 +8,7 @@ import Stat from "./Stat";
 
 // health.json 里逐数据面板的键 → 显示名
 const SOURCES: [string, Key][] = [
-  ["signals_book", "intel.fresh.source.signalsBook"], ["market_state", "intel.fresh.source.marketState"],
+  ["market_state", "intel.fresh.source.marketState"],
   ["screener", "intel.fresh.source.screener"], ["rs_ranks", "intel.fresh.source.rsRanks"],
   ["stock_notes", "intel.fresh.source.stockNotes"], ["intraday", "intel.fresh.source.intraday"],
   ["market_history", "intel.fresh.source.marketHistory"], ["funds_13f", "intel.fresh.source.funds13f"],

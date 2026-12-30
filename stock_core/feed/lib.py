@@ -1,7 +1,7 @@
 """feed/ 情报馈送的共享读写 / 校验 / 签名库。
 
 被三方复用:
-  - stock_core/jobs/run_routine.py    : 本仓 GitHub Actions 例行任务写报告。
+  - stock_core/jobs/market_state.py   : 本仓 GitHub Actions 例行任务写报告。
   - stock_core/feed/validate.py   : CI 校验 inbox 投递(schema + 签名)。
 
 设计:feed/ 是「静态网页不断接受」的单一真相源 —— 都是 JSON,GitHub raw / Pages 直接可取。
@@ -189,15 +189,20 @@ def report_path(report_id: str) -> str:
     return artifact_json_path(_feed_child_root("reports"), report_id)
 
 
+def is_market_report(report: dict) -> bool:
+    """这份报告是不是本仓任务算出的市场状态。
+
+    外部投递也可以带 market_state,但往往只有部分字段,日期由对方自报,所以只存进 reports/,
+    不拿来当看板的当前状态。外部投递不能自称 kind=routine(validate.py 会拒绝)。
+    """
+    return report.get("kind") == "routine" and bool(report.get("market_state"))
+
+
 def write_report_files(report: dict) -> str:
-    """落盘 report 文件,并刷新 signals/latest、market/state、factory/candidates。"""
+    """落盘 report 文件,并刷新 market/state、factory/candidates。"""
     path = report_path(report["id"])
     save_json(path, report)
-    if report.get("book"):
-        save_json(os.path.join(FEED, "signals", "latest.json"),
-                  {"updated_at": report["produced_at"], "source_report": report["id"],
-                   **report["book"]})
-    if report.get("market_state"):
+    if is_market_report(report):
         save_json(os.path.join(FEED, "market", "state.json"),
                   {"updated_at": report["produced_at"], "asof_data": report.get("asof_data"),
                    "source_report": report["id"], **report["market_state"]})
@@ -215,8 +220,6 @@ def write_report_files(report: dict) -> str:
 
 
 def _report_summary(report: dict) -> dict:
-    eng = report.get("engine", {}) or {}
-    net = eng.get("net", {}) or {}
     contrib = report.get("contribution", {}) or {}
     return {
         "id": report["id"],
@@ -225,8 +228,6 @@ def _report_summary(report: dict) -> dict:
         "asof_data": report.get("asof_data"),
         "producer": (report.get("producer", {}) or {}).get("name"),
         "agent_role": (report.get("producer", {}) or {}).get("agent_role"),
-        "net_sharpe": net.get("sharpe"),
-        "verdict": eng.get("verdict"),
         "n_alerts": len(report.get("alerts", []) or []),
         "n_candidates": len(report.get("factory_candidates", []) or []),
         "contribution_type": contrib.get("type"),
@@ -260,7 +261,6 @@ def _artifact_freshness() -> dict:
         val = next((d.get(f) for f in fields if isinstance(d, dict) and d.get(f)), None)
         out[key] = {"exists": True, "asof": val,
                     "age_days": round(_days_since(str(val)), 2) if val else None}
-    _put("signals_book", "signals/latest.json", "asof")
     _put("market_state", "market/state.json", "asof_data", "updated_at")
     _put("screener", "screener/latest.json", "date")
     _put("rs_ranks", "signals/rs-ranks.json", "date")
@@ -321,29 +321,26 @@ def rebuild_index() -> dict:
     contributions = contributions[:MAX_CONTRIB]
 
     latest = reports[0] if reports else None
-    latest_engine = next((r for r in reports if r.get("engine")), latest)
+    latest_market = next((r for r in reports if is_market_report(r)), latest)
     age_hours = (_days_since(latest["produced_at"]) * 24) if latest else None
-    # 实效性:market_data_asof 只取最近「带引擎数据」的报告 ——
-    # factory/study/openclaw 的 asof 语义不同,混用会虚报数据新鲜度(审计 2026-06-10)。
-    data_age_days = _days_since((latest_engine or {}).get("asof_data")) if latest_engine else None
+    # 实效性:market_data_asof 只取本仓最近一份市场状态报告 ——
+    # hl-monitor/factory/study 与外部投递的 asof 语义不同,混用会虚报数据新鲜度(审计 2026-06-10)。
+    data_age_days = _days_since((latest_market or {}).get("asof_data")) if latest_market else None
     index = {
         "schema_version": "1.0",
         "updated_at": now_iso(),
         "freshness": {
             "last_report_at": latest["produced_at"] if latest else None,
-            "market_data_asof": (latest_engine or {}).get("asof_data") if latest_engine else None,
+            "market_data_asof": (latest_market or {}).get("asof_data") if latest_market else None,
             "report_age_hours": round(age_hours, 2) if age_hours is not None else None,
             "data_age_days": round(data_age_days, 2) if data_age_days is not None else None,
             "stale": (age_hours is not None and age_hours > STALE_HOURS),
             "sources": _artifact_freshness(),
         },
         "latest": {
-            "report": f"reports/{os.path.basename(report_path(latest_engine['id']))}" if latest_engine else None,
-            "signals": "signals/latest.json",
+            "report": f"reports/{os.path.basename(report_path(latest_market['id']))}" if latest_market else None,
             "market": "market/state.json",
             "factory": "factory/candidates.json",
-            "net_sharpe": ((latest_engine.get("engine", {}) or {}).get("net", {}) or {}).get("sharpe") if latest_engine else None,
-            "verdict": (latest_engine.get("engine", {}) or {}).get("verdict") if latest_engine else None,
         },
         "stats": {
             "total_reports": len(reports),

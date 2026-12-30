@@ -77,8 +77,8 @@ class FakeGitHub:
 
 
 JOBS = [
-    {"task": "alpha-routine", "cron": "20 14-21 * * 1-5", "grace_minutes": 45},
-    {"task": "alpha-routine", "cron": "30 22 * * 1-5", "grace_minutes": 120, "inputs": {"eod": "true"}},
+    {"task": "demo-task", "cron": "20 14-21 * * 1-5", "grace_minutes": 45},
+    {"task": "demo-task", "cron": "30 22 * * 1-5", "grace_minutes": 120, "inputs": {"final": "true"}},
     {"task": "daily-screener", "cron": "30 22 * * 1-5", "grace_minutes": 180},
     {"task": "premarket-pack", "cron": "40 12 * * 1-5", "grace_minutes": 90},
 ]
@@ -87,13 +87,13 @@ JOBS = [
 class TickTests(unittest.TestCase):
     def test_dispatches_due_jobs_once(self) -> None:
         now = utc(2026, 12, 9, 22, 33)
-        gh = FakeGitHub({"alpha-routine": [utc(2026, 12, 9, 21, 21)]})
+        gh = FakeGitHub({"demo-task": [utc(2026, 12, 9, 21, 21)]})
         fired = clock.tick(JOBS, now, gh)
-        self.assertEqual(fired, ["alpha-routine", "daily-screener"])
-        # 22:30 的终版班次带 eod 输入(最近的计划时刻优先于 21:20 那班)
-        self.assertEqual(gh.dispatched, [("alpha-routine", "main", {"eod": "true"}), ("daily-screener", "main", {})])
+        self.assertEqual(fired, ["daily-screener", "demo-task"])
+        # 22:30 那班带 final 输入(最近的计划时刻优先于 21:20 那班)
+        self.assertEqual(gh.dispatched, [("daily-screener", "main", {}), ("demo-task", "main", {"final": "true"})])
         # 触发后再执行一次:已有运行,不重复触发
-        gh2 = FakeGitHub({"alpha-routine": [utc(2026, 12, 9, 22, 34)], "daily-screener": [utc(2026, 12, 9, 22, 34)]})
+        gh2 = FakeGitHub({"demo-task": [utc(2026, 12, 9, 22, 34)], "daily-screener": [utc(2026, 12, 9, 22, 34)]})
         self.assertEqual(clock.tick(JOBS, utc(2026, 12, 9, 22, 39), gh2), [])
         self.assertEqual(gh2.dispatched, [])
 
@@ -115,10 +115,10 @@ class TickTests(unittest.TestCase):
 
     def test_dry_run_and_error_isolation(self) -> None:
         now = utc(2026, 12, 9, 22, 33)
-        gh = FakeGitHub({}, fail={"alpha-routine"})
+        gh = FakeGitHub({}, fail={"demo-task"})
         self.assertEqual(clock.tick(JOBS, now, gh), ["daily-screener"])
         dry = FakeGitHub({})
-        self.assertEqual(clock.tick(JOBS, now, dry, dry_run=True), ["alpha-routine", "daily-screener"])
+        self.assertEqual(clock.tick(JOBS, now, dry, dry_run=True), ["daily-screener", "demo-task"])
         self.assertEqual(dry.dispatched, [])
 
 
@@ -143,9 +143,9 @@ class GitHubClientTests(unittest.TestCase):
         gh = clock.GitHub("o/r", "t", "jobs.yml")
         sent = []
         gh._request = lambda method, path, body=None: sent.append((method, path, body))
-        gh.dispatch("alpha-routine", "main", {"eod": "true"})
+        gh.dispatch("demo-task", "main", {"final": "true"})
         self.assertEqual(sent, [("POST", "/actions/workflows/jobs.yml/dispatches",
-                                 {"ref": "main", "inputs": {"task": "alpha-routine", "eod": "true"}})])
+                                 {"ref": "main", "inputs": {"task": "demo-task", "final": "true"}})])
 
 
 def load_workflow(name: str) -> dict:

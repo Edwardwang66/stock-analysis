@@ -9,7 +9,7 @@
 
 产出:
   feed/crypto/state.json      看板「衍生品情报」卡片的数据源(含上次快照对比的 OI 变化)
-  feed 报告(kind=routine)     market_state 增量 + 资金费极端/拥挤 alerts
+  feed 报告(kind=routine)     资金费极端/拥挤 alerts
 
 用法: python -m stock_core.jobs.hyperliquid_monitor [--publish] [--quiet]
 设计:纯 stdlib;任何子项失败不影响其余(免费接口,builder DEX 随时可能下线)。
@@ -234,7 +234,7 @@ def main():
             "producer": {"name": "hyperliquid-monitor", "agent_role": "crowding-monitor",
                          "run_url": os.environ.get("GITHUB_RUN_URL", "")},
             # 注意:不带 market_state —— 否则 write_report_files 会用两个字段覆盖
-            # 引擎的完整 market/state.json(连贯性);加密持仓面在 feed/crypto/state.json。
+            # market-state 任务写的完整 market/state.json;加密持仓面在 feed/crypto/state.json。
             "alerts": alerts,
             "contribution": {"type": "regime_update",
                              "summary": f"HL 衍生品情报:{c.get('n_liquid')} 流动永续持仓面,"

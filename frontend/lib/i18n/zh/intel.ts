@@ -2,10 +2,10 @@ import type { Shape } from "../shape";
 import type intel from "../en/intel";
 
 const zh: Shape<typeof intel> = {
-  nav: { label: "本页区块", freshness: "新鲜度", engine: "市场与引擎", book: "持仓簿", derivatives: "衍生品", funds: "基金", research: "研究简报", factory: "因子工厂", reports: "报告" },
+  nav: { label: "本页区块", freshness: "新鲜度", market: "市场状态", derivatives: "衍生品", funds: "基金", research: "研究简报", factory: "因子工厂", reports: "报告" },
   header: {
     title: "市场情报看板",
-    tagline: "例行任务 + 外部报告接入 → feed/ → 本页 · 做多做空引擎(流 B 残差统计套利)",
+    tagline: "例行任务 + 外部报告接入 → feed/ → 本页",
     refresh: "刷新",
   },
   loadFailed: "无法加载 feed/index.json(远端与捆绑快照均失败)。",
@@ -27,7 +27,7 @@ const zh: Shape<typeof intel> = {
     audit: "审计", auditOk: "通过 ✓ ({n} 警告)", auditBad: "{n} 严重 ✗",
     missing: "缺失",
     source: {
-      signalsBook: "持仓簿", marketState: "市场状态", screener: "选股", rsRanks: "RS排名",
+      marketState: "市场状态", screener: "选股", rsRanks: "RS排名",
       stockNotes: "AI解读", intraday: "盘中", marketHistory: "快照史", funds13f: "13F",
       cryptoState: "HL衍生品",
       research: "研究简报",
@@ -49,22 +49,6 @@ const zh: Shape<typeof intel> = {
     breadth: "广度(50 日线上占比)",
     crowding: "拥挤代理(平均相关)",
     dispersion: "残差离散度",
-  },
-  engine: {
-    title: "做多做空引擎裁决(净·扣成本)",
-    netSharpe: "净 Sharpe", grossSharpe: "毛 Sharpe", annNet: "年化(净)",
-    maxDrawdown: "最大回撤", costDrag: "成本拖累/年", deflatedSr: "Deflated SR",
-    segment: "段", annReturn: "年化", drawdown: "回撤", days: "天数",
-    train: "研究段 (train)", holdout: "终检段 (holdout ≥{start})",
-    equityCurve: "净值曲线({date} 起,扣成本)",
-    sharpeTrend: "历次报告净 Sharpe(近 {n} 次)",
-  },
-  book: {
-    title: "当前做多做空簿",
-    summary: "@ {asof} · 多 {long} / 空 {short} · 毛杠杆 {gross} · 净敞口 {net}",
-    longs: "做多 (Top)", shorts: "做空 (Top)",
-    legend: "s = OU 标准化偏离(s<0 做多 / s>0 做空);hl = 半衰期(交易日);H = Hurst(>0.55 触发协整断裂熔断)。",
-    ticker: "代码", weight: "权重", sector: "行业",
   },
   history: {
     title: "市场历史快照(自动累积,工作日两次)",
@@ -90,27 +74,23 @@ const zh: Shape<typeof intel> = {
     holding: "标的", type: "类型", value: "市值($M)", weight: "占比", theme: "主题",
   },
   factory: {
-    title: "LLM 假设工厂候选(受门控,LLM 不决策)",
-    stats: "增量IC {ic} · PBO {pbo} · t {t} · 截止后 {postCutoff} · 过门控 {gates} · 来源 {source}",
-    yes: "是", no: "否",
-    empty: "暂无候选。LLM 工厂默认关闭,接入后产出可审计公式因子(须过六门控,见 docs/operations/alpha-routine.md)。",
+    title: "因子工厂候选(受门控)",
+    stats: "增量IC {ic} · PBO {pbo} · t {t} · 过门控 {gates} · 来源 {source}",
+    empty: "暂无候选。因子工厂每个交易日收盘后搜索一轮公式因子,每个都要过门控(见 docs/operations/market-state.md)。",
   },
   contrib: {
     title: "情报贡献日志 — 怎么帮助到系统?",
-    time: "时间", producer: "来源", type: "类型", summary: "摘要", sharpeDelta: "净SR变化",
+    time: "时间", producer: "来源", type: "类型", summary: "摘要",
     empty: "暂无。",
   },
   alerts: { title: "风险告警(最新报告)" },
   reports: {
     title: "报告浏览(近 {n} 份,点行展开)",
-    time: "时间", kind: "类别", producer: "来源", netSharpe: "净SR", alerts: "告警",
+    time: "时间", kind: "类别", producer: "来源", alerts: "告警",
     candidates: "候选", summary: "摘要",
-    verdict: "裁决:",
   },
   disclaimer: {
-    body: "本看板消费 {feed}(GitHub raw 优先、捆绑快照兜底,每 5 分钟自动刷新)。做多做空引擎为{engine},全程{costs}。 当前在可得免费数据(含幸存者偏差的流动大盘)上净 alpha ≈0/为负 —— 这与设计文档第 10 章结论一致: 真 alpha 在容量受限冷门层,免费数据触及不到。{notAdvice}",
-    engine: "流 B 条件因子统计套利残差均值回归",
-    costs: "扣成本(净·压力成本为唯一计价货币)",
+    body: "本看板消费 {feed}(GitHub raw 优先、捆绑快照兜底,每 5 分钟自动刷新)。市场状态取自约 115 只流动性好的美股大盘股,每个交易日收盘后更新一次。{notAdvice}",
     notAdvice: "研究/演示用途,非投资建议(Not financial advice)。",
   },
   research: {

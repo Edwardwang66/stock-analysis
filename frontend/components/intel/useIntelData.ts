@@ -3,16 +3,15 @@
 import { useEffect, useState } from "react";
 
 import {
-  getCryptoState, getFundHoldings, getResearchBrief, getHealth, getIndex, getSignals, getMarket, getFactory, getMarketHistory, getReport,
-  type CryptoState, type FeedHealth, type ResearchBrief, type FeedIndex, type FundHoldings, type Signals, type MarketState, type FactoryStore, type FullReport, type MarketSnapshot,
+  getCryptoState, getFundHoldings, getResearchBrief, getHealth, getIndex, getMarket, getFactory, getMarketHistory, getReport,
+  type CryptoState, type FeedHealth, type ResearchBrief, type FeedIndex, type FundHoldings, type MarketState, type FactoryStore, type FullReport, type MarketSnapshot,
 } from "@/lib/feed";
 
 export interface IntelData {
   idx: FeedIndex | null;
-  sig: Signals | null;
   mkt: MarketState | null;
   fac: FactoryStore | null;
-  /** 最新一份报告的全文 */
+  /** 最近一份带市场状态的报告全文 */
   rep: FullReport | null;
   hist: MarketSnapshot[];
   fund: FundHoldings | null;
@@ -26,7 +25,6 @@ export interface IntelData {
 
 export function useIntelData(): IntelData {
   const [idx, setIdx] = useState<FeedIndex | null>(null);
-  const [sig, setSig] = useState<Signals | null>(null);
   const [mkt, setMkt] = useState<MarketState | null>(null);
   const [fac, setFac] = useState<FactoryStore | null>(null);
   const [rep, setRep] = useState<FullReport | null>(null);
@@ -41,7 +39,7 @@ export function useIntelData(): IntelData {
     const i = await getIndex();
     if (!i) { setFailed(true); return; }
     setIdx(i); setFailed(false);
-    setSig(await getSignals()); setMkt(await getMarket()); setFac(await getFactory());
+    setMkt(await getMarket()); setFac(await getFactory());
     setHist((await getMarketHistory()) ?? []);
     setFund(await getFundHoldings("situational-awareness"));
     setHealth(await getHealth());
@@ -51,5 +49,5 @@ export function useIntelData(): IntelData {
   }
   useEffect(() => { load(); const t = setInterval(load, 5 * 60 * 1000); return () => clearInterval(t); }, []);
 
-  return { idx, sig, mkt, fac, rep, hist, fund, health, hl, research, failed, load };
+  return { idx, mkt, fac, rep, hist, fund, health, hl, research, failed, load };
 }

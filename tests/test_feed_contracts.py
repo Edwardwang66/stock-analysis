@@ -56,9 +56,7 @@ def test_valid_documents_pass(tmp_path):
     ("watchlist.json", {"version": 1, "updated_at": "x", "symbols": "US:NVDA"}, "symbols"),
     ("stock-notes/US-NVDA.json", {"symbol": "US:NVDA", "date": "2026-12-09", "thesis": "…", "view": "…"}, "stance"),
     ("screener/winrate.json", {"windows": {"d1": {"n": "3", "win_rate": None, "avg_ret": None}}}, "windows/d1/n"),
-    ("signals/latest.json", {"updated_at": "x", "source_report": "r", "asof": "d", "n_long": 1, "n_short": 0,
-                             "gross_leverage": 1, "net_exposure": 1,
-                             "positions": [{"ticker": "A", "side": "BUY", "weight": 0.1}]}, "positions/0/side"),
+    ("market/state.json", {"updated_at": "x", "regime": "risk_on", "crowding_proxy": "0.6"}, "crowding_proxy"),
 ])
 def test_violations_are_reported_with_location(tmp_path, rel, data, expect):
     write(tmp_path, rel, data)

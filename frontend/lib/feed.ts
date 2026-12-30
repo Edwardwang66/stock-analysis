@@ -28,7 +28,6 @@ import type {
   RsTable,
   ScoreTable,
   ScreenerList,
-  Signals,
   StanceDay,
   StockNote,
   TrackedDay,
@@ -47,7 +46,7 @@ export interface Alert { level: string; code?: string; message: string; tickers?
 export interface FullReport {
   id: string; kind: string; produced_at: string; asof_data: string;
   producer: { name: string; model?: string; agent_role?: string; run_url?: string };
-  engine?: any; book?: Signals; market_state?: MarketState;
+  market_state?: MarketState;
   factory_candidates?: Candidate[]; alerts?: Alert[]; contribution?: any; notes?: string;
 }
 
@@ -159,7 +158,6 @@ export const getChanStats = () => fetchJson<ChanStatsDoc>("signals/chan-stats.js
 export const getStanceHistory = () => fetchJson<StanceDay[]>("stock-notes/stance-history.json");
 
 export const getIndex = () => fetchJson<FeedIndex>("index.json");
-export const getSignals = () => fetchJson<Signals>("signals/latest.json");
 export const getMarket = () => fetchJson<MarketState>("market/state.json");
 export const getFactory = () => fetchJson<FactoryStore>("factory/candidates.json");
 export const getReport = (path: string) => fetchJson<FullReport>(path);

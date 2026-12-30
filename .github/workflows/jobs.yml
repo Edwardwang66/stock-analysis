@@ -15,7 +15,7 @@ on:
           - premarket-pack
           - brief-premarket
           - brief-close
-          - alpha-routine
+          - market-state
           - daily-screener
           - market-snapshot
           - daily-digest
@@ -24,16 +24,7 @@ on:
           - feed-watchdog
           - funds-13f
           - chan-stats
-          - monthly-studies
           - data-archive
-      eod:
-        description: "alpha-routine:收盘后终版,加跑公式因子工厂"
-        type: boolean
-        default: false
-      fast:
-        description: "alpha-routine:fast 模式(缩短区间)"
-        type: boolean
-        default: false
       threshold:
         description: "daily-screener:技术评分阈值"
         default: "80"
@@ -119,9 +110,9 @@ jobs:
         run: |
           python -m stock_core.feed.publish publish --author "market-brief[bot]" -m "brief: ${KIND} 简报 $(date -u +%F)"
 
-  # 例行报告:做多做空引擎与市场状态;eod=true 时加跑公式因子工厂
-  alpha-routine:
-    if: inputs.task == 'alpha-routine'
+  # 收盘后的市场状态(regime、广度、拥挤),再跑一轮公式因子工厂
+  market-state:
+    if: inputs.task == 'market-state'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -130,41 +121,21 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/prepare
-      - name: Cache 行情缓存(按天)
-        uses: actions/cache@v6
-        with:
-          path: stock_core/research/data_cache
-          key: data-cache-${{ github.run_id }}
-          restore-keys: |
-            data-cache-
-      - name: Smoke combined automation imports
-        run: python -c "import stock_core.research.factor_factory, stock_core.feed.lib, stock_core.jobs.run_routine, stock_core.research.statarb"
-      - name: 下载演示 universe 行情(SPY + 行业 ETF + 流动大盘)
-        run: |
-          python - <<'PY'
-          from stock_core.research import data as d, statarb as sa
-          tickers = sa.DEMO_UNIVERSE + sa.SECTOR_ETFS + ["SPY"]
-          res = d.fetch_universe(tickers, range_="10y", workers=12)
-          ok = sum(1 for v in res.values() if v > 0)
-          print(f"下载 {ok}/{len(set(tickers))} 成功")
-          PY
-      - name: 运行 routine,产出报告写入 feed/
+      # 不缓存行情:每天只跑一次,上一次的缓存用不上;同一天再跑时还会把旧日线当成最新的
+      - name: 下载大盘样本日线,计算市场状态
         env:
           FEED_HMAC_SECRET: ${{ secrets.FEED_HMAC_SECRET }}
           GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          FAST: ${{ inputs.fast }}
-        run: |
-          ARGS=""
-          if [ "$FAST" = "true" ]; then ARGS="--fast"; fi
-          python -m stock_core.jobs.run_routine $ARGS
-      - name: EOD 公式因子工厂(预算化搜索 + 六门控,仅收盘后那班跑)
-        if: inputs.eod
+        run: python -m stock_core.jobs.market_state
+      - name: 公式因子工厂(预算化搜索 + 六门控,用上一步下载的日线)
         env:
           FEED_HMAC_SECRET: ${{ secrets.FEED_HMAC_SECRET }}
         run: python -m stock_core.research.factor_factory --publish
       - name: 发布到 data 分支
+        # 因子工厂失败不能拦住已经算好的市场状态;清单里没有写入时什么也不发布
+        if: ${{ !cancelled() }}
         run: |
-          python -m stock_core.feed.publish publish --author "alpha-routine[bot]" -m "routine: 更新情报馈送 ($(date -u +%Y-%m-%dT%H:%MZ))"
+          python -m stock_core.feed.publish publish --author "market-state[bot]" -m "market: 市场状态与因子候选 $(date -u +%F)"
 
   # 技术评分选股、RS 排名、当日 Issue
   daily-screener:
@@ -343,7 +314,7 @@ jobs:
       - name: 运行审计并写 health.json
         id: audit
         run: |
-          # 不经 tee 管道:exit_code 必须是 audit_feed.py 自己的退出码,而不是 tee 的
+          # 不经 tee 管道:exit_code 必须是 stock_core.feed.audit 自己的退出码,而不是 tee 的
           set +e
           python -m stock_core.feed.audit --write > /tmp/audit.txt 2>&1
           code=$?
@@ -430,46 +401,6 @@ jobs:
         run: |
           python -m stock_core.feed.publish publish --author "chan-stats[bot]" -m "signals: 缠论买卖点统计 $(date -u +%F)" feed/signals/chan-stats.json
 
-  # 月度 PBO 与下沉对照研究
-  monthly-studies:
-    if: inputs.task == 'monthly-studies'
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    permissions:
-      contents: write
-    env:
-      FEED_PUBLICATION_MANIFEST: /tmp/feed-publication-${{ github.run_id }}.json
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/prepare
-      - name: Smoke combined automation imports
-        run: python -c "import stock_core.feed.lib, stock_core.research.statarb, stock_core.research.study_downshift, stock_core.research.study_pbo"
-      - name: 下载行情(大盘 + 行业ETF + SPY)
-        run: |
-          python - <<'PY'
-          from stock_core.research import data as d, statarb as sa
-          res = d.fetch_universe(sa.DEMO_UNIVERSE + sa.SECTOR_ETFS + ["SPY"], range_="10y", workers=12)
-          print("ok:", sum(1 for v in res.values() if v > 0))
-          PY
-      - name: 取回 data 分支上的成分股缓存(保证跨月使用同一份 S&P600 成分)
-        run: |
-          if [ -f feed/studies/sp600_universe.json ]; then cp feed/studies/sp600_universe.json stock_core/research/sp600_universe.json; fi
-      - name: PBO 参数网格研究
-        env:
-          FEED_HMAC_SECRET: ${{ secrets.FEED_HMAC_SECRET }}
-        run: python -m stock_core.research.study_pbo --publish
-      - name: Universe 下沉对照
-        env:
-          FEED_HMAC_SECRET: ${{ secrets.FEED_HMAC_SECRET }}
-        run: python -m stock_core.research.study_downshift --publish
-      - name: 回写成分股缓存
-        run: |
-          mkdir -p feed/studies
-          cp stock_core/research/sp600_universe.json feed/studies/sp600_universe.json
-      - name: 发布到 data 分支
-        run: |
-          python -m stock_core.feed.publish publish --author "monthly-studies[bot]" -m "studies: 月度 PBO + 下沉对照 ($(date -u +%Y-%m))" feed/studies
-
   # 归档超期 feed 文件到 GitHub Release
   data-archive:
     if: inputs.task == 'data-archive'
@@ -508,7 +439,7 @@ jobs:
           while IFS=$'\t' read -r tag asset month; do
             if ! gh release view "$tag" >/dev/null 2>&1; then
               gh release create "$tag" --title "feed 归档 $month" --latest=false \
-                --notes "data 分支 feed/ 中超出保留期的文件,按家族打包。索引见 data 分支 feed/archive/index.json。"
+                --notes "data 分支 feed/ 中超出保留期或已停用的文件,按家族打包。索引见 data 分支 feed/archive/index.json。"
             fi
             gh release upload "$tag" "$out/$asset" --clobber
             gh release download "$tag" --pattern "$asset" --dir "$dl" --clobber
