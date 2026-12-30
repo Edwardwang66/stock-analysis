@@ -76,8 +76,11 @@ def test_a_question_that_crashes_is_recorded_not_raised(feed):
 def test_full_brief_matches_schema(feed, tmp_path):
     feed("factory/candidates.json", {"updated_at": "2026-12-12", "candidates": [
         {"expr": f"f{i}", "hypothesis": "h", "decision": "reject", "t_stat": 0.1 * i} for i in range(12)]})
+    # 只有 5 只共同标的,低于最小样本:这一条会被驳回,三种状态的行都要过一遍 schema
+    feed("screener/scores.json", {"date": "2026-12-12", "scores": {f"S{i}": i for i in range(5)}})
+    feed("signals/rs-ranks.json", {"date": "2026-12-12", "ranks": {f"S{i}": {"rs": i} for i in range(5)}})
     doc = dr.run(now=NOW)
-    assert doc["counts"]["confirmed"] >= 1
+    assert all(doc["counts"][status] >= 1 for status in ("confirmed", "refuted", "open"))
     out = tmp_path / "feed" / "research" / "latest.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")

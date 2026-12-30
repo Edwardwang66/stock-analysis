@@ -23,8 +23,8 @@ const zh: Shape<typeof home> = {
     dismiss: "知道了",
   },
   stale: {
-    text: "情报 feed 数据已陈旧, 策略/选股结论可能滞后 —— 详见 {link}。行情卡片不受影响(实时拉取)。",
-    textAsOf: "情报 feed 数据已陈旧(最新数据 {asof}), 策略/选股结论可能滞后 —— 详见 {link}。行情卡片不受影响(实时拉取)。",
+    text: "情报 feed 数据已陈旧, 市场状态和选股结果可能滞后 —— 详见 {link}。行情卡片不受影响(实时拉取)。",
+    textAsOf: "情报 feed 数据已陈旧(最新数据 {asof}), 市场状态和选股结果可能滞后 —— 详见 {link}。行情卡片不受影响(实时拉取)。",
     link: "情报看板",
   },
   notice: {

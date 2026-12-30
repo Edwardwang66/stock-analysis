@@ -8,7 +8,7 @@
 
 报告必须符合 [`feed/schema/report.schema.json`](../feed/schema/report.schema.json)（版本 `1.0`）。外部报告的 `kind` 只能是 `openclaw` 或 `manual`，`routine` 会被拒绝。
 
-schema 只管结构，不管研究结论：日期格式不检查；因子候选的 `passed_gates`、`decision`、PBO、IC、t 值之间的关系不检查；提交的候选可以被复制到 `feed/factory/`，没有任何门控据此上线或拒绝。报告里的文字一律当作不可信的数据显示，不当作指令执行。
+schema 只管结构，不管研究结论：日期格式不检查；因子候选的 `passed_gates`、`decision`、PBO、IC、t 值之间的关系不检查；提交的候选可以被复制到 `feed/factory/`，没有任何门控据此上线或拒绝；`market_state` 只随报告保存，不会改变看板上的市场状态。报告里的文字一律当作不可信的数据显示，不当作指令执行。
 
 ## 签名
 

@@ -189,11 +189,20 @@ def report_path(report_id: str) -> str:
     return artifact_json_path(_feed_child_root("reports"), report_id)
 
 
+def is_market_report(report: dict) -> bool:
+    """这份报告是不是本仓任务算出的市场状态。
+
+    外部投递也可以带 market_state,但往往只有部分字段,日期由对方自报,所以只存进 reports/,
+    不拿来当看板的当前状态。外部投递不能自称 kind=routine(validate.py 会拒绝)。
+    """
+    return report.get("kind") == "routine" and bool(report.get("market_state"))
+
+
 def write_report_files(report: dict) -> str:
     """落盘 report 文件,并刷新 market/state、factory/candidates。"""
     path = report_path(report["id"])
     save_json(path, report)
-    if report.get("market_state"):
+    if is_market_report(report):
         save_json(os.path.join(FEED, "market", "state.json"),
                   {"updated_at": report["produced_at"], "asof_data": report.get("asof_data"),
                    "source_report": report["id"], **report["market_state"]})
@@ -312,10 +321,10 @@ def rebuild_index() -> dict:
     contributions = contributions[:MAX_CONTRIB]
 
     latest = reports[0] if reports else None
-    latest_market = next((r for r in reports if r.get("market_state")), latest)
+    latest_market = next((r for r in reports if is_market_report(r)), latest)
     age_hours = (_days_since(latest["produced_at"]) * 24) if latest else None
-    # 实效性:market_data_asof 只取最近「带市场状态」的报告 ——
-    # hl-monitor/factory/study 的 asof 语义不同,混用会虚报数据新鲜度(审计 2026-06-10)。
+    # 实效性:market_data_asof 只取本仓最近一份市场状态报告 ——
+    # hl-monitor/factory/study 与外部投递的 asof 语义不同,混用会虚报数据新鲜度(审计 2026-06-10)。
     data_age_days = _days_since((latest_market or {}).get("asof_data")) if latest_market else None
     index = {
         "schema_version": "1.0",

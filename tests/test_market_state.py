@@ -75,9 +75,9 @@ def test_crowding_alert_only_when_stocks_move_together(bars):
     out = ms.market_state(tickers)
     assert out["crowding_proxy"] > 0.9 and out["crowding_alert"] is True
     now = datetime(2026, 12, 29, 22, 35, tzinfo=timezone.utc)
-    alerts = ms.build_report(out, "2026-12-29", now)["alerts"]
+    alerts = ms.build_report(out, "2026-12-29", now, 8)["alerts"]
     assert [a["code"] for a in alerts] == ["crowding"] and "0.55" in alerts[0]["message"]
-    assert ms.build_report({**out, "crowding_alert": False}, "2026-12-29", now)["alerts"] == []
+    assert ms.build_report({**out, "crowding_alert": False}, "2026-12-29", now, 8)["alerts"] == []
 
 
 def fake_download(monkeypatch, bars, missing=()):
@@ -101,6 +101,7 @@ def test_published_report_feeds_index_state_and_audit(bars, feed, monkeypatch):
     report = read(feed, f"reports/{state['source_report']}.json")
     assert fl.validate_report(report) == (True, [])
     assert not {"engine", "book"} & set(report)
+    assert "样本 110/115 只" in report["notes"]               # 缺了多少写在报告里
 
     # 之后又来了一份不带市场状态的报告:看板上的「最新数据日期」仍取自市场状态那份
     later = (datetime.now(timezone.utc) + timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -117,6 +118,36 @@ def test_published_report_feeds_index_state_and_audit(bars, feed, monkeypatch):
     monkeypatch.setattr(audit, "issues", [])
     audit.check_report_coherence()
     assert audit.issues == []
+
+
+def test_external_market_state_does_not_replace_our_own(bars, feed, monkeypatch):
+    """外部投递可以带残缺的 market_state 和自报的日期:存进 reports/,但看板的当前状态不变。"""
+    fake_download(monkeypatch, bars)
+    assert ms.main() == 0
+    state = read(feed, "market/state.json")
+    later = (datetime.now(timezone.utc) + timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    assert fl.publish_report({
+        "schema_version": "1.0", "id": "openclaw-crowding", "kind": "openclaw", "produced_at": later,
+        "asof_data": later[:10], "producer": {"name": "openclaw-agent"}, "market_state": {"crowding_proxy": 0.9}})["ok"]
+    index = read(feed, "index.json")
+    assert index["reports"][0]["id"] == "openclaw-crowding"
+    assert index["latest"]["report"] == f"reports/{state['source_report']}.json"
+    assert index["freshness"]["market_data_asof"] == "2026-12-29"
+    assert read(feed, "market/state.json") == state
+
+
+def test_audit_flags_future_dates_and_missing_source_reports(bars, feed, monkeypatch):
+    fake_download(monkeypatch, bars)
+    assert ms.main() == 0
+    state = read(feed, "market/state.json")
+    path = fl.report_path(state["source_report"])
+    fl.save_json(path, {**fl.load_json(path), "produced_at": "2026-12-28T22:35:00Z"})    # 数据日期晚于生成时间
+    fl.rebuild_index()
+    fl.save_json(str(feed / "market" / "state.json"), {**state, "source_report": "routine-gone"})
+    monkeypatch.setattr(audit, "issues", [])
+    audit.check_report_coherence()
+    found = {(i["level"], i["code"]) for i in audit.issues}
+    assert {("critical", "future-asof"), ("critical", "dangling-ref")} <= found
 
 
 def test_old_reports_with_a_book_still_validate_but_no_longer_write_signals(feed):

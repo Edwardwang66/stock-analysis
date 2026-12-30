@@ -1,7 +1,7 @@
 """收盘后的市场状态 —— 下载大盘样本的日线,算出 regime、广度与拥挤,发布成一份例行报告。
 
 说明见 docs/operations/market-state.md。步骤:
-  1. 下载大盘样本(stock_core/research/universe.py)与 SPY 的日线;取不全就报错退出,不发布残缺的状态。
+  1. 下载大盘样本(stock_core/research/universe.py)与 SPY 的日线;SPY 取不到或样本不足八成就报错退出,不发布。
   2. 计算市场状态快照(regime / 广度 / 拥挤代理),拥挤超过阈值时附一条告警。
   3. 组装为统一 schema 的报告,publish 到 feed/(刷新 index 与 market/state.json)。
 
@@ -77,7 +77,7 @@ def market_state(tickers: list[str]) -> dict:
     return out
 
 
-def build_report(ms: dict, asof: str, now: datetime) -> dict:
+def build_report(ms: dict, asof: str, now: datetime, covered: int) -> dict:
     alerts = []
     if ms["crowding_alert"]:
         alerts.append({"level": "warning", "code": "crowding",
@@ -97,7 +97,7 @@ def build_report(ms: dict, asof: str, now: datetime) -> dict:
             "type": "regime_update",
             "summary": f"市场 {ms['regime']}、广度 {ms['breadth_pct_above_50dma']}、拥挤 {ms['crowding_proxy']}。",
         },
-        "notes": f"样本为当前 {len(LARGE_CAPS)} 只流动性好的美股大盘股;只描述市场状态,不含持仓或交易信号。",
+        "notes": f"样本 {covered}/{len(LARGE_CAPS)} 只,取自当前流动性好的美股大盘股;只描述市场状态,不含持仓或交易信号。",
     }
 
 
@@ -111,7 +111,7 @@ def main() -> int:
         return 1
     ms = market_state(tickers)
     asof = datetime.fromtimestamp(datamod.load("SPY")["ts"][-1], timezone.utc).strftime("%Y-%m-%d")
-    report = build_report(ms, asof, datetime.now(timezone.utc))
+    report = build_report(ms, asof, datetime.now(timezone.utc), len(tickers))
 
     res = fl.publish_report(report, secret=os.environ.get("FEED_HMAC_SECRET"))
     if not res["ok"]:

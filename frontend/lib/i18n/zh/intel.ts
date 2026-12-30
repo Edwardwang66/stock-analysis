@@ -75,8 +75,7 @@ const zh: Shape<typeof intel> = {
   },
   factory: {
     title: "因子工厂候选(受门控)",
-    stats: "增量IC {ic} · PBO {pbo} · t {t} · 截止后 {postCutoff} · 过门控 {gates} · 来源 {source}",
-    yes: "是", no: "否",
+    stats: "增量IC {ic} · PBO {pbo} · t {t} · 过门控 {gates} · 来源 {source}",
     empty: "暂无候选。因子工厂每个交易日收盘后搜索一轮公式因子,每个都要过门控(见 docs/operations/market-state.md)。",
   },
   contrib: {

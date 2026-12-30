@@ -23,7 +23,6 @@ export default function FactorySection({ fac }: { fac: FactoryStore | null }) {
                 <span className="src">{c.hypothesis}</span>
                 <span className="src">{t("intel.factory.stats", {
                   ic: num(c.incremental_ic, 3), pbo: num(c.pbo, 2), t: num(c.t_stat, 1),
-                  postCutoff: c.post_cutoff ? t("intel.factory.yes") : t("intel.factory.no"),
                   gates: c.passed_gates ? "✓" : "✗", source: c._source || "—",
                 })}</span>
                 {c.note && <span className="src muted">{c.note}</span>}

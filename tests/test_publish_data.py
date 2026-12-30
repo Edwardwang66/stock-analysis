@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""publish_data.py 的端到端测试:本地裸仓库扮演 origin,data 分支为孤儿分支。"""
+"""stock_core.feed.publish 的端到端测试:本地裸仓库扮演 origin,data 分支为孤儿分支。"""
 from __future__ import annotations
 
 import json

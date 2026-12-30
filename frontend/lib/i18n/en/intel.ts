@@ -74,8 +74,7 @@ const intel = {
   },
   factory: {
     title: "Factor factory candidates (gated)",
-    stats: "Incremental IC {ic} · PBO {pbo} · t {t} · post-cutoff {postCutoff} · gates {gates} · source {source}",
-    yes: "yes", no: "no",
+    stats: "Incremental IC {ic} · PBO {pbo} · t {t} · gates {gates} · source {source}",
     empty: "No candidates yet. The factor factory searches formula factors once after each US close; each one must pass its gates (see docs/operations/market-state.md).",
   },
   contrib: {
