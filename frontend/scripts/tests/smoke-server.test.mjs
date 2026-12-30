@@ -180,6 +180,16 @@ test("child exit during an in-flight fetch fails promptly", async () => {
   } finally { await child.dispose(); }
 });
 
+test("child exit observed after the connection drops is still reported", async () => {
+  const { runSmoke } = await loadSmoke();
+  const events = new Map(); let killed = false;
+  const child = { stdout: null, stderr: null, once(event, listener) { events.set(event, listener); return this; }, kill() { killed = true; return true; } };
+  // A crashing child can close its sockets before the parent sees the exit event.
+  const fetchImpl = async () => { setTimeout(() => events.get("exit")(7, null), 30); throw new TypeError("fetch failed"); };
+  await assert.rejects(() => runSmoke({ launch: () => child, origin: "http://fixture", ready: true, routes: ["/"], apiChecks: [], fetchImpl, timeoutMs: 200, shutdownTimeoutMs: 200 }), (error) => errorHas(error, /exited unexpectedly/));
+  assert.equal(killed, false);
+});
+
 test("SIGTERM kill error is not an exit and cleanup escalates to SIGKILL", async () => {
   const { runSmoke } = await loadSmoke();
   const events = new Map(); let killed = [];
