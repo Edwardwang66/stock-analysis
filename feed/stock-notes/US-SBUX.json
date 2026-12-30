@@ -1,14 +1,14 @@
 {
   "symbol": "US:SBUX",
-  "date": "2026-12-29",
-  "model": "claude-opus-5-5",
-  "producer": "model-notes",
-  "stance": "中性",
-  "thesis": "多方逻辑：现价 107.89 站在 20 日均线 106.2475、50 日均线 105.2662 和 200 日均线 101.7751 之上，均线呈多头排列。近 60 日涨幅 14.83%，52 周位置距高点 -3.8%、处于 85 分位，相对强度读数为 73，中期趋势仍偏强。空方逻辑：近 20 日收益只有 0.14%，涨势明显放缓。SuperTrend(10,3) 约 7 个交易日前已翻为空头，与均线结构出现分歧。缠论近似显示当前是震荡笔，位于中枢内部，暂未见明显的 MACD 面积背驰，方向尚未选定。TD9 为上行 6，还没进入 7–9 的短线衰竭区间，但已接近，若后续继续计数到 7 及以上，需要留意短线衰竭风险。事实包里没有十因子技术评分，因此无法据此排序。",
-  "earnings": "最近一期 SEC 数据来自 10-K，期末日为 2026-09-27。营收 379.11 亿美元，净利润 25.27 亿美元，EPS 2.21。数据显示公司仍保持可观的营收规模和正向盈利。事实包没有提供上年同期数字、增速或管理层指引，因此无法判断业绩是在改善还是走弱。",
-  "news": "近端三条标题都不是直接关于 SBUX 的新闻：一条讨论麦当劳股价上涨需要什么条件，一条是 QVC Group 的人事变动，一条是盘点 2026 年提高股息的三只餐饮股（其中一只加息 15%）。标题没有表明 SBUX 是否在这三只之中，只能当作餐饮板块的情绪背景。整体而言，本次缺少可直接影响该股的公司层面事件线索。",
-  "risks": "第一，技术信号互相矛盾：SuperTrend 已翻空约 7 个交易日，近 20 日几乎横盘，如果价格跌回 20 日和 50 日均线下方，均线多头结构可能被破坏。第二，股价处于 52 周 85 分位、距高点仅 3.8%，上方可能有前高压力，而缠论显示仍在中枢内震荡，向上突破尚未确认。第三，TD9 已到上行 6，继续上冲可能很快进入短线衰竭区。第四，基本面上只有最近一期 10-K 的总量数字，缺少增速和同期对比，难以判断业绩趋势能否支撑当前的高位。 本文仅信息参考,非投资建议。",
-  "view": "中性：均线多头排列、52 周 85 分位，中期仍偏强，但 SuperTrend 已翻空、缠论处于中枢震荡、近 20 日横盘，TD9 上行 6 接近衰竭区，短线方向待确认。",
+  "date": "2026-12-30",
+  "model": "rules",
+  "producer": "rule-notes",
+  "stance": "看多",
+  "thesis": "多头: Starbucks 属于 Consumer Cyclical/Restaurants，当前进入看多清单，技术评分 80、RSI14 56.2；最新价约 107.82，20/50/200日均线约 106.20/105.49/101.81；TD9 上行7，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -3.8%、85分位；SuperTrend(10,3) 空头·约 8 个交易日前翻转；缠论近似: 当前震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰。；feed/watchlist.json 必析池；同时属于当日 >=80 v2 看多清单。；近20/60交易日收益约 -0.9%/13.6%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "earnings": "最近 SEC 10-K(2026-09-27) revenue=37.91B；net income=2.53B；diluted/basic EPS=2.21。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
+  "news": "近端公开新闻标题: Starbucks Sees Growth Opportunity in its $6 Billion Food Business(QSR)；S&P 500, Nasdaq Drop Most In A Week After Cyberattack Targets Google’s Gemini —  NVDA, GOOG, SBUX, SPCX, COIN In Focus(Stocktwits)；Starbucks Plans New Food Offerings in 2027 to Boost $6 Billion Business(MT Newswires)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
+  "view": "看多: TD9 上行7，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -3.8%、85分位；SuperTrend(10,3) 空头·约 8 个交易日前翻转；缠论近似: 当前震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: SBUX",
@@ -23,24 +23,24 @@
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000829224.json"
     },
     {
-      "title": "What Does It Take For McDonald's Stock To Rise?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/does-mcdonalds-stock-rise-223027627.html"
+      "title": "Starbucks Sees Growth Opportunity in its $6 Billion Food Business",
+      "url": "https://finance.yahoo.com/small-business/articles/starbucks-sees-growth-opportunity-6-233052918.html"
     },
     {
-      "title": "Mike George Returns to QVC Group, What’s His Mission?",
-      "url": "https://finance.yahoo.com/media-advertising/articles/mike-george-returns-qvc-group-193631430.html"
+      "title": "S&P 500, Nasdaq Drop Most In A Week After Cyberattack Targets Google’s Gemini —  NVDA, GOOG, SBUX, SPCX, COIN In Focus",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-nasdaq-drop-most-225325657.html"
     }
   ],
   "methodology": {
-    "td9": "上行6",
+    "td9": "上行7(防衰竭)",
     "week52": "距高 -3.8% · 85分位",
-    "supertrend": "空头·约 7 个交易日前翻转",
-    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
-    "rs": 73,
+    "supertrend": "空头·约 8 个交易日前翻转",
+    "chan": "震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
+    "rs": 72,
     "data": {
       "td9": {
         "dir": "up",
-        "count": 6
+        "count": 7
       },
       "week52": {
         "from_high_pct": -3.8,
@@ -48,18 +48,13 @@
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 7
+        "flip_bars": 8
       },
       "chan": {
         "stroke": "range",
-        "zone": "inside",
+        "zone": "upper",
         "divergence": false
       }
     }
-  },
-  "fundamentals": {
-    "quality": "最近一期 10-K（期末 2026-09-27）显示营收 379.11 亿美元、净利润 25.27 亿美元、EPS 2.21，盈利为正、规模较大。由于缺少历史对比，无法评估盈利质量的变化趋势。",
-    "catalysts": "事实包中没有公司层面的催化剂。唯一相关的线索是餐饮股提高股息的行业报道，但无法确认是否涉及 SBUX。",
-    "verdict": "财报总量显示公司持续盈利，但没有估值、增速与同业数据，基本面只能给出中性的初步判断，需要结合后续财报与指引再评估。"
   }
 }

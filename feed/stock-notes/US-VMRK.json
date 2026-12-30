@@ -1,0 +1,65 @@
+{
+  "symbol": "US:VMRK",
+  "date": "2026-12-30",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
+  "stance": "看多",
+  "thesis": "偏多的一面:最新价 68.08 站在 20 日均线 66.1775、50 日均线 64.5296 与 200 日均线 64.5216 之上;近 20 日收益 3.84%,近 60 日 13.15%;技术评分 80,处于强趋势股常见区间,并进入当日 >=80 的 v2 看多清单。方法论信号也偏多:SuperTrend 为多头,约 36 个交易日前翻转;缠论近似为上行笔,暂未见明显 MACD 面积背驰;52 周位置距高点 -4.8%,处于 75 分位,离前高不远。需要保留的一面:TD9 为上行4,尚未进入 7–9 的短线衰竭区,但若继续上行几根,衰竭提示可能出现;缠论显示价格接近中枢上沿,上方可能遇到整理压力;RS 为 56,相对强度只算中等;RSI14 为 65.1,已偏热但未到极端。另外,50 日与 200 日均线几乎重合,说明中期趋势是最近才转强,基础还不算厚。",
+  "earnings": "事实包里的 SEC 数据期间不一致,需要特别留意。净利润 2.04 亿与每股收益 0.54 来自截至 2026-06-30 的 10-Q,可视为最近一期的盈利数字。营收 6.82 亿虽然也标注为 10-Q,但期间截止日是 2020-03-31,明显过时,不能与当期净利润放在一起比较,也不能据此推算利润率或增长。本次缺少同期营收,无法判断最新一季的收入规模与变化。",
+  "news": "近期有三条标题线索。第一条是 24/7 Wall St. 讨论通过 Roth IRA 持有两只公寓类股息股以节省税负,属于理财角度的泛泛讨论,只说明这类住宅 REIT 的股息属性受到关注。第二条是 MT Newswires 报道,据 SEC 文件,一名内部人士出售了价值约 496.96 万美元的股份;内部人减持可能出于个人安排,单条标题不足以说明管理层的看法,但值得留意后续是否还有类似申报。第三条是 GuruFocus 报道花旗公布其 2027 年 REIT 首选股票,标题本身看不出 Vivmark 是否在名单内,不宜当作利好直接解读。以上均未经核实。",
+  "risks": "这只股票的具体风险有四点。一是价格已接近中枢上沿,距 52 周高点仅 -4.8%,前高附近可能出现震荡或回落;TD9 若从当前的上行4 继续推进到 7 以上,短线衰竭风险会上升。二是内部人约 496.96 万美元的减持申报,可能影响短期情绪。三是财报数据不完整,营收停留在 2020-03-31,无法验证当前收入与盈利质量,基本面判断存在盲区。四是作为住宅 REIT,一般而言对利率变化和租金走势比较敏感,这一点是行业常识,并非来自当日数据。 本文仅信息参考,非投资建议。",
+  "view": "看多:均线多头排列、SuperTrend 多头、缠论上行笔且无背驰,趋势结构完好;但价格接近中枢上沿与 52 周高点,并有内部人减持的消息,需关注前高附近的整理和 TD9 计数的后续变化。",
+  "sources": [
+    {
+      "title": "Yahoo Finance chart: VMRK",
+      "url": "https://finance.yahoo.com/quote/VMRK/chart/"
+    },
+    {
+      "title": "Yahoo Finance search/news: VMRK",
+      "url": "https://finance.yahoo.com/quote/VMRK/news/"
+    },
+    {
+      "title": "SEC companyfacts CIK0000906107",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000906107.json"
+    },
+    {
+      "title": "How a Roth IRA Could Save Retirees Nearly $4,000 a Year in Taxes on These 2 Apartment Dividend Stocks",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/roth-ira-could-save-retirees-154749330.html"
+    },
+    {
+      "title": "Vivmark Residential Insider Sold Shares Worth $4,969,580, According to a Recent SEC Filing",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/vivmark-residential-insider-sold-shares-212908376.html"
+    }
+  ],
+  "methodology": {
+    "td9": "上行4",
+    "week52": "距高 -4.8% · 75分位",
+    "supertrend": "多头·约 36 个交易日前翻转",
+    "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
+    "rs": 56,
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 4
+      },
+      "week52": {
+        "from_high_pct": -4.8,
+        "percentile": 75
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 36
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "upper",
+        "divergence": false
+      }
+    }
+  },
+  "fundamentals": {
+    "quality": "截至 2026-06-30 的 10-Q 显示,净利润 2.04 亿,每股收益 0.54,当期处于盈利状态。由于同期营收缺失(现有营收数字截止于 2020-03-31),无法评估利润率和收入质量。",
+    "catalysts": "新闻层面可关注花旗 2027 年 REIT 首选名单是否涉及该股,以及市场对公寓类股息股的关注度;这些都只是标题线索,尚未核实。",
+    "verdict": "盈利数字显示公司当期盈利,但营收数据过时、缺少估值与同业对比,基本面只能作有限参考,当前判断主要依赖技术面。"
+  }
+}

@@ -1,14 +1,14 @@
 {
   "symbol": "US:MRSH",
-  "date": "2026-12-01",
-  "model": "OpenClaw notes (Actions)",
-  "producer": "openclaw-agent:stock-analyst",
+  "date": "2026-12-30",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "看多",
-  "thesis": "多头: Marsh McLennan 属于 Financial Services/Insurance Brokers，当前进入看多清单，技术评分 80、RSI14 66.0；最新价约 213.07，20/50/200日均线约 208.78/192.64/180.02；TD9 下行1；52周位置 距高 -2.7%、90分位；SuperTrend(10,3) 多头·约 33 个交易日前翻转；缠论近似: 当前上行笔，位于中枢内部，有背驰迹象。；feed/watchlist.json 必析池；同时属于当日 >=80 v2 看多清单。；近20/60交易日收益约 3.7%/14.7%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Ken Fisher and 13 Other Big Funds Bought Marsh & McLennan Companies Last Quarter, While 6 Sold. Who’s Right?(TIKR)；Will Synpulse Buyout Boost Marsh's Consulting Growth Prospects?(Zacks)；Marsh McLennan (MRSH) Stock Could Trade At A Discount To Fair Value(Simply Wall St.)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "看多: TD9 下行1；52周位置 距高 -2.7%、90分位；SuperTrend(10,3) 多头·约 33 个交易日前翻转；缠论近似: 当前上行笔，位于中枢内部，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "多头逻辑有两点。第一,趋势结构完整:股价 215.53 位于 20 日均线 211.22、50 日均线 206.1664 和 200 日均线 182.7841 之上,均线呈多头排列;60 日收益 25.42%,技术评分 80,RS 85,入选当日 >=80 v2 看多清单。第二,方法论信号一致偏多:SuperTrend(10,3) 处于多头,约 51 个交易日前翻转;52 周位置距高点 -2.0%,处于 93 分位,贴近区间顶部;缠论近似为震荡笔,接近中枢上沿,暂未见明显 MACD 面积背驰。空头一面主要是两点。其一,短线动能放缓,近 20 日收益为 -1.15%,说明大涨后进入横向整理。其二,股价贴近 52 周高点和中枢上沿,上方有压力,若突破失败容易回落到中枢内部。TD9 当前为上行 5,尚未进入 7–9 的衰竭区间,短线暂无衰竭信号,但若继续上行计数到 7 以上需要留意。RSI14 为 62.3,偏强但未过热。",
+  "earnings": "最近一期 SEC 数据来自截至 2026-09-30 的 10-Q:营收 218.64 亿美元,净利润 32.20 亿美元,EPS 6.68。从数值规模看,这组数字有可能是年初至今的累计口径,而不是单季数据,事实包没有注明,本次无法确认。事实包也没有提供同比数据或往期对比,所以无法判断增速和利润率的变化方向,只能确认公司在该期间保持盈利。",
+  "news": "近端新闻有三条线索。第一,公司将于 1 月 28 日召开第四季度业绩电话会,这是近期最明确的事件节点,业绩和管理层表态可能放大股价波动。第二,Insider Monkey 的标题称 Parnassus Investments 在股价反弹的情况下退出了持仓,提示部分机构存在分歧或止盈行为,具体原因需要另行核实。第三,MT Newswires 报道 Raymond James 上调了对该股的估值预期,反映卖方态度偏正面。以上内容都只是标题线索,不是已核实的事实。",
+  "risks": "第一个风险在 1 月 28 日的四季度业绩电话会。股价已接近 52 周高点,对应的市场预期较高,如果业绩或指引不及预期,高位回撤的幅度可能放大。第二,缠论近似显示股价处在震荡笔、接近中枢上沿,若无法有效突破,可能回到中枢内部整理;叠加近 20 日收益已转负,需要防范动能进一步减弱。第三,有机构退出持仓的报道,说明筹码面存在分歧。第四,保险经纪业务的收入一般会受商业保险费率周期影响,若费率环境转软,可能压制市场对增长的预期;这一点是行业层面的一般性认识,不来自当日数据。 本文仅信息参考,非投资建议。",
+  "view": "看多:趋势、相对强度和 SuperTrend 多头方向一致,TD9 上行 5 尚未进入衰竭区间,但股价贴近 52 周高点和中枢上沿,近 20 日动能转弱,1 月 28 日的业绩电话会是检验多头延续性的关键节点。",
   "sources": [
     {
       "title": "Yahoo Finance chart: MRSH",
@@ -19,19 +19,47 @@
       "url": "https://finance.yahoo.com/quote/MRSH/news/"
     },
     {
-      "title": "Ken Fisher and 13 Other Big Funds Bought Marsh & McLennan Companies Last Quarter, While 6 Sold. Who’s Right?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/ken-fisher-13-other-big-125932924.html"
+      "title": "SEC companyfacts CIK0000062709",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000062709.json"
     },
     {
-      "title": "Will Synpulse Buyout Boost Marsh's Consulting Growth Prospects?",
-      "url": "https://finance.yahoo.com/technology/ai/articles/synpulse-buyout-boost-marshs-consulting-165800915.html"
+      "title": "Marsh to Host Fourth Quarter Earnings Investor Call on January 28",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/marsh-host-fourth-quarter-earnings-153000212.html"
+    },
+    {
+      "title": "Here’s Why Did Parnassus Investments Exited Marsh & McLennan (MRSH) Despite Rebound",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/why-did-parnassus-investments-exited-150408955.html"
     }
   ],
   "methodology": {
-    "td9": "下行1",
-    "week52": "距高 -2.7% · 90分位",
-    "supertrend": "多头·约 33 个交易日前翻转",
-    "chan": "上行笔，位于中枢内部，有背驰迹象",
-    "rs": 83
+    "td9": "上行5",
+    "week52": "距高 -2.0% · 93分位",
+    "supertrend": "多头·约 51 个交易日前翻转",
+    "chan": "震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
+    "rs": 85,
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 5
+      },
+      "week52": {
+        "from_high_pct": -2.0,
+        "percentile": 93
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 51
+      },
+      "chan": {
+        "stroke": "range",
+        "zone": "upper",
+        "divergence": false
+      }
+    }
+  },
+  "fundamentals": {
+    "quality": "截至 2026-09-30 的 10-Q 显示营收 218.64 亿美元、净利润 32.20 亿美元、EPS 6.68,公司处于稳定盈利状态;缺少往期数据,无法评估趋势变化。",
+    "catalysts": "1 月 28 日第四季度业绩电话会;卖方机构上调估值预期的报道。",
+    "verdict": "现有财报数字显示公司盈利稳健,但缺少增速、估值和可比公司数据,基本面判断只能停留在定性层面,当前的偏多倾向主要来自技术面。"
   }
 }

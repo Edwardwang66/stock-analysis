@@ -1,14 +1,14 @@
 {
   "symbol": "US:BDX",
-  "date": "2026-11-18",
-  "model": "OpenClaw notes (Actions)",
-  "producer": "openclaw-agent:stock-analyst",
+  "date": "2026-12-30",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "中性",
-  "thesis": "多头: Becton Dickinson 属于 Healthcare/Medical Instruments & Supplies，当前进入看多清单，技术评分 85、RSI14 69.7；最新价约 215.42，20/50/200日均线约 205.79/192.29/169.05；TD9 上行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -2.2%、94分位；SuperTrend(10,3) 多头·约 27 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰。；feed/watchlist.json 必析池；同时属于当日 >=80 v2 看多清单。；近20/60交易日收益约 11.2%/12.9%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: These 3 Dividend Stocks Have Crushed the Market This Year. Here’s Why They Are Still Buys(Motley Fool)；Should You Book Profits or Hold BSX Stock Post-Q3 Earnings?(Zacks)；Is Boston Scientific Still The Business You Bought?(Trefis)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 上行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -2.2%、94分位；SuperTrend(10,3) 多头·约 27 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "偏多的一面是中长期趋势仍强:现价 214.39 位于 20 日均线 211.34、50 日均线 208.7308 和 200 日均线 174.4637 之上,60 日涨幅 20.4%,技术评分 80,相对强度 RS 为 90;52 周位置距高点 -3.8%、处于 90 分位,接近区间上沿。偏谨慎的一面是短线动能转弱:近 20 日回落 -2.27%,SuperTrend(10,3) 约 9 个交易日前翻为空头;缠论近似显示为震荡笔、位于中枢内部,暂未见明显 MACD 面积背驰,方向尚未选出。TD9 当前为上行 5,还没到 7 及以上的短线衰竭区间。RSI14 为 57.0,处于中性区域。长短周期信号相互矛盾,整体判断为中性。",
+  "earnings": "本次取得的最近一期 SEC 财报为截至 2026-09-30 的 10-K 年报:营收 194.57 亿美元,净利润 11.45 亿美元,每股收益 4.09 美元。事实包里只有这一期数字,没有上年同期或分部数据,所以无法判断增速和利润率的变化方向,只能确认公司体量较大、全年保持盈利。",
+  "news": "与 BD 直接相关的标题只有一条:公司将在 J.P. Morgan 2027 医疗健康大会上做演讲(PR Newswire)。这类行业大会通常是管理层向市场交代经营思路的场合,可能成为关注点,但标题本身没有透露任何具体内容。另外两条分别讨论 Abbott 是否会反弹、Halozyme 此前的上涨,都不是针对 BD 的信息,最多算医疗板块情绪的背景线索。",
+  "risks": "第一,SuperTrend 已翻为空头,近 20 日收益为负,若价格跌破 20 日和 50 日均线(211.34 与 208.7308 一带),短线回调可能延续。第二,股价处于 52 周 90 分位、距高点仅 -3.8%,60 日已上涨 20.4%,高位横盘在中枢内,向上突破失败的话容易出现获利了结。第三,财报只有单期年度数字,缺少同比对照,基本面能否支撑此前的涨幅无法从当日数据验证;J.P. Morgan 大会上的表态如果不及市场预期,也可能引起波动。 本文仅信息参考,非投资建议。",
+  "view": "中性:中长期均线多头排列,技术评分 80、RS 90 显示趋势仍强,但 SuperTrend 约 9 日前转空、缠论处于中枢震荡、TD9 上行 5 尚未到衰竭区,短线方向需要等待中枢突破或均线支撑得到确认。",
   "sources": [
     {
       "title": "Yahoo Finance chart: BDX",
@@ -19,19 +19,47 @@
       "url": "https://finance.yahoo.com/quote/BDX/news/"
     },
     {
-      "title": "These 3 Dividend Stocks Have Crushed the Market This Year. Here’s Why They Are Still Buys",
-      "url": "https://finance.yahoo.com/healthcare/articles/3-dividend-stocks-crushed-market-000002678.html"
+      "title": "SEC companyfacts CIK0000010795",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000010795.json"
     },
     {
-      "title": "Should You Book Profits or Hold BSX Stock Post-Q3 Earnings?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/book-profits-hold-bsx-stock-140700610.html"
+      "title": "Is Abbott Stock About To Rebound?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/abbott-stock-rebound-114024250.html"
+    },
+    {
+      "title": "BD to Present at the J.P. Morgan 2027 Healthcare Conference",
+      "url": "https://finance.yahoo.com/healthcare/articles/bd-present-j-p-morgan-211500211.html"
     }
   ],
   "methodology": {
-    "td9": "上行9(防衰竭)",
-    "week52": "距高 -2.2% · 94分位",
-    "supertrend": "多头·约 27 个交易日前翻转",
-    "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "rs": 92
+    "td9": "上行5",
+    "week52": "距高 -3.8% · 90分位",
+    "supertrend": "空头·约 9 个交易日前翻转",
+    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
+    "rs": 90,
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 5
+      },
+      "week52": {
+        "from_high_pct": -3.8,
+        "percentile": 90
+      },
+      "supertrend": {
+        "dir": "down",
+        "flip_bars": 9
+      },
+      "chan": {
+        "stroke": "range",
+        "zone": "inside",
+        "divergence": false
+      }
+    }
+  },
+  "fundamentals": {
+    "quality": "截至 2026-09-30 的 10-K 显示营收 194.57 亿美元、净利润 11.45 亿美元、每股收益 4.09 美元,公司全年盈利。由于缺少历史对比数据,盈利质量的趋势暂时无法评估。",
+    "catalysts": "近端可见的事件是 BD 将出席 J.P. Morgan 2027 医疗健康大会并做演讲,管理层届时的表述可能影响市场预期。",
+    "verdict": "现有财报数字只能说明公司规模大、处于盈利状态。没有估值和同业可比数据,不足以单凭基本面形成明确倾向,结论维持中性。"
   }
 }
