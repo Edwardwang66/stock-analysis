@@ -10,7 +10,7 @@ export default function MarketStateSection({ mkt }: { mkt: MarketState | null })
   const t = useT();
   const regime = REGIME[mkt?.regime || "unknown"] ?? REGIME.unknown;
   return (
-    <div className="section">
+    <div className="section" style={{ flex: "1 1 300px" }}>
       <h2>③ {t("intel.market.title")}</h2>
       {mkt ? (
         <>

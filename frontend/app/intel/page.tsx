@@ -48,7 +48,8 @@ export default function IntelDashboard() {
         <VolumeSection idx={idx} />
       </div>
 
-      <div id="market" className="anchor grid" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: 16 }}>
+      {/* 桌面上约 1:2 并排,放不下时上下堆叠(行距由 .section 的上边距给) */}
+      <div id="market" className="anchor row wrap" style={{ columnGap: 16 }}>
         <MarketStateSection mkt={mkt} />
         <HistorySection hist={hist} />
       </div>
