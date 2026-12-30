@@ -87,7 +87,7 @@ main:focus { outline: none; }
   padding: 0 20px; background: color-mix(in srgb, var(--bg) 86%, transparent);
   -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
   border-bottom: 1px solid var(--border); }
-.search-trigger { flex: 1; max-width: 440px; display: flex; align-items: center; gap: 9px; height: 38px; padding: 0 10px 0 12px;
+.search-trigger { flex: 1; min-width: 0; max-width: 440px; display: flex; align-items: center; gap: 9px; height: 38px; padding: 0 10px 0 12px;
   border: 1px solid var(--border); border-radius: var(--radius-m); background: var(--panel); color: var(--muted);
   font-size: 14px; text-align: left; cursor: pointer; }
 .search-trigger:hover { border-color: var(--border-strong); color: var(--text); }
