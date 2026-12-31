@@ -1,30 +1,33 @@
 "use client";
 import { useEffect, useState } from "react";
-import { getRepoWatchlist, getStanceHistory, getStockNote, type StockNote } from "@/lib/feed";
+import { getNotesIndex, getRepoWatchlist, getStanceHistory, getStockNote, type StanceDay, type StockNote } from "@/lib/feed";
 import { methodText } from "@/lib/feedText";
 import { term, useT } from "@/lib/i18n";
+import { currentNotes, stanceTrail } from "@/lib/notes";
 
 const STANCE: Record<string, string> = { "看多": "var(--up)", "看空": "var(--down)", "中性": "var(--warn)" }; // i18n-ignore: feed 里的态度标识
 const TRAIL_GLYPH: Record<string, string> = { "看多": "▲", "看空": "▼", "中性": "●" }; // i18n-ignore: feed 里的态度标识
 
 // 每日个股解读 —— 由 stock-notes 工作流(stock_core/jobs/stock_notes.py)生成,存在 feed/stock-notes/。
 // 没有解读时静默(只在有数据时显示),避免占位噪音;但本仓自带 AAPL 占位示例演示形态。
+// 移出自选池的标的不再更新,留下的是当时的解读:标明日期,立场不上色,也不显示九转、SuperTrend 等当时的数值。
 export default function AINote({ symbol }: { symbol: string }) {
   const [note, setNote] = useState<StockNote | null>(null);
+  const [current, setCurrent] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [inPool, setInPool] = useState(false);
-  const [trail, setTrail] = useState<{ date: string; stance: string }[]>([]);
+  const [history, setHistory] = useState<StanceDay[]>([]);
   const t = useT();
 
   useEffect(() => {
     let alive = true;
-    setLoaded(false); setNote(null); setInPool(false); setTrail([]);
-    getStockNote(symbol).then((n) => { if (alive) { setNote(n); setLoaded(true); } });
+    setLoaded(false); setNote(null); setInPool(false);
+    Promise.all([getStockNote(symbol), getNotesIndex()]).then(([n, index]) => {
+      if (!alive) return;
+      setNote(n); setCurrent(!!index && currentNotes(index).symbols.has(symbol)); setLoaded(true);
+    });
     getRepoWatchlist().then((w) => { if (alive) setInPool((w?.symbols ?? []).includes(symbol)); }).catch(() => {});
-    getStanceHistory().then((h) => {
-      if (!alive || !h) return;
-      setTrail(h.slice(-14).flatMap((d) => (d.stances?.[symbol] ? [{ date: d.date, stance: d.stances[symbol] }] : [])));
-    }).catch(() => {});
+    getStanceHistory().then((h) => { if (alive) setHistory(h ?? []); }).catch(() => {});
     return () => { alive = false; };
   }, [symbol]);
 
@@ -41,15 +44,21 @@ export default function AINote({ symbol }: { symbol: string }) {
     }
     return null; // 不在池内则不显示
   }
-  const method = note.methodology ? methodText(t, note.methodology) : null;
+  const method = current && note.methodology ? methodText(t, note.methodology) : null;
+  const stanceColor = current ? STANCE[note.stance] : undefined;
+  const trail = stanceTrail(history, symbol, note);
+  const prev = trail.at(-2);
 
   return (
     <div className="section">
       <h2>
         🤖 {t("widgets.aiNote.title")}{" "}
-        <span className="badge text-sm" style={{ borderColor: STANCE[note.stance] || "var(--border)", color: STANCE[note.stance] || "var(--muted)" }}>
-          {term(t, note.stance)}
+        <span className="badge text-sm" style={{ borderColor: stanceColor || "var(--border)", color: stanceColor || "var(--muted)" }}>
+          {current ? term(t, note.stance) : t("widgets.aiNote.stanceThen", { stance: term(t, note.stance) })}
         </span>
+        {current
+          ? <span className="src ml-2">{note.session ? t("widgets.aiNote.basis", { date: note.session.slice(5) }) : t("widgets.aiNote.written", { date: note.date.slice(5) })}</span>
+          : <span className="badge ml-2 text-xs c-warn" style={{ borderColor: "var(--warn)" }}>{t("widgets.aiNote.old", { date: note.date })}</span>}
         {note._placeholder && <span className="badge ml-2 text-xs">{t("widgets.aiNote.sample")}</span>}
         {note.intraday_update && <span className="badge ml-2 text-xs c-warn" style={{ borderColor: "var(--warn)" }}>{t("widgets.aiNote.intraday")}</span>}
       </h2>
@@ -65,7 +74,7 @@ export default function AINote({ symbol }: { symbol: string }) {
       {note.intraday_update && (
         <p className="src c-warn" style={{ marginTop: 0 }}>⚡ {note.intraday_update.at}:{note.intraday_update.note}</p>
       )}
-      {trail.length >= 2 && (
+      {prev && (
         <p className="src" style={{ margin: "0 0 8px", letterSpacing: 2 }}>
           {t("widgets.aiNote.trail", { n: trail.length })}
           {trail.map((d, i) => (
@@ -73,9 +82,9 @@ export default function AINote({ symbol }: { symbol: string }) {
               {TRAIL_GLYPH[d.stance] || "·"}
             </span>
           ))}
-          {trail.length >= 2 && trail[trail.length - 2].stance !== trail[trail.length - 1].stance && (
+          {prev.stance !== note.stance && (
             <span className="ml-2 c-warn" style={{ letterSpacing: 0 }}>
-              {t("widgets.aiNote.trailChange", { prev: term(t, trail[trail.length - 2].stance), now: term(t, trail[trail.length - 1].stance) })}
+              {t("widgets.aiNote.trailChange", { prevDate: prev.date.slice(5), prev: term(t, prev.stance), date: note.date.slice(5), now: term(t, note.stance) })}
             </span>
           )}
         </p>
