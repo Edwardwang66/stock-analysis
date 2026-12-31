@@ -34,6 +34,10 @@ on:
       model_limit:
         description: "stock-notes:用模型撰写的只数上限(0 = 全池;留空用仓库变量 NOTES_MODEL_LIMIT,再没有就是全池)"
         default: ""
+      force:
+        description: "stock-notes:全部重写,不沿用同一交易日的原文"
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -225,7 +229,7 @@ jobs:
         run: python -m stock_core.jobs.daily_digest
       - name: 发布到 data 分支
         run: |
-          python -m stock_core.feed.publish publish --author "daily-digest[bot]" -m "screener: 选股追踪入库 $(date -u +%F)" feed/screener/history.json feed/screener/winrate.json feed/stock-notes/stance-history.json feed/research/latest.json
+          python -m stock_core.feed.publish publish --author "daily-digest[bot]" -m "screener: 选股追踪入库 $(date -u +%F)" feed/screener/history.json feed/screener/winrate.json feed/research/latest.json
 
   # 全池个股解读
   stock-notes:
@@ -247,6 +251,7 @@ jobs:
           STOCK_MODEL: ${{ vars.STOCK_MODEL }}
           STOCK_MODEL_EFFORT: ${{ vars.STOCK_MODEL_EFFORT }}
           NOTES_MODEL_LIMIT: ${{ inputs.model_limit || vars.NOTES_MODEL_LIMIT || '0' }}
+          NOTES_FORCE: ${{ inputs.force }}
         run: python -m stock_core.jobs.stock_notes
 
       - name: 发布到 data 分支

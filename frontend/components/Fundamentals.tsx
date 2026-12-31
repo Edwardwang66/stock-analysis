@@ -1,66 +1,84 @@
 "use client";
+// 财报摘录:解读任务从 SEC company facts 取好、写在个股解读里(stock_core/sec.py)。SEC 不允许跨域,浏览器里取不到。
 import { useEffect, useState } from "react";
-import { getFundamentals, type Fundamentals } from "@/lib/fundamentals";
-import { useLang, useT } from "@/lib/i18n";
-import { LoadingState } from "@/components/ui/State";
+import { getStockNote, type FilingPeriod, type StockNote } from "@/lib/feed";
+import { useLang, useT, type Lang } from "@/lib/i18n";
 
-const UP = "var(--up)", DOWN = "var(--down)";
+const ITEMS = ["revenue", "net_income", "eps_diluted", "gross_profit", "operating_cash_flow", "assets", "liabilities", "equity"] as const;
 
-function money(v: number | null, unit: string): string {
-  if (v == null) return "—";
-  if (unit === "USD/shares") return `$${v.toFixed(2)}`;
-  const a = Math.abs(v), s = v < 0 ? "-" : "";
-  if (a >= 1e9) return `${s}$${(a / 1e9).toFixed(2)}B`;
-  if (a >= 1e6) return `${s}$${(a / 1e6).toFixed(2)}M`;
-  return `${s}$${a.toFixed(0)}`;
+function money(value: number, currency: string, perShare: boolean, lang: Lang): string {
+  return new Intl.NumberFormat(lang === "zh" ? "zh-CN" : "en-US", {
+    style: "currency", currency, minimumFractionDigits: 2, maximumFractionDigits: 2, ...(perShare ? {} : { notation: "compact" }),
+  }).format(value);
 }
 
 export default function Fundamentals({ symbol }: { symbol: string }) {
-  const [market, code] = symbol.split(":");
-  const [data, setData] = useState<Fundamentals | null>(null);
-  const [state, setState] = useState<"load" | "ok" | "none">("load");
+  const [financials, setFinancials] = useState<StockNote["financials"]>();
   const lang = useLang();
   const t = useT();
 
   useEffect(() => {
-    if (market !== "US") { setState("none"); return; }
     let alive = true;
-    setState("load");
-    getFundamentals(code)
-      .then((d) => { if (alive) { setData(d); setState(d ? "ok" : "none"); } })
-      .catch(() => alive && setState("none"));
+    setFinancials(undefined);
+    getStockNote(symbol).then((note) => { if (alive) setFinancials(note?.financials); });
     return () => { alive = false; };
-  }, [symbol, market, code, lang]);
+  }, [symbol]);
 
-  if (market !== "US" || state === "none") return null;
+  if (!financials) return null;
+  const { latest, annual } = financials;
+  // 最近一期就是年报时只列一栏
+  const periods = !annual ? [latest] : latest.months === 12 && latest.period_end === annual.period_end ? [annual] : [latest, annual];
+  const length = (p: FilingPeriod) => t(
+    p.months <= 3 ? "widgets.fundamentals.length.quarter" : p.months <= 6 ? "widgets.fundamentals.length.half"
+      : p.months <= 9 ? "widgets.fundamentals.length.nineMonths" : "widgets.fundamentals.length.year");
 
   return (
-    <div className="section">
-      <h2>{t("widgets.fundamentals.title")} <span className="badge ml-2 text-xs" style={{ borderColor: UP, color: UP }}>{t("widgets.fundamentals.badge")}</span></h2>
-      {state === "load" ? <LoadingState rows={3} label={t("widgets.fundamentals.loading")} /> : data && (
-        <>
+    <div id="fundamentals" className="anchor">
+      <div className="section">
+        <h2>{t("widgets.fundamentals.title")} <span className="badge ml-2 text-xs">{t("widgets.fundamentals.badge")}</span></h2>
+        <div className="scroll-x">
           <table>
             <thead>
-              <tr><th>{t("widgets.fundamentals.cols.item")}</th><th>{t("widgets.fundamentals.cols.latest")}</th><th>{t("widgets.fundamentals.cols.yoy")}</th><th>{t("widgets.fundamentals.cols.period")}</th></tr>
+              <tr>
+                <th>{t("widgets.fundamentals.item")}</th>
+                {periods.flatMap((p) => [
+                  <th key={`${p.period_end}-${p.months}`}>
+                    {t("widgets.fundamentals.period", { length: length(p), end: p.period_end })}
+                    <div className="text-xs" style={{ fontWeight: 400 }}>{t("widgets.fundamentals.filed", { form: p.form, date: p.filed })}</div>
+                  </th>,
+                  <th key={`${p.period_end}-${p.months}-yoy`}>{t("widgets.fundamentals.yoy")}</th>,
+                ])}
+              </tr>
             </thead>
             <tbody>
-              {data.rows.map((r) => (
-                <tr key={r.key}>
-                  <th>{r.label}</th>
-                  <td>{money(r.value, r.unit)}</td>
-                  <td style={{ color: r.yoyPct == null ? "var(--muted)" : r.yoyPct >= 0 ? UP : DOWN }}>
-                    {r.yoyPct == null ? "—" : `${r.yoyPct >= 0 ? "+" : ""}${r.yoyPct.toFixed(1)}%`}
-                  </td>
-                  <td className="muted">{r.fy || "—"}</td>
+              {ITEMS.filter((item) => periods.some((p) => p.values[item])).map((item) => (
+                <tr key={item}>
+                  <th>{t(`widgets.fundamentals.items.${item}`)}</th>
+                  {periods.flatMap((p) => {
+                    const v = p.values[item];
+                    const yoy = v?.prev != null && v.prev > 0 && v.value > 0 ? (v.value / v.prev - 1) * 100 : null;
+                    return [
+                      <td key={`${p.period_end}-${p.months}`}>{v ? money(v.value, p.currency ?? "USD", item === "eps_diluted", lang) : "—"}</td>,
+                      <td key={`${p.period_end}-${p.months}-yoy`} className={yoy == null ? "muted" : yoy >= 0 ? "up" : "down"}>
+                        {yoy == null ? "—" : `${yoy >= 0 ? "+" : ""}${yoy.toFixed(1)}%`}
+                      </td>,
+                    ];
+                  })}
                 </tr>
               ))}
             </tbody>
           </table>
-          <p className="src mt-2">
-            {t("widgets.fundamentals.note")}
-          </p>
-        </>
-      )}
+        </div>
+        <p className="src mt-2">
+          {t("widgets.fundamentals.note")} {t("widgets.fundamentals.filings")}{" "}
+          {periods.map((p, i) => (
+            <span key={p.accession}>
+              {i > 0 && " · "}
+              <a href={`https://www.sec.gov/Archives/edgar/data/${Number(financials.cik)}/${p.accession?.replaceAll("-", "")}/`} target="_blank" rel="noreferrer">{p.form} ({p.period_end})</a>
+            </span>
+          ))}
+        </p>
+      </div>
     </div>
   );
 }

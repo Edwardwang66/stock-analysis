@@ -30,6 +30,11 @@ class GroundingTests(unittest.TestCase):
         text = "SuperTrend(10,3) 空头,MACD(12,26,9) 走弱;合计 1,234,另有 35,082,000,000。"
         self.assertEqual(ungrounded_numbers(text, self.FACTS), ["1,234"])
 
+    def test_english_magnitudes_in_headlines_can_be_quoted_in_chinese_units(self) -> None:
+        facts = {"news": ["Apple's Inventory Just Hit a Record $14.5 Billion", "Raises $250M at a $1.2 trillion valuation"]}
+        self.assertEqual(ungrounded_numbers("库存 145 亿美元,融资 2.5 亿美元,估值 1.2 万亿美元", facts), [])
+        self.assertEqual(ungrounded_numbers("库存 146 亿美元", facts), ["146"])
+
     def test_more_precision_than_the_fact_is_not_grounded(self) -> None:
         self.assertEqual(ungrounded_numbers("价格 181.2399", self.FACTS), ["181.2399"])
 

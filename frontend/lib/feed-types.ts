@@ -196,10 +196,31 @@ export interface WinrateDoc {
   by_score_band?: Record<string, WinrateCell>;
 }
 
+/** 一份申报文件里的一个报告期;months 为 3 是单季,12 是全年,6 或 9 是年初至今累计 */
+export interface FilingPeriod {
+  form: string;
+  filed: string;
+  /** 申报编号,用来拼原文链接 */
+  accession?: string;
+  period_start: string;
+  period_end: string;
+  months: number;
+  currency?: string;
+  /** revenue / net_income / eps_diluted / gross_profit / operating_cash_flow / assets / liabilities / equity */
+  values: Record<string, {
+    value: number;
+    /** 上年同期(时点科目为上年末) */
+    prev?: number | null;
+  }>;
+}
+
 /** 单只股票的每日解读。数字、方法论字段与来源由代码给出,叙述字段由模型或规则撰写。 */
 export interface StockNote {
   symbol: string;
+  /** 正文写于哪一轮 */
   date: string;
+  /** 所依据的最后一根日线的交易日;现价、均线与各项指标都算到这一天 */
+  session?: string;
   stance: string;
   thesis: string;
   view: string;
@@ -234,7 +255,8 @@ export interface StockNote {
       } | null;
       chan?: {
         stroke: "up" | "down" | "range";
-        zone: "upper" | "lower" | "inside";
+        /** above/below/inside/none = 收盘价在最近中枢上方/下方/之内/没有中枢;upper、lower 只出现在 2026-12-31 以前的解读里 */
+        zone: "above" | "below" | "inside" | "none" | "upper" | "lower";
         divergence: boolean;
       } | null;
     };
@@ -250,15 +272,29 @@ export interface StockNote {
     peers?: string;
     verdict?: string;
   };
+  /** SEC companyfacts 摘录;不向 SEC 申报的公司没有这一项 */
+  financials?: {
+    cik: string;
+    entity: string;
+    latest: FilingPeriod;
+    annual?: FilingPeriod;
+  };
   _placeholder?: boolean;
 }
 
 /** 个股解读索引。 */
 export interface NotesIndex {
   updated_at: string;
+  /** 最近一轮解读的日期;symbols[].batch 与它相同的就是当前有效的解读 */
+  batch?: string;
   symbols: {
     symbol: string;
+    /** 正文写于哪一轮 */
     date: string;
+    /** 正文所依据的最后一根日线的交易日 */
+    session?: string;
+    /** 最近一次覆盖到它的那一轮;没有新的交易日时只更新这一项,正文沿用 */
+    batch?: string;
     stance: string;
     view: string;
   }[];
@@ -349,6 +385,29 @@ export interface ChanStatsDoc {
     price: number;
   }[];
   note?: string;
+}
+
+/** 最近几根日线内确认的缠论买卖点(daily_screener.py 每个交易日计算,不截断)。 */
+export interface ChanActiveDoc {
+  /** 最后一根日线所属的交易日 */
+  date: string;
+  generated_at?: string;
+  /** 信号出现在最近多少根日线内才算进行中 */
+  window: number;
+  /** 参与计算的标的数 */
+  universe: number;
+  /** 1B / 2B / 3B / 1S / 2S / 3S 各有多少个;没有的类别为 0 */
+  counts: Record<string, number>;
+  /** 按信号日从新到旧,同一天按代码排序 */
+  signals: ({
+    /** 带市场前缀,如 US:NVDA */
+    symbol: string;
+    kind: "1B" | "2B" | "3B" | "1S" | "2S" | "3S";
+    /** 信号所在日线的交易日 */
+    signal_date: string;
+    /** 信号所在日线的收盘价 */
+    price: number;
+  })[];
 }
 
 export interface RsEntry {
@@ -445,9 +504,19 @@ export interface OvernightDoc {
     at: string | null;
     quoted: number;
   };
+  /** 有美股正股的按 gap_pct 入选,其余按 24 小时涨跌入选 */
   perp_movers?: ({
     symbol: string;
+    /** 永续 24 小时涨跌(%),包含上一个正式盘,不能当作夜盘涨跌 */
     chg24h: number;
+    /** 对应的美股正股,如 US:SOXL;没有正股的不写 */
+    listing?: string;
+    /** 正股上一个已收盘交易日的收盘价 */
+    prev_close?: number;
+    /** prev_close 所属的交易日 */
+    prev_session?: string;
+    /** 永续标记价相对 prev_close 的涨跌(%) */
+    gap_pct?: number;
     kind?: string;
     mark?: number;
     funding_apr?: number | null;

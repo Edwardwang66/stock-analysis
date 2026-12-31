@@ -15,6 +15,11 @@
       "type": "string"
     },
     "date": {
+      "description": "正文写于哪一轮",
+      "type": "string"
+    },
+    "session": {
+      "description": "所依据的最后一根日线的交易日;现价、均线与各项指标都算到这一天",
       "type": "string"
     },
     "stance": {
@@ -184,10 +189,14 @@
                     },
                     "zone": {
                       "type": "string",
+                      "description": "above/below/inside/none = 收盘价在最近中枢上方/下方/之内/没有中枢;upper、lower 只出现在 2026-12-31 以前的解读里",
                       "enum": [
+                        "above",
+                        "below",
+                        "inside",
+                        "none",
                         "upper",
-                        "lower",
-                        "inside"
+                        "lower"
                       ]
                     },
                     "divergence": {
@@ -244,9 +253,95 @@
       },
       "additionalProperties": true
     },
+    "financials": {
+      "description": "SEC companyfacts 摘录;不向 SEC 申报的公司没有这一项",
+      "type": "object",
+      "required": [
+        "cik",
+        "entity",
+        "latest"
+      ],
+      "properties": {
+        "cik": {
+          "type": "string"
+        },
+        "entity": {
+          "type": "string"
+        },
+        "latest": {
+          "$ref": "#/$defs/FilingPeriod"
+        },
+        "annual": {
+          "$ref": "#/$defs/FilingPeriod"
+        }
+      },
+      "additionalProperties": true
+    },
     "_placeholder": {
       "type": "boolean"
     }
   },
-  "additionalProperties": true
+  "additionalProperties": true,
+  "$defs": {
+    "FilingPeriod": {
+      "description": "一份申报文件里的一个报告期;months 为 3 是单季,12 是全年,6 或 9 是年初至今累计",
+      "type": "object",
+      "required": [
+        "form",
+        "filed",
+        "period_start",
+        "period_end",
+        "months",
+        "values"
+      ],
+      "properties": {
+        "form": {
+          "type": "string"
+        },
+        "filed": {
+          "type": "string"
+        },
+        "accession": {
+          "description": "申报编号,用来拼原文链接",
+          "type": "string"
+        },
+        "period_start": {
+          "type": "string"
+        },
+        "period_end": {
+          "type": "string"
+        },
+        "months": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "values": {
+          "description": "revenue / net_income / eps_diluted / gross_profit / operating_cash_flow / assets / liabilities / equity",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "value": {
+                "type": "number"
+              },
+              "prev": {
+                "description": "上年同期(时点科目为上年末)",
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+  }
 }

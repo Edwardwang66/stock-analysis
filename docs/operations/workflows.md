@@ -46,8 +46,8 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 | `market-state` | 收盘后的市场状态，再跑一轮公式因子工厂（[市场状态与因子工厂](market-state.md)） | `30 22 * * 1-5` | `data`（报告、市场状态、因子候选、索引） | `contents: write` |
 | `daily-screener` | 技术评分选股、RS 排名、当日 Issue；输入 `threshold` | `30 22 * * 1-5` | `data`（`screener/`、`watchlist.json`、RS 文件）；Issue | `contents: write`、`issues: write` |
 | `market-snapshot` | 指数、FNG、BTC 历史 | `30 7 * * 1-5`、`45 22 * * 1-5` | `data`（`market/history.json`） | `contents: write` |
-| `daily-digest` | 选股前瞻胜率、研究简报、选股追踪入库、日报 Issue | `30 23 * * 1-5` | `data`（`screener/history.json`、`screener/winrate.json`、`research/latest.json`、`stock-notes/stance-history.json`）；Issue | `contents: write`、`issues: write` |
-| `stock-notes` | 个股解读：代码取数，模型撰写叙述字段，规则版兜底；输入 `throttle`、`model_limit` | `0 1 * * 2-6` | `data`（`stock-notes/`、当日汇总 Markdown） | `contents: write`；Secret `ANTHROPIC_API_KEY`（可缺） |
+| `daily-digest` | 选股前瞻胜率、研究简报、选股追踪入库、日报 Issue | `30 23 * * 1-5` | `data`（`screener/history.json`、`screener/winrate.json`、`research/latest.json`）；Issue | `contents: write`、`issues: write` |
+| `stock-notes` | 个股解读：代码取数，模型撰写叙述字段，规则版兜底；接在选股之后、日报之前；输入 `throttle`、`model_limit`、`force` | `50 22 * * 1-5` | `data`（`stock-notes/`、当日汇总 Markdown） | `contents: write`；Secret `ANTHROPIC_API_KEY`（可缺） |
 | `hyperliquid-monitor` | Hyperliquid 衍生品快照与 Pre-IPO 历史 | `10 */2 * * *` | `data` | `contents: write` |
 | `feed-watchdog` | 审计新鲜度与一致性；盘中快照断流时补跑；critical 时开 Issue | `0 9,21 * * *`、`25 0-20 * * 1-5` | `data`（`health.json`）；`live`；Issue | `contents: write`、`issues: write` |
 | `funds-13f` | 13F 持仓；有新披露才开 Issue | `0 10 * * 1,4` | `data`（`funds/`）；Issue | `contents: write`、`issues: write` |
@@ -76,7 +76,7 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 
 - **feed-watchdog**：直接捕获 `stock_core.feed.audit` 的退出码；即使审计报告 critical，也照常发布 `health.json`。盘中补跑失败时这一步仍退出 0，绿色运行不代表 `live` 快照是新的。
 - **funds-13f**：发布失败时任务失败、不开 Issue；没有新数据时也不开 Issue。
-- **stock-notes**：单个标的失败会重试一次，最后打印失败清单；可能以退出码 0 发布部分覆盖。模型调用失败、拒答、被截断或输出没通过校验时，该只保留规则版并在日志里说明原因；每次运行的调用次数、失败次数、token 与估算费用写在运行摘要和 `stock-notes/model-usage.json`。
+- **stock-notes**：日线缺任何一个应有的交易日，该只就算失败；失败会重试一次，最后打印失败清单，索引里这只停在旧批次。可能以退出码 0 发布部分覆盖；一只都没取到时退出码为 1，什么都不发布。没有新交易日的标的（当地休市、停牌）沿用原文，不调用模型；要全部重写就手动运行并勾选 `force`。模型调用失败、拒答、被截断或输出没通过校验时，该只保留规则版并在日志里说明原因，同一天再跑一次会只补这些。每次运行的调用次数、接口失败次数（`failures`）、没通过校验的份数（`rejected`）、token 与估算费用写在运行摘要和 `stock-notes/model-usage.json`。
 - **market-brief**：数据部分总是发布；模型不可用、拒答、输出含交易指令用词或有数字与数据对不上时，只发布数据部分并在日志里说明原因。收盘前简报读 `live` 分支的盘中快照，取不到时用 `data` 上的每日副本，快照超过 30 分钟会在简报里标明。
 - **Hyperliquid、市场状态与因子工厂的报告发布**：报告没通过校验时任务失败（退出码 1）。
 - **market-state**：SPY 取不到，或日线齐全的样本不足八成时任务失败，什么都不发布，`market/state.json` 停在上一份。只有因子工厂失败时，任务也显示失败，但市场状态已经发布。

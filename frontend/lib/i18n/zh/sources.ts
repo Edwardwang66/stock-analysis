@@ -38,7 +38,7 @@ const zh: Shape<typeof sources> = {
     free: "免费 / 无 key 或免费 key",
     mid: " 公开源,",
     demoOnly: "仅供演示/自用",
-    tail: ";商用对外重分发须更换授权数据源(见仓库 docs/compliance.md)。 「浏览器直连 ❌」者需经公共 CORS 代理。本页所有数据为信息参考,非投资建议。",
+    tail: ";商用对外重分发须更换授权数据源(见仓库 docs/compliance.md)。 「浏览器直连 ❌」者经代理访问,或由定时任务抓取。本页所有数据为信息参考,非投资建议。",
   },
   catalog: {
     binance: {
@@ -51,7 +51,7 @@ const zh: Shape<typeof sources> = {
     },
     secEdgar: {
       provides: "美股基本面财报(营收/净利/资产…)",
-      note: "美国证监会官方;companyconcept 端点",
+      note: "美国证监会官方 company facts,由每日解读任务抓取",
     },
     frankfurter: { provides: "外汇汇率", note: "欧洲央行参考汇率;回退 open.er-api" },
     okx: { provides: "加密 跨所报价", note: "跨交易所校验" },

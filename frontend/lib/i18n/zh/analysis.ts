@@ -89,10 +89,6 @@ const zh: Shape<typeof analysis> = {
       balanced: "获利与套牢盘相对均衡。",
     },
   },
-  fundamentals: {
-    revenue: "营业收入", netIncome: "净利润", grossProfit: "毛利", opCashFlow: "经营现金流",
-    assets: "总资产", liabilities: "总负债", equity: "股东权益", eps: "摊薄EPS",
-  },
   marketStatus: { open: "盘中", closed: "休市", lunch: "午休" },
   news: { daysAgo: "{n}天前" },
   sentiment: {

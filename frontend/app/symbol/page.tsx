@@ -99,7 +99,7 @@ function SymbolView() {
             <MoneyFlow symbol={symbol} />
             {!loading && bars.length > 10 && <Chips bars={bars} price={quote?.price ?? an?.price ?? null} />}
           </div>
-          <div id="fundamentals" className="anchor"><Fundamentals symbol={symbol} /></div>
+          <Fundamentals symbol={symbol} />
         </>
       )}
 

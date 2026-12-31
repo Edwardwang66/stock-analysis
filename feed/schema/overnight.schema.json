@@ -45,12 +45,17 @@
     },
     "perp_movers": {
       "type": "array",
+      "description": "有美股正股的按 gap_pct 入选,其余按 24 小时涨跌入选",
       "items": {
         "type": "object",
         "required": ["symbol", "chg24h"],
         "properties": {
           "symbol": {"type": "string"},
-          "chg24h": {"type": "number"},
+          "chg24h": {"type": "number", "description": "永续 24 小时涨跌(%),包含上一个正式盘,不能当作夜盘涨跌"},
+          "listing": {"type": "string", "description": "对应的美股正股,如 US:SOXL;没有正股的不写"},
+          "prev_close": {"type": "number", "description": "正股上一个已收盘交易日的收盘价"},
+          "prev_session": {"type": "string", "description": "prev_close 所属的交易日"},
+          "gap_pct": {"type": "number", "description": "永续标记价相对 prev_close 的涨跌(%)"},
           "kind": {"type": "string"},
           "mark": {"type": "number"},
           "funding_apr": {"type": ["number", "null"]}

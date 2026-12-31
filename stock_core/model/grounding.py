@@ -13,6 +13,9 @@ _DATE = re.compile(r"\d{4}-\d{1,2}-\d{1,2}|\d{1,2}:\d{2}(?::\d{2})?|\d{1,2}\s*�
                    r"|(?<![\d.])(?:19|20)\d{2}(?![\d.,]\d)\s*年?")
 # 逗号只在后面正好跟三位数字时才算千分位;「SuperTrend(10,3)」里的 10 和 3 是两个参数,不是 103
 _NUMBER = re.compile(r"(?<![A-Za-z\d.])(?:\d{1,3}(?:,\d{3})+(?!\d)|\d+)(?:\.\d+)?")
+# 英文新闻标题里的数量级:模型会把 $14.5 Billion 写成 145 亿,要按 145 亿去核对
+_MAGNITUDE = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(trillion|billion|million|[TBM]\b)", re.IGNORECASE)
+_MAGNITUDES = {"t": 1e12, "b": 1e9, "m": 1e6}
 # 写法固定、与数据无关的数字:指标参数、常见周期。个位数和两位整数本来就不检查。
 _ALLOWED = {"200", "252", "100"}
 
@@ -23,7 +26,8 @@ def _numbers(value) -> list[float]:
     if isinstance(value, (int, float)):
         return [abs(float(value))]
     if isinstance(value, str):
-        return [float(m.replace(",", "")) for m in _NUMBER.findall(_DATE.sub(" ", value))]
+        plain = [float(m.replace(",", "")) for m in _NUMBER.findall(_DATE.sub(" ", value))]
+        return plain + [float(m.replace(",", "")) * _MAGNITUDES[unit[0].lower()] for m, unit in _MAGNITUDE.findall(value)]
     if isinstance(value, dict):
         return [n for v in value.values() for n in _numbers(v)]
     if isinstance(value, (list, tuple)):
