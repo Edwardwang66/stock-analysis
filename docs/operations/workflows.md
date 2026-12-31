@@ -50,7 +50,7 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 | `stock-notes` | 个股解读：代码取数，模型撰写叙述字段，规则版兜底；接在选股之后、日报之前；输入 `throttle`、`model_limit`、`force` | `50 22 * * 1-5` | `data`（`stock-notes/`、当日汇总 Markdown） | `contents: write`；Secret `ANTHROPIC_API_KEY`（可缺） |
 | `hyperliquid-monitor` | Hyperliquid 衍生品快照与 Pre-IPO 历史 | `10 */2 * * *` | `data` | `contents: write` |
 | `feed-watchdog` | 审计新鲜度与一致性；盘中快照断流时补跑；critical 时开 Issue | `0 9,21 * * *`、`25 0-20 * * 1-5` | `data`（`health.json`）；`live`；Issue | `contents: write`、`issues: write` |
-| `funds-13f` | 13F 持仓；有新披露才开 Issue | `0 10 * * 1,4` | `data`（`funds/`）；Issue | `contents: write`、`issues: write` |
+| `funds-13f` | 13F 持仓，每次重新解析最新一期；有新披露才开 Issue | `0 10 * * 1,4` | `data`（`funds/`）；Issue | `contents: write`、`issues: write` |
 | `chan-stats` | 缠论买卖点统计 | `30 0 * * 6` | `data`（`signals/chan-stats.json`） | `contents: write` |
 | `data-archive` | 每月归档超期与已停用的 feed 文件 | `17 3 1 * *` | `data`；Release `feed-archive-YYYY-MM` | `contents: write` |
 
