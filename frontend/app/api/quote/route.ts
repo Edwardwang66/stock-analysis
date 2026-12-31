@@ -1,7 +1,7 @@
 // Vercel Edge Function:自有报价代理(替代不可靠的公共 CORS 代理)。
 // GET /api/quote/?symbols=US:AAPL,HK:0700,IDX:^GSPC(末尾斜杠见 lib/datasource/http.ts)
 // 边缘缓存 s-maxage=10 + SWR 30:同一标的的并发用户共享一次上游请求。
-import { parseYahooQuote, QUOTE_RANGE } from "@/lib/datasource/yahooQuote";
+import { fetchYahooQuote } from "@/lib/datasource/yahooQuote";
 
 export const runtime = "edge";
 
@@ -35,15 +35,17 @@ async function one(symbol: string): Promise<any> {
     }
     const yc = yahooCode(market, code);
     if (!yc) return { symbol, error: `unsupported market ${market}` };
-    const r = await fetch(
-      `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yc)}?range=${QUOTE_RANGE}&interval=1d`,
-      { headers: UA },
-    );
-    const q = parseYahooQuote((await r.json())?.chart?.result?.[0]);
+    const q = await fetchYahooQuote(async (range) => {
+      const r = await fetch(
+        `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yc)}?range=${range}&interval=1d`,
+        { headers: UA },
+      );
+      return (await r.json())?.chart?.result?.[0];
+    });
     if (!q) return { symbol, error: "no data" };
     return {
       symbol, price: q.price, change: q.change, change_pct: q.changePct,
-      high: q.high, low: q.low, currency: q.currency, source: "Yahoo·edge",
+      high: q.high, low: q.low, currency: q.currency, session: q.session, at: q.at, source: "Yahoo·edge",
     };
   } catch (e: any) {
     return { symbol, error: String(e?.message ?? e) };

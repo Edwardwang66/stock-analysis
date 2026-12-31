@@ -10,7 +10,7 @@ const { getQuotes, getOHLCV } = await import("../../../lib/datasource/index.ts")
 test("三只以上股票缺报价时用新鲜的盘中快照,不走公共代理", async () => {
   const calls = installFetch([
     [SNAPSHOT_URL, () => ({ at: new Date(Date.now() - 120_000).toISOString(), snapshot: {
-      "US:AAA": { price: 110, pct: 10, high: 111, low: 99 },
+      "US:AAA": { price: 110, pct: 10, high: 111, low: 99, session: "2026-12-30" },
       "US:BBB": { price: 50, pct: null, high: null, low: null },
       "HK:0001": { price: 8, pct: -20, high: 10, low: 8 },
     } })],
@@ -25,6 +25,7 @@ test("三只以上股票缺报价时用新鲜的盘中快照,不走公共代理"
   assert.ok(Math.abs(quotes["US:AAA"].change - 10) < 1e-9);          // 由涨跌幅反推昨收 100
   assert.equal(quotes["US:BBB"].change, null);
   assert.match(quotes["US:AAA"].source, /^Snapshot/);
+  assert.equal(quotes["US:AAA"].session, "2026-12-30");
   assert.equal(quotes["CRYPTO:BTCUSDT"].source, "Binance");
   assert.equal(partial.length, 4);                                    // 每只都渐进回调一次
   assert.deepEqual([...new Set(calls.map(hostOf))].sort(), ["data-api.binance.vision", "raw.githubusercontent.com"]);

@@ -65,7 +65,7 @@ const zh: Shape<typeof home> = {
     count: "{n} 只",
     showAll: "展开全部 {n} 只",
     collapse: "收起",
-    status: "市场状态:{status}(本地推算,不含节假日)",
+    status: "市场状态:{status}(按交易时段、美股交易日历和最新成交推算)",
     noData: "暂时无数据",
     stillNoData: "仍无数据,稍后再试",
   },

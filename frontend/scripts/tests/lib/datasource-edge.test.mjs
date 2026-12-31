@@ -6,11 +6,13 @@ import { SNAPSHOT_URL, installFetch, yahooChart } from "./fake-fetch.mjs";
 
 process.env.NEXT_PUBLIC_EDGE_BASE = "https://edge.example.test/";
 const { getQuotes, getOHLCV } = await import("../../../lib/datasource/index.ts");
+const quoteRoute = await import("../../../app/api/quote/route.ts");
+const { marketStatus } = await import("../../../lib/marketstatus.ts");
 
 test("报价:Edge 一次批量请求,缺的那只再经代理补上", async () => {
   const calls = installFetch([
     [/edge\.example\.test\/api\/quote/, [
-      { symbol: "US:AAA", price: 11, change: 1, change_pct: 10, high: 12, low: 9, currency: "USD", source: "edge-yahoo" },
+      { symbol: "US:AAA", price: 11, change: 1, change_pct: 10, high: 12, low: 9, currency: "USD", session: "2025-12-10", at: 1765400400, source: "edge-yahoo" },
       { symbol: "US:BBB", error: "no data" },
     ]],
     [/data-api\.binance\.vision/, { lastPrice: "5", priceChange: "0", priceChangePercent: "0", highPrice: "5", lowPrice: "5" }],
@@ -22,6 +24,8 @@ test("报价:Edge 一次批量请求,缺的那只再经代理补上", async () =
   assert.equal(quotes["US:AAA"].source, "edge-yahoo");
   assert.equal(quotes["US:AAA"].changePct, 10);
   assert.equal(quotes["US:BBB"].source, "Yahoo");                     // Edge 报错的那只走了回退
+  assert.deepEqual(["US:AAA", "US:BBB", "CRYPTO:SOLUSDT"].map((s) => [quotes[s].session, quotes[s].at]),
+    [["2025-12-10", 1765400400], ["2025-12-11", 1765411200], [undefined, undefined]]);   // 所属交易日两条路径都带上,加密没有
   assert.equal(quotes["CRYPTO:SOLUSDT"].source, "Binance");
   assert.ok(!calls.some((c) => SNAPSHOT_URL.test(c)), "只缺一两只时不拉全池快照");
 });
@@ -48,6 +52,40 @@ test("报价:一批超时不影响其他批的结果", async () => {
   const quotes = await getQuotes(symbols);
   assert.equal(Object.values(quotes).filter((q) => q.price === 1).length, 40);
   assert.equal(Object.values(quotes).filter((q) => q.source === "Yahoo").length, 5);
+});
+
+test("报价的成交时刻决定市场状态,休市日缓存 5 分钟", async (t) => {
+  const reply = (url) => decodeURIComponent(url).split("symbols=")[1].split(",").map((symbol) => ({ symbol, price: 1, at: Date.parse("2026-12-30T13:08:58Z") / 1000 }));
+  const refetched = async (now, symbol) => {
+    t.mock.timers.setTime(Date.parse(now));
+    await getQuotes([symbol]);
+    t.mock.timers.tick(60_000);
+    const calls = installFetch([[/edge\.example\.test\/api\/quote/, reply]]);
+    await getQuotes([symbol]);
+    return calls.length > 0;
+  };
+  t.mock.timers.enable({ apis: ["Date"] });
+  installFetch([[/edge\.example\.test\/api\/quote/, reply]]);
+  assert.equal(await refetched("2026-12-31T08:30:00Z", "DE:SAP"), true);    // 德国 12-31 休市,开盘 30 分钟还看不出来
+  assert.equal(marketStatus("DE", "en").label, "Open");
+  assert.equal(await refetched("2026-12-31T10:00:00Z", "DE:SAP"), false);
+  assert.equal(marketStatus("DE", "en").label, "Closed");
+  assert.equal(await refetched("2026-12-31T15:00:00Z", "US:SPY"), true);
+  assert.equal(await refetched("2027-01-01T15:00:00Z", "US:SPY"), false);   // 元旦
+});
+
+test("Edge 报价路由:带出所属交易日与成交时刻,上一根日线残缺时另取昨收", async () => {
+  const meta = { instrumentType: "EQUITY", gmtoffset: -18000, exchangeTimezoneName: "America/New_York",
+    regularMarketTime: 1798664400, regularMarketPrice: 254.05, currency: "USD" };
+  const calls = installFetch([
+    [/OKTA\?range=1mo/, { chart: { result: [{ meta: { ...meta, chartPreviousClose: 207.46 },
+      timestamp: [1798468200, 1798641000], indicators: { quote: [{ close: [230.97, 254.05] }] } }] } }],
+    [/OKTA\?range=1d/, { chart: { result: [{ meta: { ...meta, chartPreviousClose: 242.5 } }] } }],
+  ]);
+  const [row] = await (await quoteRoute.GET(new Request("https://edge.example.test/api/quote/?symbols=US:OKTA"))).json();
+  assert.equal(row.change_pct.toFixed(2), "4.76");                    // 拿 12-28 的收盘当基准会算成 +9.99%
+  assert.deepEqual([row.session, row.at], ["2026-12-30", 1798664400]);
+  assert.equal(calls.length, 2);
 });
 
 test("K 线:Edge 有数据就只请求 Edge;没有数据再直连", async () => {

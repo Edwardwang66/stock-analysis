@@ -40,6 +40,10 @@
 4. 加密标的直连 Binance；其余经公共 CORS 代理访问 Yahoo。
 5. 单个标的请求抛错时，才使用不超过 10 分钟的旧报价。
 
+除加密外，每条报价都带所属交易日 `session`（交易所当地日期）；Edge 与直连的报价还带最后成交时刻 `at`。涨跌以日线里上一交易日的收盘为基准；股票与 ETF 的那根日线没有收盘价或整根缺失时，另取一次 `range=1d` 的 `chartPreviousClose`。这套规则与 `stock_core/yahoo.py` 的 `fetch_quote` 相同，共用样例 `tests/fixtures/parity/yahoo-quotes.json`。
+
+开闭市状态（`frontend/lib/marketstatus.ts`）：美股按交易日历，含提前收盘（`frontend/lib/nyse.ts` 移植自 `stock_core/nyse.py`，两边与 `tests/fixtures/parity/nyse.json` 比对）；其他市场没有日历，当天的交易时段走过 45 分钟仍没有新成交，就显示休市。报价的缓存时长、夜盘报价、首页的期货条和价格提醒都用这个状态。
+
 K 线：
 1. `localStorage` 中新鲜的序列。
 2. Edge K 线路由（所有市场；没有配置 Edge 时跳过）。

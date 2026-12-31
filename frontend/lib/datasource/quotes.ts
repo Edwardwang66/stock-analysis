@@ -1,6 +1,6 @@
 // 报价入口。取数顺序:内存缓存 → 上次会话的缓存 → Edge 代理 → 盘中快照 → 逐只直连 → 10 分钟内的旧值。
 import {
-  QUOTE_STALE_MAX_MS, getStoredQuotes, persistQuotes, quoteCache, quoteInflight, quoteTtl,
+  QUOTE_STALE_MAX_MS, cacheQuote, getStoredQuotes, persistQuotes, quoteCache, quoteInflight, quoteTtl,
 } from "./cache";
 import { getLang, translate, type Lang } from "../i18n";
 import { CORS_PROXIES, EDGE_QUOTE, edgeBase, fetchT } from "./http";
@@ -49,7 +49,7 @@ export async function getQuotes(
     const p = persisted[symbol];
     if (p && now - p.at <= quoteTtl(symbol)) {
       out[symbol] = p.q;
-      quoteCache.set(symbol, { quote: p.q, expires: p.at + quoteTtl(symbol) });
+      cacheQuote(p.q, p.at);
       onPartial?.(p.q);
       continue;
     }
@@ -73,9 +73,9 @@ export async function getQuotes(
             if (d.error || d.price == null) continue;
             const quote: Quote = {
               symbol: d.symbol, price: d.price, change: d.change, changePct: d.change_pct,
-              high: d.high, low: d.low, currency: d.currency ?? "", source: d.source ?? "edge",
+              high: d.high, low: d.low, currency: d.currency ?? "", session: d.session, at: d.at, source: d.source ?? "edge",
             };
-            quoteCache.set(quote.symbol, { quote, expires: Date.now() + quoteTtl(quote.symbol) });
+            cacheQuote(quote);
             out[quote.symbol] = quote;
             freshFromNetwork.add(quote.symbol);
             onPartial?.(quote);
@@ -99,7 +99,8 @@ export async function getQuotes(
           const quote: Quote = {
             symbol, price: v.price,
             change: prev != null ? v.price - prev : null, changePct: v.pct,
-            high: v.high, low: v.low, currency: "", source: translate(lang, "analysis.datasource.snapshotSource", { n: snap.ageMin }),
+            high: v.high, low: v.low, currency: "", session: v.session,
+            source: translate(lang, "analysis.datasource.snapshotSource", { n: snap.ageMin }),
           };
           quoteCache.set(symbol, { quote, expires: Date.now() + 60_000 });
           out[symbol] = quote;
@@ -119,7 +120,7 @@ export async function getQuotes(
     }
     try {
       const quote = await req;
-      quoteCache.set(symbol, { quote, expires: Date.now() + quoteTtl(symbol) });
+      cacheQuote(quote);
       out[symbol] = quote;
       freshFromNetwork.add(symbol);
       onPartial?.(quote);

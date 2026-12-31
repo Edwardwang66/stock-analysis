@@ -1,8 +1,9 @@
 """Yahoo chart 接口的报价与日线。
 
-报价(parse_quote):涨跌基准一律从日线里取,不用 meta.chartPreviousClose。那个字段是「请求窗口之前一根的收盘」:
+报价(fetch_quote):涨跌基准从日线里取,不用 meta.chartPreviousClose。那个字段是「请求窗口之前一根的收盘」:
 窗口大于 1 天时算出来是多日累计涨跌;窗口为 1 天时,上证、恒指和美股指数期货仍会滞后一个交易日
 (2026-12-31 实测:恒指显示 +1.23%,实际 +0.22%;标普期货显示 -1.31%,实际 -0.46%)。
+只有股票与 ETF 的上一根日线残缺时,才另取 1 天窗口的 chartPreviousClose:对它们来说那就是上一交易日的收盘。
 
 日线(fetch_daily):按整根对齐,只含已收盘的交易日。原始数据有两种残缺:收盘后几小时内当天那根的
 收盘价会变成空值,偶尔还会整整一天缺某一根(2026-12-23 全天取不到 12-22)。逐列去掉空值会让收盘价
@@ -50,6 +51,17 @@ def daily_closes(chart: dict) -> list[tuple[int, float | None]]:
     return list(zip(chart.get("timestamp") or [], quote.get("close") or []))
 
 
+def _previous_close(chart: dict, session: str) -> tuple[float | None, bool]:
+    """session 之前那个交易日的收盘。第二个值为真表示那根日线没有收盘价或整根缺失(美股按交易日历判断),要另取。"""
+    meta = chart.get("meta") or {}
+    earlier = [(session_date(ts, meta), close) for ts, close in daily_closes(chart) if session_date(ts, meta) < session]
+    if not earlier or meta.get("instrumentType") not in ("EQUITY", "ETF"):
+        return (earlier[-1][1] if earlier else None), False
+    day, close = earlier[-1]
+    absent = meta.get("exchangeTimezoneName") == "America/New_York" and day != nyse.previous_session(session)
+    return (None, True) if absent or not close else (close, False)
+
+
 def parse_quote(chart: dict) -> dict | None:
     """chart 接口的一个 result → 报价;没有现价,或现价为 0(破产退市后仍挂在场外的标的)时返回 None。
 
@@ -60,8 +72,7 @@ def parse_quote(chart: dict) -> dict | None:
     if not price or at is None:
         return None
     session = session_date(at, meta)
-    earlier = [close for ts, close in daily_closes(chart) if session_date(ts, meta) < session]
-    prev = earlier[-1] if earlier else None
+    prev = _previous_close(chart, session)[0]
     return {
         "price": price, "prev_close": prev, "pct": (price / prev - 1) * 100 if prev else None, "session": session,
         "high": meta.get("regularMarketDayHigh"), "low": meta.get("regularMarketDayLow"),
@@ -69,7 +80,19 @@ def parse_quote(chart: dict) -> dict | None:
 
 
 def fetch_quote(code: str, timeout: int = 15) -> dict | None:
-    return parse_quote(fetch_chart(code, timeout=timeout))
+    """报价;只有上一根日线残缺时才会请求第二次。"""
+    chart = fetch_chart(code, timeout=timeout)
+    quote = parse_quote(chart)
+    if not quote or not _previous_close(chart, quote["session"])[1]:
+        return quote
+    try:
+        day = fetch_chart(code, "1d", timeout).get("meta") or {}
+    except Exception:  # noqa: BLE001  取不到就没有涨跌
+        return quote
+    prev = day.get("chartPreviousClose")
+    if prev and day.get("regularMarketTime") and session_date(day["regularMarketTime"], day) == quote["session"]:
+        quote.update(prev_close=prev, pct=(quote["price"] / prev - 1) * 100)
+    return quote
 
 
 def daily_bars(chart: dict, now: datetime | None = None) -> list[dict]:
