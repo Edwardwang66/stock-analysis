@@ -11,7 +11,7 @@ const zh: Shape<typeof symbol> = {
     nightGap: "较收盘 {pct}%",
     watching: "已自选",
     watch: "加入自选",
-    dayRange: "今日 最高 {high} · 最低 {low}",
+    dayRange: "当日 最高 {high} · 最低 {low}",
     h24Range: "24h 最高 {high} · 最低 {low}",
     prevClose: "昨收 {price}",
     source: "来源",
