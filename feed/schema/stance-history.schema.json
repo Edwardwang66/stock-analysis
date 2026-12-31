@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StanceHistory",
-  "description": "近 30 天的立场历史(daily_digest.py)。",
+  "description": "近 30 轮个股解读的立场(stock_notes.py)。",
   "type": "array",
   "items": {"$ref": "#/$defs/StanceDay"},
   "$defs": {

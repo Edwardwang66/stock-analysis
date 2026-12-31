@@ -16,10 +16,8 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import os
 import re
-import statistics
 import time
 import urllib.parse
 import urllib.request
@@ -51,71 +49,6 @@ def note_relpath(symbol: str) -> str:
 
 def _feed(rel: str) -> dict:
     return fl.load_json(os.path.join(fl.FEED, rel)) or {}
-
-
-# ======================================================================
-# 收盘前简报的风险面指标用到的统计
-# ======================================================================
-
-def _url_json(url: str, headers: dict | None = None, timeout: int = 20):
-    req = urllib.request.Request(url, headers=headers or UA)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read())
-
-
-def _chart(symbol: str, range_: str = "1y") -> tuple[dict, dict]:
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range={range_}&interval=1d"
-    data = _url_json(url)
-    res = (data.get("chart", {}).get("result") or [{}])[0]
-    quote = ((res.get("indicators", {}) or {}).get("quote") or [{}])[0]
-    return quote, res.get("meta", {}) or {}
-
-
-def _closes(symbol: str, range_: str = "1y") -> tuple[list[float], dict]:
-    quote, meta = _chart(symbol, range_)
-    closes = [float(x) for x in (quote.get("close") or []) if x is not None]
-    return closes, meta
-
-
-def _returns(xs: list[float]) -> list[float]:
-    return [(xs[i] / xs[i - 1] - 1.0) for i in range(1, len(xs)) if xs[i - 1]]
-
-
-def _sma(xs: list[float], n: int) -> float | None:
-    return (sum(xs[-n:]) / n) if len(xs) >= n else None
-
-
-def _corr(a: list[float], b: list[float]) -> float | None:
-    n = min(len(a), len(b))
-    if n < 20:
-        return None
-    a, b = a[-n:], b[-n:]
-    ma, mb = statistics.mean(a), statistics.mean(b)
-    va = sum((x - ma) ** 2 for x in a)
-    vb = sum((x - mb) ** 2 for x in b)
-    if va <= 0 or vb <= 0:
-        return None
-    return sum((x - ma) * (y - mb) for x, y in zip(a, b)) / math.sqrt(va * vb)
-
-
-def _linreg_residuals(y: list[float], x: list[float]) -> list[float]:
-    n = min(len(y), len(x))
-    if n < 40:
-        return []
-    y, x = y[-n:], x[-n:]
-    mx, my = statistics.mean(x), statistics.mean(y)
-    vx = sum((v - mx) ** 2 for v in x)
-    beta = (sum((xi - mx) * (yi - my) for xi, yi in zip(x, y)) / vx) if vx else 0.0
-    alpha = my - beta * mx
-    return [yi - (alpha + beta * xi) for xi, yi in zip(x, y)]
-
-
-def _zscore(xs: list[float], n: int = 60) -> float | None:
-    if len(xs) < max(20, n // 2):
-        return None
-    win = xs[-n:]
-    sd = statistics.stdev(win) if len(win) > 1 else 0
-    return ((win[-1] - statistics.mean(win)) / sd) if sd else None
 
 
 # ======================================================================

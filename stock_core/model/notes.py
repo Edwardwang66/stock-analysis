@@ -133,7 +133,7 @@ def model_note(rule_note: dict, facts: dict, client: ModelClient) -> dict:
     written = "\n".join([*(data[name] for name in NARRATIVE_FIELDS), *(data.get("fundamentals") or {}).values()])
     missing = ungrounded_numbers(written, payload)
     if missing:
-        raise ModelError(f"解读里有 {len(missing)} 个数字不在事实包中: {', '.join(missing[:5])}")
+        raise ModelError(f"解读里有 {len(missing)} 个数字与事实对不上: {', '.join(missing[:5])}")
     note = dict(rule_note)  # symbol、date、session、methodology、financials、sources 沿用代码生成的值
     note["stance"] = data["stance"]
     for name in NARRATIVE_FIELDS:
