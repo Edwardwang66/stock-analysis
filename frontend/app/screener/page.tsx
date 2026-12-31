@@ -106,7 +106,7 @@ export default function ScreenerPage() {
             {near52.map((x) => (
               <Link key={x.sym} href={`/symbol/?s=${encodeURIComponent("US:" + x.sym)}`} className="badge"
                 style={{ fontSize: 12, padding: "5px 10px", color: x.isNew ? "var(--up)" : "var(--text)" }}>
-                {x.sym} {x.isNew ? t("screener.newHigh") : `${x.dd}%`}{x.rs != null && <span style={{ color: x.rs >= 80 ? "var(--up)" : "var(--muted)" }}> RS{x.rs}</span>}
+                {x.sym} {x.isNew ? t("screener.newHigh") : `${x.dd}%`}{x.rs != null && <span className="ml-1" style={{ color: x.rs >= 80 ? "var(--up)" : "var(--muted)" }}>RS{x.rs}</span>}
               </Link>
             ))}
           </div>

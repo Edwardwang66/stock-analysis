@@ -33,11 +33,11 @@ export function rsMoves(history: RsHistoryDay[]) {
   return { moves, sessions: history.length - 1 - from, since: history[from].date };
 }
 
-/** 距 52 周最高价 3% 以内的成分,最近的在前。 */
+/** 距 52 周最高价 3% 以内的成分:当天创新高的在前(收盘可能已回落一两个点),其余从近到远。 */
 export function nearHighs(ranks: Ranks) {
   return Object.entries(ranks)
     .flatMap(([sym, v]) => (!v.extra && v.w52dd != null && v.w52dd >= -3 ? [{ sym, dd: v.w52dd, isNew: !!v.w52new, rs: v.rs }] : []))
-    .sort((a, b) => b.dd - a.dd);
+    .sort((a, b) => +b.isNew - +a.isNew || b.dd - a.dd);
 }
 
 /** 这一天的解读汇总写好了没有:最近一轮解读不早于清单日期。旧索引没有 batch,用条目里最大的 date。 */

@@ -32,14 +32,15 @@ test("迁移榜:天数是首尾之间的交易日数,不是历史总长度", () 
   assert.deepEqual([rsMoves(history.slice(0, 4)).sessions, rsMoves(history.slice(0, 2))], [3, null]);
 });
 
-test("新高接近榜:新高看盘中最高价,池外自选不进榜", () => {
+test("新高接近榜:新高看盘中最高价并排在前面,池外自选不进榜", () => {
   const ranks = {
     CLOSE_HIGH: { rs: 80, w52dd: 0 },                                   // 收在最高但不是当天创的
     INTRADAY: { rs: 90, w52dd: -2.1, w52new: true },
+    NEAR: { rs: 60, w52dd: -2.5, w52new: false },
     FAR: { rs: 70, w52dd: -3.8, w52new: false },
     POOL: { rs: 99, w52dd: 0, w52new: true, extra: true },
   };
-  assert.deepEqual(nearHighs(ranks).map((x) => [x.sym, x.isNew]), [["CLOSE_HIGH", false], ["INTRADAY", true]]);
+  assert.deepEqual(nearHighs(ranks).map((x) => [x.sym, x.isNew]), [["INTRADAY", true], ["CLOSE_HIGH", false], ["NEAR", false]]);
 });
 
 test("解读汇总:最近一轮解读不早于清单日期才算写好", () => {
