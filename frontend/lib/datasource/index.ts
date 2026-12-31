@@ -8,5 +8,5 @@
 export type { Bar, Quote } from "./types";
 export { parseSymbol } from "./types";
 export { fetchT, fetchTextViaProxy, fetchViaProxy } from "./http";
-export { getCachedQuotesSync, getExtendedQuote, getQuote, getQuotes, type ExtendedQuote } from "./quotes";
+export { getCachedQuotesSync, getExtendedQuote, getQuote, getQuotes, lastTradedOn, type ExtendedQuote } from "./quotes";
 export { getIntraday, getOHLCV } from "./bars";

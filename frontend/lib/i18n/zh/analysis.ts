@@ -90,7 +90,7 @@ const zh: Shape<typeof analysis> = {
       balanced: "获利与套牢盘相对均衡。",
     },
   },
-  marketStatus: { open: "盘中", closed: "休市", lunch: "午休" },
+  marketStatus: { open: "盘中", closed: "休市", lunch: "午休", lastTraded: "最后成交于 {date}" },
   news: { daysAgo: "{n}天前" },
   sentiment: {
     extremeFear: "极度恐惧", fear: "恐惧", neutral: "中性", greed: "贪婪", extremeGreed: "极度贪婪",

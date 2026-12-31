@@ -7,7 +7,8 @@ import { SNAPSHOT_URL, hostOf, installFetch, yahooChart } from "./fake-fetch.mjs
 process.env.NEXT_PUBLIC_EDGE_BASE = "off";
 const { getQuote, getQuotes, getOHLCV } = await import("../../../lib/datasource/index.ts");
 
-test("快照过期时不用它;代理顺序是 allorigins → codetabs → corsproxy", async () => {
+test("快照过期时不用它;代理顺序是 allorigins → codetabs → corsproxy", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2025-12-11T20:00:00Z") });
   const calls = installFetch([
     [SNAPSHOT_URL, () => ({ at: new Date(Date.now() - 3_600_000).toISOString(), snapshot: { "US:AAA": { price: 1, pct: 0, high: 1, low: 1 } } })],
     [/api\.allorigins\.win/, 500],

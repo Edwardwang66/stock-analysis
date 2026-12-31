@@ -3,9 +3,24 @@ import {
   QUOTE_STALE_MAX_MS, cacheQuote, getStoredQuotes, persistQuotes, quoteCache, quoteInflight, quoteTtl,
 } from "./cache";
 import { getLang, translate, type Lang } from "../i18n";
+import { previousSession } from "../nyse";
 import { CORS_PROXIES, EDGE_QUOTE, edgeBase, fetchT } from "./http";
 import { fetchQuoteDirect, getLiveSnapshot } from "./providers";
 import { parseSymbol, type Quote } from "./types";
+
+/**
+ * 停牌、退市的标的,免费源仍一直给最后那笔报价:这时返回最后成交的日期,否则为空。
+ * 美股落后最近的交易日超过 5 天就算;其他市场没有日历,最后成交在 11 天以前才算,国庆、春节一类长假最多隔 11 天。
+ */
+export function lastTradedOn(q: Quote, now = Date.now()): string | null {
+  if (!q.session) return null;
+  const today = new Date(now).toISOString().slice(0, 10);
+  const [due, days] = q.symbol.startsWith("US:") ? [previousSession(today), 5] : [today, 11];
+  return Date.parse(due) - Date.parse(q.session) > days * 86_400_000 ? q.session : null;
+}
+
+/** 早就不成交的标的,涨跌是最后成交那天的,置空,免得当成今天的。 */
+const dropOldChange = (q: Quote): Quote => (lastTradedOn(q) ? { ...q, change: null, changePct: null } : q);
 
 /** 同步取"上次会话留下的报价"用于首屏即时渲染;不发网络请求。 */
 export function getCachedQuotesSync(symbols: string[]): Record<string, Quote> {
@@ -71,10 +86,10 @@ export async function getQuotes(
         for (const rows of results) {
           for (const d of Array.isArray(rows) ? rows : []) {
             if (d.error || d.price == null) continue;
-            const quote: Quote = {
+            const quote = dropOldChange({
               symbol: d.symbol, price: d.price, change: d.change, changePct: d.change_pct,
               high: d.high, low: d.low, currency: d.currency ?? "", session: d.session, at: d.at, source: d.source ?? "edge",
-            };
+            });
             cacheQuote(quote);
             out[quote.symbol] = quote;
             freshFromNetwork.add(quote.symbol);
@@ -96,12 +111,12 @@ export async function getQuotes(
           const v = snap.data[symbol];
           if (!v || v.price == null) continue;
           const prev = v.pct != null ? v.price / (1 + v.pct / 100) : null;
-          const quote: Quote = {
+          const quote = dropOldChange({
             symbol, price: v.price,
             change: prev != null ? v.price - prev : null, changePct: v.pct,
             high: v.high, low: v.low, currency: "", session: v.session,
             source: translate(lang, "analysis.datasource.snapshotSource", { n: snap.ageMin }),
-          };
+          });
           quoteCache.set(symbol, { quote, expires: Date.now() + 60_000 });
           out[symbol] = quote;
           freshFromNetwork.add(symbol);
@@ -119,7 +134,7 @@ export async function getQuotes(
       quoteInflight.set(symbol, req);
     }
     try {
-      const quote = await req;
+      const quote = dropOldChange(await req);
       cacheQuote(quote);
       out[symbol] = quote;
       freshFromNetwork.add(symbol);

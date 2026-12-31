@@ -7,6 +7,8 @@ import { SNAPSHOT_URL, hostOf, installFetch } from "./fake-fetch.mjs";
 delete process.env.NEXT_PUBLIC_EDGE_BASE;
 const { getQuotes, getOHLCV } = await import("../../../lib/datasource/index.ts");
 
+test.beforeEach((t) => t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-30T15:00:00Z") }));
+
 test("三只以上股票缺报价时用新鲜的盘中快照,不走公共代理", async () => {
   const calls = installFetch([
     [SNAPSHOT_URL, () => ({ at: new Date(Date.now() - 120_000).toISOString(), snapshot: {

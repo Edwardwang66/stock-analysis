@@ -88,7 +88,7 @@ const analysis = {
       balanced: "Profitable and trapped holdings are roughly balanced.",
     },
   },
-  marketStatus: { open: "Open", closed: "Closed", lunch: "Lunch break" },
+  marketStatus: { open: "Open", closed: "Closed", lunch: "Lunch break", lastTraded: "Last traded {date}" },
   news: { daysAgo: "{n}d ago" },
   sentiment: {
     extremeFear: "Extreme Fear", fear: "Fear", neutral: "Neutral", greed: "Greed", extremeGreed: "Extreme Greed",

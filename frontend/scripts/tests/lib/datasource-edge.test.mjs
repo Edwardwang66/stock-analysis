@@ -5,11 +5,12 @@ import test from "node:test";
 import { SNAPSHOT_URL, installFetch, yahooChart } from "./fake-fetch.mjs";
 
 process.env.NEXT_PUBLIC_EDGE_BASE = "https://edge.example.test/";
-const { getQuotes, getOHLCV } = await import("../../../lib/datasource/index.ts");
+const { getQuotes, getOHLCV, lastTradedOn } = await import("../../../lib/datasource/index.ts");
 const quoteRoute = await import("../../../app/api/quote/route.ts");
 const { marketStatus } = await import("../../../lib/marketstatus.ts");
 
-test("报价:Edge 一次批量请求,缺的那只再经代理补上", async () => {
+test("报价:Edge 一次批量请求,缺的那只再经代理补上", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2025-12-11T20:00:00Z") });
   const calls = installFetch([
     [/edge\.example\.test\/api\/quote/, [
       { symbol: "US:AAA", price: 11, change: 1, change_pct: 10, high: 12, low: 9, currency: "USD", session: "2025-12-10", at: 1765400400, source: "edge-yahoo" },
@@ -72,6 +73,28 @@ test("报价的成交时刻决定市场状态,休市日缓存 5 分钟", async (
   assert.equal(marketStatus("DE", "en").label, "Closed");
   assert.equal(await refetched("2026-12-31T15:00:00Z", "US:SPY"), true);
   assert.equal(await refetched("2027-01-01T15:00:00Z", "US:SPY"), false);   // 元旦
+});
+
+test("早就停止成交的标的:价格照给,涨跌不当成今天的", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-11-20T15:00:00Z") });
+  installFetch([[/edge\.example\.test\/api\/quote/, [
+    { symbol: "US:ROKU", price: 160.52, change: 1.2, change_pct: 0.75, high: 162.27, low: 158.82, currency: "USD", session: "2026-11-06", at: 1793998802 },
+    { symbol: "US:NFLX", price: 100, change: 1, change_pct: 1.01, high: 101, low: 99, currency: "USD", session: "2026-11-19", at: 1795122002 },
+  ]]]);
+  const quotes = await getQuotes(["US:ROKU", "US:NFLX"]);
+  assert.deepEqual([quotes["US:ROKU"].price, quotes["US:ROKU"].change, quotes["US:ROKU"].changePct], [160.52, null, null]);
+  assert.equal(quotes["US:NFLX"].changePct, 1.01);
+});
+
+test("最后成交日:美股落后 5 天以上、其他市场隔 11 天以上才写", () => {
+  const on = (symbol, session, now) => lastTradedOn({ symbol, session }, Date.parse(now));
+  assert.equal(on("US:ROKU", "2026-11-06", "2026-12-31T14:00:00Z"), "2026-11-06");
+  assert.equal(on("US:AAPL", "2026-12-31", "2027-01-04T14:00:00Z"), null);       // 元旦加周末
+  assert.equal(on("US:AAPL", "2026-12-17", "2026-12-23T14:00:00Z"), null);       // 最近的交易日是 12-22,差 5 天
+  assert.equal(on("US:AAPL", "2026-12-16", "2026-12-23T14:00:00Z"), "2026-12-16");
+  assert.equal(on("CN:600519", "2026-02-13", "2026-02-24T01:00:00Z"), null);     // 春节后第一天,开盘前
+  assert.equal(on("CN:600519", "2026-02-12", "2026-02-24T01:00:00Z"), "2026-02-12");
+  assert.equal(on("CRYPTO:BTCUSDT", undefined, "2026-12-31T14:00:00Z"), null);
 });
 
 test("Edge 报价路由:带出所属交易日与成交时刻,上一根日线残缺时另取昨收", async () => {
