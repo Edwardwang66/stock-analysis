@@ -105,7 +105,7 @@ export function buildRows(
   const salpSet = (fund?.positions ?? []).slice(0, 12).filter((p) => p.ticker.includes(":"));
   for (const p of salpSet) {
     const r = ensure(p.ticker);
-    r.tags.push("salp");
+    if (!r.tags.includes("salp")) r.tags.push("salp");   // 正股与期权各占一行,同一标的可能出现两次
     if (p.type.includes("Put")) r.isPut = true;
   }
   // 分数:优先全宇宙 scores.json(任意档),否则用 latest.json(≥80)
