@@ -1,17 +1,19 @@
 "use client";
-// 盘前与收盘前简报的状态;6 月以前的盘中滚动报告如果当天存在也一并显示。
+// 最近的盘前与收盘前简报;6 月以前的盘中滚动报告如果当天存在也一并显示。
 import Link from "next/link";
 
+import { recentWeekdays } from "@/lib/etDate";
 import type { OvernightBlock, OvernightDoc } from "@/lib/feed";
 import { useLang, useT } from "@/lib/i18n";
 import { displayName } from "@/lib/names";
 
-import { isClosed, today } from "./helpers";
+import { briefMark, isClosed } from "./helpers";
+import type { Brief } from "./useDeskFeeds";
 
 interface Props {
-  mdPre: string | null;
+  mdPre: Brief | null;
   mdIntra: string | null;
-  mdClose: string | null;
+  mdClose: Brief | null;
   ovn: OvernightDoc | null;
 }
 
@@ -29,15 +31,15 @@ export default function ReportCadence({ mdPre, mdIntra, mdClose, ovn }: Props) {
     <div className="section mt-1">
       <h2>🤖 {t("desk.cadence.title")}
         <span className="src ml-3">
-          {t("desk.cadence.status", { pre: mdPre ? "✅" : "⏳", close: mdClose ? "✅" : "⏳" })}
+          {t("desk.cadence.status", { pre: briefMark(mdPre), close: briefMark(mdClose) })}
         </span>
         <Link href="/reports/" className="src ml-3 c-accent">{t("desk.cadence.reportsLink")}</Link>
       </h2>
-      {ovn?.futures && ovn.date === today() && (
+      {ovn?.futures && ovn.date && recentWeekdays(5).includes(ovn.date) && (
         <p className="src" style={{ margin: "4px 0 8px" }}>
-          {t("desk.cadence.futures", { list: list(ovn.futures) })}
+          {t("desk.cadence.futures", { date: ovn.date.slice(5), list: list(ovn.futures) })}
           {ovn.asia && <> ｜ {t("desk.cadence.asia", { list: list(ovn.asia) })}</>}
-          {ovn.crypto?.BTCUSDT && <> ｜ BTC {ovn.crypto.BTCUSDT.pct >= 0 ? "+" : ""}{ovn.crypto.BTCUSDT.pct.toFixed(1)}%</>}
+          {ovn.crypto?.BTCUSDT && <> ｜ {t("desk.cadence.btc", { pct: `${ovn.crypto.BTCUSDT.pct >= 0 ? "+" : ""}${ovn.crypto.BTCUSDT.pct.toFixed(1)}` })}</>}
         </p>
       )}
       {mdIntra && (
@@ -50,9 +52,9 @@ export default function ReportCadence({ mdPre, mdIntra, mdClose, ovn }: Props) {
       )}
       {mdPre && !mdIntra && (
         <details>
-          <summary style={{ cursor: "pointer", fontSize: 13 }} className="src">{t("desk.cadence.preSummary")}</summary>
+          <summary style={{ cursor: "pointer", fontSize: 13 }} className="src">{t("desk.cadence.preSummary", { date: mdPre.date.slice(5) })}</summary>
           <pre style={PRE_STYLE}>
-            {mdPre.trim()}
+            {mdPre.text.trim()}
           </pre>
         </details>
       )}

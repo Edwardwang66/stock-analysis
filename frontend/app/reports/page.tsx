@@ -2,6 +2,7 @@
 // 📜 报告中心:盘前与收盘前简报、当日个股汇总(以及 6 月以前的盘中滚动报告)站内阅读。
 // 数据 = feed/screener/analysis-*.md(raw GitHub 即时可见);最近 N 个交易日探测存在性。
 import { useEffect, useState } from "react";
+import { etDate, recentWeekdays } from "@/lib/etDate";
 import { getAnalysisMd } from "@/lib/feed";
 import { useT, type Key } from "@/lib/i18n";
 import { useUrlState } from "@/lib/urlState";
@@ -16,17 +17,6 @@ const KINDS: { k: "premarket" | "intraday" | "close" | ""; label: Key; icon: str
   { k: "", label: "reports.kinds.summary", icon: "📋" },
 ];
 
-function lastTradingDays(n: number): string[] {
-  const out: string[] = [];
-  const d = new Date();
-  while (out.length < n) {
-    const dow = d.getUTCDay();
-    if (dow >= 1 && dow <= 5) out.push(d.toISOString().slice(0, 10));
-    d.setUTCDate(d.getUTCDate() - 1);
-  }
-  return out;
-}
-
 interface Item { date: string; kind: typeof KINDS[number]["k"]; label: Key; icon: string; text: string }
 
 export default function ReportsPage() {
@@ -39,7 +29,7 @@ export default function ReportsPage() {
   useEffect(() => {
     let alive = true;
     (async () => {
-      const days = lastTradingDays(DAYS);
+      const days = recentWeekdays(DAYS);
       const found: Item[] = [];
       // 逐日逐类探测(串行按天、并行按类,控请求峰值)
       for (const date of days) {
@@ -56,7 +46,7 @@ export default function ReportsPage() {
     return () => { alive = false; };
   }, []);
 
-  const todayKey = new Date().toISOString().slice(0, 10);
+  const todayKey = etDate();
   const idOf = (i: Item) => `${i.date}-${i.kind}`;
   const picked = items.find((i) => idOf(i) === open) ?? null;
   // 宽屏上左边是列表、右边是正文,没选时默认显示最新一篇;手机上先看列表,点开一篇后只显示正文

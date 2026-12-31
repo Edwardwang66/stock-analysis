@@ -27,19 +27,20 @@ import SectionNav, { type SectionItem } from "@/components/ui/SectionNav";
 import { LoadingState } from "@/components/ui/State";
 import { useT } from "@/lib/i18n";
 import { useNightQuotes } from "@/lib/nightquotes";
+import { openRepairs } from "@/lib/overnight";
 import { useNow, useTz } from "@/lib/timefmt";
 
 export default function DeskPage() {
   const t = useT();
   const night = useNightQuotes();
   const [evFilter, setEvFilter] = useState<EventFilter>("all");
-  const { live, mdPre, mdIntra, mdClose, heat, chanA, hl, pipo, ovn, rsHist, scrHist } = useDeskFeeds();
+  const { live, mdPre, mdIntra, mdClose, heat, chan, hl, pipo, ovn, rsHist, scrHist } = useDeskFeeds();
   const { pools, sector, sort, setSector, setSort, togglePool, reset, active } = useDeskFilters();
   const tzKey = useTz();
   const nowTick = useNow(1000);
-  const { wl, localWl, scr, rs, notes, idx, mh, quotes, loading, rows, noteMap } = useDeskData();
+  const { wl, localWl, scr, rs, notes, latestNotes, idx, mh, quotes, loading, rows, noteMap } = useDeskData();
 
-  const briefing = useDeskBriefing({ ovn, wl, rows, quotes, chanA, scrHist, heat, rs, mdPre, mdClose });
+  const briefing = useDeskBriefing({ ovn, wl, rows, quotes, chan, scrHist, heat, rs, mdPre, mdClose });
 
   const sectors = useMemo(
     () => [ALL_SECTORS, ...Array.from(new Set(rows.map((r) => r.sector))).sort()],
@@ -51,7 +52,7 @@ export default function DeskPage() {
   );
 
   const hasNight = !!hl?.equity_perps?.stocks?.length;
-  const hasRepair = !night.usClosed && ovn?.date === today() && !!ovn?.perp_movers?.length;
+  const repairs = !night.usClosed && ovn?.date === today() ? openRepairs(ovn, quotes) : [];
   // 页内目录:没有数据的区块不渲染,目录里也就不出现
   const sections = useMemo<SectionItem[]>(() => [
     { id: "today", label: t("desk.nav.today") },
@@ -64,7 +65,6 @@ export default function DeskPage() {
   ], [t]);
 
   const lastSnap = mh.length ? mh[mh.length - 1] : null;
-  const notesFresh = (notes?.symbols ?? []).filter((n) => n.date === today() || n.date === scr?.date).length;
 
   return (
     <div className="container">
@@ -87,7 +87,7 @@ export default function DeskPage() {
             <DeskToolbar pools={pools} togglePool={togglePool} sector={sector} setSector={setSector} sectors={sectors}
               active={active} onReset={reset} view={view} quotes={quotes} rs={rs} noteMap={noteMap} />
             <DeskTable view={view} quotes={quotes} rs={rs} rsHist={rsHist} night={night} localWl={localWl}
-              noteMap={noteMap} scrDate={scr?.date} sort={sort} setSort={setSort} />
+              noteMap={noteMap} sort={sort} setSort={setSort} />
           </div>
 
           {live && (
@@ -98,10 +98,10 @@ export default function DeskPage() {
           <div id="briefs" className="anchor">
             <ReportCadence mdPre={mdPre} mdIntra={mdIntra} mdClose={mdClose} ovn={ovn} />
           </div>
-          {(hasNight || hasRepair) && (
+          {(hasNight || repairs.length > 0) && (
             <div id="overnight" className="anchor">
-              {hasNight && hl && <NightProxy hl={hl} quotes={quotes} pipo={pipo} nowTick={nowTick} />}
-              {hasRepair && ovn && <OpenRepair ovn={ovn} quotes={quotes} />}
+              {hasNight && hl && <NightProxy hl={hl} night={night} quotes={quotes} pipo={pipo} nowTick={nowTick} />}
+              {repairs.length > 0 && <OpenRepair rows={repairs} />}
             </div>
           )}
           {!!heat?.items?.length && (
@@ -109,10 +109,10 @@ export default function DeskPage() {
           )}
           <div id="rotation" className="anchor">
             <RotationQuadrant rows={rows} rs={rs} />
-            {chanA.length > 0 && <ChanSignals items={chanA} />}
+            {!!chan?.signals.length && <ChanSignals doc={chan} watchlist={wl} />}
           </div>
 
-          <DataPipeline notesFresh={notesFresh} snapDate={lastSnap?.date} stale={idx?.freshness?.stale}
+          <DataPipeline notesFresh={latestNotes.symbols.size} notesBatch={latestNotes.batch} snapDate={lastSnap?.date} stale={idx?.freshness?.stale}
             notesUpdatedAt={notes?.updated_at} />
           <DeskDisclaimer count={wl.length} />
         </>

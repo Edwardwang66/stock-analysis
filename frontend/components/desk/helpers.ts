@@ -1,13 +1,17 @@
 // 总览页各区块共用的常量、类型与纯函数。
 import type { Quote } from "@/lib/datasource";
-import type { FundHoldings, OvernightBlock, RsTable, ScoreTable, ScreenerList } from "@/lib/feed";
+import { etDate } from "@/lib/etDate";
+import type { ChanActiveDoc, FundHoldings, OvernightBlock, RsTable, ScoreTable, ScreenerList } from "@/lib/feed";
 import type { Key, T } from "@/lib/i18n";
 import { sectorOf } from "@/lib/sectors";
 
 export const UP = "var(--up)", DOWN = "var(--down)", MUT = "var(--muted)";
 export const fmt = (n: number | null | undefined, d = 2) =>
   n == null || !isFinite(n as number) ? "—" : (n as number).toLocaleString(undefined, { maximumFractionDigits: d });
-export const today = () => new Date().toISOString().slice(0, 10);
+/** 今天(美东)。简报、要素包都按它命名;UTC 日期在美东晚上会提前一天。 */
+export const today = () => etDate();
+/** 简报状态:当天的打勾;不是当天的(还没生成、周末、休市日)给出日期;近几天都没有的给破折号。 */
+export const briefMark = (brief: { date: string } | null) => (!brief ? "—" : brief.date === today() ? "✅" : brief.date.slice(5));
 /** 要素包里的报价所属交易日早于要素包日期:该市场当天休市,涨跌是上一个交易日的。 */
 export const isClosed = (block: OvernightBlock, date: string | undefined) => !!block.session && !!date && block.session < date;
 
@@ -23,7 +27,7 @@ export function nextSort(current: SortKey, column: SortColumn): SortKey {
   return `${column}Desc`;
 }
 export type Quotes = Record<string, Quote>;
-export type NoteMap = Map<string, { date: string; stance: string }>;
+export type NoteMap = Map<string, { date: string; stance: string; current: boolean }>;
 
 export interface Row {
   symbol: string;
@@ -58,15 +62,19 @@ const EVENT_KEYS: Record<string, Key> = {
 };
 export const eventLabel = (t: T, type: string) => (EVENT_KEYS[type] ? t(EVENT_KEYS[type]) : type);
 
-// 缠论买卖点代码(chan-stats 的 kind)到文案键。
+// 缠论买卖点代码(chan-active 的 kind)到文案键。
 const CHAN_KEYS: Record<string, Key> = {
   "1B": "desk.chan.buy1", "2B": "desk.chan.buy2", "3B": "desk.chan.buy3",
   "1S": "desk.chan.sell1", "2S": "desk.chan.sell2", "3S": "desk.chan.sell3",
 };
 export const chanLabel = (t: T, kind: string) => (CHAN_KEYS[kind] ? t(CHAN_KEYS[kind]) : kind);
 
-/** Hyperliquid 永续代码对应的本站 symbol(SKHX 是 SK海力士)。 */
-export const perpLocal = (hlSymbol: string) => (hlSymbol === "SKHX" ? "KR:000660" : `US:${hlSymbol}`);
+/** 进行中的缠论信号:自选池里的在前,各自按信号日从新到旧。 */
+export function rankChan(signals: ChanActiveDoc["signals"], watchlist: string[]): ChanActiveDoc["signals"] {
+  const mine = new Set(watchlist);
+  return [...signals].sort((a, b) =>
+    Number(mine.has(b.symbol)) - Number(mine.has(a.symbol)) || b.signal_date.localeCompare(a.signal_date));
+}
 
 /** 较长的相对时间:N 分钟前 / N 小时前 / N 天前。 */
 export function ago(iso: string | null | undefined, t: T): string {
