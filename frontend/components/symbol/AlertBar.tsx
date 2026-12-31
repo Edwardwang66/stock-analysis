@@ -4,9 +4,8 @@ import { useState } from "react";
 
 import { createAlert, removeAlert, type PriceAlert } from "@/lib/alerts";
 import { useT } from "@/lib/i18n";
+import { fmtPrice } from "@/lib/price";
 import { toast } from "@/lib/toast";
-
-import { fmt } from "./helpers";
 
 interface Props {
   symbol: string;
@@ -33,7 +32,7 @@ export default function AlertBar({ symbol, price, alerts }: Props) {
       <span className="src">⏰ {t("symbol.alert.title")}</span>
       <input
         type="number" inputMode="decimal"
-        placeholder={price != null ? t("symbol.alert.targetNow", { price: fmt(price) }) : t("symbol.alert.target")}
+        placeholder={price != null ? t("symbol.alert.targetNow", { price: fmtPrice(price) }) : t("symbol.alert.target")}
         value={input} onChange={(e) => setInput(e.target.value)}
         onKeyDown={(e) => { if (e.key === "Enter" && valid) submit(); }}
       />

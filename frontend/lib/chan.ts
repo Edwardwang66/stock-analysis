@@ -3,6 +3,7 @@
 // 此处为独立实现的简化版:包含处理 -> 分型 -> 笔 -> 中枢。教学/参考用,非精确缠论。
 import type { Bar } from "./datasource";
 import { macd } from "./indicators";
+import { priceDecimals } from "./price";
 import { getLang, translate, type Lang, type T } from "./i18n";
 
 export interface Fractal { time: number; price: number; type: "top" | "bottom"; idx: number }
@@ -118,11 +119,11 @@ function buySellPoints(bars: Bar[], st: Stroke[], pivots: Pivot[], t: T): BSPoin
     for (const s of st) {
       if (s.to.time <= piv.endTime) continue;
       if (s.dir === "down" && s.to.type === "bottom" && s.to.price > piv.zg) {
-        pts.push({ time: s.to.time, price: s.to.price, kind: "3B", detail: t("analysis.chan.point.thirdBuy", { zg: piv.zg.toFixed(2) }) });
+        pts.push({ time: s.to.time, price: s.to.price, kind: "3B", detail: t("analysis.chan.point.thirdBuy", { zg: piv.zg.toFixed(priceDecimals(piv.zg)) }) });
         break;
       }
       if (s.dir === "up" && s.to.type === "top" && s.to.price < piv.zd) {
-        pts.push({ time: s.to.time, price: s.to.price, kind: "3S", detail: t("analysis.chan.point.thirdSell", { zd: piv.zd.toFixed(2) }) });
+        pts.push({ time: s.to.time, price: s.to.price, kind: "3S", detail: t("analysis.chan.point.thirdSell", { zd: piv.zd.toFixed(priceDecimals(piv.zd)) }) });
         break;
       }
     }
@@ -243,7 +244,7 @@ export function computeChan(bars: Bar[], lang: Lang = getLang()): ChanResult {
   if (lastPivot) {
     const where = price > lastPivot.zg ? "analysis.chan.note.pivotAbove"
       : price < lastPivot.zd ? "analysis.chan.note.pivotBelow" : "analysis.chan.note.pivotInside";
-    parts.push(t(where, { zd: lastPivot.zd.toFixed(2), zg: lastPivot.zg.toFixed(2) }));
+    parts.push(t(where, { zd: lastPivot.zd.toFixed(priceDecimals(lastPivot.zd)), zg: lastPivot.zg.toFixed(priceDecimals(lastPivot.zg)) }));
   } else {
     parts.push(t("analysis.chan.note.noPivot"));
   }

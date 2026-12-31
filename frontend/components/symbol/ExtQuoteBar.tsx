@@ -2,6 +2,7 @@
 // 美股盘前/盘后报价条。
 import type { ExtendedQuote } from "@/lib/datasource";
 import { term, useT } from "@/lib/i18n";
+import { fmtPrice } from "@/lib/price";
 import { fmtTime, useTz } from "@/lib/timefmt";
 
 export default function ExtQuoteBar({ ext }: { ext: ExtendedQuote }) {
@@ -12,8 +13,8 @@ export default function ExtQuoteBar({ ext }: { ext: ExtendedQuote }) {
     <div className="ext-quote">
       <span className="badge">{term(t, ext.session)}</span>
       <strong className={ext.change >= 0 ? "up" : "down"}>
-        {ext.price.toLocaleString(undefined, { maximumFractionDigits: 2 })}
-        {" "}{ext.change >= 0 ? "+" : ""}{ext.change.toFixed(2)}
+        {fmtPrice(ext.price)}
+        {" "}{ext.change >= 0 ? "+" : ""}{fmtPrice(ext.change, ext.price)}
         {" "}{ext.changePct >= 0 ? "+" : ""}{ext.changePct.toFixed(2)}%
       </strong>
       <span className="src">

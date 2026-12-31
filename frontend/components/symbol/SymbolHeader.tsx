@@ -11,9 +11,8 @@ import { useLang, useT } from "@/lib/i18n";
 import { nameOf } from "@/lib/markets";
 import { marketStatus } from "@/lib/marketstatus";
 import { useNightQuotes } from "@/lib/nightquotes";
+import { fmtPrice } from "@/lib/price";
 import { inWatchlist, toggleWatchlist } from "@/lib/watchlist";
-
-import { fmt } from "./helpers";
 
 /** 所在市场休市且有对应 Hyperliquid 永续时,显示夜盘价与 24h 涨跌。 */
 function NightBadge({ symbol }: { symbol: string }) {
@@ -25,7 +24,7 @@ function NightBadge({ symbol }: { symbol: string }) {
   return (
     <span className="badge" title={t("symbol.header.nightTitle", { symbol: nq.hlSymbol, funding })}
       style={{ marginLeft: 10, fontSize: 12, color: (nq.chg24h ?? 0) >= 0 ? "var(--up)" : "var(--down)" }}>
-      🌙 {t("symbol.header.night", { price: nq.mark.toLocaleString(undefined, { maximumFractionDigits: 2 }) })}
+      🌙 {t("symbol.header.night", { price: fmtPrice(nq.mark) })}
       {nq.chg24h != null && ` ${nq.chg24h >= 0 ? "+" : ""}${(nq.chg24h * 100).toFixed(2)}% (24h)`}
     </span>
   );
@@ -57,9 +56,9 @@ export default function SymbolHeader({ symbol, quote }: { symbol: string; quote:
         <span className="muted symbol-code">{symbol}</span>
         {quote && (
           <span className="symbol-quote">
-            <span className={`price ${dir}`}>{fmt(quote.price)}</span>
+            <span className={`price ${dir}`}>{fmtPrice(quote.price)}</span>
             <span className={dir}>
-              {quote.change != null ? `${quote.change >= 0 ? "+" : ""}${fmt(quote.change)} ` : ""}
+              {quote.change != null ? `${quote.change >= 0 ? "+" : ""}${fmtPrice(quote.change, quote.price)} ` : ""}
               {quote.changePct != null ? `${quote.changePct >= 0 ? "+" : ""}${quote.changePct.toFixed(2)}%` : ""}
             </span>
           </span>
@@ -76,8 +75,8 @@ export default function SymbolHeader({ symbol, quote }: { symbol: string; quote:
         {quote && (
           <>
             <span className="muted">
-              {t(crypto ? "symbol.header.h24Range" : "symbol.header.dayRange", { high: fmt(quote.high), low: fmt(quote.low) })}
-              {!crypto && quote.change != null && quote.price != null && ` · ${t("symbol.header.prevClose", { price: fmt(quote.price - quote.change) })}`}
+              {t(crypto ? "symbol.header.h24Range" : "symbol.header.dayRange", { high: fmtPrice(quote.high), low: fmtPrice(quote.low) })}
+              {!crypto && quote.change != null && quote.price != null && ` · ${t("symbol.header.prevClose", { price: fmtPrice(quote.price - quote.change) })}`}
             </span>
             <span className="muted">{quote.currency} · {t("symbol.header.source")} {quote.source}</span>
           </>

@@ -7,6 +7,7 @@ import { cnLimitTag, marketOf, nameOf } from "@/lib/markets";
 import { useNightQuotes } from "@/lib/nightquotes";
 import { getRsRanks, type RsTable } from "@/lib/feed";
 import { marketStatus } from "@/lib/marketstatus";
+import { fmtPrice } from "@/lib/price";
 import { useUrlState } from "@/lib/urlState";
 import Segmented from "@/components/ui/Segmented";
 import { LoadingState } from "@/components/ui/State";
@@ -68,7 +69,7 @@ function Tiles({ symbols, quotes, mode, limit }: { symbols: string[]; quotes: Re
             className="tile"
             style={{ ...(mode === "rs" ? rsStyle(rsT?.ranks?.[tile.symbol.replace(/^US:/, "")]?.rs) : pctStyle(tile.pct)),
               ...(cnLimitTag(tile.symbol, tile.pct) ? { border: "1.5px solid var(--warn)", boxShadow: "0 0 6px color-mix(in srgb, var(--warn) 40%, transparent)" } : {}) }}
-            title={`${nameOf(tile.symbol, lang)} ${tile.price ?? "—"} · ${tile.pct == null ? "—" : `${tile.pct >= 0 ? "+" : ""}${tile.pct.toFixed(2)}%`}${tile.night ? t("widgets.heatmap.tagNight") : marketOf(tile.symbol) === "CRYPTO" ? "(24h)" : t("widgets.heatmap.tagToday")}`}
+            title={`${nameOf(tile.symbol, lang)} ${fmtPrice(tile.price)} · ${tile.pct == null ? "—" : `${tile.pct >= 0 ? "+" : ""}${tile.pct.toFixed(2)}%`}${tile.night ? t("widgets.heatmap.tagNight") : marketOf(tile.symbol) === "CRYPTO" ? "(24h)" : t("widgets.heatmap.tagToday")}`}
           >
             <div className="tile-name">{tile.night ? "🌙" : ""}{nameOf(tile.symbol, lang)}</div>
             <div className="tile-pct">{mode === "rs"

@@ -6,8 +6,7 @@ import type { Key, T } from "@/lib/i18n";
 import { sectorOf } from "@/lib/sectors";
 
 export const UP = "var(--up)", DOWN = "var(--down)", MUT = "var(--muted)";
-export const fmt = (n: number | null | undefined, d = 2) =>
-  n == null || !isFinite(n as number) ? "—" : (n as number).toLocaleString(undefined, { maximumFractionDigits: d });
+export { fmtPrice as fmt } from "@/lib/price";
 /** 今天(美东)。简报、要素包都按它命名;UTC 日期在美东晚上会提前一天。 */
 export const today = () => etDate();
 /** 简报状态:当天的打勾;不是当天的(还没生成、周末、休市日)给出日期;近几天都没有的给破折号。 */

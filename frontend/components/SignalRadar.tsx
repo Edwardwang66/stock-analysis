@@ -9,6 +9,7 @@ import { getRsRanks, type RsTable } from "@/lib/feed";
 import { useLang, useT } from "@/lib/i18n";
 import { useNightQuotes } from "@/lib/nightquotes";
 import { marketStatus } from "@/lib/marketstatus";
+import { priceDecimals } from "@/lib/price";
 
 const UP = "var(--up)", DOWN = "var(--down)", WARN = "var(--warn)", MUT = "var(--muted)";
 
@@ -92,7 +93,7 @@ export default function SignalRadar({ symbol, bars }: { symbol: string; bars: Ba
     const a = av[av.length - 1];
     if (a != null) {
       out.push({ label: t(price >= a ? "widgets.radar.avwapAbove" : "widgets.radar.avwapBelow"), tone: price >= a ? "up" : "down",
-                 title: t("widgets.radar.avwapTip", { price: a.toFixed(2) }), vote: price >= a ? 1 : -1 });
+                 title: t("widgets.radar.avwapTip", { price: a.toFixed(priceDecimals(a)) }), vote: price >= a ? 1 : -1 });
     }
     // 6.5) 量比(今量/20日均量)
     const vr = volumeRatio(bars.map((b) => b.volume));

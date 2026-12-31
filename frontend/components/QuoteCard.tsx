@@ -6,6 +6,7 @@ import { term, useLang, useT } from "@/lib/i18n";
 import { cnLimitTag, marketOf, nameOf } from "@/lib/markets";
 import { useNightQuotes } from "@/lib/nightquotes";
 import { marketStatus } from "@/lib/marketstatus";
+import { fmtPrice } from "@/lib/price";
 import { inWatchlist, toggleWatchlist } from "@/lib/watchlist";
 
 // 纯展示组件:报价一律由父级统一拉取下发(单一数据源,卡片间/看板间不会出现
@@ -64,7 +65,7 @@ export default function QuoteCard({
         <div className="src">{symbol}</div>
         {q ? (
           <>
-            <div className={`price ${dir} ${flash}`}>{q.price?.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+            <div className={`price ${dir} ${flash}`}>{fmtPrice(q.price)}
               {(() => {
                 const lt = cnLimitTag(symbol, q.changePct);
                 const limitUp = lt === "涨停"; // i18n-ignore: cnLimitTag 返回的标识
@@ -74,7 +75,7 @@ export default function QuoteCard({
               })()}
             </div>
             <div className={dir}>
-              {q.change != null && `${q.change >= 0 ? "+" : ""}${q.change.toLocaleString(undefined, { maximumFractionDigits: 2 })} `}
+              {q.change != null && `${q.change >= 0 ? "+" : ""}${fmtPrice(q.change, q.price)} `}
               {q.changePct != null ? `${q.changePct >= 0 ? "+" : ""}${q.changePct.toFixed(2)}%` : "—"}
               {q.changePct != null && <span className="muted text-xs">{isCrypto ? " 24h" : ` ${t("widgets.quote.today")}`}</span>}
               <span className="muted"> {q.currency}</span>
@@ -82,8 +83,8 @@ export default function QuoteCard({
             {(q.high != null || q.low != null) && (
               <div className="src mt-1">
                 {t("widgets.quote.highLow", {
-                  high: q.high?.toLocaleString(undefined, { maximumFractionDigits: 2 }) ?? "—",
-                  low: q.low?.toLocaleString(undefined, { maximumFractionDigits: 2 }) ?? "—",
+                  high: fmtPrice(q.high),
+                  low: fmtPrice(q.low),
                 })}
               </div>
             )}
@@ -93,7 +94,7 @@ export default function QuoteCard({
               const gap = q.price ? (nq.mark / q.price - 1) * 100 : null;
               return (
                 <div className="src mt-1">
-                  🌙 {t("widgets.quote.night")} <span className="c-text">{nq.mark.toLocaleString(undefined, { maximumFractionDigits: 2 })}</span>
+                  🌙 {t("widgets.quote.night")} <span className="c-text">{fmtPrice(nq.mark)}</span>
                   {nq.chg24h != null && <span className={nq.chg24h >= 0 ? "up" : "down"}> {nq.chg24h >= 0 ? "+" : ""}{(nq.chg24h * 100).toFixed(2)}%<span className="muted text-xs">24h</span></span>}
                   {gap != null && Math.abs(gap) >= 0.3 && <span className={gap >= 0 ? "up" : "down"}> · {t(gap >= 0 ? "widgets.quote.gapUp" : "widgets.quote.gapDown", { pct: Math.abs(gap).toFixed(1) })}</span>}
                 </div>

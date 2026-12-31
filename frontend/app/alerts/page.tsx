@@ -7,6 +7,7 @@ import { getQuotes, type Quote } from "@/lib/datasource";
 import { nameOf } from "@/lib/markets";
 import { useLang, useT } from "@/lib/i18n";
 import { useNightQuotes } from "@/lib/nightquotes";
+import { fmtPrice } from "@/lib/price";
 import { normalizeSymbol } from "@/lib/symbols";
 import { fmtDateTime, useTz } from "@/lib/timefmt";
 import { toast } from "@/lib/toast";
@@ -85,8 +86,8 @@ export default function AlertsPage() {
         <td><Link href={`/symbol/?s=${encodeURIComponent(a.symbol)}`} className="c-accent">{nameOf(a.symbol, lang)}</Link>
           <span className="src ml-2">{a.symbol}</span></td>
         <td>{a.dir === "above" ? "≥" : "≤"} {a.target}</td>
-        <td>{cur != null ? cur.toLocaleString(undefined, { maximumFractionDigits: 2 }) : "—"}
-          {nq && <span className="src ml-2">🌙 {nq.mark.toLocaleString(undefined, { maximumFractionDigits: 2 })}</span>}</td>
+        <td>{fmtPrice(cur)}
+          {nq && <span className="src ml-2">🌙 {fmtPrice(nq.mark)}</span>}</td>
         <td className={dist == null ? "muted" : Math.abs(dist) < 2 ? "up" : undefined}>
           {dist == null ? "—" : `${dist >= 0 ? "+" : ""}${dist.toFixed(1)}%`}
         </td>
