@@ -650,7 +650,6 @@ export interface FundPosition {
   type: string;
   value: number;
   shares: number;
-  theme?: string;
 }
 
 /** 跟踪基金的 13F 持仓(funds_13f.py)。 */
@@ -677,7 +676,6 @@ export interface FundHoldings {
     /** 看跌期权的名义金额(标的市值,美元) */
     put_notional?: number;
     n_positions: number;
-    themes?: string;
   };
 }
 

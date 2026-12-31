@@ -15,7 +15,7 @@ export default function DerivativesSection({ hl, tzKey }: { hl: CryptoState; tzK
   const fundingCells = (coin?: HlCoinBrief) => (
     <>
       <td className={!coin ? "" : coin.funding_apr > DEFAULT_FUNDING_APR ? "up" : coin.funding_apr < 0 ? "down" : ""}>
-        {pct(coin?.funding_apr)}
+        {pct(coin?.funding_apr, 2)}
         {coin?.funding_apr === DEFAULT_FUNDING_APR && <span className="src ml-1">{t("intel.hl.fundingDefault")}</span>}
       </td>
       <td>OI</td><td>{coin ? `$${(coin.oi_usd / 1e9).toFixed(2)}B` : "—"}</td>
@@ -45,7 +45,7 @@ export default function DerivativesSection({ hl, tzKey }: { hl: CryptoState; tzK
                   <td className="fw-600">{a.symbol}<span className="src ml-1">{about(a)}</span></td>
                   <td>{a.unit === "usd_bn" ? valuation(a.mark) : a.mark.toLocaleString(undefined, { maximumFractionDigits: 2 })}</td>
                   <td className={a.chg24h == null ? "" : a.chg24h >= 0 ? "up" : "down"}>{pct(a.chg24h, 2)}</td>
-                  <td className="src">${((a.vol24h_usd || 0) / 1e6).toFixed(0)}M</td>
+                  <td className="src">${(a.vol24h_usd / 1e6).toFixed(a.vol24h_usd < 1e7 ? 1 : 0)}M</td>
                 </tr>
               ))}
             </tbody>

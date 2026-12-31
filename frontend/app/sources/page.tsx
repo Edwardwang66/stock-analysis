@@ -84,7 +84,7 @@ export default function SourcesPage() {
           <tbody>
             {SOURCES.map((s) => (
               <tr key={s.id}>
-                <td><span className="badge text-xs" style={{ color: STATUS_C[s.status], borderColor: STATUS_C[s.status] }}>{t(`sources.status.${s.status}`)}</span></td>
+                <td><span className="badge text-xs nowrap" style={{ color: STATUS_C[s.status], borderColor: STATUS_C[s.status] }}>{t(`sources.status.${s.status}`)}</span></td>
                 <td className="fw-600">{s.name}</td>
                 <td>{t(`sources.catalog.${s.id}.provides`)}</td>
                 <td className="muted">{s.market === "—" ? "—" : t(`sources.market.${s.market}`)}</td>

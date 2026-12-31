@@ -33,11 +33,13 @@ EQUITY_DEX = "xyz"
 INDEX_NAMES = {"SP500", "XYZ100", "JP225", "KR200", "NIFTY"}      # XYZ100 就是纳指 100
 COMMODITY_NAMES = {"BRENTOIL", "CL", "COPPER", "GOLD", "HO", "NATGAS", "PALLADIUM", "PLATINUM", "SILVER"}
 FX_NAMES = {"EUR", "GBP", "JPY"}
-# 标记价是以十亿美元计的公司估值,不是股价。同类的 THINK、KALSHI 等日成交不到 50 万美元,不收
+# 标记价是以十亿美元计的公司估值(接口 perpAnnotation 写明),不是股价。同类的还有 THINK、KALSHI 等 12 个,没有跟踪:
+# 日成交只有 2 千到 21 万美元(2026-12-31),进不了下面只取前十的 stocks;真进去了,运行日志会提醒没有登记对应正股
 PRIVATE_NAMES = {"OPENAI"}
 
 # 永续代码 → 真实上市代码。逐条按 trade.xyz 的合约规格登记,并核对过标记价与正股价(按汇率折算)同量级。
-# 不在表里的就是没有对应正股,不能按同名去猜:EUR 是汇率,RAMP 是未上市公司的估值,US:RAMP 却是 LiveRamp。
+# 不在表里的没有对应正股,或正股在本站不支持的市场(RELIANCE、JIO 在印度)。不能按同名去猜:EUR 是汇率,
+# RAMP 是未上市公司的估值,US:RAMP 却是 LiveRamp。
 LISTINGS = {code: f"US:{code}" for code in (
     "AAOI AAPL ACN AMAT AMD AMZN ANT APP ARM ASML AVGO BABA BB BE BIRD BMNR BOT BX CBRS COHR COIN COST CRCL CRWD "
     "CRWV CVX DELL DKNG DRAM EBAY EWJ EWT EWY EWZ GEV GLW GME GOOGL HIMS HOOD IBM ICE INTC IREN KORU KRE KSTR LITE "

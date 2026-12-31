@@ -74,7 +74,7 @@ const intel = {
     title: "{fund} holdings (SEC 13F)",
     meta: "As of {asof} · filed {filed} · reported value {value} · {n} positions",
     split: " · stock {stock} · call notional {call} · put notional {put}",
-    holding: "Holding", type: "Type", value: "Amount ($M)", weight: "Weight", theme: "Theme",
+    holding: "Holding", type: "Type", value: "Amount ($M)", weight: "Weight",
     stock: "Stock", call: "Call", put: "Put",
     note: "13F filings are quarterly and up to 45 days late. They cover US longs and options only, not shorts, cash or non-US positions. Options are reported at the market value of the underlying shares (notional), not at what was paid for them; weights are shares of the reported value, notional included.",
   },

@@ -23,8 +23,7 @@
         "stock_value": {"type": "number", "description": "正股市值(美元)"},
         "call_notional": {"type": "number", "description": "看涨期权的名义金额(标的市值,美元)"},
         "put_notional": {"type": "number", "description": "看跌期权的名义金额(标的市值,美元)"},
-        "n_positions": {"type": "number"},
-        "themes": {"type": "string"}
+        "n_positions": {"type": "number"}
       },
       "additionalProperties": true
     }
@@ -39,8 +38,7 @@
         "name": {"type": "string"},
         "type": {"type": "string"},
         "value": {"type": "number"},
-        "shares": {"type": "number"},
-        "theme": {"type": "string"}
+        "shares": {"type": "number"}
       },
       "additionalProperties": true
     }

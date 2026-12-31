@@ -22,7 +22,7 @@ export default function FundSection({ fund }: { fund: FundHoldings }) {
       </h2>
       <div className="scroll-x">
         <table>
-          <thead><tr><th>#</th><th>{t("intel.fund.holding")}</th><th>{t("intel.fund.type")}</th><th>{t("intel.fund.value")}</th><th>{t("intel.fund.weight")}</th><th>{t("intel.fund.theme")}</th></tr></thead>
+          <thead><tr><th>#</th><th>{t("intel.fund.holding")}</th><th>{t("intel.fund.type")}</th><th>{t("intel.fund.value")}</th><th>{t("intel.fund.weight")}</th></tr></thead>
           <tbody>
             {fund.positions.slice(0, 15).map((p, i) => {
               const tot = s?.total_value || 1;
@@ -40,7 +40,6 @@ export default function FundSection({ fund }: { fund: FundHoldings }) {
                   <td><span className="badge" style={isPut ? { borderColor: DOWN, color: DOWN } : undefined}>{holdingLabel(t, p.type)}</span></td>
                   <td>{(p.value / 1e6).toFixed(1)}</td>
                   <td>{((p.value / tot) * 100).toFixed(1)}%</td>
-                  <td className="src">{p.theme ?? ""}</td>
                 </tr>
               );
             })}

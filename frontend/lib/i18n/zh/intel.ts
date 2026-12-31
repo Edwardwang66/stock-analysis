@@ -75,7 +75,7 @@ const zh: Shape<typeof intel> = {
     title: "{fund} 持仓(SEC 13F)",
     meta: "截至 {asof} · 披露 {filed} · 申报总值 {value} · {n} 仓位",
     split: " · 正股 {stock} · 看涨期权名义 {call} · 看跌期权名义 {put}",
-    holding: "标的", type: "类型", value: "金额($M)", weight: "占比", theme: "主题",
+    holding: "标的", type: "类型", value: "金额($M)", weight: "占比",
     stock: "正股", call: "看涨", put: "看跌",
     note: "13F 每季披露一次,最多晚 45 天,只含美股多头与期权,不含空头、现金和非美仓位。期权按标的市值申报(名义金额),不是投入的成本;占比的分母是含名义金额的申报总值。",
   },
