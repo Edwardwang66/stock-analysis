@@ -11,6 +11,7 @@ const zh: Shape<typeof alerts> = {
     symbol: "代码,如 MU 或 HK:0700",
     target: "目标价",
     submit: "添加",
+    checking: "取现价中…",
     added: "已添加提醒:{symbol} @ {target}",
     noPrice: "提醒没有保存:取不到 {symbol} 的现价,定不了方向。请核对代码,或稍后再试。",
     hint: "方向自动:目标低于现价=跌破提醒,高于=突破提醒。闭市时有夜盘永续价的,以夜盘价为现价。",

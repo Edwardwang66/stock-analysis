@@ -125,7 +125,7 @@ export default function AlertsPage() {
             aria-label={t("alerts.create.symbol")} autoCapitalize="characters" autoComplete="off" spellCheck={false} style={{ width: 170 }} />
           <input className="field" value={target} onChange={(e) => setTarget(e.target.value)} placeholder={t("alerts.create.target")}
             aria-label={t("alerts.create.target")} inputMode="decimal" style={{ width: 130 }} />
-          <button type="submit" className="btn" disabled={!canAdd}>{t("alerts.create.submit")}</button>
+          <button type="submit" className="btn" disabled={!canAdd}>{t(saving ? "alerts.create.checking" : "alerts.create.submit")}</button>
           <SymbolHint input={sym} />
         </form>
         <p className="src" style={{ margin: "10px 0 0" }}>{t("alerts.create.hint")}</p>
