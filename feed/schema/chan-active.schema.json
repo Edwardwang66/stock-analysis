@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ChanActiveDoc",
+  "description": "最近几根日线内确认的缠论买卖点(daily_screener.py 每个交易日计算,不截断)。",
+  "type": "object",
+  "required": [
+    "date",
+    "window",
+    "universe",
+    "counts",
+    "signals"
+  ],
+  "properties": {
+    "date": {
+      "type": "string",
+      "description": "最后一根日线所属的交易日"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "window": {
+      "type": "number",
+      "description": "信号出现在最近多少根日线内才算进行中"
+    },
+    "universe": {
+      "type": "number",
+      "description": "参与计算的标的数"
+    },
+    "counts": {
+      "type": "object",
+      "description": "1B / 2B / 3B / 1S / 2S / 3S 各有多少个;没有的类别为 0",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "signals": {
+      "type": "array",
+      "description": "按信号日从新到旧,同一天按代码排序",
+      "items": {
+        "type": "object",
+        "required": [
+          "symbol",
+          "kind",
+          "signal_date",
+          "price"
+        ],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "带市场前缀,如 US:NVDA"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "1B",
+              "2B",
+              "3B",
+              "1S",
+              "2S",
+              "3S"
+            ]
+          },
+          "signal_date": {
+            "type": "string",
+            "description": "信号所在日线的交易日"
+          },
+          "price": {
+            "type": "number",
+            "description": "信号所在日线的收盘价"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

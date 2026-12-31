@@ -28,7 +28,10 @@ export function methodText(t: T, m: NonNullable<StockNote["methodology"]>): { td
         d.supertrend.flip_bars != null ? t("widgets.feedText.stFlip", { n: d.supertrend.flip_bars }) : t("widgets.feedText.stNoFlip")}`
     : m.supertrend;
   const stroke = { up: "widgets.feedText.strokeUp", down: "widgets.feedText.strokeDown", range: "widgets.feedText.strokeRange" } as const;
-  const zone = { upper: "widgets.feedText.zoneUpper", lower: "widgets.feedText.zoneLower", inside: "widgets.feedText.zoneInside" } as const;
+  const zone = {
+    above: "widgets.feedText.zoneAbove", below: "widgets.feedText.zoneBelow", inside: "widgets.feedText.zoneInside", none: "widgets.feedText.zoneNone",
+    upper: "widgets.feedText.zoneUpper", lower: "widgets.feedText.zoneLower", // 2026-12-31 以前的解读
+  } as const;
   const chan = d.chan
     ? [t(stroke[d.chan.stroke]), t(zone[d.chan.zone]), t(d.chan.divergence ? "widgets.feedText.divergence" : "widgets.feedText.noDivergence")].join(t("widgets.feedText.sep"))
     : m.chan;

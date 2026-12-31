@@ -6,6 +6,7 @@
   "required": ["updated_at", "symbols"],
   "properties": {
     "updated_at": {"type": "string"},
+    "batch": {"type": "string", "description": "最近一轮解读的日期;symbols[].batch 与它相同的就是当前有效的解读"},
     "symbols": {
       "type": "array",
       "items": {
@@ -13,7 +14,9 @@
         "required": ["symbol", "date", "stance", "view"],
         "properties": {
           "symbol": {"type": "string"},
-          "date": {"type": "string"},
+          "date": {"type": "string", "description": "正文写于哪一轮"},
+          "session": {"type": "string", "description": "正文所依据的最后一根日线的交易日"},
+          "batch": {"type": "string", "description": "最近一次覆盖到它的那一轮;没有新的交易日时只更新这一项,正文沿用"},
           "stance": {"type": "string"},
           "view": {"type": "string"}
         },

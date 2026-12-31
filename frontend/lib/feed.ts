@@ -9,6 +9,7 @@
 // 各文件的类型由 feed/schema/*.schema.json 生成(lib/feed-types.ts);这里只保留取数逻辑和报告类型。
 import type {
   Candidate,
+  ChanActiveDoc,
   ChanStatsDoc,
   CryptoState,
   ResearchBrief,
@@ -153,6 +154,9 @@ export const getPreipoHistory = () => fetchJson<PreipoPoint[]>("crypto/preipo-hi
 
 // 缠论买卖点全宇宙统计(jobs.yml 的 chan-stats 任务 每周六;stock_core/analysis/chan.py 与前端 chan.ts 同口径)
 export const getChanStats = () => fetchJson<ChanStatsDoc>("signals/chan-stats.json");
+
+// 最近几根日线内确认的缠论买卖点(daily_screener 每个交易日更新,全部列出)
+export const getChanActive = () => fetchJson<ChanActiveDoc>("signals/chan-active.json");
 
 // stance 历史(daily-digest 追加维护 30 天;翻转检测与个股轨迹同源)
 export const getStanceHistory = () => fetchJson<StanceDay[]>("stock-notes/stance-history.json");
