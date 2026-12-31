@@ -143,7 +143,7 @@ const widgets = {
     legendProfit: "In profit (cost < price)",
     legendLoss: "Underwater (cost > price)",
     current: "Price {price}",
-    note: "Estimated from price-volume build-up in daily bars (time-decayed); not actual holder cost. For reference only.",
+    note: "Estimated from price-volume build-up in the bars charted above (time-decayed); not actual holder cost. For reference only.",
   },
   quote: {
     addWatch: "Add to watchlist",

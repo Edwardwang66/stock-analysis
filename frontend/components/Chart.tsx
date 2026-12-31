@@ -42,8 +42,11 @@ export default function Chart({
   bars,
   compare = null,
   levels = null,
+  yearStart = null,
 }: {
   bars: Bar[];
+  /** 最近 52 周第一根 K 线的时间;为空(数据盖不住一年)时 AVWAP 的锚点在全部 K 线里找 */
+  yearStart?: number | null;
   /** 对比叠加:右轴切百分比模式,两边都按首值归一(TradingView 同款体验) */
   compare?: { name: string; bars: Bar[] } | null;
   /** 支撑压力水平线组(如 周Pivot),由「支撑压力」开关控制显示 */
@@ -123,9 +126,8 @@ export default function Chart({
 
     // 锚定 VWAP:52周低点锚(青)+ 52周高点锚(紫);机构成本线
     if (showAv && !compare && bars.length >= 30) {
-      const lookback = Math.min(bars.length, 252);
-      const seg = bars.slice(-lookback);
-      const off = bars.length - lookback;
+      const seg = yearStart == null ? bars : bars.filter((b) => b.time >= yearStart);
+      const off = bars.length - seg.length;
       let loI = 0, hiI = 0;
       seg.forEach((b, i) => {
         if (b.low < seg[loI].low) loI = i;
@@ -319,7 +321,7 @@ export default function Chart({
 
     chart.timeScale().fitContent();
     return () => { chart.remove(); chartRef.current = null; };
-  }, [bars, showChan, showTd, showSt, showLv, showAv, showSq, showFib, showIchi, showVsa, full, levels, compare, t, theme, updown]);
+  }, [bars, showChan, showTd, showSt, showLv, showAv, showSq, showFib, showIchi, showVsa, full, levels, compare, yearStart, t, theme, updown]);
 
 
   return (

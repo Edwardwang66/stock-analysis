@@ -53,6 +53,7 @@ const symbol = {
     title: "52-week range",
     fromHigh: "{pct}% from 52w high",
     nearHigh: "near new high (momentum tends to stay strong)",
+    newlyListed: "listed less than a year ago",
     low: "Low {price}",
     current: "Now {price}",
     high: "High {price}",

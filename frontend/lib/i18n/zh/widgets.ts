@@ -144,7 +144,7 @@ const zh: Shape<typeof widgets> = {
     legendProfit: "获利盘(成本<现价)",
     legendLoss: "套牢盘(成本>现价)",
     current: "现价 {price}",
-    note: "估算自历史日 K 的量价堆积(时间衰减),非真实持仓成本,仅供参考。",
+    note: "估算自上方图表所选 K 线的量价堆积(时间衰减),非真实持仓成本,仅供参考。",
   },
   quote: {
     addWatch: "加入自选",

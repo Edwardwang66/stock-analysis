@@ -2,7 +2,7 @@
 // 个股页主数据:K线 + 报价首次加载、实时价跟随、规则化技术分析。
 import { useEffect, useMemo, useState } from "react";
 
-import { analyze, type Analysis } from "@/lib/analysis";
+import { analyze, type Analysis, type BarView } from "@/lib/analysis";
 import { getOHLCV, getQuote, type Bar, type Quote } from "@/lib/datasource";
 import { useLang } from "@/lib/i18n";
 import { subscribeCryptoLive } from "@/lib/livePrice";
@@ -21,8 +21,8 @@ export function useSymbolData(symbol: string, range: string, interval: string): 
   const lang = useLang();
   const [bars, setBars] = useState<Bar[]>([]);
   const [quote, setQuote] = useState<Quote | null>(null);
-  // 分析只用加载完成那一刻的 K 线,之后的实时跟价不重算
-  const [loaded, setLoaded] = useState<Bar[] | null>(null);
+  // 分析只用加载完成那一刻的 K 线(连同它的周期与区间),之后的实时跟价不重算
+  const [loaded, setLoaded] = useState<{ bars: Bar[]; view: BarView } | null>(null);
   const [err, setErr] = useState<LoadError | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -57,7 +57,7 @@ export function useSymbolData(symbol: string, range: string, interval: string): 
         if (b.length && q?.price != null && followsLivePrice(interval)) {
           b[b.length - 1] = withLivePrice(b[b.length - 1], q.price);
         }
-        setBars(b); setQuote(q); setLoaded(b); setLoading(false);
+        setBars(b); setQuote(q); setLoaded({ bars: b, view: { interval, range } }); setLoading(false);
       } catch (e: any) {
         if (alive) { setErr({ message: e?.message || "" }); setLoading(false); }
       }
@@ -66,7 +66,7 @@ export function useSymbolData(symbol: string, range: string, interval: string): 
   }, [symbol, range, interval]);
 
   // 分析结论里的文字随语言变化,切换语言时重算
-  const an = useMemo(() => (loaded ? analyze(loaded) : null), [loaded, lang]);
+  const an = useMemo(() => (loaded ? analyze(loaded.bars, lang, loaded.view) : null), [loaded, lang]);
 
   return { bars, quote, an, err, loading };
 }

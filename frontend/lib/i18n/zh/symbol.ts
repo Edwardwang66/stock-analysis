@@ -55,6 +55,7 @@ const zh: Shape<typeof symbol> = {
     title: "52 周区间位置",
     fromHigh: "距 52 周高 {pct}%",
     nearHigh: "接近新高(动量学术上偏强)",
+    newlyListed: "上市未满一年",
     low: "低 {price}",
     current: "当前 {price}",
     high: "高 {price}",
