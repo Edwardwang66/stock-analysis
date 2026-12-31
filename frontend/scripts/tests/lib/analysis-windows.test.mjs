@@ -49,6 +49,12 @@ test("52 周高低取盘中价,日线、周线、小时线一致,一年以前的
   assert.deepEqual(show(dailyBars(357), "1d", "1y"), [200, 40, false]); // 区间开头正赶上长假
 });
 
+test("长假多的市场(日股、韩股)252 根日线不止一年:52 周仍按日历取", () => {
+  const bars = dailyBars(730).filter((b) => { const ago = (TODAY + 52200 - b.time) / DAY; return ago < 60 || ago > 125; });
+  assert.ok(bars.at(-252).time < TODAY - 410 * DAY);       // 数 252 根会数到 402 天前的 300
+  assert.deepEqual(show(bars, "1d", "2y"), [200, 40, false]);
+});
+
 test("加密周末也有日线:252 根只有 252 天,52 周与近 1、3 月都按日历取", () => {
   const coin = dailyBars(730, true); // 200 的长影线在 343 天前,数 252 根就漏掉了
   assert.deepEqual(show(coin, "1d", "2y"), [200, 40, false]);

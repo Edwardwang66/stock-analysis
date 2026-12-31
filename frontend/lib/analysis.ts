@@ -34,7 +34,7 @@ const DAY_S = 86400;
 const RANGE_DAYS: Record<string, number> = { "6mo": 182, "1y": 365, "2y": 730, "5y": 1826 };
 const HOLIDAY_S = 10 * DAY_S; // 区间的头一天可能正赶上长假,第一根最多晚这么久
 
-/** 窗口按根数取:股票的日线,与 Python 侧同口径。加密周末也有日线,252 根只有 252 天,和周线、小时线一样按时间戳取。 */
+/** 评分与近 1、3 月涨跌的窗口按根数取:股票的日线,与 Python 侧同口径。加密周末也有日线,252 根只有 252 天,和周线、小时线一样按时间戳取。 */
 function byCount(bars: Bar[], view?: BarView): boolean {
   if (!view) return true;
   const week = bars.slice(-8);
@@ -42,16 +42,17 @@ function byCount(bars: Bar[], view?: BarView): boolean {
 }
 
 /**
- * 最近 52 周的 K 线:股票的日线数 252 根,其他按时间戳取 365 天。
+ * 最近 52 周(365 天)的 K 线。不数根数:韩股、日股长假多,252 根日线会超过一年,加密又不到一年。
  * full 为假表示上市不满一年,从上市那天算起:第一根明显晚于请求的起点才算。小时线除外,它的数据源最多只给几个月;
  * 只有一根也不算,那是数据源缺历史(US:ROKU 的两年日线只剩停牌那天)。
- * 两种情况都不是,说明取来的数据盖不住一年,返回 null。没有传 view 时不检查。
+ * 两种情况都不是,说明取来的数据盖不住一年,返回 null。没有传 view 时当作足够长的日线,取 252 根,与 Python 侧同口径。
  */
 export function yearBars(bars: Bar[], view?: BarView): { bars: Bar[]; full: boolean } | null {
   if (!bars.length) return null;
+  if (!view) return { bars: bars.slice(-252), full: true };
   const first = bars[0].time, since = bars[bars.length - 1].time - 365 * DAY_S;
-  const year = byCount(bars, view) ? bars.slice(-252) : bars.filter((b) => b.time >= since);
-  if (!view || first <= since + HOLIDAY_S) return { bars: year, full: true };
+  const year = bars.filter((b) => b.time > since);   // 恰好一年前的那天不算,与雅虎的官方值一致
+  if (first <= since + HOLIDAY_S) return { bars: year, full: true };
   const asked = Date.now() / 1000 - RANGE_DAYS[view.range] * DAY_S;
   return view.interval !== "1h" && bars.length > 1 && first > asked + HOLIDAY_S ? { bars: year, full: false } : null;
 }
@@ -132,7 +133,8 @@ export function analyze(bars: Bar[], lang: Lang = getLang(), view?: BarView): An
     else signals.push({ name, verdict: NEUTRAL, detail: t("analysis.signals.detail.bollInside") });
   }
   // 8) 52周接近度(股票的日线需 ≥200 根,其他需盖满一年):用最高收盘价,展示的 52 周高低用盘中价
-  const topClose = year && (daily ? closes.length >= 200 : year.full) ? Math.max(...year.bars.map((b) => b.close)) : 0;
+  const top = daily ? (closes.length >= 200 ? closes.slice(-252) : []) : year?.full ? year.bars.map((b) => b.close) : [];
+  const topClose = Math.max(0, ...top);
   if (price !== null && topClose > 0) {
     const name = t("analysis.signals.name.pos52w");
     const near = price / topClose;
