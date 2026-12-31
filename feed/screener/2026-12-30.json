@@ -1,9 +1,10 @@
 {
   "date": "2026-12-30",
-  "generated_at": "2026-12-30T22:31:09.726677+00:00",
+  "generated_at": "2026-12-31T18:53:51.404197+00:00",
   "threshold": 80,
-  "universe_size": 516,
-  "scanned": 513,
+  "universe_size": 518,
+  "scanned": 517,
+  "missing": [],
   "count": 52,
   "items": [
     {
@@ -18,19 +19,6 @@
       "change_pct": 4.76,
       "rsi14": 69.9,
       "bullish_signals": 9
-    },
-    {
-      "symbol": "ZS",
-      "name": "ZS",
-      "indices": [
-        "NDX100"
-      ],
-      "score": 85,
-      "verdict": "强烈看多",
-      "price": 304.39,
-      "change_pct": 3.64,
-      "rsi14": 69.0,
-      "bullish_signals": 8
     },
     {
       "symbol": "CRWD",
@@ -50,8 +38,7 @@
       "symbol": "CDW",
       "name": "CDW Corporation",
       "indices": [
-        "SP500",
-        "NDX100"
+        "SP500"
       ],
       "score": 85,
       "verdict": "强烈看多",
@@ -110,6 +97,19 @@
       "price": 318.68,
       "change_pct": -0.46,
       "rsi14": 62.1,
+      "bullish_signals": 8
+    },
+    {
+      "symbol": "SHOP",
+      "name": "Shopify",
+      "indices": [
+        "NDX100"
+      ],
+      "score": 85,
+      "verdict": "强烈看多",
+      "price": 176.06,
+      "change_pct": -0.69,
+      "rsi14": 64.1,
       "bullish_signals": 8
     },
     {
@@ -301,7 +301,8 @@
       "symbol": "GM",
       "name": "General Motors",
       "indices": [
-        "SP500"
+        "SP500",
+        "NDX100"
       ],
       "score": 80,
       "verdict": "强烈看多",
@@ -366,8 +367,7 @@
       "symbol": "VRSK",
       "name": "Verisk Analytics",
       "indices": [
-        "SP500",
-        "NDX100"
+        "SP500"
       ],
       "score": 80,
       "verdict": "强烈看多",
@@ -691,5 +691,5 @@
       "bullish_signals": 7
     }
   ],
-  "note": "规则化技术评分(SMA/RSI/MACD/布林,范围 -100..100),非 LLM、非投资建议。"
+  "note": "规则化技术评分(SMA/RSI/MACD/布林/52周位置/21日动量/量比,范围 -100..100),非 LLM、非投资建议。"
 }
