@@ -8,7 +8,7 @@ import path from "node:path";
 
 import { analyze } from "../../../lib/analysis.ts";
 import { computeChan } from "../../../lib/chan.ts";
-import { atr, bollinger, ema, macd, pctReturn, rsi, sma } from "../../../lib/indicators.ts";
+import { atr, bollinger, ema, macd, pctReturn, rsi, sma, superTrend, tdSetup } from "../../../lib/indicators.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const FIXTURE_DIR = path.resolve(here, "../../../../tests/fixtures/parity");
@@ -29,15 +29,22 @@ export function sample(values) {
   return picked;
 }
 
-/** 每隔 7 根截断一次重算缠论,记录当时显示的买卖点:覆盖一买、二买、三买等各种收尾状态。 */
+/** 每隔 7 根截断一次重算缠论,记录当时显示的买卖点与背驰:覆盖一买、二买、三买等各种收尾状态。 */
 export function chanHistory(bars) {
-  const rows = [];
+  const points = [], divergences = [];
   for (let t = 60; t <= bars.length; t += 7) {
     const view = bars.slice(0, t);
     const index = new Map(view.map((b, i) => [b.time, i]));
-    for (const p of computeChan(view, "zh").points) rows.push([t, index.get(p.time), p.kind, p.price]);
+    const c = computeChan(view, "zh"), d = c.divergence;
+    for (const p of c.points) points.push([t, index.get(p.time), p.kind, p.price]);
+    if (d) divergences.push([t, d.side, d.degree, d.priceExtended, d.difPull, d.difPeakShrink, d.significant]);
   }
-  return rows;
+  return { points, divergences };
+}
+
+/** 方向序列只记发生变化的位置。 */
+export function flips(dir) {
+  return dir.flatMap((d, i) => (i === 0 || d !== dir[i - 1] ? [[i, d]] : []));
 }
 
 export function snapshot(bars) {
@@ -50,6 +57,8 @@ export function snapshot(bars) {
   const a = analyze(bars, "zh");
   const c = computeChan(bars, "zh");
   const index = new Map(bars.map((b, i) => [b.time, i]));
+  const history = chanHistory(bars);
+  const trend = superTrend(highs, lows, closes);
   return {
     indicators: {
       sma20: sample(sma(closes, 20)),
@@ -62,6 +71,9 @@ export function snapshot(bars) {
       bb_lower: sample(bb.lo),
       atr14: atr(highs, lows, closes, 14),
       return_21: pctReturn(closes, 21),
+      td9: tdSetup(highs, lows, closes).map((m) => [m.idx, m.count, m.side, m.perfected, m.runMax]),
+      supertrend: sample(trend.st),
+      supertrend_dir: flips(trend.dir),
     },
     analysis: {
       score: a.score,
@@ -74,7 +86,8 @@ export function snapshot(bars) {
       strokes: c.strokes.map((s) => [s.from.idx, s.to.idx, s.dir, s.area]),
       pivots: c.pivots.map((p) => [p.zg, p.zd, index.get(p.startTime), index.get(p.endTime)]),
       points: c.points.map((p) => [index.get(p.time), p.kind, p.price]),
-      history: chanHistory(bars),
+      history: history.points,
+      divergences: history.divergences,
     },
   };
 }

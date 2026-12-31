@@ -31,14 +31,17 @@ def sample(values):
     return [[i, v] for i, v in enumerate(values) if i % 5 == 0 or i >= len(values) - 5]
 
 
-def chan_history(rows: list[dict]) -> list[list]:
-    out = []
+def chan_history(rows: list[dict]) -> tuple[list[list], list[list]]:
+    points, divergences = [], []
     for t in range(60, len(rows) + 1, 7):
-        view = rows[:t]
-        index = {r["time"]: i for i, r in enumerate(view)}
-        for p in chan.structure([SimpleNamespace(**r) for r in view])["points"]:
-            out.append([t, index[p["time"]], p["kind"], p["price"]])
-    return out
+        view = [SimpleNamespace(**r) for r in rows[:t]]
+        index = {b.time: i for i, b in enumerate(view)}
+        structure = chan.structure(view)
+        points += [[t, index[p["time"]], p["kind"], p["price"]] for p in structure["points"]]
+        d = chan.divergence(view, structure["strokes"])
+        if d:
+            divergences.append([t, d["side"], d["degree"], d["price_extended"], d["dif_pull"], d["dif_peak_shrink"], d["significant"]])
+    return points, divergences
 
 
 def snapshot(rows: list[dict]) -> dict:
@@ -51,6 +54,8 @@ def snapshot(rows: list[dict]) -> dict:
                                     low=r["low"], close=r["close"], volume=r["volume"]) for r in rows])
     structure = chan.structure([SimpleNamespace(**r) for r in rows])
     index = {r["time"]: i for i, r in enumerate(rows)}
+    history, divergences = chan_history(rows)
+    trend_line, trend = ind.supertrend(highs, lows, closes)
     return {
         "indicators": {
             "sma20": sample(ind.sma(closes, 20)),
@@ -63,6 +68,9 @@ def snapshot(rows: list[dict]) -> dict:
             "bb_lower": sample(bb_lo),
             "atr14": ind.atr(highs, lows, closes, 14),
             "return_21": ind.pct_return(closes, 21),
+            "td9": [[m["idx"], m["count"], m["side"], m["perfected"], m["run_max"]] for m in ind.td_setup(highs, lows, closes)],
+            "supertrend": sample(trend_line),
+            "supertrend_dir": [[i, d] for i, d in enumerate(trend) if i == 0 or d != trend[i - 1]],
         },
         "analysis": {
             "score": result.score,
@@ -75,7 +83,8 @@ def snapshot(rows: list[dict]) -> dict:
             "strokes": [[s["frm"]["idx"], s["to"]["idx"], s["dir"], s["area"]] for s in structure["strokes"]],
             "pivots": [[p["zg"], p["zd"], index[p["startTime"]], index[p["endTime"]]] for p in structure["pivots"]],
             "points": [[index[p["time"]], p["kind"], p["price"]] for p in structure["points"]],
-            "history": chan_history(rows),
+            "history": history,
+            "divergences": divergences,
         },
     }
 
