@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "id": "hl-monitor-2026-12-31T0213Z",
+  "kind": "routine",
+  "produced_at": "2026-12-31T02:13:43Z",
+  "asof_data": "2026-12-31",
+  "producer": {
+    "name": "hyperliquid-monitor",
+    "agent_role": "crowding-monitor",
+    "run_url": "https://github.com/Edwardwang66/stock-analysis/actions/runs/52884566420"
+  },
+  "alerts": [
+    {
+      "level": "info",
+      "code": "funding-extreme",
+      "message": "ONDO 资金费年化 -72%(OI $12M)——挤压/单边持仓信号。",
+      "tickers": [
+        "ONDO"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "funding-extreme",
+      "message": "BANANA 资金费年化 -51%(OI $1M)——挤压/单边持仓信号。",
+      "tickers": [
+        "BANANA"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "afterhours-proxy",
+      "message": "24/7 美股代理:SP500 永续 24h -1.04% (mark 7320.8,$216M/日)——盘后/周末缺口参考。",
+      "tickers": []
+    }
+  ],
+  "contribution": {
+    "type": "regime_update",
+    "summary": "HL 衍生品情报:24 流动永续持仓面,跨所错位 36,HIP-3 24/7 资产 139。"
+  },
+  "notes": "数据源 Hyperliquid 公开 info 接口;HIP-3 永续价为 mark 价,仅作参考,非证券报价。",
+  "signature": {
+    "alg": "HMAC-SHA256",
+    "key_id": "default",
+    "value": "81cfda6bcfd356b12d91622a7b5e02cf47fd45faa117021f51c52553f3d67ff9"
+  }
+}
