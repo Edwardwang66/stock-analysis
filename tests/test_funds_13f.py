@@ -45,7 +45,7 @@ def run(monkeypatch, tmp_path):
         output = tmp_path / "output"
         output.write_text("")
         monkeypatch.setenv("GITHUB_OUTPUT", str(output))
-        monkeypatch.setattr(funds_13f, "latest_13f", lambda cik: {"accession": accession, "filed": "2026-11-14", "asof": "2026-09-30"})
+        monkeypatch.setattr(funds_13f, "latest_13f", lambda cik: {"accession": accession, "filed": "2026-11-16", "asof": "2026-09-30"})
         monkeypatch.setattr(funds_13f, "get", lambda url: info_table(rows))
         assert funds_13f.main() == 0
         return json.loads((tmp_path / "funds" / "situational-awareness.json").read_text()), output.read_text().strip()
@@ -53,7 +53,7 @@ def run(monkeypatch, tmp_path):
 
 
 def test_unmapped_cusips_are_reported(run, capsys, tmp_path):
-    doc, _ = run("0002045724-26-000011", Q3 + [("SOME NEW CO", "999999999", 1000, 10, None)])
+    doc, _ = run("0000935836-26-000610", Q3 + [("SOME NEW CO", "999999999", 1000, 10, None)])
     assert doc["unmapped"] == {"999999999": "SOME NEW CO"}
     log = capsys.readouterr().out
     assert "::warning::" in log and "999999999" in log
@@ -63,8 +63,8 @@ def test_unmapped_cusips_are_reported(run, capsys, tmp_path):
 def test_same_filing_is_parsed_again_but_is_not_a_new_disclosure(run, monkeypatch):
     """补了对照表不必等下一季才生效;但同一份申报不能再当成新披露去开 Issue。"""
     monkeypatch.setitem(funds_13f.CUSIP_MAP, "778920306", "778920306")
-    first, output = run("0002045724-26-000011", Q3)
+    first, output = run("0000935836-26-000610", Q3)
     assert first["unmapped"] and output == "new_filing=true"
     monkeypatch.setitem(funds_13f.CUSIP_MAP, "778920306", "US:SHAZ")
-    again, output = run("0002045724-26-000011", Q3)
+    again, output = run("0000935836-26-000610", Q3)
     assert again["unmapped"] == {} and again["positions"][0]["ticker"] == "US:SHAZ" and output == "new_filing=false"
