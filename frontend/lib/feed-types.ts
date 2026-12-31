@@ -644,6 +644,7 @@ export interface PreipoPoint {
 export type PreipoHistory = PreipoPoint[];
 
 export interface FundPosition {
+  /** MARKET:CODE;没有对照代码时是 CUSIP,界面应显示 name */
   ticker: string;
   name: string;
   type: string;
@@ -657,14 +658,24 @@ export interface FundHoldings {
   fund: string;
   asof: string;
   filed: string;
+  /** 正股、Call、Put 各自成行,同一标的可以出现多次 */
   positions: FundPosition[];
+  /** 没有对照代码的 CUSIP → 发行人名称 */
+  unmapped?: Record<string, string>;
   manager?: string;
   note?: string;
   cik?: string;
   source?: string;
   accession?: string;
   summary?: {
+    /** 申报总值,正股市值与期权名义金额之和 */
     total_value: number;
+    /** 正股市值(美元) */
+    stock_value?: number;
+    /** 看涨期权的名义金额(标的市值,美元) */
+    call_notional?: number;
+    /** 看跌期权的名义金额(标的市值,美元) */
+    put_notional?: number;
     n_positions: number;
     themes?: string;
   };
