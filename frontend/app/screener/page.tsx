@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { getQuotes, type Quote } from "@/lib/datasource";
 import { getNotesIndex, getScreener, type NotesIndex, type ScreenerList } from "@/lib/feed";
 import { getRsHistory, getRsRanks, type RsHistoryDay, type RsTable } from "@/lib/feed";
-import { changePct, nearHighs, notesReady, rsMoves, sortItems, type SortKey as SK } from "@/lib/screener";
+import { changePct, highRank, nearHighs, notesReady, rsMoves, sortItems, type SortKey as SK } from "@/lib/screener";
 import { fmtDateTime, fmtTime, useTz } from "@/lib/timefmt";
 import { term, useT, type Key } from "@/lib/i18n";
 import { useUrlState } from "@/lib/urlState";
@@ -175,7 +175,7 @@ export default function ScreenerPage() {
                         return (
                           <>
                             <td className={k?.rs != null && k.rs >= 80 ? "up" : undefined}>{k?.rs ?? "—"}</td>
-                            <td className={k?.w52dd != null && k.w52dd >= -3 ? "up" : undefined}>
+                            <td className={highRank(k) >= -3 ? "up" : undefined}>
                               {k?.w52dd == null ? "—" : k.w52new ? t("screener.newHigh") : `${k.w52dd}%`}
                             </td>
                           </>

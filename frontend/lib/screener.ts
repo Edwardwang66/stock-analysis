@@ -8,11 +8,14 @@ type Ranks = RsTable["ranks"];
 /** 界面上显示的涨跌幅:有实时价就用实时的。排序与显示用同一个数。 */
 export const changePct = (item: ScreenerItem, live: Record<string, Quote>) => live[item.symbol]?.changePct ?? item.change_pct;
 
+/** 「距 52 周高」的次序:当天创新高的在前(收盘可能已回落几个点),其余从近到远,没有数据的最后。 */
+export const highRank = (k?: Ranks[string]) => (k?.w52new ? 100 : 0) + (k?.w52dd ?? -999);
+
 export function sortItems(items: ScreenerItem[], key: SortKey, asc: boolean, ranks: Ranks, live: Record<string, Quote>): ScreenerItem[] {
   const value = (x: ScreenerItem): number => {
     switch (key) {
       case "rs": return ranks[x.symbol]?.rs ?? -1;
-      case "w52": return ranks[x.symbol]?.w52dd ?? -999;
+      case "w52": return highRank(ranks[x.symbol]);
       case "pct": return changePct(x, live);
       case "rsi": return x.rsi14;
       default: return x.score;
@@ -33,14 +36,14 @@ export function rsMoves(history: RsHistoryDay[]) {
   return { moves, sessions: history.length - 1 - from, since: history[from].date };
 }
 
-/** 距 52 周最高价 3% 以内的成分:当天创新高的在前(收盘可能已回落一两个点),其余从近到远。 */
+/** 收盘距 52 周最高价 3% 以内的成分。 */
 export function nearHighs(ranks: Ranks) {
   return Object.entries(ranks)
     .flatMap(([sym, v]) => (!v.extra && v.w52dd != null && v.w52dd >= -3 ? [{ sym, dd: v.w52dd, isNew: !!v.w52new, rs: v.rs }] : []))
-    .sort((a, b) => +b.isNew - +a.isNew || b.dd - a.dd);
+    .sort((a, b) => highRank(ranks[b.sym]) - highRank(ranks[a.sym]));
 }
 
-/** 这一天的解读汇总写好了没有:最近一轮解读不早于清单日期。旧索引没有 batch,用条目里最大的 date。 */
+/** 这一天的解读汇总写好了没有:最近一轮解读不早于清单日期。旧索引没有 batch,条目的 date 是运行时的 UTC 日期,比清单晚一天。 */
 export function notesReady(index: NotesIndex, date: string): boolean {
-  return (index.batch ?? index.symbols.reduce((max, n) => (n.date > max ? n.date : max), "")) >= date;
+  return index.batch ? index.batch >= date : index.symbols.some((n) => n.date > date);
 }

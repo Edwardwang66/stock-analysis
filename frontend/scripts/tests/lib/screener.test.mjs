@@ -22,6 +22,13 @@ test("按 RS 与距高点排序,没有数据的排在最后", () => {
   assert.deepEqual(sortItems(items, "w52", false, ranks, {}).map((x) => x.symbol), ["B", "A", "C"]);
 });
 
+test("按距高点排序时,写「新高」的都排在前面,哪怕收盘已回落得比别人多", () => {
+  const items = [item("NEAR", 0), item("NONE", 0), item("PULLED_BACK", 0), item("NEW", 0)];
+  const ranks = { NEAR: { w52dd: -0.9, w52new: false }, PULLED_BACK: { w52dd: -3.8, w52new: true }, NEW: { w52dd: -0.5, w52new: true } };
+  assert.deepEqual(sortItems(items, "w52", false, ranks, {}).map((x) => x.symbol), ["NEW", "PULLED_BACK", "NEAR", "NONE"]);
+  assert.deepEqual(sortItems(items, "w52", true, ranks, {}).map((x) => x.symbol), ["NONE", "NEAR", "PULLED_BACK", "NEW"]);
+});
+
 test("迁移榜:天数是首尾之间的交易日数,不是历史总长度", () => {
   const history = Array.from({ length: 40 }, (_, i) => ({ date: `d${i}`, rs: { UP: i, DOWN: 80 - i, FLAT: 50 + (i % 2) } }));
   const moved = rsMoves(history);
@@ -44,9 +51,9 @@ test("新高接近榜:新高看盘中最高价并排在前面,池外自选不进
 });
 
 test("解读汇总:最近一轮解读不早于清单日期才算写好", () => {
-  const symbols = [{ date: "2026-12-29" }, { date: "2026-12-30" }];
+  const symbols = [{ date: "2026-12-30" }, { date: "2026-12-31" }];
   assert.equal(notesReady({ batch: "2026-12-30", symbols }, "2026-12-30"), true);
   assert.equal(notesReady({ batch: "2026-12-30", symbols }, "2026-12-31"), false);
-  assert.equal(notesReady({ symbols }, "2026-12-30"), true);            // 没有 batch 的旧索引
+  assert.equal(notesReady({ symbols }, "2026-12-30"), true);            // 没有 batch 的旧索引:12-31 的条目写的是 12-30 的清单
   assert.equal(notesReady({ symbols }, "2026-12-31"), false);
 });
