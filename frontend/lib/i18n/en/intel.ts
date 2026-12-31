@@ -45,7 +45,7 @@ const intel = {
     crowdingAlert: "Crowding alert",
     spyAbove200: "SPY above 200-day MA", yes: "Yes ✓", no: "No ✗",
     spyVol: "SPY 20-day annualized vol",
-    breadth: "Breadth (% above 50-day MA)",
+    breadth: "Breadth (large-cap sample above its 50-day MA)",
     crowding: "Crowding proxy (avg correlation)",
     dispersion: "Residual dispersion",
   },

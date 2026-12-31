@@ -24,6 +24,9 @@ ROLLING_WINDOW = 250   # 滚动识别时每天只看最近这么多根,约一年
 MAX_LAG = 5            # 买卖点距信号日超过这么多根就不算「新出现」(多半是窗口滑动造成的重算差异)
 
 
+KIND_ZH = {"1B": "一买", "2B": "二买", "3B": "三买", "1S": "一卖", "2S": "二卖", "3S": "三卖"}
+
+
 def merge_inclusion(bars) -> list[dict]:
     out: list[dict] = []
     for i, b in enumerate(bars):

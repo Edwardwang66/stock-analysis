@@ -158,7 +158,7 @@ export const getChanStats = () => fetchJson<ChanStatsDoc>("signals/chan-stats.js
 // 最近几根日线内确认的缠论买卖点(daily_screener 每个交易日更新,全部列出)
 export const getChanActive = () => fetchJson<ChanActiveDoc>("signals/chan-active.json");
 
-// stance 历史(daily-digest 追加维护 30 天;翻转检测与个股轨迹同源)
+// 立场历史(个股解读任务每轮追加,保留 30 轮;日报的立场变化与个股轨迹同源)
 export const getStanceHistory = () => fetchJson<StanceDay[]>("stock-notes/stance-history.json");
 
 export const getIndex = () => fetchJson<FeedIndex>("index.json");

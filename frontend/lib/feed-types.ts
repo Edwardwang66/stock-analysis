@@ -307,7 +307,7 @@ export interface StanceDay {
   stances: Record<string, string>;
 }
 
-/** 近 30 天的立场历史(daily_digest.py)。 */
+/** 近 30 轮个股解读的立场(stock_notes.py)。 */
 export type StanceHistory = StanceDay[];
 
 /** 最近一次个股解读任务的模型用量与按标价估算的费用。 */

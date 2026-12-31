@@ -46,7 +46,7 @@ const zh: Shape<typeof intel> = {
     crowdingAlert: "拥挤告警",
     spyAbove200: "SPY 在 200 日均线上", yes: "是 ✓", no: "否 ✗",
     spyVol: "SPY 20 日年化波动",
-    breadth: "广度(50 日线上占比)",
+    breadth: "广度(大盘股样本在 50 日线上方的占比)",
     crowding: "拥挤代理(平均相关)",
     dispersion: "残差离散度",
   },
