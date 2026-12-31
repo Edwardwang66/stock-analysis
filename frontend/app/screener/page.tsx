@@ -114,7 +114,7 @@ export default function ScreenerPage() {
       )}
 
       {data?.date && notes && (
-        <div className="hint" style={{ background: "var(--accent-soft)", borderColor: "color-mix(in srgb, var(--accent) 35%, transparent)" }}>
+        <div className="hint mb-4" style={{ background: "var(--accent-soft)", borderColor: "color-mix(in srgb, var(--accent) 35%, transparent)" }}>
           🤖 {t("screener.report.label")}
           {notesReady(notes, data.date) ? (
             <>
