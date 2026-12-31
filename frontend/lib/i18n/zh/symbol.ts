@@ -16,7 +16,6 @@ const zh: Shape<typeof symbol> = {
     source: "来源",
   },
   ext: {
-    at: "{time}({tz})",
     vsClose: "较今日收盘",
     vsPrevClose: "较昨收",
     noOvernight: "免费源无夜盘",
@@ -32,7 +31,7 @@ const zh: Shape<typeof symbol> = {
     set: "设置",
     triggered: "{target}(已触发)",
     remove: "删除提醒",
-    hint: "高于/低于目标价时通知(看板页打开时检查,约 30s 一轮)",
+    hint: "高于/低于目标价时通知(首页或提醒页打开时检查,约 30s 一轮)",
   },
   chart: {
     daily: "日线",

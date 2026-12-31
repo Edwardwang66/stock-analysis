@@ -29,7 +29,7 @@ export default function Home() {
 
   const { tab, pickTab, phone, ready: prefsReady, sortMode, pickSort, cloudOpen, toggleCloud } = useHomePrefs();
   const { refreshId, refresh } = useRefreshTick();
-  const { liveEvents, firedAlerts, dismissAlerts, feedStale } = useHomeNotices(refreshId, night);
+  const { liveEvents, firedAlerts, dismissAlerts, feedStale } = useHomeNotices(refreshId);
   const { history, fng, idxList, idxQuotes } = useHomeIndices(night.usClosed);
   const {
     watch, cloudWatch, baseSymbols, allVisibleSymbols, quotes, errors, loadingQuotes, lastUpdated, retryOne,

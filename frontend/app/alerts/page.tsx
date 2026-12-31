@@ -2,13 +2,13 @@
 // ⏰ 告警中心:价格提醒统一管理(纯前端 localStorage;闭市时夜盘永续价也参与触发)。
 import Link from "next/link";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { addAlert, checkAlerts, clearTriggered, restoreAlerts, getAlerts, notify, removeAlert, type PriceAlert } from "@/lib/alerts";
+import { clearTriggered, createAlert, restoreAlerts, getAlerts, pollAlerts, removeAlert, type PriceAlert } from "@/lib/alerts";
 import { getQuotes, type Quote } from "@/lib/datasource";
 import { nameOf } from "@/lib/markets";
 import { useLang, useT } from "@/lib/i18n";
 import { useNightQuotes } from "@/lib/nightquotes";
-import { marketStatus } from "@/lib/marketstatus";
 import { normalizeSymbol } from "@/lib/symbols";
+import { fmtDateTime, useTz } from "@/lib/timefmt";
 import { toast } from "@/lib/toast";
 import { EmptyState } from "@/components/ui/State";
 import SymbolHint from "@/components/ui/SymbolHint";
@@ -16,11 +16,13 @@ import SymbolHint from "@/components/ui/SymbolHint";
 export default function AlertsPage() {
   const lang = useLang();
   const t = useT();
+  const tz = useTz();
   const night = useNightQuotes();
   const [list, setList] = useState<PriceAlert[]>([]);
   const [quotes, setQuotes] = useState<Record<string, Quote | null>>({});
   const [sym, setSym] = useState("");
   const [target, setTarget] = useState("");
+  const [saving, setSaving] = useState(false);
 
   const refresh = () => setList(getAlerts());
   useEffect(() => {
@@ -39,31 +41,27 @@ export default function AlertsPage() {
     const id = window.setInterval(() => { if (!document.hidden) load(); }, 30_000);
     return () => { alive = false; window.clearInterval(id); };
   }, [list]);
-  // 本页也参与触发检查(开着告警页守盘的场景;与首页 30s 循环互不冲突,一次性触发有 triggeredAt 防重)
+  // 本页也参与触发检查(开着告警页守盘的场景),与首页同一套逻辑。定时器不能依赖 quotes:
+  // 报价每到一只就重来一次,30 秒永远走不完。
   useEffect(() => {
-    const id = window.setInterval(() => {
-      if (document.hidden) return;
-      const prices: Record<string, number | null | undefined> = {};
-      for (const [k, v] of Object.entries(quotes)) prices[k] = v?.price;
-      for (const a of getAlerts()) {
-        const nq = night.map[a.symbol];
-        if (nq && !marketStatus(a.symbol.split(":")[0]).open) prices[a.symbol] = nq.mark;
-      }
-      const fired = checkAlerts(prices);
-      if (fired.length) notify(fired, (s2: string) => nameOf(s2, lang));
-    }, 30_000);
+    const check = () => { if (!document.hidden) pollAlerts(); };
+    check();
+    const id = window.setInterval(check, 30_000);
     return () => window.clearInterval(id);
-  }, [quotes, night, lang]);
+  }, []);
 
   const active = useMemo(() => list.filter((a) => !a.triggeredAt), [list]);
   const fired = useMemo(() => list.filter((a) => a.triggeredAt).sort((a, b) => (b.triggeredAt ?? 0) - (a.triggeredAt ?? 0)), [list]);
 
   const resolved = normalizeSymbol(sym);
-  const canAdd = resolved != null && Number(target) > 0;
-  const add = (e: FormEvent) => {
+  const canAdd = resolved != null && Number(target) > 0 && !saving;
+  const add = async (e: FormEvent) => {
     e.preventDefault();
-    if (!resolved || !(Number(target) > 0)) return;
-    addAlert(resolved, Number(target), quotes[resolved]?.price ?? null);
+    if (!resolved || !canAdd) return;
+    setSaving(true);
+    const created = await createAlert(resolved, Number(target));
+    setSaving(false);
+    if (!created) { toast(t("alerts.create.noPrice", { symbol: resolved }), { tone: "error" }); return; }
     toast(t("alerts.create.added", { symbol: resolved, target }), { tone: "success" });
     setSym(""); setTarget("");
   };
@@ -94,7 +92,7 @@ export default function AlertsPage() {
         </td>
         <td className="muted text-sm">
           {a.triggeredAt
-            ? t("alerts.list.fired", { price: String(a.triggeredPrice), time: new Date(a.triggeredAt).toLocaleString() })
+            ? t("alerts.list.fired", { price: String(a.triggeredPrice), time: fmtDateTime(a.triggeredAt, tz) })
             : t("alerts.list.watching")}
         </td>
         <td><button type="button" className="linklike c-red" onClick={() => remove(a)}

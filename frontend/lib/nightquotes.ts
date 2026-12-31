@@ -51,15 +51,20 @@ export function build(d: CryptoState | null): Omit<NightBoard, "usClosed"> {
   return { map, indices: d.equity_perps.indices ?? [], updatedAt: d.updated_at ?? null };
 }
 
-/** 全站夜盘 hook:美股闭市时 map 才有意义;开市时各处应展示正股实价。 */
+/** 当前的夜盘板:美股闭市时 map 才有意义;开市时各处应展示正股实价。 */
+export async function getNightBoard(): Promise<NightBoard> {
+  const usClosed = !marketStatus("US").open;
+  return { ...build(await fetchShared()), usClosed };
+}
+
+/** 全站夜盘 hook,每分钟更新一次。 */
 export function useNightQuotes(): NightBoard {
   const [board, setBoard] = useState<NightBoard>(EMPTY);
   useEffect(() => {
     let alive = true;
     const load = async () => {
-      const usClosed = !marketStatus("US").open;
-      const d = await fetchShared();
-      if (alive) setBoard({ ...build(d), usClosed });
+      const next = await getNightBoard();
+      if (alive) setBoard(next);
     };
     load();
     const id = window.setInterval(() => { if (!document.hidden) load(); }, 60_000);

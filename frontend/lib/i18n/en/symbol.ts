@@ -14,7 +14,6 @@ const symbol = {
     source: "source",
   },
   ext: {
-    at: "{time} {tz}",
     vsClose: "vs today's close",
     vsPrevClose: "vs prev close",
     noOvernight: "free feeds have no overnight session",
@@ -30,7 +29,7 @@ const symbol = {
     set: "Set",
     triggered: "{target} (triggered)",
     remove: "Remove alert",
-    hint: "Notifies when price crosses the target (checked about every 30s while the board page is open)",
+    hint: "Notifies when price crosses the target (checked about every 30s while the home or alerts page is open)",
   },
   chart: {
     daily: "Daily",
