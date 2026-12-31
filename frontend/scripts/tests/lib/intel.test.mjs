@@ -14,7 +14,7 @@ test("以十亿美元计的估值不能当成股价", () => {
 test("13F 持仓类型按当前语言显示", () => {
   const label = (lang, type) => holdingLabel((key) => translate(lang, key), type);
   assert.deepEqual(["股票", "Call", "Put(看空)"].map((x) => label("en", x)), ["Stock", "Call", "Put"]);
-  assert.deepEqual(["股票", "Call", "Put(看空)"].map((x) => label("zh", x)), ["正股", "看涨期权", "看跌期权"]);
+  assert.deepEqual(["股票", "Call", "Put(看空)"].map((x) => label("zh", x)), ["正股", "看涨", "看跌"]);
 });
 
 test("走势卡的涨跌用随配色对调的 --up/--down,不用状态色", () => {
