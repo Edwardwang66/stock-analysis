@@ -15,7 +15,8 @@ LLM 接入后只需替换「提案器」(propose_candidates),门控管线不变�
 
 六门控(对齐 §6.2.3;在 train 段执行,holdout 仅一次终检):
   ① 预注册预算:1 项式穷举 40 条 + 2 项式抽样 264 条,N=304 全部计数
-  ② 增量正交 IC:对现有 4 因子(mom_12_1/reversal/hi52/lowvol)横截面回归取残差后的 IC
+  ② 增量正交 IC:对现有 4 因子(mom_12_1/reversal/hi52/lowvol)横截面回归取残差后的 IC;
+     与它们共线的候选(有一期残差只剩舍入误差)直接剔除,仍占 N 的名额
   ③ 多重检验:Benjamini-Yekutieli 相依 FDR(q<0.10)+ |t|≥3
   ④ 广度:报告 IC 序列有效期数(特征值参与率版未实现,诚实标注)
   ⑤ 经济机制:每个 terminal 携带事前假设文本(机器组装,弱假设,如实标注)
@@ -199,6 +200,7 @@ def _transform(x: np.ndarray, T: str) -> np.ndarray:
 def score_candidate(c: dict, cross: list[dict], idx: list[int]) -> dict:
     """在 idx 指定的期上算:正交残差 IC 序列、decile L/S 净收益序列。"""
     ics, ls_net, prev_top = [], [], None
+    left = np.inf                               # 各期残差占原信号的最小比例
     for j in idx:
         cs = cross[j]
         s = np.zeros_like(cs["fwd"])
@@ -208,6 +210,7 @@ def score_candidate(c: dict, cross: list[dict], idx: list[int]) -> dict:
         X = np.vstack([np.ones_like(s)] + [fx.zscore(cs["b"][k]) for k in BASE_FACTORS]).T
         coef, *_ = np.linalg.lstsq(X, s, rcond=None)
         resid = s - X @ coef
+        left = min(left, float(resid.std() / s.std()))
         ics.append(fx.spearman(resid, cs["fwd"]))
         # decile L/S 净收益(门控⑥)
         order = np.argsort(resid)
@@ -227,7 +230,10 @@ def score_candidate(c: dict, cross: list[dict], idx: list[int]) -> dict:
     net_ir = float(ls.mean() / ls.std(ddof=1)) if len(ls) > 2 and ls.std(ddof=1) > 0 else float("nan")
     return {"ic": ic_mean, "t": t_stat, "n": n, "net_ir_per_period": net_ir,
             "net_ann": float(ls.mean() * (252 / H)) if len(ls) else float("nan"),
-            "ls_series": ls}
+            "ls_series": ls,
+            # z(r21)、z(vol63) 就是基因子 reversal、lowvol,z(hi52) 有近一半的期与基因子完全相同:残差只有 1e-14 量级的
+            # 舍入误差,拿它排序得到的 IC 是噪声,股票换个顺序 t 值就变(实测 304 条里有 11 条,其余最小比例 0.087)
+            "collinear": left < 1e-9}
 
 
 def by_fdr(pvals: np.ndarray, q=0.10) -> np.ndarray:
@@ -262,8 +268,10 @@ def main():
     import math
     for c in cands:
         c["train"] = score_candidate(c, cross, train_idx)
-    # 门控③:BY-FDR over 全部 N
-    ts = np.asarray([abs(c["train"]["t"]) for c in cands])
+    dropped = [c["expr"] for c in cands if c["train"]["collinear"]]
+    print(f"剔除 {len(dropped)} 条与现有因子共线的候选: {dropped}")
+    # 门控③:BY-FDR over 全部 N(共线的按 t=0、p=1 计入)
+    ts = np.asarray([0.0 if c["train"]["collinear"] else abs(c["train"]["t"]) for c in cands])
     ns = np.asarray([max(c["train"]["n"], 3) for c in cands])
     pvals = np.asarray([2 * (1 - 0.5 * (1 + math.erf(t / math.sqrt(2)))) for t in ts])
     sig = by_fdr(pvals, q=0.10)
@@ -271,6 +279,8 @@ def main():
     results = []
     for i, c in enumerate(cands):
         tr = c["train"]
+        if tr["collinear"]:
+            continue
         gates = {
             "g1_budget": True,                                  # 预算预注册(本文件)
             "g2_orth_ic": bool(np.isfinite(tr["ic"]) and abs(tr["ic"]) > 0),
@@ -328,7 +338,8 @@ def main():
                              "summary": f"本仓公式因子工厂实跑:预注册 N={len(cands)},"
                                         f"{n_pass} 过 train 门控,{n_shadow} 过 holdout 终检进 shadow。"},
             "notes": "非 LLM 预算化搜索(穷举+种子抽样),无记忆性前视;广度门(④)未实现,假设(⑤)为机器生成弱先验。"
-                     " 全部试验次数已计入 FDR。LLM 接入只替换提案器,门控管线不变。",
+                     " 全部试验次数已计入 FDR。LLM 接入只替换提案器,门控管线不变。"
+                     + (f" 另有 {len(dropped)} 条与现有因子共线(回归残差只剩舍入误差,|t| 没有意义),已剔除:{'、'.join(dropped)}。" if dropped else ""),
         }
         res = fl.publish_report(report, secret=os.environ.get("FEED_HMAC_SECRET"))
         print("\nfeed 发布:", "OK" if res["ok"] else res["errors"])

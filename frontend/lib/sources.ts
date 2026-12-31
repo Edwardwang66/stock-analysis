@@ -17,6 +17,7 @@ export const SOURCES: DataSource[] = [
   // —— 已接入 ——
   { id: "binance", name: "Binance (data-api.binance.vision)", market: "crypto", cors: "✅", key: "none", status: "live" },
   { id: "yahooChart", name: "Yahoo Finance chart", market: "usHkCn", cors: "❌", key: "none", status: "live" },
+  { id: "yahooSearch", name: "Yahoo search", market: "all", cors: "❌", key: "none", status: "live" },
   { id: "secEdgar", name: "SEC EDGAR XBRL", market: "us", cors: "❌", key: "none", status: "live" },
   { id: "frankfurter", name: "Frankfurter (ECB)", market: "fx", cors: "✅", key: "none", status: "live" },
   { id: "okx", name: "OKX", market: "crypto", cors: "✅", key: "none", status: "live" },
@@ -26,9 +27,8 @@ export const SOURCES: DataSource[] = [
 
   // —— 可接入(已验证,后续接) ——
   { id: "coinGecko", name: "CoinGecko", market: "crypto", cors: "✅", key: "none", status: "available" },
-  { id: "yahooSearch", name: "Yahoo search", market: "all", cors: "❌", key: "none", status: "available" },
   { id: "yahooSpark", name: "Yahoo spark", market: "usHkCn", cors: "❌", key: "none", status: "available" },
-  { id: "kraken", name: "Kraken", market: "crypto", cors: "❌", key: "none", status: "available" },
+  { id: "kraken", name: "Kraken", market: "crypto", cors: "✅", key: "none", status: "available" },
   { id: "alphaVantage", name: "AlphaVantage", market: "usFx", cors: "✅", key: "free", status: "available" },
   { id: "finnhub", name: "Finnhub", market: "us", cors: "✅", key: "free", status: "available" },
 

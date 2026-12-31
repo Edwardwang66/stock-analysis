@@ -374,6 +374,7 @@ jobs:
         with:
           deps: "false"
       - name: 检查/解析 13F
+        id: parse
         env:
           SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
         run: python -m stock_core.jobs.funds_13f
@@ -381,8 +382,9 @@ jobs:
         id: publish
         run: |
           python -m stock_core.feed.publish publish --author "funds-13f[bot]" -m "funds: 13F 持仓更新 $(date -u +%F)" feed/funds
+      # 每次都重新解析最新一期,内容有变化不等于有新披露
       - name: 新披露开 Issue
-        if: steps.publish.outputs.published == 'true'
+        if: steps.publish.outputs.published == 'true' && steps.parse.outputs.new_filing == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

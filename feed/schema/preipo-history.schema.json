@@ -10,7 +10,7 @@
       "required": ["at", "marks"],
       "properties": {
         "at": {"type": "string"},
-        "marks": {"type": "object", "additionalProperties": {"type": "number"}}
+        "marks": {"type": "object", "additionalProperties": {"type": "number"}, "description": "永续标记价。OPENAI 是以十亿美元计的公司估值,其余是美元价格或指数点位"}
       },
       "additionalProperties": true
     }

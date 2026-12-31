@@ -3,11 +3,13 @@ import { createElement, Fragment, type ReactNode } from "react";
 
 import type { Key, T } from "@/lib/i18n";
 
-// 情报页的红绿表示状态(正常 / 异常),不是涨跌,所以用固定的状态色,不随涨跌配色对调
+// 状态(正常 / 异常)的颜色,固定不变。涨跌另用 --up/--down,会随设置里的涨跌配色对调
 export const UP = "var(--green)", DOWN = "var(--red)", WARN = "var(--warn)", MUT = "var(--muted)";
 
 export const pct = (x?: number | null, d = 1) => (x == null ? "—" : `${(x * 100).toFixed(d)}%`);
 export const num = (x?: number | null, d = 2) => (x == null ? "—" : x.toFixed(d));
+/** 以十亿美元计的公司估值:1485.1 → $1.485T。 */
+export const valuation = (bn: number) => (bn >= 1000 ? `$${(bn / 1000).toFixed(3)}T` : `$${bn.toFixed(1)}B`);
 
 /** 市场状态(regime)的颜色与文案键。 */
 export const REGIME: Record<string, { c: string; label: Key }> = {
@@ -33,6 +35,10 @@ export const levelLabel = enumLabel({
 });
 export const decisionLabel = enumLabel({
   accept: "intel.decision.accept", shadow: "intel.decision.shadow", reject: "intel.decision.reject",
+});
+/** 13F 持仓的类型(feed 里的标识词)。 */
+export const holdingLabel = enumLabel({
+  "股票": "intel.fund.stock", "Call": "intel.fund.call", "Put(看空)": "intel.fund.put", // i18n-ignore: 标识词
 });
 export const contribTypeLabel = enumLabel({
   signal_refresh: "intel.contribType.signalRefresh", new_factor: "intel.contribType.newFactor",

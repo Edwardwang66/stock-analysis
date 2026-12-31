@@ -59,7 +59,8 @@
           "gap_pct": {"type": "number", "description": "永续标记价相对 prev_close 的涨跌(%)"},
           "kind": {"type": "string"},
           "mark": {"type": "number"},
-          "funding_apr": {"type": ["number", "null"]}
+          "unit": {"enum": ["usd_bn"], "description": "mark 以十亿美元计的公司估值;没有这一项的按美元或指数点位"},
+          "funding_apr": {"type": ["number", "null"], "description": "年化资金费(小数,0.05 即 5%)"}
         },
         "additionalProperties": true
       }

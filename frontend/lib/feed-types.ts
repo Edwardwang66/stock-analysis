@@ -525,6 +525,9 @@ export interface OvernightDoc {
     gap_pct?: number;
     kind?: string;
     mark?: number;
+    /** mark 以十亿美元计的公司估值;没有这一项的按美元或指数点位 */
+    unit?: "usd_bn";
+    /** 年化资金费(小数,0.05 即 5%) */
     funding_apr?: number | null;
   })[];
   note?: string;
@@ -555,10 +558,16 @@ export interface EventHeatDoc {
 export interface HlAsset {
   symbol: string;
   mark: number;
+  /** mark 以十亿美元计的公司估值;没有这一项的按美元或指数点位 */
+  unit?: "usd_bn";
+  /** 对应的真实上市代码,如 US:SOXL、KR:005930;没有这一项的没有对应正股,不能按同名链接 */
+  listing?: string;
   vol24h_usd: number;
   dex?: string;
   kind?: string;
+  /** 24 小时涨跌(小数),包含上一个正式盘 */
   chg24h?: number | null;
+  /** 年化资金费(小数) */
   funding_apr?: number;
 }
 
@@ -576,29 +585,49 @@ export interface CryptoState {
   updated_at: string;
   source: string;
   crypto?: {
+    /** 这一块的取数时间;取数失败沿用旧快照时早于 updated_at */
+    at?: string;
+    /** 在交易的永续数,不含已下架的 */
     n_perps: number;
+    /** 24 小时成交额超过 500 万美元的永续数,下面的占比与未平仓量只统计它们 */
     n_liquid: number;
+    /** 资金费为正的占比(小数);多数币没有溢价时也收默认费率,不能当成看多 */
     pct_positive_funding: number;
+    /** 资金费高于默认值(每小时 0.00125%)的占比(小数),即有人付费做多 */
+    pct_above_default_funding?: number;
+    /** 资金费为负的占比(小数),即有人付费做空 */
+    pct_negative_funding?: number;
     total_oi_usd: number;
+    /** 各币未平仓金额(美元),供下一次快照比较 */
+    oi_by_coin?: Record<string, number>;
     funding_extremes: HlCoinBrief[];
+    /** 付费做多或付费做空的占比超过 85%,或未平仓量变化超过 15% */
     crowding_flag: boolean;
     btc?: HlCoinBrief;
     eth?: HlCoinBrief;
+    /** 两次快照都在榜的币的未平仓金额变化(小数) */
     oi_change_since_last?: number | null;
+    /** oi_change_since_last 与哪个时刻的快照比较 */
+    oi_change_since?: string | null;
   } | null;
   venues?: {
+    /** 这一块的取数时间 */
+    at?: string;
+    /** 在交易、且 Hyperliquid 与 Binance 都有报价的币数 */
     n_compared: number;
     n_dislocated: number;
     threshold_apr: number;
     top: {
       coin: string;
+      /** 年化资金费(小数),按各自的结算间隔换算,下同 */
       hl_apr: number;
       binance_apr: number;
       spread_apr: number;
     }[];
   } | null;
   equity_perps?: {
-    dexes_alive: string[];
+    /** 这一块的取数时间;取数失败沿用旧快照时早于 updated_at */
+    at?: string;
     n_assets: number;
     indices: HlAsset[];
     stocks: HlAsset[];
@@ -611,6 +640,7 @@ export interface CryptoState {
 
 export interface PreipoPoint {
   at: string;
+  /** 永续标记价。OPENAI 是以十亿美元计的公司估值,其余是美元价格或指数点位 */
   marks: Record<string, number>;
 }
 
@@ -618,12 +648,12 @@ export interface PreipoPoint {
 export type PreipoHistory = PreipoPoint[];
 
 export interface FundPosition {
+  /** MARKET:CODE;没有对照代码时是 CUSIP,界面应显示 name */
   ticker: string;
   name: string;
   type: string;
   value: number;
   shares: number;
-  theme?: string;
 }
 
 /** 跟踪基金的 13F 持仓(funds_13f.py)。 */
@@ -631,16 +661,25 @@ export interface FundHoldings {
   fund: string;
   asof: string;
   filed: string;
+  /** 正股、Call、Put 各自成行,同一标的可以出现多次 */
   positions: FundPosition[];
+  /** 没有对照代码的 CUSIP → 发行人名称 */
+  unmapped?: Record<string, string>;
   manager?: string;
   note?: string;
   cik?: string;
   source?: string;
   accession?: string;
   summary?: {
+    /** 申报总值,正股市值与期权名义金额之和 */
     total_value: number;
+    /** 正股市值(美元) */
+    stock_value?: number;
+    /** 看涨期权的名义金额(标的市值,美元) */
+    call_notional?: number;
+    /** 看跌期权的名义金额(标的市值,美元) */
+    put_notional?: number;
     n_positions: number;
-    themes?: string;
   };
 }
 

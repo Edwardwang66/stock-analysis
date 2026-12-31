@@ -1,9 +1,9 @@
 """Hyperliquid 衍生品情报监控 —— 用 HL 公开接口补系统的实时信息缺口。
 
 接口与用途(全部免 key、POST https://api.hyperliquid.xyz/info):
-  metaAndAssetCtxs            主 DEX 230 永续:funding/OI/premium/markPx/24h量
+  metaAndAssetCtxs            主 DEX 永续:funding/OI/premium/markPx/24h量
                               → 加密持仓面/拥挤度(设计文档 §7.2:拥挤是尾部风险信号)
-  metaAndAssetCtxs + dex=...  HIP-3 builder DEX:**24/7 合成美股/指数/大宗/私有公司永续**
+  metaAndAssetCtxs + dex=xyz  HIP-3 builder DEX:**24/7 合成美股/指数/大宗/私有公司永续**
                               → 美股盘后/周末价格发现(xyz:SP500 日成交 ~$7亿)
   predictedFundings           Binance/HL/Bybit 同资产预测资金费并排 → 跨所错位计数
 
@@ -28,13 +28,34 @@ from stock_core.feed import lib as fl  # noqa: E402
 URL = "https://api.hyperliquid.xyz/info"
 STATE_PATH = os.path.join(fl.FEED, "crypto", "state.json")
 
-# 关注的 builder DEX(2026-06 实测;探测失败自动跳过)
-EQUITY_DEXES = ["xyz", "cash", "flx", "km", "vntl"]
-INDEX_NAMES = {"SP500", "XYZ100", "US500", "USTECH", "USA500", "USA100", "MAG7", "INFOTECH"}
-PRIVATE_NAMES = {"SPACEX", "OPENAI", "ANTHROPIC"}
-COMMODITY_NAMES = {"CL", "SILVER", "BRENTOIL", "WTI", "GOLD", "GAS", "OIL", "WHEAT", "USOIL",
-                   "COPPER", "NATGAS", "PLATINUM"}
+# 关注的 builder DEX。cash、flx、km、vntl 的合约已全部下架(2026-12-31 核对)
+EQUITY_DEX = "xyz"
+INDEX_NAMES = {"SP500", "XYZ100", "JP225", "KR200", "NIFTY"}      # XYZ100 就是纳指 100
+COMMODITY_NAMES = {"BRENTOIL", "CL", "COPPER", "GOLD", "HO", "NATGAS", "PALLADIUM", "PLATINUM", "SILVER"}
+FX_NAMES = {"EUR", "GBP", "JPY"}
+# 标记价是以十亿美元计的公司估值(接口 perpAnnotation 写明),不是股价。同类的还有 THINK、KALSHI 等 12 个,没有跟踪:
+# 日成交只有 2 千到 21 万美元(2026-12-31),进不了下面只取前十的 stocks;真进去了,运行日志会提醒没有登记对应正股
+PRIVATE_NAMES = {"OPENAI"}
+
+# 永续代码 → 真实上市代码。逐条按 trade.xyz 的合约规格登记,并核对过标记价与正股价(按汇率折算)同量级。
+# 不在表里的没有对应正股,或正股在本站不支持的市场(RELIANCE、JIO 在印度)。不能按同名去猜:EUR 是汇率,
+# RAMP 是未上市公司的估值,US:RAMP 却是 LiveRamp。
+LISTINGS = {code: f"US:{code}" for code in (
+    "AAOI AAPL ACN AMAT AMD AMZN ANT APP ARM ASML AVGO BABA BB BE BIRD BMNR BOT BX CBRS COHR COIN COST CRCL CRWD "
+    "CRWV CVX DELL DKNG DRAM EBAY EWJ EWT EWY EWZ GEV GLW GME GOOGL HIMS HOOD IBM ICE INTC IREN KORU KRE KSTR LITE "
+    "LLY LRCX LYTE MAGS MELI META MRNA MRVL MSFT MSTR MU MUU NBIS NCLD NET NFLX NOK NOW NU NVDA ORCL PANW PLTR QCOM "
+    "QNT RBLX RDDT RIVN RKLB SHAZ SKHY SMCI SMH SNDK SNOW SNXX SOXL SOXS SPCX STRC STX TLT TQQQ TSLA TSM TTWO TWST "
+    "U UMC URNM USAR WDC WULF XBI XLE ZM").split()}
+LISTINGS |= {
+    "PURRDAT": "US:PURR", "SKHX": "KR:000660", "SMSN": "KR:005930", "HYUNDAI": "KR:005380",
+    "TENCENT": "HK:0700", "MINIMAX": "HK:0100", "ZHIPU": "HK:2513", "SHEIN": "HK:0625",
+    "SOFTBANK": "JP:9984", "KIOXIA": "JP:285A", "ADVANTEST": "JP:6857", "IBIDEN": "JP:4062",
+    "CXMT": "CN:688825", "UNITREE": "CN:688836", "GIGADEV": "CN:603986", "CAMBRICON": "CN:688256", "AMEC": "CN:688012",
+}
 HOURS_PER_YEAR = 24 * 365            # HL 资金费每小时一次 → 年化倍数
+# 主 DEX 没有溢价时的资金费(0.01%/8 小时)。多数币平时就停在这个值,只有高于它才是有人付费做多
+DEFAULT_FUNDING_1H = 0.0000125
+CROWDED_SHARE = 0.85
 
 
 def post(body: dict, timeout: int = 20):
@@ -58,6 +79,8 @@ def crypto_positioning(prev: dict | None) -> dict:
     meta, ctxs = post({"type": "metaAndAssetCtxs"})
     rows = []
     for u, c in zip(meta["universe"], ctxs):
+        if u.get("isDelisted"):
+            continue
         mark = f(c.get("markPx"))
         oi_usd = f(c.get("openInterest")) * mark
         rows.append({
@@ -69,10 +92,17 @@ def crypto_positioning(prev: dict | None) -> dict:
         })
     rows.sort(key=lambda r: -r["vol24h_usd"])
     liquid = [r for r in rows if r["vol24h_usd"] > 5e6]      # 只统计有流动性的
-    pos_share = sum(1 for r in liquid if r["funding_1h"] > 0) / max(1, len(liquid))
-    total_oi = sum(r["oi_usd"] for r in liquid)
-    prev_oi = (prev or {}).get("crypto", {}).get("total_oi_usd")
-    oi_chg = (total_oi / prev_oi - 1.0) if prev_oi else None
+
+    def share(cond) -> float:
+        return sum(1 for r in liquid if cond(r["funding_1h"])) / max(1, len(liquid))
+
+    longs, shorts = share(lambda x: x > DEFAULT_FUNDING_1H), share(lambda x: x < 0)
+    # 每次按成交额重新选币,合计相除会把换币算成增减仓,所以只比较两次都在榜的币
+    oi = {r["coin"]: round(r["oi_usd"]) for r in liquid}
+    before = (prev or {}).get("crypto") or {}
+    prev_oi = before.get("oi_by_coin") or {}
+    both = oi.keys() & prev_oi.keys()
+    oi_chg = sum(oi[c] for c in both) / sum(prev_oi[c] for c in both) - 1.0 if both else None
     extremes = sorted(liquid, key=lambda r: -abs(r["funding_apr"]))[:5]
     btc = next((r for r in rows if r["coin"] == "BTC"), None)
     eth = next((r for r in rows if r["coin"] == "ETH"), None)
@@ -85,34 +115,37 @@ def crypto_positioning(prev: dict | None) -> dict:
     return {
         "n_perps": len(rows), "n_liquid": len(liquid),
         "btc": brief(btc) if btc else None, "eth": brief(eth) if eth else None,
-        "pct_positive_funding": round(pos_share, 3),
-        "total_oi_usd": round(total_oi),
+        "pct_positive_funding": round(share(lambda x: x > 0), 3),
+        "pct_above_default_funding": round(longs, 3),
+        "pct_negative_funding": round(shorts, 3),
+        "total_oi_usd": sum(oi.values()),
+        "oi_by_coin": oi,
         "oi_change_since_last": round(oi_chg, 4) if oi_chg is not None else None,
+        "oi_change_since": before.get("at") if both else None,
         "funding_extremes": [brief(r) for r in extremes],
-        # 拥挤启发式(§7.2):资金费一边倒 + OI 快速膨胀 → 持仓拥挤,尾部风险升
-        "crowding_flag": bool(abs(pos_share - 0.5) > 0.35 or (oi_chg is not None and abs(oi_chg) > 0.15)),
+        # 拥挤启发式(§7.2):多数币在付费做多或付费做空,或 OI 快速膨胀 → 持仓拥挤,尾部风险升
+        "crowding_flag": max(longs, shorts) > CROWDED_SHARE or (oi_chg is not None and abs(oi_chg) > 0.15),
     }
 
 
 # ----------------------------- 跨所资金费错位 -----------------------------
 
 def venue_dislocations(threshold_apr: float = 0.10) -> dict:
-    pf = post({"type": "predictedFundings"})
-    out = []
-    for coin, venues in pf:
-        d = {}
-        for vname, vdata in venues:
-            if isinstance(vdata, dict) and vdata.get("fundingRate") is not None:
-                # 不同所结算周期不同,统一年化:HL 1h、Binance/Bybit 8h
-                hours = 1.0 if vname == "HlPerp" else 8.0
-                d[vname] = f(vdata["fundingRate"]) * (24 / hours) * 365
-        if "HlPerp" in d and "BinPerp" in d:
+    # 下架的币在 HL 上费率恒为 0,仍出现在 predictedFundings 里
+    trading = {u["name"] for u in post({"type": "meta"})["universe"] if not u.get("isDelisted")}
+    out, n_compared = [], 0
+    for coin, venues in post({"type": "predictedFundings"}):
+        # 各所、各币的结算周期不同(HL 1 小时,Binance 有 4 小时也有 8 小时),按返回里的间隔统一年化
+        d = {name: f(v["fundingRate"]) / v["fundingIntervalHours"] * HOURS_PER_YEAR
+             for name, v in venues if v and v.get("fundingRate") is not None and v.get("fundingIntervalHours")}
+        if coin in trading and "HlPerp" in d and "BinPerp" in d:
+            n_compared += 1
             spread = d["HlPerp"] - d["BinPerp"]
             if abs(spread) > threshold_apr:
                 out.append({"coin": coin, "hl_apr": round(d["HlPerp"], 4),
                             "binance_apr": round(d["BinPerp"], 4), "spread_apr": round(spread, 4)})
     out.sort(key=lambda r: -abs(r["spread_apr"]))
-    return {"n_compared": len(pf), "n_dislocated": len(out), "threshold_apr": threshold_apr,
+    return {"n_compared": n_compared, "n_dislocated": len(out), "threshold_apr": threshold_apr,
             "top": out[:8]}
 
 
@@ -125,42 +158,36 @@ def classify(name: str) -> str:
         return "private"
     if name in COMMODITY_NAMES:
         return "commodity"
+    if name in FX_NAMES:
+        return "fx"
     return "stock"
 
 
 def equity_perps() -> dict:
-    assets = []
-    dex_ok = []
-    for dex in EQUITY_DEXES:
-        try:
-            meta, ctxs = post({"type": "metaAndAssetCtxs", "dex": dex})
-        except Exception:  # noqa: BLE001  builder DEX 可能随时下线
+    meta, ctxs = post({"type": "metaAndAssetCtxs", "dex": EQUITY_DEX})
+    rows = []
+    for u, c in zip(meta["universe"], ctxs):
+        name = u["name"].split(":", 1)[-1]
+        mark, prevd = f(c.get("markPx")), f(c.get("prevDayPx"))
+        vol = f(c.get("dayNtlVlm"))
+        if u.get("isDelisted") or vol < 1e4 or mark <= 0:
             continue
-        dex_ok.append(dex)
-        for u, c in zip(meta["universe"], ctxs):
-            raw = u["name"]
-            name = raw.split(":", 1)[-1]
-            mark, prevd = f(c.get("markPx")), f(c.get("prevDayPx"))
-            vol = f(c.get("dayNtlVlm"))
-            if vol < 1e4 or mark <= 0:
-                continue
-            assets.append({
-                "symbol": name, "dex": dex, "kind": classify(name),
-                "mark": mark, "chg24h": round(mark / prevd - 1, 4) if prevd else None,
-                "vol24h_usd": round(vol), "funding_apr": round(f(c.get("funding")) * HOURS_PER_YEAR, 4),
-            })
-    # 同名取成交额最大的一个(xyz 与 cash 都有 NVDA 之类)
-    best: dict[str, dict] = {}
-    for a in assets:
-        k = a["symbol"]
-        if k not in best or a["vol24h_usd"] > best[k]["vol24h_usd"]:
-            best[k] = a
-    rows = sorted(best.values(), key=lambda r: -r["vol24h_usd"])
-    by_kind: dict[str, list] = {"index": [], "stock": [], "commodity": [], "private": []}
+        row = {
+            "symbol": name, "dex": EQUITY_DEX, "kind": classify(name),
+            "mark": mark, "chg24h": round(mark / prevd - 1, 4) if prevd else None,
+            "vol24h_usd": round(vol), "funding_apr": round(f(c.get("funding")) * HOURS_PER_YEAR, 4),
+        }
+        if name in LISTINGS:
+            row["listing"] = LISTINGS[name]
+        if name in PRIVATE_NAMES:
+            row["unit"] = "usd_bn"
+        rows.append(row)
+    rows.sort(key=lambda r: -r["vol24h_usd"])
+    by_kind: dict[str, list] = {"index": [], "stock": [], "commodity": [], "private": [], "fx": []}
     for r in rows:
         by_kind[r["kind"]].append(r)
     return {
-        "dexes_alive": dex_ok, "n_assets": len(rows),
+        "n_assets": len(rows),
         "indices": by_kind["index"][:6],
         "stocks": by_kind["stock"][:10],
         "commodities": by_kind["commodity"][:6],
@@ -179,10 +206,10 @@ def build_state() -> dict:
                     ("venues", venue_dislocations),
                     ("equity_perps", equity_perps)):
         try:
-            state[key] = fn()
+            state[key] = {"at": state["updated_at"], **fn()}
         except Exception as e:  # noqa: BLE001
             errs.append(f"{key}: {type(e).__name__} {e}")
-            state[key] = (prev or {}).get(key)               # 失败回退上次快照
+            state[key] = (prev or {}).get(key)               # 失败回退上次快照,at 仍是当时的时间
     state["errors"] = errs
     return state
 
@@ -199,11 +226,14 @@ def main():
     if not args.quiet:
         btc = c.get("btc") or {}
         print(f"[hl] 永续 {c.get('n_perps')}(流动 {c.get('n_liquid')}) | BTC funding {btc.get('funding_apr', 0)*100:.1f}%APR "
-              f"OI ${btc.get('oi_usd', 0)/1e9:.2f}B | 多头资金费占比 {c.get('pct_positive_funding')} "
-              f"| 拥挤 {c.get('crowding_flag')}")
+              f"OI ${btc.get('oi_usd', 0)/1e9:.2f}B | 高于默认费率占比 {c.get('pct_above_default_funding')},"
+              f"负费率占比 {c.get('pct_negative_funding')} | 拥挤 {c.get('crowding_flag')}")
         print(f"[hl] 跨所错位 {ven.get('n_dislocated')}/{ven.get('n_compared')}(>{ven.get('threshold_apr')}APR)")
-        print(f"[hl] HIP-3 资产 {eq.get('n_assets')} @ {eq.get('dexes_alive')} | "
+        print(f"[hl] HIP-3 资产 {eq.get('n_assets')} | "
               f"指数 {[x['symbol'] for x in eq.get('indices', [])][:3]} | 私有 {[x['symbol'] for x in eq.get('private', [])]}")
+        unlisted = [x["symbol"] for x in eq.get("stocks", []) if "listing" not in x]
+        if unlisted:
+            print(f"::warning::成交额靠前的永续没有登记对应正股,需要核对后补进 LISTINGS: {unlisted}")
         if state["errors"]:
             print("[hl] 子项失败:", state["errors"])
 
@@ -211,19 +241,20 @@ def main():
         alerts = []
         if c.get("crowding_flag"):
             alerts.append({"level": "warning", "code": "crypto-crowding",
-                           "message": f"加密持仓面拥挤:多头资金费占比 {c.get('pct_positive_funding')},"
-                                      f"OI 变化 {c.get('oi_change_since_last')}(§7.2 尾部风险信号,先于人群减杠杆 R7)。",
+                           "message": f"加密持仓面拥挤:资金费高于默认值的占比 {c.get('pct_above_default_funding')},"
+                                      f"负费率占比 {c.get('pct_negative_funding')},OI 较上次快照 {c.get('oi_change_since_last')}"
+                                      f"(§7.2 尾部风险信号,先于人群减杠杆 R7)。",
                            "tickers": []})
         for x in (c.get("funding_extremes") or [])[:2]:
             if abs(x.get("funding_apr", 0)) > 0.5:
                 alerts.append({"level": "info", "code": "funding-extreme",
                                "message": f"{x['coin']} 资金费年化 {x['funding_apr']*100:.0f}%(OI ${x['oi_usd']/1e6:.0f}M)"
                                           f"——挤压/单边持仓信号。", "tickers": [x["coin"]]})
-        sp = next((i for i in (eq.get("indices") or []) if i["symbol"] in ("SP500", "US500", "USA500")), None)
+        sp = next((i for i in (eq.get("indices") or []) if i["symbol"] == "SP500"), None)
         if sp and sp.get("chg24h") is not None:
             alerts.append({"level": "info", "code": "afterhours-proxy",
-                           "message": f"24/7 美股代理:SP500 永续 24h {sp['chg24h']*100:+.2f}% "
-                                      f"(mark {sp['mark']},${sp['vol24h_usd']/1e6:.0f}M/日)——盘后/周末缺口参考。",
+                           "message": f"24/7 美股代理:SP500 永续近 24 小时 {sp['chg24h']*100:+.2f}%,含上一个正式盘,不等于盘后涨跌 "
+                                      f"(mark {sp['mark']},${sp['vol24h_usd']/1e6:.0f}M/日)。",
                            "tickers": []})
         report = {
             "schema_version": "1.0",

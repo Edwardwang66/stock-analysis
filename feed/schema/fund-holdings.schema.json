@@ -8,7 +8,8 @@
     "fund": {"type": "string"},
     "asof": {"type": "string"},
     "filed": {"type": "string"},
-    "positions": {"type": "array", "items": {"$ref": "#/$defs/FundPosition"}},
+    "positions": {"type": "array", "items": {"$ref": "#/$defs/FundPosition"}, "description": "正股、Call、Put 各自成行,同一标的可以出现多次"},
+    "unmapped": {"type": "object", "additionalProperties": {"type": "string"}, "description": "没有对照代码的 CUSIP → 发行人名称"},
     "manager": {"type": "string"},
     "note": {"type": "string"},
     "cik": {"type": "string"},
@@ -18,9 +19,11 @@
       "type": "object",
       "required": ["total_value", "n_positions"],
       "properties": {
-        "total_value": {"type": "number"},
-        "n_positions": {"type": "number"},
-        "themes": {"type": "string"}
+        "total_value": {"type": "number", "description": "申报总值,正股市值与期权名义金额之和"},
+        "stock_value": {"type": "number", "description": "正股市值(美元)"},
+        "call_notional": {"type": "number", "description": "看涨期权的名义金额(标的市值,美元)"},
+        "put_notional": {"type": "number", "description": "看跌期权的名义金额(标的市值,美元)"},
+        "n_positions": {"type": "number"}
       },
       "additionalProperties": true
     }
@@ -31,12 +34,11 @@
       "type": "object",
       "required": ["ticker", "name", "type", "value", "shares"],
       "properties": {
-        "ticker": {"type": "string"},
+        "ticker": {"type": "string", "description": "MARKET:CODE;没有对照代码时是 CUSIP,界面应显示 name"},
         "name": {"type": "string"},
         "type": {"type": "string"},
         "value": {"type": "number"},
-        "shares": {"type": "number"},
-        "theme": {"type": "string"}
+        "shares": {"type": "number"}
       },
       "additionalProperties": true
     }

@@ -6,7 +6,7 @@ const zh: Shape<typeof sources> = {
   status: { live: "已接入", available: "可接入", unavailable: "不可用" },
   method: {
     title: "取数方式",
-    body: "没有后端:行情全部在浏览器里获取。股票与指数依次尝试自有 Edge 代理、盘中快照(每 5 分钟)、公共 CORS 代理;加密直连交易所。",
+    body: "没有后端:行情全部在浏览器里获取。股票与指数依次尝试自有 Edge 代理、盘中快照(每 5 分钟)、公共 CORS 代理;加密直连交易所。美股财报由每日解读任务从 SEC companyfacts 取好,随个股解读写进 feed(financials 字段);基金持仓由 13F 任务从 SEC 取。浏览器不访问 SEC。",
   },
   crypto: {
     title: "实时演示 · BTC 跨交易所聚合报价(多源并发)",
@@ -47,11 +47,11 @@ const zh: Shape<typeof sources> = {
     },
     yahooChart: {
       provides: "美/港/A股 行情 + K线(含分钟)",
-      note: "无 CORS,经公共代理(allorigins 优先)",
+      note: "无 CORS:浏览器先走自有 Edge 代理,再走公共代理(allorigins 优先);定时任务直接读取",
     },
     secEdgar: {
-      provides: "美股基本面财报(营收/净利/资产…)",
-      note: "美国证监会官方 company facts,由每日解读任务抓取",
+      provides: "美股财报(营收/净利/资产…)、基金 13F 持仓",
+      note: "官方 companyfacts 与 13F 申报,只由定时任务抓取、写进 feed",
     },
     frankfurter: { provides: "外汇汇率", note: "欧洲央行参考汇率;回退 open.er-api" },
     okx: { provides: "加密 跨所报价", note: "跨交易所校验" },
@@ -62,9 +62,9 @@ const zh: Shape<typeof sources> = {
       provides: "加密 价格/市值/历史/全局",
       note: "限频 ~10-30/分;含 /global、/trending",
     },
-    yahooSearch: { provides: "代码联想 / 搜索", note: "经代理;做搜索框自动补全" },
+    yahooSearch: { provides: "代码联想 / 行业 / 新闻", note: "搜索框联想经公共代理;解读任务直接读取行业与新闻" },
     yahooSpark: { provides: "多标的迷你走势", note: "轻量批量 sparkline" },
-    kraken: { provides: "加密 行情 / OHLC", note: "服务端可用;浏览器需代理" },
+    kraken: { provides: "加密 行情 / OHLC", note: "浏览器可直连(2026-12-31 实测),目前没有用到" },
     alphaVantage: {
       provides: "美股/外汇/基本面",
       note: "免费 25/日;demo key 仅 IBM 等",

@@ -11,10 +11,10 @@ const zh: Shape<typeof home> = {
   },
   live: { title: "盘中", all: "全部", move: "异动", high: "新高", low: "新低" },
   night: {
-    movers: "夜盘异动",
-    source: "24h · HIP-3 永续",
+    movers: "永续异动",
+    source: "24h 涨跌,含上一个正式盘 · HIP-3 永续",
     sp500: "标普",
-    ustech: "纳指",
+    nasdaq100: "纳指100",
     perps: "夜盘永续:{items}(24h · Hyperliquid)· 个股卡片含 🌙 夜盘行",
   },
   alerts: {
