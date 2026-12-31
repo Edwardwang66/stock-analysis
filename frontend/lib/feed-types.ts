@@ -410,6 +410,8 @@ export interface IntradayDoc {
     pct: number | null;
     high: number | null;
     low: number | null;
+    /** 报价所属的交易日(交易所当地日期);加密货币固定为 24h */
+    session?: string;
   }>;
   producer?: string;
 }
