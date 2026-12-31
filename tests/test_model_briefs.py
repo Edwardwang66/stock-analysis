@@ -75,8 +75,8 @@ class RenderTests(unittest.TestCase):
         "date": "2026-12-10",
         "overnight": {"pack_date": "2026-12-09", "generated_at": "x", "is_today": False,
                       "futures": {"ES=F": {"name": "标普期货", "price": 7231.75, "pct": -0.45}}, "asia": {}, "europe": {}, "crypto": {}},
-        "perp_movers": [], "yesterday_movers": [{"symbol": "US:MU", "pct": 7.0}],
-        "last_close": {}, "screener": {"count": 0, "top": []},
+        "perp_movers": [], "yesterday_movers": [{"symbol": "US:MU", "pct": 7.0}], "movers_source": {},
+        "last_close": {}, "crypto_fear_greed": {}, "market_state": {}, "screener": {"count": 0, "top": []},
         "relative_strength": {"date": None, "strongest": [], "weakest": []},
         "chan_active": {"signals": []},
         "methodology": {"US:MU": {"stance": "中性", "td9": "上行1", "week52": "距高 -38.3%", "supertrend": "空头"}},
@@ -103,6 +103,46 @@ class RenderTests(unittest.TestCase):
                  "screener": {"count": 0, "top": []}, "risk": {}, "market_state": {}, "methodology": {}}
         md = mb.render("close", facts, None, None)
         self.assertIn("没有取到盘中快照", md)
+
+
+class PremarketFactsTests(unittest.TestCase):
+    """2026-12-31 的真实情形:日经休市,历史快照的最后一行是当天早上写的,美股数据属于 12-30。"""
+    FEEDS = {
+        "intraday/overnight.json": {
+            "date": "2026-12-31", "generated_at": "x",
+            "futures": {"ES=F": {"name": "标普期货", "price": 7357.5, "pct": -0.46, "session": "2026-12-31"}},
+            "asia": {"^HSI": {"name": "恒生指数", "price": 22773.48, "pct": 0.22, "session": "2026-12-31"},
+                     "^N225": {"name": "日经225", "price": 61060.46, "pct": 0.5, "session": "2026-12-30"}},
+            "movers_source": {"at": "2026-12-31T12:20:00+00:00", "quoted": 137}},
+        "market/history.json": [{"date": "2026-12-31", "fng": {"value": 35, "label": "Fear"}, "indices": {
+            "^GSPC": {"close": 7340.123, "change_pct": -0.9049, "session": "2026-12-30"},
+            "^HSI": {"close": 22773.48, "change_pct": 0.2186, "session": "2026-12-31"}}}],
+        "market/state.json": {"asof_data": "2026-12-30", "regime": "risk_off", "spy_above_200dma": False,
+                              "breadth_pct_above_50dma": 0.391, "crowding_alert": False, "source_report": "x"},
+    }
+
+    def facts(self, **override) -> dict:
+        from unittest import mock
+        feeds = {**self.FEEDS, **override}
+        with mock.patch.object(mb, "_feed", side_effect=lambda rel, default=None: feeds.get(rel, default)), \
+                mock.patch.object(mb, "methodology_for", return_value={}):
+            return mb.premarket_facts("2026-12-31")
+
+    def test_every_number_carries_the_session_it_belongs_to(self) -> None:
+        facts = self.facts()
+        self.assertEqual({k: v["closed"] for k, v in facts["overnight"]["asia"].items()}, {"^HSI": False, "^N225": True})
+        self.assertEqual(facts["last_close"], {"^GSPC": {"name": "标普500", "close": 7340.123, "change_pct": -0.9049, "session": "2026-12-30"}})
+        self.assertNotIn("source_report", facts["market_state"])
+        md = mb.render("premarket", facts, None, None)
+        self.assertIn("恒生指数 22773.48(+0.22%)、日经225 61060.46(今日休市,12-30 +0.50%)", md)
+        self.assertIn("- 美股上一交易日(2026-12-30):标普500 7340.12(-0.90%)", md)
+        self.assertIn("- 市场状态(截至 2026-12-30 收盘):regime=risk_off,SPY 在 200 日均线下方,39.1% 的股票在 50 日均线上方,拥挤告警未触发。", md)
+        self.assertIn("- 加密恐惧贪婪指数(2026-12-31):35(Fear)。", md)
+
+    def test_missing_snapshot_is_not_reported_as_a_quiet_day(self) -> None:
+        self.assertIn("- 池内没有标的达到 3%。", mb.render("premarket", self.facts(), None, None))
+        pack = {**self.FEEDS["intraday/overnight.json"], "movers_source": {"at": "x", "quoted": 0}}
+        self.assertIn("- 没有取到盘中快照。", mb.render("premarket", self.facts(**{"intraday/overnight.json": pack}), None, None))
 
 
 class CloseFactsTests(unittest.TestCase):

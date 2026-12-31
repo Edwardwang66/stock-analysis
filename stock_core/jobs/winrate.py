@@ -19,7 +19,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 from stock_core.feed import lib as fl
-from stock_core.jobs.daily_digest import yahoo_code
+from stock_core.yahoo import chart_code
 from stock_core.paths import REPO_ROOT
 
 HISTORY = REPO_ROOT / "feed" / "screener" / "history.json"
@@ -34,7 +34,7 @@ UA = {"User-Agent": "Mozilla/5.0 (compatible; stock-dashboard-winrate/0.1)"}
 def fetch_daily_closes(symbol: str, range_: str = "6mo") -> list[tuple[str, float]]:
     """[(交易所当地日期, 收盘价)],按时间升序;没有收盘价的日线丢弃。"""
     url = ("https://query1.finance.yahoo.com/v8/finance/chart/"
-           f"{urllib.parse.quote(yahoo_code(symbol))}?range={range_}&interval=1d")
+           f"{urllib.parse.quote(chart_code(symbol))}?range={range_}&interval=1d")
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=20) as r:
         res = json.loads(r.read().decode())["chart"]["result"][0]

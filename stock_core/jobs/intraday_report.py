@@ -16,10 +16,11 @@ import json
 import os
 import sys
 import time
-import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+from stock_core import yahoo
 
 ROOT = REPO_ROOT
 OUT = Path(os.environ.get("INTRADAY_OUT", ROOT / "feed" / "intraday" / "latest.json"))
@@ -38,25 +39,6 @@ def jload(p: Path, default):
         return default
 
 
-def yahoo_code(symbol: str) -> str:
-    market, code = symbol.split(":", 1)
-    if market in ("US", "IDX"):
-        return code
-    if market == "HK":
-        return f"{code.zfill(4)}.HK"
-    if market == "CN":
-        return f"{code}.SS" if code.startswith("6") else f"{code}.SZ"
-    if market == "JP":
-        return f"{code}.T"
-    if market == "KR":
-        return f"{code}.KS"
-    if market == "DE":
-        return f"{code}.DE"
-    if market == "GB":
-        return f"{code}.L"
-    return code
-
-
 def quote(symbol: str):
     try:
         market, code = symbol.split(":", 1)
@@ -66,19 +48,11 @@ def quote(symbol: str):
                 d = json.loads(r.read().decode())
             return {"price": float(d["lastPrice"]), "pct": float(d["priceChangePercent"]),
                     "high": float(d["highPrice"]), "low": float(d["lowPrice"])}
-        u = ("https://query1.finance.yahoo.com/v8/finance/chart/"
-             f"{urllib.parse.quote(yahoo_code(symbol))}?range=1d&interval=1d")
-        with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=12) as r:
-            m = json.loads(r.read().decode())["chart"]["result"][0]["meta"]
-        price = m.get("regularMarketPrice")
-        prev = m.get("regularMarketPreviousClose") or m.get("chartPreviousClose") or m.get("previousClose")
-        if price is None:
+        q = yahoo.fetch_quote(yahoo.chart_code(symbol), timeout=12)
+        if not q:
             return None
-        return {
-            "price": price,
-            "pct": round((price - prev) / prev * 100, 2) if prev else None,
-            "high": m.get("regularMarketDayHigh"), "low": m.get("regularMarketDayLow"),
-        }
+        return {"price": q["price"], "pct": None if q["pct"] is None else round(q["pct"], 2),
+                "high": q["high"], "low": q["low"]}
     except Exception as e:  # noqa: BLE001
         print(f"  ! {symbol}: {e}", file=sys.stderr)
         return None

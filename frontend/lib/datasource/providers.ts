@@ -4,6 +4,7 @@
 import { getLang, translate, type Lang } from "../i18n";
 import { CORS_PROXIES, fetchT } from "./http";
 import { parseSymbol, type Bar, type Quote } from "./types";
+import { parseYahooQuote, QUOTE_RANGE } from "./yahooQuote";
 
 // ---- 盘中机器快照(live 分支)作为免代理报价缓存 ----
 // 心跳工作流每 5 分钟产出全池快照;6 分钟内视为可用。模块级 60s 记忆防重复拉取。
@@ -106,17 +107,11 @@ async function yahooChart(ycode: string, range: string, interval: string, lang: 
   throw new Error(translate(lang, "analysis.datasource.yahooProxiesFailed", { reason: String(lastErr?.message || lastErr) }));
 }
 async function yahooQuote(market: string, code: string, lang: Lang): Promise<Quote> {
-  // ⚠️ range 必须 1d:chartPreviousClose 的语义是「请求窗口前一根的收盘」,
-  // 用 5d 会算成对 5 天前的涨跌幅(曾导致 AAPL 显示 -7.82% 实为 -3.64%)。
-  const res = await yahooChart(yahooCode(market, code), "1d", "1d", lang);
-  const m = res.meta;
-  const prev = m.regularMarketPreviousClose ?? m.chartPreviousClose ?? m.previousClose;
-  const change = m.regularMarketPrice != null && prev != null ? m.regularMarketPrice - prev : null;
+  const q = parseYahooQuote(await yahooChart(yahooCode(market, code), QUOTE_RANGE, "1d", lang));
+  if (!q) throw new Error(translate(lang, "analysis.datasource.noQuote", { symbol: `${market}:${code}` }));
   return {
-    symbol: `${market}:${code}`, price: m.regularMarketPrice, change,
-    changePct: change != null && prev ? (change / prev) * 100 : null,
-    high: m.regularMarketDayHigh ?? null, low: m.regularMarketDayLow ?? null,
-    currency: m.currency ?? "", source: "Yahoo",
+    symbol: `${market}:${code}`, price: q.price, change: q.change, changePct: q.changePct,
+    high: q.high, low: q.low, currency: q.currency, source: "Yahoo",
   };
 }
 async function yahooOHLCV(market: string, code: string, range: string, interval: string, lang: Lang): Promise<Bar[]> {

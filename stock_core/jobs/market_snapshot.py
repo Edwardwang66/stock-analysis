@@ -2,7 +2,7 @@
 """每日市场快照 → feed/market/history.json(追加式,保留 400 天)。
 
 抓取(全部免费、服务端直连无 CORS 问题):
-  - 指数收盘与涨跌:Yahoo chart meta(标普/纳指/道指/上证/恒指/日经/KOSPI/DAX)
+  - 指数收盘与较上一交易日的涨跌:Yahoo 日线(标普/纳指/道指/上证/恒指/日经/KOSPI/DAX)
   - 加密恐惧贪婪指数:alternative.me
   - BTC 24h:Binance data-api
 
@@ -15,14 +15,17 @@ from stock_core.paths import REPO_ROOT
 import json
 import sys
 import time
-import urllib.parse
 import urllib.request
+from bisect import bisect_right
 from datetime import datetime, timezone
 from pathlib import Path
+
+from stock_core import yahoo
 
 ROOT = REPO_ROOT
 OUT = ROOT / "feed" / "market" / "history.json"
 KEEP_DAYS = 400
+HISTORY_RANGE = "2y"   # 日线窗口要盖住保留的全部历史行
 
 INDICES = {
     "^GSPC": "标普500", "^IXIC": "纳斯达克", "^DJI": "道琼斯",
@@ -38,21 +41,36 @@ def fetch_json(url: str, timeout: int = 20):
         return json.loads(r.read().decode())
 
 
-def index_quote(code: str):
+def index_chart(code: str) -> dict:
     try:
-        # ⚠️ range 必须 1d 且优先 regularMarketPreviousClose:chartPreviousClose 的语义是
-        # 「请求窗口前一根的收盘」,配 5d 窗口会把涨跌算成对 5 天前的累计涨跌
-        # (frontend/lib/datasource.ts 同一事故的防回归注释;history.json 2026-06-10
-        # 曾因此写入 ^IXIC -5.22% 等错口径数据)。
-        j = fetch_json(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(code)}?range=1d&interval=1d")
-        m = j["chart"]["result"][0]["meta"]
-        price = m.get("regularMarketPrice")
-        prev = m.get("regularMarketPreviousClose") or m.get("chartPreviousClose") or m.get("previousClose")
-        pct = ((price - prev) / prev * 100.0) if (price is not None and prev) else None
-        return {"close": price, "change_pct": round(pct, 4) if pct is not None else None}
+        return yahoo.fetch_chart(code, range_=HISTORY_RANGE, timeout=20)
     except Exception as e:  # noqa: BLE001
         print(f"  ! {code}: {e}", file=sys.stderr)
+        return {}
+
+
+def index_quote(chart: dict) -> dict:
+    """session 是这个收盘所属的交易日;休市日的快照里它早于 date。"""
+    q = yahoo.parse_quote(chart)
+    if not q:
         return {"close": None, "change_pct": None}
+    return {"close": q["price"], "change_pct": None if q["pct"] is None else round(q["pct"], 4), "session": q["session"]}
+
+
+def rebase_changes(rows: list[dict], code: str, chart: dict) -> None:
+    """按日线重算历史行的涨跌幅:该行的点位相对它所属交易日的前一日收盘。
+
+    2026-12-08 以前的行大多写成了多日累计涨跌,上证与恒指之后仍有错行。每次都重算,取数源偶尔出错也能自愈。
+    """
+    bars = [(ts, close) for ts, close in yahoo.daily_closes(chart) if close]
+    opens = [ts for ts, _ in bars]
+    for row in rows:
+        entry = (row.get("indices") or {}).get(code) or {}
+        if entry.get("close") is None:
+            continue
+        i = bisect_right(opens, datetime.fromisoformat(row["at"]).timestamp()) - 1   # 当时最近一个已开盘的交易日
+        if i >= 1:
+            entry["change_pct"] = round((entry["close"] / bars[i - 1][1] - 1) * 100, 4)
 
 
 def fng():
@@ -82,8 +100,10 @@ def main() -> int:
         "fng": fng(),
         "btc": btc(),
     }
+    charts = {}
     for code in INDICES:
-        rec["indices"][code] = index_quote(code)
+        charts[code] = index_chart(code)
+        rec["indices"][code] = index_quote(charts[code])
         time.sleep(0.4)  # 温和限速
 
     hist = []
@@ -94,6 +114,8 @@ def main() -> int:
             hist = []
     # 同日覆盖(一天可能跑两次:A股收盘后 + 美股收盘后,后者数据更全)
     hist = [h for h in hist if h.get("date") != rec["date"]]
+    for code, chart in charts.items():
+        rebase_changes(hist, code, chart)
     hist.append(rec)
     hist = hist[-KEEP_DAYS:]
     OUT.parent.mkdir(parents=True, exist_ok=True)

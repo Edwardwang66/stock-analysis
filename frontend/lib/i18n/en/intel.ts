@@ -52,7 +52,7 @@ const intel = {
   history: {
     title: "Market snapshot history (auto-collected, twice per weekday)",
     collecting: "Collecting data ({n}/2 days needed to chart). The market-snapshot workflow runs once after the A-share close and once after the US close every weekday, writing 8 major indices, the Fear & Greed index and BTC to feed/market/history.json (400 days kept).",
-    fearGreed: "Fear & Greed",
+    fearGreed: "Crypto Fear & Greed",
   },
   hl: {
     title: "Derivatives intel (Hyperliquid · 24/7)",

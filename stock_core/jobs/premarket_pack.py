@@ -14,10 +14,11 @@ from stock_core.paths import REPO_ROOT
 import json
 import sys
 import time
-import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+
+from stock_core import yahoo
 
 ROOT = REPO_ROOT
 OUT = ROOT / "feed" / "intraday" / "overnight.json"
@@ -26,22 +27,6 @@ UA = {"User-Agent": "Mozilla/5.0 (compatible; stock-dashboard-premarket/0.1)"}
 FUTURES = {"ES=F": "标普期货", "NQ=F": "纳指期货", "YM=F": "道指期货"}
 ASIA = {"000001.SS": "上证指数", "^HSI": "恒生指数", "^N225": "日经225", "^KS11": "KOSPI"}
 EUROPE = {"^GDAXI": "德国DAX", "^FTSE": "富时100"}
-
-
-def yahoo(code: str) -> dict | None:
-    try:
-        u = ("https://query1.finance.yahoo.com/v8/finance/chart/"
-             f"{urllib.parse.quote(code)}?range=1d&interval=1d")
-        with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=12) as r:
-            m = json.loads(r.read().decode())["chart"]["result"][0]["meta"]
-        price = m.get("regularMarketPrice")
-        prev = m.get("regularMarketPreviousClose") or m.get("chartPreviousClose")
-        if price is None or not prev:
-            return None
-        return {"price": round(price, 2), "pct": round((price / prev - 1) * 100, 2)}
-    except Exception as e:  # noqa: BLE001
-        print(f"  ! {code}: {e}", file=sys.stderr)
-        return None
 
 
 def binance(sym: str) -> dict | None:
@@ -55,12 +40,17 @@ def binance(sym: str) -> dict | None:
 
 
 def block(codes: dict[str, str]) -> dict:
+    """session 是报价所属的交易日;早于当天说明该市场今天休市,涨跌是上一个交易日的。"""
     out = {}
     for code, name in codes.items():
-        q = yahoo(code)
+        try:
+            q = yahoo.fetch_quote(code, timeout=12)
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! {code}: {e}", file=sys.stderr)
+            q = None
         time.sleep(0.3)
-        if q:
-            out[code] = {"name": name, **q}
+        if q and q["pct"] is not None:
+            out[code] = {"name": name, "price": round(q["price"], 2), "pct": round(q["pct"], 2), "session": q["session"]}
     return out
 
 
@@ -71,7 +61,7 @@ def main() -> int:
         except Exception:  # noqa: BLE001
             return default
 
-    # 昨日异动(用 5 分钟快照兜底数据源:live latest.json 若新鲜则优先,否则跳过)
+    # 上一时段异动:取自盘中快照(美股是上一交易日的涨跌,亚洲是当天的)
     movers = []
     snap = jload(ROOT / "feed" / "intraday" / "latest.json", {})
     for s, v in (snap.get("snapshot") or {}).items():
@@ -101,7 +91,8 @@ def main() -> int:
         "europe": block(EUROPE),
         "crypto": {k: v for k, v in (("BTCUSDT", binance("BTCUSDT")), ("ETHUSDT", binance("ETHUSDT"))) if v},
         "yesterday_movers": movers[:20],
-        "note": "盘前要素包:期货/亚欧指数/隔夜加密/昨日异动;供盘前简报与 /desk。",
+        "movers_source": {"at": snap.get("at"), "quoted": snap.get("quoted") or 0},
+        "note": "盘前要素包:期货/亚欧指数/隔夜加密/上一时段异动;供盘前简报与 /desk。",
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n")

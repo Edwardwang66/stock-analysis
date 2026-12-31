@@ -53,7 +53,7 @@ const zh: Shape<typeof intel> = {
   history: {
     title: "市场历史快照(自动累积,工作日两次)",
     collecting: "数据积累中({n}/2 天起绘图)。market-snapshot 工作流每个工作日 A股/美股收盘后各跑一次,把 8 大指数、恐惧贪婪指数、BTC 写入 feed/market/history.json(留 400 天)。",
-    fearGreed: "恐惧贪婪",
+    fearGreed: "加密恐惧贪婪",
   },
   hl: {
     title: "衍生品情报(Hyperliquid · 24/7)",

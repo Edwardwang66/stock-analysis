@@ -20,7 +20,7 @@ test("快照过期时不用它;代理顺序是 allorigins → codetabs → corsp
   assert.ok(Math.abs(quotes["US:AAA"].changePct - 5) < 1e-9);
   const forAaa = calls.filter((c) => decodeURIComponent(c).includes("/chart/AAA?")).map(hostOf);
   assert.deepEqual(forAaa, ["api.allorigins.win", "api.codetabs.com"]);
-  assert.ok(decodeURIComponent(calls.find((c) => /codetabs/.test(c))).includes("range=1d&interval=1d"), "报价必须用 1d 窗口");
+  assert.ok(decodeURIComponent(calls.find((c) => /codetabs/.test(c))).includes("range=1mo&interval=1d"), "报价要带日线,涨跌基准从日线里取");
   assert.ok(!calls.some((c) => /corsproxy\.io|vercel\.app/.test(c)));
 });
 

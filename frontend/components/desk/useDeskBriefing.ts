@@ -6,7 +6,7 @@ import type { EventHeatDoc, OvernightDoc, RsTable } from "@/lib/feed";
 import { useLang, useT } from "@/lib/i18n";
 import { nameOf } from "@/lib/markets";
 
-import { chanLabel, perpLocal, today, type Quotes, type Row } from "./helpers";
+import { chanLabel, isClosed, perpLocal, today, type Quotes, type Row } from "./helpers";
 import type { ChanActive, ScreenerDay } from "./useDeskFeeds";
 
 export interface BriefItem { icon: string; text: string; href?: string }
@@ -33,12 +33,11 @@ export function useDeskBriefing(input: BriefingInput): BriefItem[] {
     // 1) 宏观:期货 + 亚洲最大异动
     if (ovn?.futures && ovn.date === today()) {
       // 期货与指数名称按当前语言取自名称库(IDX:<代码>),取不到才用 feed 里的中文名
-      const f = Object.entries(ovn.futures).map(([code, x]) => `${nameOf(`IDX:${code}`, lang) || x.name} ${x.pct >= 0 ? "+" : ""}${x.pct}%`).join(" / ");
-      const asia = Object.entries(ovn.asia ?? {}).sort(([, a], [, b]) => Math.abs(b.pct) - Math.abs(a.pct))[0];
-      const asiaText = asia
-        ? ` · ${t("desk.briefing.asiaTop", { name: nameOf(`IDX:${asia[0]}`, lang) || asia[1].name, pct: `${asia[1].pct >= 0 ? "+" : ""}${asia[1].pct}%` })}`
-        : "";
-      out.push({ icon: "🌐", text: `${t("desk.briefing.futures", { list: f })}${asiaText}` });
+      const f = Object.entries(ovn.futures).filter(([, x]) => !isClosed(x, ovn.date)).map(([code, x]) => `${nameOf(`IDX:${code}`, lang) || x.name} ${x.pct >= 0 ? "+" : ""}${x.pct}%`).join(" / ");
+      const asia = Object.entries(ovn.asia ?? {}).filter(([, x]) => !isClosed(x, ovn.date)).sort(([, a], [, b]) => Math.abs(b.pct) - Math.abs(a.pct))[0];
+      const asiaText = asia && t("desk.briefing.asiaTop", { name: nameOf(`IDX:${asia[0]}`, lang) || asia[1].name, pct: `${asia[1].pct >= 0 ? "+" : ""}${asia[1].pct}%` });
+      const parts = [f && t("desk.briefing.futures", { list: f }), asiaText].filter(Boolean);
+      if (parts.length) out.push({ icon: "🌐", text: parts.join(" · ") });
     }
     // 2) 夜盘预警:perp_movers ∩ 自选池
     const wlCodes = new Set(wl.filter((x) => x.startsWith("US:")).map((x) => x.slice(3)).concat(wl.includes("KR:000660") ? ["SKHX"] : []));
