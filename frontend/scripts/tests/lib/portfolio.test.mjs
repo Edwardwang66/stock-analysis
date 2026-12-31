@@ -4,7 +4,7 @@ import test from "node:test";
 
 import { marketCurrency, usdPer } from "../../../lib/forex.ts";
 import { DEFAULT_SYMBOLS } from "../../../lib/markets.ts";
-import { usdTotal } from "../../../lib/portfolio.ts";
+import { allocation, usdTotal } from "../../../lib/portfolio.ts";
 
 // Frankfurter 2026-12-31 的中间价(1 美元兑多少)
 const FX = { base: "USD", date: "2026-12-31", source: "test", rates: { AUD: 1.5427, CNY: 6.6665, EUR: 0.94473, GBP: 0.78696, HKD: 7.8432, JPY: 162.6, KRW: 1328.35 } };
@@ -34,4 +34,13 @@ test("合计逐笔折算;缺报价、币种或汇率的列进 excluded", () => {
   near(mv, 33500 + 350600 / 7.8432 + 4900);
   near(cost, 30000 + 400000 / 7.8432 + 4000);
   assert.deepEqual(excluded.map((r) => r.symbol), ["US:MMATQ", "IDX:^GSPC", "GB:XYZ"]);
+});
+
+test("占比折成美元再比;有一笔折算不了就不给", () => {
+  const rows = [row("US:NVDA", 134, 100, 100), row("GB:HSBA", 1215.6, 1000, 1000), row("US:MMATQ", null, 10, 5)];
+  const parts = allocation(rows, FX);
+  assert.deepEqual(parts.map((p) => p.row.symbol), ["GB:HSBA", "US:NVDA"]);
+  near(parts[0].share, 15446.78 / (15446.78 + 13400));   // 不折算会算成 99%
+  assert.equal(allocation(rows, null), null);             // 没有汇率
+  assert.equal(allocation(rows.slice(0, 1), null)[0].share, 1);
 });

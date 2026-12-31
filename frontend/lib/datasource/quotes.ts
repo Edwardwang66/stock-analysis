@@ -2,6 +2,7 @@
 import {
   QUOTE_STALE_MAX_MS, cacheQuote, getStoredQuotes, persistQuotes, quoteCache, quoteInflight, quoteTtl,
 } from "./cache";
+import { marketCurrency } from "../forex";
 import { getLang, translate, type Lang } from "../i18n";
 import { previousSession } from "../nyse";
 import { CORS_PROXIES, EDGE_QUOTE, edgeBase, fetchT } from "./http";
@@ -114,7 +115,7 @@ export async function getQuotes(
           const quote = dropOldChange({
             symbol, price: v.price,
             change: prev != null ? v.price - prev : null, changePct: v.pct,
-            high: v.high, low: v.low, currency: "", session: v.session,
+            high: v.high, low: v.low, currency: marketCurrency(symbol), session: v.session,
             source: translate(lang, "analysis.datasource.snapshotSource", { n: snap.ageMin }),
           });
           quoteCache.set(symbol, { quote, expires: Date.now() + 60_000 });

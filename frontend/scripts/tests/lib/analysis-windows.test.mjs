@@ -11,11 +11,11 @@ const TODAY = MONDAY + 3 * DAY; // 周四,最后一根日线
 /** 平缓起伏、最近四周涨到 100 的收盘价,另有四根长影线:一年内的高点 200、低点 40,一年以前的高点 300、低点 20。 */
 const close = (ago) => 100 + 5 * Math.sin(ago / 60) - (12 * Math.min(ago, 28)) / 28;
 const WICKS = { 343: [200, null], 178: [null, 40], 402: [300, null], 416: [null, 20] };
-function dailyBars(days) {
+function dailyBars(days, weekends = false) {
   const bars = [];
   for (let ago = days; ago >= 0; ago--) {
     const time = TODAY - ago * DAY;
-    if ([0, 6].includes(new Date(time * 1000).getUTCDay())) continue;
+    if (!weekends && [0, 6].includes(new Date(time * 1000).getUTCDay())) continue;
     const [high, low] = WICKS[ago] ?? [];
     bars.push({ time: time + 52200, open: close(ago + 1), high: high ?? close(ago) + 3, low: low ?? close(ago) - 3, close: close(ago), volume: 100 });
   }
@@ -47,6 +47,22 @@ test("52 周高低取盘中价,日线、周线、小时线一致,一年以前的
   assert.deepEqual(show(hourly(bars), "1h", "2y"), [200, 40, false]);
   assert.deepEqual(show(dailyBars(365), "1d", "1y"), [200, 40, false]);
   assert.deepEqual(show(dailyBars(357), "1d", "1y"), [200, 40, false]); // 区间开头正赶上长假
+});
+
+test("加密周末也有日线:252 根只有 252 天,52 周与近 1、3 月都按日历取", () => {
+  const coin = dailyBars(730, true); // 200 的长影线在 343 天前,数 252 根就漏掉了
+  assert.deepEqual(show(coin, "1d", "2y"), [200, 40, false]);
+  assert.deepEqual(show(dailyBars(364, true), "1d", "1y"), [200, 40, false]);
+  const { indicators: i, signals } = analyze(coin, "zh", { interval: "1d", range: "2y" });
+  near(i.return_1m_pct, (close(0) / close(30) - 1) * 100, 1e-9, "近 30 天");
+  near(i.return_3m_pct, (close(0) / close(91) - 1) * 100, 1e-9, "近 91 天");
+  assert.match(signals.find((s) => s.name === "1月动量").detail, /^近 30 天 /);
+});
+
+test("趋势说明里的价格按价位取小数位", () => {
+  const cents = dailyBars(120).map((b) => ({ ...b, open: b.open / 1e7, high: b.high / 1e7, low: b.low / 1e7, close: b.close / 1e7 }));
+  const detail = analyze(cents, "zh", { interval: "1d", range: "6mo" }).signals[0].detail;
+  assert.match(detail, /^价格 0\.0000\d{4} 在 MA50 0\.0000\d{4} /);
 });
 
 test("数据盖不住一年就留空,不拿更短的区间冒充", () => {

@@ -32,7 +32,7 @@ const AAPL_WEEKS = [
   [1798434000, 346.92, 347.99, 338.12, 339.98, 71454500],
   [1798739515, 339.94, 340.216, 335.2, 335.265, 8324119],
 ];
-const AAPL_WEEK = { time: 1798434000, open: 346.92, high: 347.99, low: 335.2, close: 335.265, volume: 71454500 };
+const AAPL_WEEK = { time: 1798434000, open: 346.92, high: 347.99, low: 335.2, close: 335.265, volume: 71454500 + 8324119 };
 
 test("周线:末尾附带的当天那根并回本周,Edge 路由与直连结果相同", async () => {
   installFetch([[/./, { chart: { result: [chartOf(AAPL_WEEKS)] } }]]);
@@ -41,6 +41,14 @@ test("周线:末尾附带的当天那根并回本周,Edge 路由与直连结果�
   assert.equal(direct.length, 2);
   assert.deepEqual(direct[1], AAPL_WEEK);
   assert.deepEqual(edge.bars, direct);
+});
+
+test("周线:本周那根已含最新这一天时,成交量不再加一遍", () => {
+  // 2026-12-31 14:00 UTC(美股开盘前)的 AAPL 与 RR:附带的那根是 12-30 整天,已经在本周那根里;RR 的两个收盘价只差在舍入
+  const aapl = [AAPL_WEEKS[0], AAPL_WEEKS[1], [1798664401, 342.43, 343.18, 338.12, 339.98, 27437720]];
+  assert.deepEqual(parseYahooBars(chartOf(aapl), "1wk").at(-1).volume, 71454500);
+  const sqqq = [[1797829200, 39, 40, 38, 39, 1], [1798434000, 38.89, 40.79, 38.35, 40.05, 87949500], [1798664400, 38.88, 40.7914, 38.61, 40.05, 31426700]];
+  assert.deepEqual(parseYahooBars(chartOf(sqqq), "1wk").at(-1).volume, 87949500);
 });
 
 test("周线:没有附带的那根时不合并,换夏令时那周只差 7 天少 1 小时也不合并", () => {

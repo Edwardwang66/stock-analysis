@@ -4,6 +4,7 @@
 import { atr, bollinger, kdj, last, macd, pctReturn, rsi, sma, volumeRatio } from "./indicators";
 import type { Bar } from "./datasource";
 import { getLang, term, translate, type Key, type Lang, type T } from "./i18n";
+import { priceDecimals } from "./price";
 
 export interface Signal { name: string; verdict: string; detail: string }
 export interface Analysis {
@@ -33,8 +34,15 @@ const DAY_S = 86400;
 const RANGE_DAYS: Record<string, number> = { "6mo": 182, "1y": 365, "2y": 730, "5y": 1826 };
 const HOLIDAY_S = 10 * DAY_S; // 区间的头一天可能正赶上长假,第一根最多晚这么久
 
+/** 窗口按根数取:股票的日线,与 Python 侧同口径。加密周末也有日线,252 根只有 252 天,和周线、小时线一样按时间戳取。 */
+function byCount(bars: Bar[], view?: BarView): boolean {
+  if (!view) return true;
+  const week = bars.slice(-8);
+  return view.interval === "1d" && !(week.length === 8 && week[7].time - week[0].time <= 7 * DAY_S);
+}
+
 /**
- * 最近 52 周的 K 线:日线数 252 根,与 Python 侧同口径;周线和小时线按时间戳取 365 天。
+ * 最近 52 周的 K 线:股票的日线数 252 根,其他按时间戳取 365 天。
  * full 为假表示上市不满一年,从上市那天算起:第一根明显晚于请求的起点才算。小时线除外,它的数据源最多只给几个月;
  * 只有一根也不算,那是数据源缺历史(US:ROKU 的两年日线只剩停牌那天)。
  * 两种情况都不是,说明取来的数据盖不住一年,返回 null。没有传 view 时不检查。
@@ -42,15 +50,15 @@ const HOLIDAY_S = 10 * DAY_S; // 区间的头一天可能正赶上长假,第一�
 export function yearBars(bars: Bar[], view?: BarView): { bars: Bar[]; full: boolean } | null {
   if (!bars.length) return null;
   const first = bars[0].time, since = bars[bars.length - 1].time - 365 * DAY_S;
-  const year = view && view.interval !== "1d" ? bars.filter((b) => b.time >= since) : bars.slice(-252);
+  const year = byCount(bars, view) ? bars.slice(-252) : bars.filter((b) => b.time >= since);
   if (!view || first <= since + HOLIDAY_S) return { bars: year, full: true };
   const asked = Date.now() / 1000 - RANGE_DAYS[view.range] * DAY_S;
   return view.interval !== "1h" && bars.length > 1 && first > asked + HOLIDAY_S ? { bars: year, full: false } : null;
 }
 
-/** 近一段时间的涨跌:日线数 count 根,周线和小时线取 days 天前那一根的收盘;数据不够长时为空。 */
+/** 近一段时间的涨跌:股票的日线数 count 根,其他取 days 天前那一根的收盘;数据不够长时为空。 */
 function returnOver(bars: Bar[], view: BarView | undefined, count: number, days: number): number | null {
-  if (!bars.length || !view || view.interval === "1d") return pctReturn(bars.map((b) => b.close), count);
+  if (!bars.length || byCount(bars, view)) return pctReturn(bars.map((b) => b.close), count);
   const { time, close } = bars[bars.length - 1];
   const base = bars.filter((b) => b.time <= time - days * DAY_S).pop();
   return base ? (close / base.close - 1) * 100 : null;
@@ -59,7 +67,7 @@ function returnOver(bars: Bar[], view: BarView | undefined, count: number, days:
 /** name、detail、summary 按 lang 生成;verdict 与评分不随语言变化。view 省略时当作足够长的日线。 */
 export function analyze(bars: Bar[], lang: Lang = getLang(), view?: BarView): Analysis {
   const t: T = (key, params) => translate(lang, key, params);
-  const daily = !view || view.interval === "1d";
+  const daily = byCount(bars, view);
   const closes = bars.map((b) => b.close);
   const highs = bars.map((b) => b.high);
   const lows = bars.map((b) => b.low);
@@ -83,7 +91,7 @@ export function analyze(bars: Bar[], lang: Lang = getLang(), view?: BarView): An
   // 1) 趋势:价格 vs MA50(±20)
   if (price !== null && sma50 !== null) {
     const name = t("analysis.signals.name.trend");
-    const params = { price: price.toFixed(2), ma: sma50.toFixed(2) };
+    const params = { price: price.toFixed(priceDecimals(price)), ma: sma50.toFixed(priceDecimals(price)) };
     if (price > sma50) { signals.push({ name, verdict: BULL, detail: t("analysis.signals.detail.trendAbove", params) }); score += 20; }
     else { signals.push({ name, verdict: BEAR, detail: t("analysis.signals.detail.trendBelow", params) }); score -= 20; }
   }
@@ -123,7 +131,7 @@ export function analyze(bars: Bar[], lang: Lang = getLang(), view?: BarView): An
     else if (price <= bbLo) { signals.push({ name, verdict: OVERSOLD, detail: t("analysis.signals.detail.bollLower") }); score += 5; }
     else signals.push({ name, verdict: NEUTRAL, detail: t("analysis.signals.detail.bollInside") });
   }
-  // 8) 52周接近度(日线需 ≥200 根,其他周期需盖满一年):用最高收盘价,展示的 52 周高低用盘中价
+  // 8) 52周接近度(股票的日线需 ≥200 根,其他需盖满一年):用最高收盘价,展示的 52 周高低用盘中价
   const topClose = year && (daily ? closes.length >= 200 : year.full) ? Math.max(...year.bars.map((b) => b.close)) : 0;
   if (price !== null && topClose > 0) {
     const name = t("analysis.signals.name.pos52w");

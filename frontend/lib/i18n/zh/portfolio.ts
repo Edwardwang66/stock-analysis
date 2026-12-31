@@ -17,7 +17,7 @@ const zh: Shape<typeof portfolio> = {
   },
   allocation: {
     title: "占比",
-    caption: "按市值 · 跨币种未折算",
+    caption: "按市值,折成美元",
   },
   holdings: {
     title: "持仓明细",

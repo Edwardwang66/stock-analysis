@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { getQuotes, type Quote } from "@/lib/datasource";
 import { getForex, marketCurrency, type Forex } from "@/lib/forex";
 import { nameOf } from "@/lib/markets";
-import { addHolding, getHoldings, removeHolding, restoreHolding, usdTotal, type Holding } from "@/lib/portfolio";
+import { addHolding, allocation, getHoldings, removeHolding, restoreHolding, usdTotal, type Holding } from "@/lib/portfolio";
 import { fmtPrice } from "@/lib/price";
 import { normalizeSymbol } from "@/lib/symbols";
 import { toast } from "@/lib/toast";
@@ -125,25 +125,23 @@ export default function PortfolioPage() {
 
       {rows.length > 0 ? (
         <>
-          {/* 持仓占比横条(按市值,跨币种未折算仅示意) */}
+          {/* 持仓占比横条 */}
           {(() => {
-            const withMv = rows.filter((r) => r.mv != null && r.mv > 0);
-            if (withMv.length < 2) return null;
-            const total = withMv.reduce((s2, r) => s2 + (r.mv as number), 0);
+            const parts = allocation(rows, fx);
+            if (!parts || parts.length < 2) return null;
             const palette = ["var(--info)", "var(--green)", "var(--warn)", "var(--violet)", "var(--cyan)", "var(--red)", "color-mix(in srgb, var(--green) 50%, var(--warn))", "color-mix(in srgb, var(--red) 50%, var(--warn))", "color-mix(in srgb, var(--info) 50%, var(--violet))", "var(--muted)"];
-            const sorted = [...withMv].sort((a, b) => (b.mv as number) - (a.mv as number));
             return (
               <div className="section mb-3">
                 <h2>{t("portfolio.allocation.title")}<span className="src ml-2">{t("portfolio.allocation.caption")}</span></h2>
                 <div className="row" style={{ height: 14, borderRadius: 7, overflow: "hidden", border: "1px solid var(--border)" }}>
-                  {sorted.map((r, i) => (
-                    <div key={r.id} title={`${nameOf(r.symbol, lang)} ${((r.mv as number) / total * 100).toFixed(1)}%`}
-                      style={{ width: `${(r.mv as number) / total * 100}%`, background: palette[i % palette.length] }} />
+                  {parts.map(({ row: r, share }, i) => (
+                    <div key={r.id} title={`${nameOf(r.symbol, lang)} ${(share * 100).toFixed(1)}%`}
+                      style={{ width: `${share * 100}%`, background: palette[i % palette.length] }} />
                   ))}
                 </div>
                 <div className="src text-xs row gap-3 wrap" style={{ marginTop: 5 }}>
-                  {sorted.slice(0, 8).map((r, i) => (
-                    <span key={r.id}><span style={{ color: palette[i % palette.length] }}>■</span> {nameOf(r.symbol, lang)} {((r.mv as number) / total * 100).toFixed(0)}%</span>
+                  {parts.slice(0, 8).map(({ row: r, share }, i) => (
+                    <span key={r.id}><span style={{ color: palette[i % palette.length] }}>■</span> {nameOf(r.symbol, lang)} {(share * 100).toFixed(0)}%</span>
                   ))}
                 </div>
               </div>
