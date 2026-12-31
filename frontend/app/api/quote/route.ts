@@ -35,7 +35,7 @@ async function one(symbol: string): Promise<any> {
     }
     const yc = yahooCode(market, code);
     if (!yc) return { symbol, error: `unsupported market ${market}` };
-    let missing = false; // 雅虎明确答没有:代码不存在,或有记录但没有任何价格(都是退市)。前端据此不再去别处找
+    let missing = false; // 雅虎明确答没有:代码不存在,或有记录但现价为空或 0(都是退市)。前端据此不再去别处找
     const q = await fetchYahooQuote(async (range) => {
       const r = await fetch(
         `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yc)}?range=${range}&interval=1d`,
@@ -43,7 +43,7 @@ async function one(symbol: string): Promise<any> {
       );
       const chart = (await r.json())?.chart;
       const found = chart?.result?.[0];
-      missing = chart?.error?.code === "Not Found" || (found != null && found.meta?.regularMarketPrice == null);
+      missing = chart?.error?.code === "Not Found" || (found != null && !found.meta?.regularMarketPrice);
       return found;
     });
     if (!q) return { symbol, error: missing ? "not found" : "no data" };
