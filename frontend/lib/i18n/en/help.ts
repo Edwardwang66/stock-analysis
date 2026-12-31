@@ -147,8 +147,8 @@ const help = {
       desc: "Futures / Asia & Europe / overnight crypto / yesterday's movers → Today's brief on /desk; the pre-market and pre-close briefs are generated at 12:55 and 19:45 UTC",
     },
     screener: {
-      name: "22:30 screener · 01:00 stock notes",
-      desc: "Full scan of S&P 500 ∪ Nasdaq 100, ≥80 enters the pool, only one Issue kept per day; at 01:00 UTC the next day every stock in the pool gets a note (rule-based; the narrative is model-written once a model key is configured)",
+      name: "22:30 screener · 22:50 stock notes",
+      desc: "Full scan of S&P 500 ∪ Nasdaq 100, ≥80 enters the pool, only one Issue kept per day; then every stock in the pool gets a note based on that day's close (the narrative is model-written once a model key is configured, rule-based otherwise)",
     },
     digest: {
       name: "23:30 daily digest Issue",

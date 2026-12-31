@@ -87,10 +87,6 @@ const analysis = {
       balanced: "Profitable and trapped holdings are roughly balanced.",
     },
   },
-  fundamentals: {
-    revenue: "Revenue", netIncome: "Net income", grossProfit: "Gross profit", opCashFlow: "Operating cash flow",
-    assets: "Total assets", liabilities: "Total liabilities", equity: "Shareholders' equity", eps: "Diluted EPS",
-  },
   marketStatus: { open: "Open", closed: "Closed", lunch: "Lunch break" },
   news: { daysAgo: "{n}d ago" },
   sentiment: {

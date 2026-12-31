@@ -62,8 +62,8 @@ Python 任务：
 | `INTRADAY_OUT`、`INTRADAY_PRODUCER` | 盘中快照的输出路径与来源标记 |
 | `ANTHROPIC_API_KEY`（Secret） | 模型分析层的凭据，`jobs.yml` 的 `stock-notes` 任务 与 `jobs.yml` 的 `brief-*` 任务 使用；没有时个股解读保持规则版，简报只发布数据部分 |
 | `STOCK_MODEL`、`STOCK_MODEL_EFFORT`（Variable，可选） | 模型 ID 与 effort，默认 `claude-opus-5-5`、`medium` |
-| `NOTES_MODEL_LIMIT`（Variable，可选） | 每晚用模型撰写的个股只数上限，按自选池顺序取前 N 只；工作流默认 10（试跑），`0` 为全池 |
-| `NOTES_THROTTLE`、`NOTES_WATCHLIST` | 个股解读每只之间的间隔秒数；额外的本地自选文件 |
+| `NOTES_MODEL_LIMIT`（Variable，可选） | 每晚用模型撰写的个股只数上限，按自选池顺序取前 N 只；默认 `0`，即全池 |
+| `NOTES_THROTTLE`、`NOTES_FORCE`、`NOTES_WATCHLIST` | 个股解读每只之间的间隔秒数；为 `true` 时全部重写，不沿用同一交易日的原文；额外的本地自选文件 |
 
 不要把令牌、HMAC 密钥或任何凭据写进 feed、日志、公开环境变量或 Git 历史。
 

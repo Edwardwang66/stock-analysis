@@ -37,7 +37,7 @@ const sources = {
     free: "free, with no key or a free key",
     mid: ", and ",
     demoOnly: "for demo / personal use only",
-    tail: "; commercial redistribution requires licensed data sources (see docs/compliance.md in the repo). Sources marked \"Browser direct ❌\" need a public CORS proxy. Everything on this page is for information only, not investment advice.",
+    tail: "; commercial redistribution requires licensed data sources (see docs/compliance.md in the repo). Sources marked \"Browser direct ❌\" go through a proxy or are collected by the scheduled jobs. Everything on this page is for information only, not investment advice.",
   },
   catalog: {
     binance: {
@@ -50,7 +50,7 @@ const sources = {
     },
     secEdgar: {
       provides: "US fundamentals from filings (revenue / net income / assets…)",
-      note: "Official SEC data; companyconcept endpoint",
+      note: "Official SEC company facts, collected by the daily notes job",
     },
     frankfurter: { provides: "FX rates", note: "ECB reference rates; falls back to open.er-api" },
     okx: { provides: "Crypto cross-exchange quotes", note: "Cross-exchange check" },

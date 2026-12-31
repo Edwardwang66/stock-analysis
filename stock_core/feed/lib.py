@@ -371,6 +371,13 @@ def publish_report(report: dict, secret: str | None = None) -> dict:
     return {"ok": True, "errors": [], "path": path, "index_stats": idx["stats"]}
 
 
+def current_notes(index: dict) -> tuple[str | None, dict[str, dict]]:
+    """个股解读索引 → (最近一轮的日期, 这一轮有效的条目)。2026-12-31 以前的索引没有 batch,用正文日期代替。"""
+    rows = [{**e, "batch": e.get("batch") or e.get("date")} for e in index.get("symbols") or []]
+    batch = index.get("batch") or max((e["batch"] for e in rows), default=None)
+    return batch, {e["symbol"]: e for e in rows if e["batch"] == batch}
+
+
 def has_report(report_id: str) -> bool:
     """幂等:同 id 报告是否已存在(防外部报告重复提交)。"""
     return os.path.exists(report_path(report_id))

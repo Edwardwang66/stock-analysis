@@ -8,12 +8,15 @@
 3. ``pull_request_target`` 工作流只把 PR 内容当数据:检出到 submission/、不带凭据、不执行其中的文件;
 4. Dependabot 合并只发生在 CI 成功之后,且合并请求固定到 CI 验证过的提交;
 5. 只读任务的 checkout 不持久化凭据;
-6. 读 feed 数据的任务运行前,必须先把 data 分支的数据取到工作区(main 里没有 feed 数据)。
+6. 读 feed 数据的任务运行前,必须先把 data 分支的数据取到工作区(main 里没有 feed 数据);
+7. 没有安装依赖的任务,入口只能用标准库。
 """
 from __future__ import annotations
 
 import re
 import shlex
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -87,6 +90,11 @@ def broad_git_add(script: str) -> list[str]:
                         hits.append(" ".join(tokens[i:]))
                         break
     return hits
+
+
+def python_module(tokens: list[str]) -> str:
+    """`python -m a.b.c …` 里的 a.b.c;不是这种命令就返回空串。"""
+    return tokens[tokens.index("-m") + 1] if "-m" in tokens[:-1] else ""
 
 
 def job_permissions(wf: dict, job: dict):
@@ -196,7 +204,7 @@ class WorkflowPolicyTests(unittest.TestCase):
                     if step.get("uses") == "./.github/actions/prepare":
                         ready = ready or str((step.get("with") or {}).get("feed", "true")) != "false"
                     for tokens in shell_commands(step.get("run", "")):
-                        module = tokens[tokens.index("-m") + 1] if "-m" in tokens[:-1] else ""
+                        module = python_module(tokens)
                         if module == "stock_core.feed.publish" and "checkout" in tokens:
                             ready = True
                         elif module.startswith(("stock_core.jobs.", "stock_core.research.")) and module not in NO_FEED_INPUT:
@@ -204,6 +212,27 @@ class WorkflowPolicyTests(unittest.TestCase):
                             with self.subTest(workflow=name, job=job_name, module=module):
                                 self.assertTrue(ready, "先用 prepare 或 `stock_core.feed.publish checkout` 取 data 分支的数据")
         self.assertGreater(checked, 10, "没有识别到任务命令,检查写法是否变了")
+
+    def test_jobs_without_dependencies_only_import_the_standard_library(self) -> None:
+        """prepare 里 deps: "false" 的任务没有第三方包;多引用一个模块,到定时运行那一刻才会失败。"""
+        entries: dict[str, str] = {}
+        for name, wf in self.wfs.items():
+            for job_name, job in wf["jobs"].items():
+                installed = False
+                for step in steps(job):
+                    if step.get("uses") == "./.github/actions/prepare":
+                        installed = installed or str((step.get("with") or {}).get("deps", "true")) != "false"
+                    for tokens in shell_commands(step.get("run", "")):
+                        module = python_module(tokens)
+                        installed = installed or (module == "pip" and "install" in tokens)
+                        if module.startswith("stock_core.") and not installed:
+                            entries.setdefault(module, f"{name} 的 {job_name}")
+        self.assertGreater(len(entries), 5, "没有识别到任务命令,检查写法是否变了")
+        for module, where in entries.items():
+            with self.subTest(module=module, job=where):
+                # -S 不加载 site-packages,等于一个没有装过任何包的 Python
+                done = subprocess.run([sys.executable, "-S", "-c", f"import {module}"], cwd=ROOT, capture_output=True, text=True)
+                self.assertEqual(done.returncode, 0, f"{where} 没有安装依赖:{done.stderr.strip().splitlines()[-1:]}")
 
     def test_read_only_checkouts_do_not_persist_credentials(self) -> None:
         for name, wf in self.wfs.items():

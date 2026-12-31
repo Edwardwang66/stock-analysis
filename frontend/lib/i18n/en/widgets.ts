@@ -32,7 +32,7 @@ const widgets = {
   aiNote: {
     title: "AI take",
     queued: "Queued",
-    queuedNote: "This symbol is in the cloud analysis pool (feed/watchlist.json) but has no note yet. Notes for the whole pool are refreshed after every trading day (01:00 UTC).",
+    queuedNote: "This symbol is in the cloud analysis pool (feed/watchlist.json) but has no note yet. Notes for the whole pool are refreshed after every US close (22:50 UTC).",
     sample: "Sample",
     intraday: "Intraday update",
     method: { td9: "TD9", week52: "52w", chan: "Chan" },
@@ -166,9 +166,17 @@ const widgets = {
   fundamentals: {
     title: "Financials",
     badge: "SEC filings",
-    loading: "Fetching filings from SEC EDGAR…",
-    cols: { item: "Item", latest: "Latest FY", yoy: "YoY", period: "Period" },
-    note: "Source: SEC EDGAR XBRL (official SEC filings, companyconcept endpoint, no key). Annual figures use the latest full fiscal year (10-K); only US-registered companies file XBRL. For information only, not investment advice.",
+    item: "Item",
+    yoy: "YoY",
+    length: { quarter: "Quarter", half: "Six months", nineMonths: "Nine months", year: "Full year" },
+    period: "{length} to {end}",
+    filed: "{form}, filed {date}",
+    filings: "Original filings:",
+    items: {
+      revenue: "Revenue", net_income: "Net income", eps_diluted: "Diluted EPS", gross_profit: "Gross profit",
+      operating_cash_flow: "Operating cash flow", assets: "Total assets", liabilities: "Total liabilities", equity: "Shareholders' equity",
+    },
+    note: "Taken from SEC filings (XBRL company facts) when the daily note is written. YoY compares with the same period a year earlier and is left blank when either figure is zero or negative. For information only, not investment advice.",
   },
   news: {
     title: "Related news",

@@ -515,7 +515,10 @@ class FeedPublicationTests(unittest.TestCase):
         recorded = load_manifest_paths(self.manifest, repo_root=self.repo, feed_root=self.feed)
         self.assertEqual(recorded, ("feed/inbox/openclaw-tracked-delete-test.json",))
 
-    def test_openclaw_analysis_records_markdown_after_successful_close(self) -> None:
+    NOTES_INDEX = {"batch": "2026-07-16", "symbols": []}
+    NOTES_CONTEXT = {"screener": {"date": "2026-07-16", "items": []}, "scores": {}, "fund": {}}
+
+    def test_daily_analysis_records_markdown_after_successful_close(self) -> None:
         class TrackingWriter:
             def __init__(self) -> None:
                 self.closed = False
@@ -530,15 +533,10 @@ class FeedPublicationTests(unittest.TestCase):
                 self.closed = True
 
         writer = TrackingWriter()
-        missing = self.repo / "missing.json"
         out = self.feed / "screener" / "analysis-2026-07-16.md"
         out.parent.mkdir()
         with mock.patch.object(fl, "FEED", str(self.feed)), mock.patch.object(
             fl, "REPO_ROOT", str(self.repo)
-        ), mock.patch.object(
-            stock_notes, "WATCHLIST_FILE", str(missing)
-        ), mock.patch.object(
-            stock_notes, "SA_LP_FILE", str(missing)
         ), mock.patch(
             "builtins.open", return_value=writer
         ), mock.patch.object(
@@ -546,11 +544,11 @@ class FeedPublicationTests(unittest.TestCase):
         ) as recorder:
             recorder.side_effect = lambda path: self.assertTrue(writer.closed)
 
-            stock_notes.write_daily_analysis("2026-07-16", [])
+            stock_notes.write_daily_analysis(self.NOTES_INDEX, self.NOTES_CONTEXT, 0, [])
 
         recorder.assert_called_once_with(str(out))
 
-    def test_openclaw_analysis_does_not_record_failed_markdown_write(self) -> None:
+    def test_daily_analysis_does_not_record_failed_markdown_write(self) -> None:
         class FailingWriter:
             def __enter__(self) -> "FailingWriter":
                 return self
@@ -561,21 +559,16 @@ class FeedPublicationTests(unittest.TestCase):
             def __exit__(self, *args: object) -> None:
                 return None
 
-        missing = self.repo / "missing.json"
         (self.feed / "screener").mkdir()
         with mock.patch.object(fl, "FEED", str(self.feed)), mock.patch.object(
             fl, "REPO_ROOT", str(self.repo)
-        ), mock.patch.object(
-            stock_notes, "WATCHLIST_FILE", str(missing)
-        ), mock.patch.object(
-            stock_notes, "SA_LP_FILE", str(missing)
         ), mock.patch(
             "builtins.open", return_value=FailingWriter()
         ), mock.patch.object(
             fl, "record_publication_path"
         ) as recorder:
             with self.assertRaisesRegex(OSError, "simulated Markdown write failure"):
-                stock_notes.write_daily_analysis("2026-07-16", [])
+                stock_notes.write_daily_analysis(self.NOTES_INDEX, self.NOTES_CONTEXT, 0, [])
 
         recorder.assert_not_called()
 

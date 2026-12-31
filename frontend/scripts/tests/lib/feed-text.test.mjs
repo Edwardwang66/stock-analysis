@@ -34,8 +34,8 @@ test("方法论:结构化字段生成与 Python 相同的中文,英文按词典"
   assert.equal(methodText(en, { data: { chan: { stroke: "up", zone: "upper", divergence: false } } }).chan, "up stroke, near pivot top, no significant divergence");
 });
 
-test("方法论:没有结构化字段或某项为 null 时退回原文", () => {
+test("方法论:某项没有结论时不显示,没有结构化字段的旧解读显示原文", () => {
   const m = { td9: "样本不足", chan: "缠论近似: 样本不足", data: { td9: null, chan: null } };
-  assert.deepEqual(methodText(en, m), { td9: "样本不足", week52: undefined, supertrend: undefined, chan: "缠论近似: 样本不足" });
+  assert.deepEqual(methodText(en, m), { td9: undefined, week52: undefined, supertrend: undefined, chan: undefined });
   assert.equal(methodText(en, { td9: "上行3" }).td9, "上行3");
 });

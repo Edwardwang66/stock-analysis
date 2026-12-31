@@ -5,7 +5,7 @@
   1. 把今天 feed/screener/latest.json 的 ≥阈值 选股(按分数取前 TRACK_TOP)追加到
      feed/screener/history.json(选股追踪看板 /tracker 的数据源,保留 60 个交易日)
   2. 取最近一个历史交易日的选股,拉实时报价算「第二天涨没涨」(命中率/平均涨幅)
-  3. 云端自选池 feed/watchlist.json 全量报价 + 是否有当日个股解读
+  3. 云端自选池 feed/watchlist.json 全量报价 + 个股解读的覆盖情况、立场变化与当日汇总全文
   4. 市场快照(指数/恐惧贪婪)取 feed/market/history.json 最新一条
   5. 汇总成 Markdown,经 GitHub REST 开 Issue 指派 owner(邮件即推送)
 
@@ -16,6 +16,7 @@ from __future__ import annotations
 from stock_core.paths import REPO_ROOT
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -23,7 +24,8 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from stock_core import yahoo
+from stock_core import nyse, yahoo
+from stock_core.feed import lib as fl
 
 ROOT = REPO_ROOT
 SCREENER_LATEST = ROOT / "feed" / "screener" / "latest.json"
@@ -66,7 +68,7 @@ def fmt_pct(x):
 
 
 def main() -> int:
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    today = nyse.today(datetime.now(timezone.utc))
     lines: list[str] = []
 
     # 1) 今日选股入库
@@ -124,6 +126,7 @@ def main() -> int:
 
     # 3) 云端自选池
     wl = jload(WATCHLIST, {}).get("symbols", [])
+    batch, notes = fl.current_notes(jload(NOTES_DIR / "index.json", {}))
     if wl:
         lines.append("## ⭐ 自选池(云端跟踪)\n")
         lines.append("| 代码 | 现价 | 当日 | 个股解读 |")
@@ -131,66 +134,30 @@ def main() -> int:
         for s in wl:
             q = quote(s)
             time.sleep(0.35)
-            note = NOTES_DIR / f"{s.replace(':', '-')}.json"
-            nd = jload(note, None)
-            has_note = "✅ " + (nd.get("date", "") if nd else "") if nd else "❌ 缺"
-            lines.append(f"| {s} | {q['price'] if q else '—'} | {fmt_pct(q['pct']) if q else '—'} | {has_note} |")
+            note = f"{notes[s]['stance']}({notes[s].get('session') or batch} 收盘)" if s in notes else "❌ 缺"
+            lines.append(f"| {s} | {q['price'] if q else '—'} | {fmt_pct(q['pct']) if q else '—'} | {note} |")
         lines.append("")
 
-    # 3.5) 当日个股解读汇总(已生成则全文嵌入)+ 覆盖率审计
-    analysis_md = ROOT / "feed" / "screener" / f"analysis-{today}.md"
-    if not analysis_md.exists() and latest and latest.get("date"):
-        analysis_md = ROOT / "feed" / "screener" / f"analysis-{latest['date']}.md"
-    if analysis_md.exists():
-        lines.append("## 🤖 当日个股解读汇总\n")
-        lines.append(analysis_md.read_text().strip())
-        lines.append("")
-    else:
-        lines.append("## 🤖 当日个股解读汇总\n\n_今日尚未生成(期望文件 feed/screener/analysis-日期.md)。_\n")
-
-    # 覆盖率审计:三池(自选池 ∪ 看多全名单 ∪ SA LP 前8+INFY)逐一检查当日 note
-    fund_doc = jload(ROOT / "feed" / "funds" / "situational-awareness.json", {})
-    fund_syms = [p.get("ticker") for p in fund_doc.get("positions", [])[:8] if str(p.get("ticker", "")).startswith("US:")]
-    if any(p.get("ticker") == "US:INFY" for p in fund_doc.get("positions", [])):
-        fund_syms.append("US:INFY")
-    expect = list(dict.fromkeys(
-        wl + [f"US:{x['symbol']}" for x in (latest.get("items", []) if latest else [])] + fund_syms))
-    covered, missing = [], []
-    for s in expect:
-        nd = jload(NOTES_DIR / f"{s.replace(':', '-')}.json", None)
-        ref_date = (latest.get("date") if latest else None) or today
-        (covered if (nd and nd.get("date") in (today, ref_date)) else missing).append(s)
-    fund_n = 0
-    for s2 in expect:
-        nd2 = jload(NOTES_DIR / f"{s2.replace(':', '-')}.json", None)
-        if nd2 and nd2.get("fundamentals"):
-            fund_n += 1
-    lines.append(f"## ✅ AI 解读覆盖率:{len(covered)}/{len(expect)}(其中基本面层 {fund_n})\n")
+    # 3.5) 个股解读:覆盖情况、立场变化、当日汇总全文
+    missing = [s for s in wl if s not in notes]
+    lines.append(f"## 🤖 个股解读(最近一轮 {batch or '无'},覆盖 {len(wl) - len(missing)}/{len(wl)})\n")
+    if batch != today:
+        lines.append(f"⚠️ 今天({today})这一轮还没有生成。\n")
     if missing:
-        lines.append(f"❌ 缺:{', '.join(missing[:40])}{' …' if len(missing) > 40 else ''}\n")
-
-    # 3.6) stance 历史(追加式 30 天,/symbol 页轨迹同源)+ 翻转检测
-    sh_path = NOTES_DIR / "stance-history.json"
-    sh: list = jload(sh_path, [])
-    nidx = jload(NOTES_DIR / "index.json", {})
-    today_st = {x.get("symbol"): x.get("stance") for x in nidx.get("symbols", [])
-                if x.get("stance") and x.get("date") in (today, (latest or {}).get("date"))}
-    if today_st:
-        sh = [d for d in sh if d.get("date") != today]
-        sh.append({"date": today, "stances": today_st})
-        sh.sort(key=lambda d: d.get("date", ""))
-        sh = sh[-30:]
-        sh_path.write_text(json.dumps(sh, ensure_ascii=False, separators=(",", ":")) + "\n")
-    if len(sh) >= 2:
-        prev_st, cur_st = sh[-2].get("stances", {}), sh[-1].get("stances", {})
-        flips = [(s, prev_st[s], v) for s, v in cur_st.items() if s in prev_st and prev_st[s] != v]
+        lines.append(f"❌ 缺:{', '.join(missing)}\n")
+    history = jload(NOTES_DIR / "stance-history.json", [])
+    if len(history) >= 2 and history[-1]["date"] == today:   # 休市日没有新的立场,不重复上一次的变化
+        before, after = history[-2]["stances"], history[-1]["stances"]
+        flips = [s for s in after if before.get(s, after[s]) != after[s]]
         if flips:
-            lines.append(f"## 🔄 个股解读立场翻转({sh[-2]['date']} → {sh[-1]['date']},{len(flips)} 只)\n")
-            order = {"看空": 0, "中性": 1, "看多": 2}
-            for s, a, b in sorted(flips, key=lambda f: order.get(f[2], 1))[:20]:
-                emo = "🔻" if b == "看空" else ("🔺" if b == "看多" else "➖")
-                lines.append(f"- {emo} **{s}**:{a} → {b}")
+            lines.append(f"### 🔄 立场变化({history[-2]['date']} → {today},{len(flips)} 只)\n")
+            for stance, mark in (("看多", "🔺"), ("看空", "🔻"), ("中性", "➖")):
+                if group := [f"{s}(原{before[s]})" for s in flips if after[s] == stance]:
+                    lines.append(f"- {mark} 转为{stance}:{'、'.join(group)}")
             lines.append("")
+    analysis_md = ROOT / "feed" / "screener" / f"analysis-{today}.md"
+    if analysis_md.exists():
+        lines += [re.sub(r"^#", "###", analysis_md.read_text(encoding="utf-8").strip(), flags=re.MULTILINE), ""]
 
     # 3.7) 盘中节拍投递状态 + 选股前瞻胜率(stock_core/jobs/winrate.py)
     sd = ROOT / "feed" / "screener"

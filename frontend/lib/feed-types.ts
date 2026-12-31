@@ -200,6 +200,8 @@ export interface WinrateDoc {
 export interface FilingPeriod {
   form: string;
   filed: string;
+  /** 申报编号,用来拼原文链接 */
+  accession?: string;
   period_start: string;
   period_end: string;
   months: number;
