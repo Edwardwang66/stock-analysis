@@ -145,6 +145,11 @@ def main() -> int:
         if p and q.get("low") and p.get("low") and q["low"] < p["low"]:
             events.append({"symbol": s, "type": "新低", "detail": f"刷新当日低点 {q['low']}", "price": q["price"], "kind": "low", "value": q["low"]})
 
+    if not snap:
+        # 空快照不落盘:带着新时间戳的空文件会让心跳、看门狗和界面都以为数据是新鲜的
+        print(f"::error::盘中快照为空(候选池 {len(pool)} 只),保留上一份")
+        return 1
+
     rows = [(s, v["pct"]) for s, v in snap.items() if v.get("pct") is not None]
     rows.sort(key=lambda x: x[1], reverse=True)
     ups = sum(1 for _, p in rows if p > 0)
@@ -163,11 +168,10 @@ def main() -> int:
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n")
-    if snap:
-        heat = update_heat(jload(HEAT_OUT, {}), events, now)
-        HEAT_OUT.write_text(json.dumps(heat, ensure_ascii=False, separators=(",", ":")) + "\n")
+    heat = update_heat(jload(HEAT_OUT, {}), events, now)
+    HEAT_OUT.write_text(json.dumps(heat, ensure_ascii=False, separators=(",", ":")) + "\n")
     print(f"intraday: {len(snap)}/{len(pool)} 报价 · {len(events)} 事件")
-    return 0 if snap else 1
+    return 0
 
 
 if __name__ == "__main__":

@@ -7,7 +7,8 @@
 2. 任何脚本都不能宽泛地暂存 feed 目录(``git add feed``、``git add -A`` 等);
 3. ``pull_request_target`` 工作流只把 PR 内容当数据:检出到 submission/、不带凭据、不执行其中的文件;
 4. Dependabot 合并只发生在 CI 成功之后,且合并请求固定到 CI 验证过的提交;
-5. 只读任务的 checkout 不持久化凭据。
+5. 只读任务的 checkout 不持久化凭据;
+6. 读 feed 数据的任务运行前,必须先把 data 分支的数据取到工作区(main 里没有 feed 数据)。
 """
 from __future__ import annotations
 
@@ -24,6 +25,7 @@ WORKFLOWS = ROOT / ".github" / "workflows"
 BROAD_ADD_FLAGS = {"-A", "--all", "-u", "--update"}
 BROAD_PATHSPECS = re.compile(r"^(\.|\./|:/|\*|feed|feed/|feed/\*|feed/\*\*)$")
 SHELL_INTERPRETERS = {"python", "python3", "bash", "sh", "node", "npm", "npx", "source", "."}
+NO_FEED_INPUT = {"stock_core.jobs.clock", "stock_core.jobs.check_links"}  # 不读 feed 数据的入口
 
 
 def load(path: Path) -> dict:
@@ -183,6 +185,25 @@ class WorkflowPolicyTests(unittest.TestCase):
                         self.assertEqual(name, "feed-validate.yml", "只有 feed-validate 的 inbox 清理可以推送 main")
                         self.assertEqual(target, "HEAD:refs/heads/main")
                         self.assertIn('rm --quiet --ignore-unmatch -- "${files[@]}"', script)
+
+    def test_jobs_fetch_feed_data_before_running(self) -> None:
+        """漏了这一步任务照样是绿的,只是读到空数据:2026-12-14 至 12-31 的盘中快照因此全部为空。"""
+        checked = 0
+        for name, wf in self.wfs.items():
+            for job_name, job in wf["jobs"].items():
+                ready = False
+                for step in steps(job):
+                    if step.get("uses") == "./.github/actions/prepare":
+                        ready = ready or str((step.get("with") or {}).get("feed", "true")) != "false"
+                    for tokens in shell_commands(step.get("run", "")):
+                        module = tokens[tokens.index("-m") + 1] if "-m" in tokens[:-1] else ""
+                        if module == "stock_core.feed.publish" and "checkout" in tokens:
+                            ready = True
+                        elif module.startswith(("stock_core.jobs.", "stock_core.research.")) and module not in NO_FEED_INPUT:
+                            checked += 1
+                            with self.subTest(workflow=name, job=job_name, module=module):
+                                self.assertTrue(ready, "先用 prepare 或 `stock_core.feed.publish checkout` 取 data 分支的数据")
+        self.assertGreater(checked, 10, "没有识别到任务命令,检查写法是否变了")
 
     def test_read_only_checkouts_do_not_persist_credentials(self) -> None:
         for name, wf in self.wfs.items():
