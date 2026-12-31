@@ -51,6 +51,9 @@ export function build(d: CryptoState | null): Omit<NightBoard, "usClosed"> {
   return { map, indices: d.equity_perps.indices ?? [], updatedAt: d.updated_at ?? null };
 }
 
+/** 隐含跳空(小数):夜盘永续相对正股上一收盘的涨跌。lastClose 传正股最新价,休市时它就是上一收盘。 */
+export const nightGap = (nq: NightQuote, lastClose: number): number => nq.mark / lastClose - 1;
+
 /** 当前的夜盘板:美股闭市时 map 才有意义;开市时各处应展示正股实价。 */
 export async function getNightBoard(): Promise<NightBoard> {
   const usClosed = !marketStatus("US").open;

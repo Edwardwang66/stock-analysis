@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { type Quote } from "@/lib/datasource";
 import { term, useLang, useT } from "@/lib/i18n";
 import { cnLimitTag, marketOf, nameOf } from "@/lib/markets";
-import { useNightQuotes } from "@/lib/nightquotes";
+import { nightGap, useNightQuotes } from "@/lib/nightquotes";
 import { marketStatus } from "@/lib/marketstatus";
 import { fmtPrice } from "@/lib/price";
 import { inWatchlist, toggleWatchlist } from "@/lib/watchlist";
@@ -91,7 +91,7 @@ export default function QuoteCard({
             {(() => {
               const nq = night.map[symbol] && !marketStatus(marketOf(symbol)).open ? night.map[symbol] : null;
               if (!nq) return null;
-              const gap = q.price ? (nq.mark / q.price - 1) * 100 : null;
+              const gap = q.price ? nightGap(nq, q.price) * 100 : null;
               return (
                 <div className="src mt-1">
                   🌙 {t("widgets.quote.night")} <span className="c-text">{fmtPrice(nq.mark)}</span>

@@ -7,7 +7,7 @@ import { anchoredVwap, superTrend, tdSetup, ttmSqueeze, volumeRatio } from "@/li
 import { computeChan } from "@/lib/chan";
 import { getRsRanks, type RsTable } from "@/lib/feed";
 import { useLang, useT } from "@/lib/i18n";
-import { useNightQuotes } from "@/lib/nightquotes";
+import { nightGap, useNightQuotes } from "@/lib/nightquotes";
 import { marketStatus } from "@/lib/marketstatus";
 import { priceDecimals } from "@/lib/price";
 
@@ -103,9 +103,10 @@ export default function SignalRadar({ symbol, bars }: { symbol: string; bars: Ba
     }
     // 7) 夜盘(闭市)
     const nq = night.map[symbol];
-    if (nq && nq.chg24h != null && !marketStatus(symbol.split(":")[0]).open) {
-      out.push({ label: `🌙 ${nq.chg24h >= 0 ? "+" : ""}${(nq.chg24h * 100).toFixed(1)}%`,
-                 tone: nq.chg24h >= 0 ? "up" : "down",
+    if (nq && !marketStatus(symbol.split(":")[0]).open) {
+      const gap = nightGap(nq, price);
+      out.push({ label: `🌙 ${gap >= 0 ? "+" : ""}${(gap * 100).toFixed(1)}%`,
+                 tone: gap >= 0 ? "up" : "down",
                  title: t("widgets.radar.nightTip"), vote: 0 });
     }
     return out;

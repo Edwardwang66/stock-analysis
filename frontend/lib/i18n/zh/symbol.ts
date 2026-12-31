@@ -6,8 +6,9 @@ const zh: Shape<typeof symbol> = {
   nav: { label: "本页区块", chart: "图表", note: "AI 解读", verdict: "技术结论", chan: "缠论", flow: "资金流", fundamentals: "基本面", news: "资讯", indicators: "指标" },
   header: {
     back: "返回",
-    nightTitle: "Hyperliquid 永续 {symbol} · 实证 corr 0.965 · 资金费率 {funding}",
+    nightTitle: "Hyperliquid 永续 {symbol},涨跌相对正股上一收盘(隐含跳空) · 资金费率 {funding}",
     night: "夜盘 {price}",
+    nightGap: "较收盘 {pct}%",
     watching: "已自选",
     watch: "加入自选",
     dayRange: "今日 最高 {high} · 最低 {low}",

@@ -4,8 +4,9 @@ const symbol = {
   nav: { label: "Sections on this page", chart: "Chart", note: "AI note", verdict: "Verdict", chan: "Chan", flow: "Money flow", fundamentals: "Fundamentals", news: "News", indicators: "Indicators" },
   header: {
     back: "Back",
-    nightTitle: "Hyperliquid perp {symbol} · measured corr 0.965 · funding rate {funding}",
+    nightTitle: "Hyperliquid perp {symbol} vs the last stock close (implied opening gap) · funding rate {funding}",
     night: "Overnight {price}",
+    nightGap: "{pct}% vs close",
     watching: "Watching",
     watch: "Watch",
     dayRange: "Day high {high} · low {low}",
