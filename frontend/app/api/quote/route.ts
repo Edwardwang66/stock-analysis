@@ -3,31 +3,16 @@
 // 边缘缓存 s-maxage=10 + SWR 30:同一标的的并发用户共享一次上游请求。
 import { fetchYahooQuote } from "@/lib/datasource/yahooQuote";
 
+import { HEADERS, upstream, yahooCode } from "../upstream";
+
 export const runtime = "edge";
-
-const UA = { "User-Agent": "Mozilla/5.0 (compatible; stock-dashboard-edge/1.0)" };
-const HEADERS = { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }; // 出错时也要带,否则浏览器读不到原因
-
-function yahooCode(market: string, code: string): string | null {
-  switch (market) {
-    case "US": case "IDX": return code;
-    case "HK": return `${code.padStart(4, "0")}.HK`;
-    case "CN": return code.startsWith("6") ? `${code}.SS` : `${code}.SZ`;
-    case "JP": return `${code}.T`;
-    case "KR": return `${code}.KS`;
-    case "DE": return `${code}.DE`;
-    case "GB": return `${code}.L`;
-    default: return null;
-  }
-}
 
 async function one(symbol: string): Promise<any> {
   const [market, ...rest] = symbol.split(":");
   const code = rest.join(":");
   try {
     if (market === "CRYPTO") {
-      const r = await fetch(`https://data-api.binance.vision/api/v3/ticker/24hr?symbol=${code}`, { headers: UA });
-      const d = await r.json();
+      const d = await upstream(`https://data-api.binance.vision/api/v3/ticker/24hr?symbol=${code}`);
       return {
         symbol, price: +d.lastPrice, change: +d.priceChange, change_pct: +d.priceChangePercent,
         high: +d.highPrice, low: +d.lowPrice, currency: "USDT", source: "Binance·edge",
@@ -37,11 +22,7 @@ async function one(symbol: string): Promise<any> {
     if (!yc) return { symbol, error: `unsupported market ${market}` };
     let missing = false; // 雅虎明确答没有:代码不存在,或有记录但现价为空或 0(都是退市)。前端据此不再去别处找
     const q = await fetchYahooQuote(async (range) => {
-      const r = await fetch(
-        `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yc)}?range=${range}&interval=1d`,
-        { headers: UA },
-      );
-      const chart = (await r.json())?.chart;
+      const chart = (await upstream(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yc)}?range=${range}&interval=1d`))?.chart;
       const found = chart?.result?.[0];
       missing = chart?.error?.code === "Not Found" || (found != null && !found.meta?.regularMarketPrice);
       return found;

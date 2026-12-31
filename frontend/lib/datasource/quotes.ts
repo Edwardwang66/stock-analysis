@@ -80,26 +80,23 @@ export async function getQuotes(
     if (edgeable.length) {
       const chunks: string[][] = [];
       for (let i = 0; i < edgeable.length; i += 40) chunks.push(edgeable.slice(i, i + 40));
-      try {
-        const results = await Promise.all(chunks.map((c) =>
-          // 每批各自容错:一批超时不应让其他批的结果作废
-          fetchT(`${eb}${EDGE_QUOTE}?symbols=${encodeURIComponent(c.join(","))}`, 8000).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-        ));
-        for (const rows of results) {
-          for (const d of Array.isArray(rows) ? rows : []) {
-            if (d.error === "not found") unknown.add(d.symbol);
-            if (d.error || d.price == null) continue;
-            const quote = dropOldChange({
-              symbol: d.symbol, price: d.price, change: d.change, changePct: d.change_pct,
-              high: d.high, low: d.low, currency: d.currency ?? "", session: d.session, at: d.at, source: d.source ?? "edge",
-            });
-            cacheQuote(quote);
-            out[quote.symbol] = quote;
-            freshFromNetwork.add(quote.symbol);
-            onPartial?.(quote);
-          }
+      // 每批各自容错、到了就先上屏:一批慢或超时,不拖住别的批
+      await Promise.all(chunks.map(async (c) => {
+        const rows = await fetchT(`${eb}${EDGE_QUOTE}?symbols=${encodeURIComponent(c.join(","))}`, 8000)
+          .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+        for (const d of Array.isArray(rows) ? rows : []) {
+          if (d.error === "not found") unknown.add(d.symbol);
+          if (d.error || d.price == null) continue;
+          const quote = dropOldChange({
+            symbol: d.symbol, price: d.price, change: d.change, changePct: d.change_pct,
+            high: d.high, low: d.low, currency: d.currency ?? "", session: d.session, at: d.at, source: d.source ?? "edge",
+          });
+          cacheQuote(quote);
+          out[quote.symbol] = quote;
+          freshFromNetwork.add(quote.symbol);
+          onPartial?.(quote);
         }
-      } catch { /* 边缘不可用 → 继续快照/公共代理 */ }
+      }));
     }
   }
 
