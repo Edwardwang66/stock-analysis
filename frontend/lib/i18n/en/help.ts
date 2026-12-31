@@ -107,7 +107,7 @@ const help = {
     },
     chanStats: {
       name: "☯ Chan buy-sell point stats",
-      desc: "A real backtest over the whole universe: win rate at +5 / +20 bars for each point type, plus the list of active signals (recomputed every Saturday)",
+      desc: "A real backtest over the whole universe: win rate at +5 / +20 bars for each point type (recomputed every Saturday), plus the list of active signals (updated every trading day)",
     },
   },
   reports: {

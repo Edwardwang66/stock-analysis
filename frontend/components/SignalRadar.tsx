@@ -46,7 +46,7 @@ export default function SignalRadar({ symbol, bars }: { symbol: string; bars: Ba
       out.push({ label: `RS ${rk.rs}`, tone: rk.rs >= 80 ? "up" : rk.rs < 40 ? "down" : "mut",
                  title: t("widgets.radar.rsTip"), vote: rk.rs >= 80 ? 1 : rk.rs < 40 ? -1 : 0 });
       if (rk.w52dd != null) {
-        out.push({ label: rk.w52dd >= 0 ? t("widgets.radar.w52High") : t("widgets.radar.w52Off", { pct: rk.w52dd }),
+        out.push({ label: rk.w52new ? t("widgets.radar.w52High") : t("widgets.radar.w52Off", { pct: rk.w52dd }),
                    tone: rk.w52dd >= -3 ? "up" : rk.w52dd <= -30 ? "down" : "mut",
                    title: t("widgets.radar.w52Tip"), vote: rk.w52dd >= -3 ? 1 : 0 });
       }
