@@ -8,15 +8,16 @@ const screener = {
   newHigh: "New high",
   rsMoves: {
     title: "RS movers",
-    caption: "{n}-day window · percentile change ≥8 (↗ stronger, ↘ weaker)",
+    caption: "Over {n} trading days (since {date}) · percentile change ≥8 (↗ stronger, ↘ weaker)",
   },
   near52: {
     title: "Near 52-week highs",
-    caption: "Within 3% of the 52-week high (George–Hwang momentum zone) · full-universe scan · RS shown alongside",
+    caption: "Within 3% of the 52-week intraday high (George–Hwang momentum zone) · full-universe scan · RS shown alongside",
   },
   report: {
     label: "Today's stock-note summary:",
     note: "(also embedded in the daily Issue digest; pre-market and pre-close versions are in the same folder)",
+    pending: "being generated",
   },
   error: { title: "Could not load today's screener list" },
   empty: {
@@ -39,7 +40,7 @@ const screener = {
   disclaimer: {
     scoresLead: "Scores are ",
     scoresStrong: "rule-based technical indicators",
-    scoresRange: " (moving averages / RSI / MACD / Bollinger, range -100..100), ",
+    scoresRange: " (moving averages / RSI / MACD / Bollinger / 52-week position / 21-day momentum / volume ratio, range -100..100), ",
     adviceStrong: "for information only, not investment advice",
     tail: ". The daily list is also posted as a GitHub Issue (assigned to the repo owner, who gets a GitHub email). Source: Yahoo Finance · generated {time}.",
   },

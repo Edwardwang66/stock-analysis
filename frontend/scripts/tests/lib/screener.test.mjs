@@ -1,0 +1,51 @@
+// 选股页:排序用的数与显示的一致、迁移榜写实际比较的交易日数、新高按盘中最高价、解读汇总写好才给链接。
+import assert from "node:assert/strict";
+import test from "node:test";
+
+import { changePct, nearHighs, notesReady, rsMoves, sortItems } from "../../../lib/screener.ts";
+
+const item = (symbol, change_pct, more = {}) => ({ symbol, change_pct, score: 80, rsi14: 50, ...more });
+
+test("按涨跌排序用界面上显示的实时涨跌,没有实时价的用清单里的", () => {
+  const items = [item("A", 3), item("B", 1), item("C", 2)];
+  const live = { A: { changePct: -5 }, B: { changePct: 4 } };
+  const sorted = sortItems(items, "pct", false, {}, live);
+  assert.deepEqual(sorted.map((x) => [x.symbol, changePct(x, live)]), [["B", 4], ["C", 2], ["A", -5]]);
+  assert.deepEqual(sortItems(items, "pct", true, {}, live).map((x) => x.symbol), ["A", "C", "B"]);
+  assert.deepEqual(items.map((x) => x.symbol), ["A", "B", "C"], "不改传入的数组");
+});
+
+test("按 RS 与距高点排序,没有数据的排在最后", () => {
+  const items = [item("A", 0), item("B", 0), item("C", 0)];
+  const ranks = { A: { rs: 50, w52dd: -10 }, B: { rs: 90, w52dd: -1 } };
+  assert.deepEqual(sortItems(items, "rs", false, ranks, {}).map((x) => x.symbol), ["B", "A", "C"]);
+  assert.deepEqual(sortItems(items, "w52", false, ranks, {}).map((x) => x.symbol), ["B", "A", "C"]);
+});
+
+test("迁移榜:天数是首尾之间的交易日数,不是历史总长度", () => {
+  const history = Array.from({ length: 40 }, (_, i) => ({ date: `d${i}`, rs: { UP: i, DOWN: 80 - i, FLAT: 50 + (i % 2) } }));
+  const moved = rsMoves(history);
+  assert.deepEqual([moved.sessions, moved.since], [7, "d32"]);
+  assert.deepEqual(moved.moves, []);                                   // 7 天只变了 7 个百分位
+  history[39].rs = { UP: 60, DOWN: 30, NEW: 99 };                       // 起点那天没有 NEW,无从比较
+  assert.deepEqual(rsMoves(history).moves, [{ sym: "UP", d: 28, rs: 60 }, { sym: "DOWN", d: -18, rs: 30 }]);
+  assert.deepEqual([rsMoves(history.slice(0, 4)).sessions, rsMoves(history.slice(0, 2))], [3, null]);
+});
+
+test("新高接近榜:新高看盘中最高价,池外自选不进榜", () => {
+  const ranks = {
+    CLOSE_HIGH: { rs: 80, w52dd: 0 },                                   // 收在最高但不是当天创的
+    INTRADAY: { rs: 90, w52dd: -2.1, w52new: true },
+    FAR: { rs: 70, w52dd: -3.8, w52new: false },
+    POOL: { rs: 99, w52dd: 0, w52new: true, extra: true },
+  };
+  assert.deepEqual(nearHighs(ranks).map((x) => [x.sym, x.isNew]), [["CLOSE_HIGH", false], ["INTRADAY", true]]);
+});
+
+test("解读汇总:最近一轮解读不早于清单日期才算写好", () => {
+  const symbols = [{ date: "2026-12-29" }, { date: "2026-12-30" }];
+  assert.equal(notesReady({ batch: "2026-12-30", symbols }, "2026-12-30"), true);
+  assert.equal(notesReady({ batch: "2026-12-30", symbols }, "2026-12-31"), false);
+  assert.equal(notesReady({ symbols }, "2026-12-30"), true);            // 没有 batch 的旧索引
+  assert.equal(notesReady({ symbols }, "2026-12-31"), false);
+});
