@@ -6,74 +6,78 @@
   "accession": "0000935836-26-000610",
   "asof": "2026-09-30",
   "filed": "2026-11-16",
-  "note": "13F 为季度披露+最多45天延迟,仅含美股多头与期权,不含空头/现金/非美仓位。",
+  "note": "13F 为季度披露+最多45天延迟,仅含美股多头与期权,不含空头/现金/非美仓位。期权金额是名义金额(标的市值),不是投入的成本。",
   "positions": [
     {
-      "ticker": "778920306",
+      "ticker": "US:SHAZ",
       "name": "SHARONAI HOLDINGS INC",
+      "type": "股票",
       "value": 440673870,
-      "shares": 8070950,
-      "type": "股票"
+      "shares": 8070950
     },
     {
       "ticker": "US:BE",
       "name": "BLOOM ENERGY CORP",
+      "type": "Call",
       "value": 389156900,
-      "shares": 1405000,
-      "type": "Call"
+      "shares": 1405000
     },
     {
-      "ticker": "N97284108",
+      "ticker": "US:NBIS",
       "name": "NEBIUS GROUP N.V.",
+      "type": "Call",
       "value": 332590800,
-      "shares": 1410000,
-      "type": "Call"
+      "shares": 1410000
     },
     {
       "ticker": "US:SNDK",
       "name": "SANDISK CORP",
+      "type": "Call",
       "value": 182688450,
-      "shares": 105000,
-      "type": "Call"
+      "shares": 105000
     },
     {
-      "ticker": "77926X320",
+      "ticker": "US:DRAM",
       "name": "ROUNDHILL ETF TRUST",
+      "type": "Call",
       "value": 140337000,
-      "shares": 2325000,
-      "type": "Call"
+      "shares": 2325000
     },
     {
       "ticker": "US:CLSK",
       "name": "CLEANSPARK INC",
+      "type": "股票",
       "value": 38885094,
-      "shares": 3019029,
-      "type": "股票"
+      "shares": 3019029
     },
     {
       "ticker": "US:IREN",
       "name": "IREN LIMITED",
+      "type": "股票",
       "value": 21579080,
-      "shares": 527864,
-      "type": "股票"
+      "shares": 527864
     },
     {
       "ticker": "US:BTDR",
       "name": "BITDEER TECHNOLOGIES GROUP",
+      "type": "股票",
       "value": 20294143,
-      "shares": 1934618,
-      "type": "股票"
+      "shares": 1934618
     },
     {
-      "ticker": "314911108",
+      "ticker": "US:FRMI",
       "name": "FERMI INC",
+      "type": "股票",
       "value": 11248691,
-      "shares": 2671898,
-      "type": "股票"
+      "shares": 2671898
     }
   ],
   "summary": {
     "total_value": 1577454028,
-    "n_positions": 9
-  }
+    "n_positions": 9,
+    "stock_value": 532680878,
+    "call_notional": 1044773150,
+    "put_notional": 0
+  },
+  "unmapped": {}
 }
