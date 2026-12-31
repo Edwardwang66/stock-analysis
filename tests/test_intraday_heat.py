@@ -44,6 +44,35 @@ class FreshnessTests(unittest.TestCase):
         self.assertFalse(ir.prev_is_fresh({"at": "2026-12-10T14:58:00"}, NOW))  # 没有时区
 
 
+class SessionTests(unittest.TestCase):
+    """2026-12-09 开盘后的第一份快照:上一份是 6 分钟前,但报价还是前一天的收盘,COIN 被记成「5分钟 +8.55%」。"""
+    CLOSE = {"price": 100.0, "pct": 1.0, "high": 101.0, "low": 99.0, "session": "2026-12-08"}
+    OPEN = {"price": 108.5, "pct": 8.5, "high": 109.0, "low": 104.8, "session": "2026-12-09"}
+
+    def test_quotes_from_different_sessions_are_not_compared(self) -> None:
+        self.assertEqual(ir.compare("US:COIN", self.CLOSE, self.OPEN), [])
+
+    def test_missing_session_is_not_compared(self) -> None:
+        old = {k: v for k, v in self.OPEN.items() if k != "session"}   # 旧快照没有 session
+        self.assertEqual(ir.compare("US:COIN", old, self.OPEN), [])
+        self.assertEqual(ir.compare("US:COIN", None, self.OPEN), [])
+        self.assertEqual(ir.compare("US:COIN", old, old), [])
+
+    def test_same_session_reports_moves_and_new_extremes(self) -> None:
+        later = {**self.OPEN, "price": 110.0, "high": 110.2, "low": 104.0}
+        self.assertEqual([(e["kind"], e["value"]) for e in ir.compare("US:COIN", self.OPEN, later)],
+                         [("move", 1.38), ("high", 110.2), ("low", 104.0)])
+        self.assertEqual(ir.compare("US:COIN", later, later), [])
+
+    def test_largest_moves_survive_the_cap(self) -> None:
+        def move(symbol, value):
+            return {"symbol": symbol, "kind": "move", "value": value}
+        events = [{"symbol": "H", "kind": "high", "value": 900.0}] + [move(f"S{i}", 0.8) for i in range(ir.MAX_EVENTS)] + [move("BIG", -6.5)]
+        kept = ir.top_events(events)
+        self.assertEqual(len(kept), ir.MAX_EVENTS)
+        self.assertEqual(kept[0]["symbol"], "BIG")
+        self.assertNotIn("H", [e["symbol"] for e in kept])
+
 
 class EventFieldTests(unittest.TestCase):
     def test_events_carry_kind_and_value(self) -> None:
@@ -52,10 +81,10 @@ class EventFieldTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = os.path.join(tmp, "latest.json")
             prev = {"at": (datetime.now(timezone.utc) - timedelta(minutes=5)).isoformat(),
-                    "snapshot": {"US:A": {"price": 100.0, "pct": 0.0, "high": 101.0, "low": 99.0}}}
+                    "snapshot": {"US:A": {"price": 100.0, "pct": 0.0, "high": 101.0, "low": 99.0, "session": "2026-12-10"}}}
             with open(out, "w") as fh:
                 json.dump(prev, fh)
-            quote = {"price": 102.0, "pct": 2.0, "high": 102.5, "low": 98.5}
+            quote = {"price": 102.0, "pct": 2.0, "high": 102.5, "low": 98.5, "session": "2026-12-10"}
             with mock.patch.object(ir, "OUT", __import__("pathlib").Path(out)), \
                     mock.patch.object(ir, "HEAT_OUT", __import__("pathlib").Path(tmp) / "heat.json"), \
                     mock.patch.object(ir, "jload", side_effect=lambda p, d: json.load(open(p)) if os.path.exists(p) else ({"symbols": ["US:A"]} if "watchlist" in str(p) else d)), \

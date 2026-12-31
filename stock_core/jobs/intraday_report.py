@@ -3,8 +3,9 @@
 
 覆盖池 = 云端自选池(含 SA LP)∪ 当日 screener ≥80 全名单。
 每轮:批量拉实时报价 → 与上一轮快照对比 → 产出:
-  - snapshot: 每只 {price, pct, high, low}
-  - events:   5 分钟异动(|Δ|≥0.8%)、当日新高/新低;type/detail 是中文说明,kind/value 是供界面翻译的结构化字段
+  - snapshot: 每只 {price, pct, high, low, session},session 是报价所属的交易日
+  - events:   5 分钟异动(|Δ|≥0.8%)、当日新高/新低;type/detail 是中文说明,kind/value 是供界面翻译的结构化字段。
+              只比较同一交易日的两份报价,开盘跳空不算「5 分钟异动」
   - summary:  池内涨跌家数/中位涨跌/最强最弱
 写入 feed/intraday/latest.json,并把本轮事件累计进同目录的 event-heat.json(近 7 天事件热度榜)。
 两个文件都由心跳工作流 intraday-report.yml 提交到 live 分支,不进 main 与 data。
@@ -26,7 +27,8 @@ ROOT = REPO_ROOT
 OUT = Path(os.environ.get("INTRADAY_OUT", ROOT / "feed" / "intraday" / "latest.json"))
 HEAT_OUT = OUT.with_name("event-heat.json")
 MOVE_THRESHOLD = 0.8   # 两轮之间 |Δ%| ≥ 0.8 记为异动事件
-MAX_PREV_AGE = 900     # 上一轮快照超过 15 分钟就不比较:隔夜或断档后的差值不是「5 分钟异动」,高低点也已换日
+MAX_PREV_AGE = 900     # 上一轮快照超过 15 分钟就不比较:断档后的差值不是「5 分钟异动」
+MAX_EVENTS = 50        # 文件里最多保留的事件数;先放涨跌幅大的异动,再放新高新低
 HEAT_DAYS = 7
 HEAT_KINDS = {"异动": "moves", "新高": "highs", "新低": "lows"}
 UA = {"User-Agent": "Mozilla/5.0 (compatible; stock-dashboard-intraday/0.1)"}
@@ -47,12 +49,12 @@ def quote(symbol: str):
             with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=12) as r:
                 d = json.loads(r.read().decode())
             return {"price": float(d["lastPrice"]), "pct": float(d["priceChangePercent"]),
-                    "high": float(d["highPrice"]), "low": float(d["lowPrice"])}
+                    "high": float(d["highPrice"]), "low": float(d["lowPrice"]), "session": "24h"}
         q = yahoo.fetch_quote(yahoo.chart_code(symbol), timeout=12)
         if not q:
             return None
         return {"price": q["price"], "pct": None if q["pct"] is None else round(q["pct"], 2),
-                "high": q["high"], "low": q["low"]}
+                "high": q["high"], "low": q["low"], "session": q["session"]}
     except Exception as e:  # noqa: BLE001
         print(f"  ! {symbol}: {e}", file=sys.stderr)
         return None
@@ -64,6 +66,27 @@ def prev_is_fresh(prev_doc: dict, now: datetime) -> bool:
     except (TypeError, ValueError):
         return False
     return 0 <= age <= MAX_PREV_AGE
+
+
+def compare(symbol: str, prev: dict | None, cur: dict) -> list[dict]:
+    """两份快照之间的事件。报价不属于同一交易日时不比较:开盘前的快照也很新,但价格和高低点还是上一交易日的。"""
+    if not prev or not cur.get("session") or prev.get("session") != cur["session"]:
+        return []
+    out, price = [], cur["price"]
+    if prev.get("price") and price:
+        move = (price / prev["price"] - 1) * 100
+        if abs(move) >= MOVE_THRESHOLD:
+            out.append({"symbol": symbol, "type": "异动", "detail": f"5分钟 {move:+.2f}%", "price": price, "kind": "move", "value": round(move, 2)})
+    if cur.get("high") and prev.get("high") and cur["high"] > prev["high"]:
+        out.append({"symbol": symbol, "type": "新高", "detail": f"刷新当日高点 {cur['high']}", "price": price, "kind": "high", "value": cur["high"]})
+    if cur.get("low") and prev.get("low") and cur["low"] < prev["low"]:
+        out.append({"symbol": symbol, "type": "新低", "detail": f"刷新当日低点 {cur['low']}", "price": price, "kind": "low", "value": cur["low"]})
+    return out
+
+
+def top_events(events: list[dict]) -> list[dict]:
+    """写进文件的事件:异动按幅度从大到小在前,新高新低按候选池顺序在后。"""
+    return sorted(events, key=lambda e: -abs(e["value"]) if e["kind"] == "move" else 0)[:MAX_EVENTS]
 
 
 def update_heat(prev: dict, events: list[dict], now: datetime) -> dict:
@@ -109,15 +132,7 @@ def main() -> int:
         if not q:
             continue
         snap[s] = q
-        p = prev_snap.get(s)
-        if p and p.get("price") and q["price"]:
-            d5 = (q["price"] / p["price"] - 1) * 100
-            if abs(d5) >= MOVE_THRESHOLD:
-                events.append({"symbol": s, "type": "异动", "detail": f"5分钟 {d5:+.2f}%", "price": q["price"], "kind": "move", "value": round(d5, 2)})
-        if p and q.get("high") and p.get("high") and q["high"] > p["high"]:
-            events.append({"symbol": s, "type": "新高", "detail": f"刷新当日高点 {q['high']}", "price": q["price"], "kind": "high", "value": q["high"]})
-        if p and q.get("low") and p.get("low") and q["low"] < p["low"]:
-            events.append({"symbol": s, "type": "新低", "detail": f"刷新当日低点 {q['low']}", "price": q["price"], "kind": "low", "value": q["low"]})
+        events += compare(s, prev_snap.get(s), q)
 
     if not snap:
         # 空快照不落盘:带着新时间戳的空文件会让心跳、看门狗和界面都以为数据是新鲜的
@@ -137,7 +152,7 @@ def main() -> int:
             "top": [{"symbol": s, "pct": p} for s, p in rows[:5]],
             "bottom": [{"symbol": s, "pct": p} for s, p in rows[-5:]],
         },
-        "events": events[:50],
+        "events": top_events(events),
         "snapshot": snap,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
