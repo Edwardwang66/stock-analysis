@@ -1,14 +1,14 @@
 {
   "symbol": "US:SMCI",
-  "date": "2026-12-30",
-  "model": "claude-opus-5-5",
-  "producer": "model-notes",
+  "date": "2026-12-31",
+  "model": "rules",
+  "producer": "rule-notes",
   "stance": "中性",
-  "thesis": "偏多的一面是短线反弹已经展开：最新价 26.34 站上 20 日均线 24.488，近 20 日上涨 10.86%，缠论近似显示当前为上行笔，暂未见明显的 MACD 面积背驰；最近一期 10-Q 也显示公司处于盈利状态。偏空的一面是中期趋势仍弱：价格低于 50 日均线 27.2072 和 200 日均线 31.4713，近 60 日下跌 37.17%，距 52 周高点回撤 48.8%，处在 21 分位。SuperTrend 仍为空头，约 52 个交易日前翻转，RS 仅为 10。TD9 上行计数已到 8，短线有衰竭风险，而缠论上行笔已接近中枢上沿，反弹正逼近 50 日均线和中枢上沿构成的压力区。综合来看，这是一次空头趋势中的技术性反弹，能否延续需要观察。",
-  "earnings": "最近一期 SEC 财报为 10-Q，期末日期为 2026-09-30。营收 199.46 亿美元，净利润 15.94 亿美元，EPS 为 1.75。这组数字说明公司规模可观且保持盈利。事实包没有给出上年同期或上一季度的数据，因此无法判断增速和利润率的变化方向；毛利率、指引等信息本次也未取得。",
-  "news": "近端有三条新闻线索。第一，TIKR 的标题称美国「投资超级周期」正全面展开，并点名 Dell 与 Nvidia 正在受益。这反映了市场对 AI 基础设施需求的整体乐观情绪，但标题没有直接提到 SMCI，对它是利好还是竞争加剧并不明确。第二，Zacks 的标题称 SMCI 某日跌幅大于大盘，与它较低的相对强度相互印证。第三，Trefis 的标题探讨在什么条件下 Super Micro 才值得看好，说明市场对它仍存在分歧和观望。以上都只是标题层面的线索，内容未经核实。",
-  "risks": "短线风险在于：TD9 上行计数已到 8，价格又逼近 27.2072 的 50 日均线和缠论中枢上沿，反弹可能在此受阻回落。中期风险在于：SuperTrend 仍为空头，股价距 52 周高点回撤 48.8%，RS 仅 10，资金认可度偏低；若反弹失败，可能继续沿下行趋势运行。基本面方面，事实包缺少同比数据，无法排除营收或利润率承压。按一般性认识（非当日数据），这家公司还面临服务器整机赛道竞争激烈、毛利率偏薄，以及过往财务披露与治理方面的争议，这些都可能放大波动。新闻标题显示 Dell 等同业受到市场关注，也意味着份额竞争是需要跟踪的变量。 本文仅信息参考,非投资建议。",
-  "view": "中性：最新一期 10-Q 显示盈利，短线反弹站上 20 日均线；但 SuperTrend 空头、股价低于 50 日和 200 日均线、TD9 上行 8 提示衰竭，且价格逼近中枢上沿，在中期趋势转好前宜以观察为主。",
+  "thesis": "多头: SMCI 属于 Technology/Computer Hardware，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 26.07，20/50/200日均线约 24.62/27.10/31.45；TD9 上行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -49.3%、21分位；SuperTrend(10,3) 空头·约 53 个交易日前翻转；缠论近似: 当前震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 9.6%/-40.3%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
+  "earnings": "最近 SEC 10-Q(2026-09-30) revenue=19.95B；net income=1.59B；diluted/basic EPS=1.75。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
+  "news": "近端公开新闻标题: Super Micro's Backlog Waits on Customer Build-Outs(Trefis)；Super Micro (SMCI) Trades at Four Times Earnings. Bargain or Value Trap?(Insider Monkey)；Super Micro Is Down 12% in a Year. What Will It Take to Get SMCI Stock Back to $30?(TIKR)。标题只作事件线索，未把新闻当方向性 alpha。",
+  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
+  "view": "中性: TD9 上行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -49.3%、21分位；SuperTrend(10,3) 空头·约 53 个交易日前翻转；缠论近似: 当前震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
   "sources": [
     {
       "title": "Yahoo Finance chart: SMCI",
@@ -23,43 +23,38 @@
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001375365.json"
     },
     {
-      "title": "Scott Bessent: America’s “Investment Supercycle Is in Full Swing.” Dell and Nvidia Are Cashing the Checks",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/scott-bessent-america-investment-supercycle-234847300.html"
+      "title": "Super Micro's Backlog Waits on Customer Build-Outs",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/super-micros-backlog-waits-customer-210424923.html"
     },
     {
-      "title": "Super Micro Computer (SMCI) Suffers a Larger Drop Than the General Market: Key Insights",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/super-micro-computer-smci-suffers-214503481.html"
+      "title": "Super Micro (SMCI) Trades at Four Times Earnings. Bargain or Value Trap?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/super-micro-smci-trades-four-204442504.html"
     }
   ],
   "methodology": {
-    "td9": "上行8(防衰竭)",
-    "week52": "距高 -48.8% · 21分位",
-    "supertrend": "空头·约 52 个交易日前翻转",
-    "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "rs": 10,
+    "td9": "上行9(防衰竭)",
+    "week52": "距高 -49.3% · 21分位",
+    "supertrend": "空头·约 53 个交易日前翻转",
+    "chan": "震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
+    "rs": 11,
     "data": {
       "td9": {
         "dir": "up",
-        "count": 8
+        "count": 9
       },
       "week52": {
-        "from_high_pct": -48.8,
+        "from_high_pct": -49.3,
         "percentile": 21
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 52
+        "flip_bars": 53
       },
       "chan": {
-        "stroke": "up",
+        "stroke": "range",
         "zone": "upper",
         "divergence": false
       }
     }
-  },
-  "fundamentals": {
-    "quality": "最近一期 10-Q（期末 2026-09-30）营收 199.46 亿美元，净利润 15.94 亿美元，EPS 为 1.75，表明公司当期盈利。由于缺少同期对比数据，无法评估增长与利润率趋势。",
-    "catalysts": "新闻线索显示 AI 基础设施投资热度仍在，这可能为服务器需求提供支撑；同时也有观点在讨论什么条件下该股值得看好，说明市场正在等待更明确的基本面或趋势信号。",
-    "verdict": "当期盈利本身不弱，但缺少增速和估值数据，仅凭单期数字难以下基本面结论，需结合后续财报的同比变化再作判断。"
   }
 }

@@ -1,14 +1,14 @@
 {
   "symbol": "US:OMC",
-  "date": "2026-12-10",
-  "model": "OpenClaw notes (Actions)",
-  "producer": "openclaw-agent:stock-analyst",
+  "date": "2026-12-31",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "中性",
-  "thesis": "多头: Omnicom Group 属于 Communication Services/Advertising Agencies，当前进入看多清单，技术评分 80、RSI14 68.8；最新价约 92.43，20/50/200日均线约 90.31/84.55/80.15；TD9 下行1；52周位置 距高 -4.3%、86分位；SuperTrend(10,3) 多头·约 40 个交易日前翻转；缠论近似: 当前上行笔，位于中枢内部，有背驰迹象。；feed/watchlist.json 必析池；同时属于当日 >=80 v2 看多清单。；近20/60交易日收益约 4.0%/16.5%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Global Technology Leaders to Explore Agentic AI, Cybersecurity and the Future of Enterprise Leadership at HMG Strategy’s New York Summit(GlobeNewswire)；OMC Shares Rise 21.2% in Three Months: Here's What You Should Know(Zacks)；Is Omnicom Stock Safer Or Riskier Than A Year Ago?(Trefis)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行1；52周位置 距高 -4.3%、86分位；SuperTrend(10,3) 多头·约 40 个交易日前翻转；缠论近似: 当前上行笔，位于中枢内部，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "偏多的一面:技术评分为 80,相对强度 RS 为 82,股价 91.58 站在 20 日均线 90.485、50 日均线 87.3644 和 200 日均线 80.4821 之上,均线呈多头排列。近 60 日上涨 23.51%,52 周位置处在 83 分位、距高点 -5.2%,中期趋势仍强。偏谨慎的一面:近 20 日仅上涨 1.19%,动能明显放缓。SuperTrend 约 9 个交易日前翻为空头,与均线结构相互矛盾。缠论近似显示上行笔仍位于中枢内部,还没有走出中枢,更像高位整理而非新一轮突破。TD9 为上行 5,尚未进入短线衰竭提示区间。RSI14 为 57.9,不算过热。综合来看,中期强势与短期趋势信号分歧并存。",
+  "earnings": "最近一期 SEC 数据来自截至 2026-09-30 的 10-Q:营收 192.28 亿美元,净利润 16.46 亿美元,EPS 为 5.77。季报口径的数字可能是年初至今的累计值,不一定是单季数据。事实包里没有上年同期或上一季度的对比,因此无法判断增速和利润率的变化方向,只能确认这一期处于盈利状态。",
+  "news": "近端三条新闻标题都偏泛:一条讨论短期国债收益率与高股息 ETF SPYD 的比较,一条是把若干股息股组合起来获取被动收入的文章,一条是 Barchart 的「Omnicom 股价是否跑赢纳斯达克」。从标题看,市场把它当作股息类标的讨论,并关注其相对大盘的表现。这些都不是公司层面的实质事件,标题也未经核实,对判断基本面的帮助有限。",
+  "risks": "一是技术信号分歧:SuperTrend 已翻空约 9 个交易日,若股价跌破 20 日均线 90.485,短线可能转弱。二是缠论近似显示仍在中枢内震荡,距 52 周高点 -5.2% 一带可能形成阻力。三是作为广告代理公司,业绩通常与客户广告预算和宏观景气相关,这是一般性认识,不来自当日数据。四是新闻把它与国债收益率放在一起比较,说明利率环境变化可能影响股息型资金对它的偏好。五是本次财报数据缺少同比对照,基本面趋势无法验证。 本文仅信息参考,非投资建议。",
+  "view": "中性:中期均线多头排列、评分 80 和 RS 82 显示强势,但 SuperTrend 翻空、缠论上行笔仍在中枢内、近 20 日仅涨 1.19%,TD9 上行 5 暂无衰竭提示,宜等待趋势信号重新一致后再判断方向。",
   "sources": [
     {
       "title": "Yahoo Finance chart: OMC",
@@ -19,19 +19,47 @@
       "url": "https://finance.yahoo.com/quote/OMC/news/"
     },
     {
-      "title": "Global Technology Leaders to Explore Agentic AI, Cybersecurity and the Future of Enterprise Leadership at HMG Strategy’s New York Summit",
-      "url": "https://finance.yahoo.com/technology/ai/articles/global-technology-leaders-explore-agentic-133000551.html"
+      "title": "SEC companyfacts CIK0000029989",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000029989.json"
     },
     {
-      "title": "OMC Shares Rise 21.2% in Three Months: Here's What You Should Know",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/omc-shares-rise-21-2-114500954.html"
+      "title": "T-Bills Now Pay About What SPYD Does: Switch?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/t-bills-now-pay-spyd-134119607.html"
+    },
+    {
+      "title": "Want $3,000 In Passive Income? Invest $25,000 In Each of These 4 Dividend Stocks",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/want-3-000-passive-income-191724663.html"
     }
   ],
   "methodology": {
-    "td9": "下行1",
-    "week52": "距高 -4.3% · 86分位",
-    "supertrend": "多头·约 40 个交易日前翻转",
-    "chan": "上行笔，位于中枢内部，有背驰迹象",
-    "rs": 83
+    "td9": "上行5",
+    "week52": "距高 -5.2% · 83分位",
+    "supertrend": "空头·约 9 个交易日前翻转",
+    "chan": "上行笔，位于中枢内部，暂未见明显 MACD 面积背驰",
+    "rs": 82,
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 5
+      },
+      "week52": {
+        "from_high_pct": -5.2,
+        "percentile": 83
+      },
+      "supertrend": {
+        "dir": "down",
+        "flip_bars": 9
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "inside",
+        "divergence": false
+      }
+    }
+  },
+  "fundamentals": {
+    "quality": "截至 2026-09-30 的 10-Q 显示营收 192.28 亿美元、净利润 16.46 亿美元、EPS 5.77,公司保持盈利;由于缺少历史对比,无法评估盈利质量的趋势。",
+    "catalysts": "近端新闻没有公司层面的明确催化剂;股息属性和相对大盘的表现是市场讨论的焦点。",
+    "verdict": "仅凭单期数字只能确认公司盈利,数据不足以给出偏多或偏空的基本面结论,整体视为中性。"
   }
 }

@@ -1,0 +1,65 @@
+{
+  "symbol": "US:DPZ",
+  "date": "2026-12-31",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
+  "stance": "看多",
+  "thesis": "看多的一面:最新价 378.23 站在 20 日均线 365.5175、50 日均线 345.9416 和 200 日均线 333.6414 之上,均线呈多头排列。近 20 日涨 8.1%,近 60 日涨 27.08%,技术评分 80,相对强度 70,在观察清单中排序靠前。SuperTrend 为多头,约 39 个交易日前翻转,趋势已延续一段时间。缠论近似显示处于上行笔,暂未见明显的 MACD 面积背驰。看空或谨慎的一面:TD9 上行计数已到 7,进入短线衰竭提示区,但这不代表趋势反转。RSI14 为 66.3,接近偏热区域。缠论近似显示价格接近中枢上沿,上方存在震荡整理的可能。52 周位置距高点 -11.1%,处于 67 分位,说明股价已从低位明显修复,但尚未回到前高。",
+  "earnings": "最近一期 SEC 文件为 10-Q,期末日为 2026-09-06,营收 35.31 亿美元,净利润 4.28 亿美元,EPS 12.8。按 10-Q 的披露习惯,这组数字有可能是年初至今的累计口径,而非单季数据,本次无法确认,解读时应留意。事实包没有提供同比数据和管理层指引,因此无法据此判断增速和趋势变化,只能确认公司处于稳定盈利状态。",
+  "news": "近端有三条标题线索。第一条来自 Insider Monkey,称 DPZ 第三季度经营利润增长 8.3%,同期美国同店销售仅增长 0.3%。这暗示利润增长更多来自成本、效率或国际及加盟结构,而非本土客流或客单价的明显改善,属于「利润好于销售」的组合,有待财报原文核实。第二条把 DPZ 列入沃伦·巴菲特卸任 CEO 前最后组合中、股息增长超过可口可乐的股票之一,反映市场对其股东回报和长期持有属性的关注,但这只是标题层面的叙事。第三条是 Trefis 关于麦当劳是否稳健的讨论,与 DPZ 只有行业层面的间接关联,可作为餐饮板块情绪的参照。",
+  "risks": "一是本土增长动能偏弱:标题显示美国同店销售仅增长 0.3%,如果后续利润增长无法继续靠效率支撑,市场对盈利质量的认可可能回落。二是短线技术过热:TD9 上行 7,RSI14 为 66.3,近 60 日已涨 27.08%,价格又接近缠论近似的中枢上沿,短期回撤或横盘消化的概率上升,回踩 20 日均线附近也属正常波动。三是外卖披萨赛道竞争激烈,第三方外卖平台和同业促销可能挤压客流与定价能力,这是行业层面的一般性认识,并非来自当日数据。 本文仅信息参考,非投资建议。",
+  "view": "看多:均线多头排列、SuperTrend 多头和评分 80 支持中期趋势,但 TD9 上行 7 叠加接近中枢上沿,提示短线可能进入衰竭和消化阶段,追高的性价比下降,宜关注回踩时趋势能否维持。",
+  "sources": [
+    {
+      "title": "Yahoo Finance chart: DPZ",
+      "url": "https://finance.yahoo.com/quote/DPZ/chart/"
+    },
+    {
+      "title": "Yahoo Finance search/news: DPZ",
+      "url": "https://finance.yahoo.com/quote/DPZ/news/"
+    },
+    {
+      "title": "SEC companyfacts CIK0001286681",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001286681.json"
+    },
+    {
+      "title": "5 Stocks From Warren Buffett’s Final Portfolio as CEO That Beat Coca-Cola on Dividend Growth",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/5-stocks-warren-buffett-final-193812791.html"
+    },
+    {
+      "title": "How Domino’s Pizza (DPZ) Grew Q3 Operating Profit 8.3% as U.S. Same-Store Sales Rose Just 0.3%",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/domino-pizza-dpz-grew-q3-191110038.html"
+    }
+  ],
+  "methodology": {
+    "td9": "上行7(防衰竭)",
+    "week52": "距高 -11.1% · 67分位",
+    "supertrend": "多头·约 39 个交易日前翻转",
+    "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
+    "rs": 70,
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 7
+      },
+      "week52": {
+        "from_high_pct": -11.1,
+        "percentile": 67
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 39
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "upper",
+        "divergence": false
+      }
+    }
+  },
+  "fundamentals": {
+    "quality": "最近一期 10-Q 显示营收 35.31 亿美元、净利润 4.28 亿美元、EPS 12.8,盈利稳定。结合标题中经营利润增长 8.3% 而美国同店销售仅增长 0.3% 的线索,利润端的韧性目前强于收入端;以加盟为主的轻资产模式一般被认为现金流较稳定,这一点是一般性认识,并非当日数据。",
+    "catalysts": "潜在催化在于后续财报能否改善美国同店销售,使增长从「效率驱动」转向「需求驱动」;此外,股息增长和长期持有叙事也可能持续吸引偏好稳健回报的资金,但这些都需要后续数据验证。",
+    "verdict": "基本面数据显示公司稳定盈利,但缺少增速和估值信息,无法判断当前价格是否已经充分反映盈利。整体基本面对趋势形成支撑,但不构成强力加速的依据。"
+  }
+}
