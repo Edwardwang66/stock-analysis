@@ -50,15 +50,25 @@ MAX_MISSING = 0.05   # 缺近期日线的成分超过这个比例就不发布
 CHAN_RECENT = 3      # 缠论信号出现在最近几根日线内算进行中
 
 
+def fetch_sp500() -> str:
+    """标普 500 成分表(CSV)。清单一晚只算一次,任务失败也不会重跑,所以多试几次。"""
+    for wait in (5, 20, 0):
+        try:
+            return httpx.get(SP500_CSV, timeout=30).raise_for_status().text
+        except httpx.HTTPError as e:
+            if not wait:
+                raise
+            print(f"[universe] 成分表没取到,{wait} 秒后再试:{e}", file=sys.stderr)
+            time.sleep(wait)
+
+
 def load_universe() -> dict[str, dict]:
     """返回 {ticker: {name, indices:[...], sector}}。S&P500 从 datahub CSV;NDX100 从本地 json。
 
     CSV 取不到时让任务失败:只剩纳指 100 的话,清单和 RS 分位都不再是同一个口径。
     """
     uni: dict[str, dict] = {}
-    r = httpx.get(SP500_CSV, timeout=30)
-    r.raise_for_status()
-    for row in csv.DictReader(io.StringIO(r.text)):
+    for row in csv.DictReader(io.StringIO(fetch_sp500())):
         sym = row["Symbol"].strip().upper().replace(".", "-")  # BRK.B -> BRK-B (Yahoo)
         uni[sym] = {"name": row.get("Security", sym), "indices": ["SP500"], "sector": row.get("GICS Sector") or row.get("Sector") or ""}
     print(f"[universe] S&P500: {len(uni)} 只")

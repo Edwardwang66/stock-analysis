@@ -9,6 +9,7 @@ import sys
 from datetime import datetime, timezone
 from types import SimpleNamespace
 
+import httpx
 import pytest
 import yaml
 
@@ -288,3 +289,17 @@ case "$*" in *"--limit 300"*) echo 525;; "issue create"*) echo https://github.co
 
 def test_issue_is_skipped_when_nothing_new_was_published_or_when_backfilling():
     assert issue_step()["if"] == "steps.publish.outputs.published == 'true' && inputs.asof == ''"
+
+
+def test_sp500_list_is_retried_then_fails(monkeypatch):
+    """成分表偶尔取不到就再试;一直取不到要让任务失败,不能只拿纳指 100 出名单。"""
+    request = httpx.Request("GET", ds.SP500_CSV)
+    busy = httpx.Response(503, request=request)
+    replies = [busy, busy, httpx.Response(200, request=request, text="Symbol,Security,GICS Sector\nBRK.B,Berkshire,Financials\n")]
+    monkeypatch.setattr(ds.time, "sleep", lambda _s: None)
+    monkeypatch.setattr(ds.httpx, "get", lambda *a, **k: replies.pop(0))
+    assert ds.load_universe()["BRK-B"]["indices"] == ["SP500"]
+    replies += [busy] * 3
+    with pytest.raises(httpx.HTTPStatusError):
+        ds.load_universe()
+    assert not replies
