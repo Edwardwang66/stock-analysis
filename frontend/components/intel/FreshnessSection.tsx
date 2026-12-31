@@ -36,9 +36,9 @@ export default function FreshnessSection({ idx, health, tzKey }: {
     if (s.sessions_behind != null) return s.sessions_behind ? t("intel.fresh.behind", { n: s.sessions_behind }) : t("intel.fresh.current");
     return s.age_days != null ? t("intel.fresh.days", { n: s.age_days.toFixed(1) }) : "—";
   };
-  // health.json 里的「盘中快照」是 data 分支每天一份的副本;盘中流写在 live 分支,单独取它的时间
+  // health.json 里的「盘中快照」是 data 分支每天一份的副本;盘中流写在 live 分支,单独取它的时间,随看板一起刷新
   const [liveAt, setLiveAt] = useState<string>();
-  useEffect(() => { getIntradayLive().then((d) => setLiveAt(d?.at)); }, []);
+  useEffect(() => { if (idx) getIntradayLive().then((d) => setLiveAt(d?.at)); }, [idx]);
 
   return (
     <div className="section" style={{ borderColor: stale ? DOWN : UP }}>

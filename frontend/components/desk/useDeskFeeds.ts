@@ -2,7 +2,7 @@
 // 总览页的辅助数据:首屏之后错峰加载或轮询的 feed。
 import { useEffect, useState } from "react";
 
-import { etDate, recentWeekdays } from "@/lib/etDate";
+import { recentWeekdays } from "@/lib/etDate";
 import {
   getAnalysisMd, getChanActive, getCryptoState, getEventHeat, getIntradayLive, getOvernight, getPreipoHistory,
   getRsHistory, getScreenerHistory,
@@ -26,9 +26,8 @@ async function latestBrief(kind: "premarket" | "close"): Promise<Brief | null> {
 export function useDeskFeeds() {
   // 盘中机器流(live 分支,60s 轮询;非交易时段自动为 null)
   const [live, setLiveDoc] = useState<IntradayDoc | null>(null);
-  // 最近的盘前与收盘前简报(以及旧的盘中滚动报告);5 分钟轮询
+  // 最近的盘前与收盘前简报;5 分钟轮询
   const [mdPre, setMdPre] = useState<Brief | null>(null);
-  const [mdIntra, setMdIntra] = useState<string | null>(null);
   const [mdClose, setMdClose] = useState<Brief | null>(null);
   const [heat, setHeat] = useState<EventHeatDoc | null>(null);
   useEffect(() => { const t = setTimeout(() => getEventHeat().then(setHeat).catch(() => {}), 1500); return () => clearTimeout(t); }, []);
@@ -55,7 +54,6 @@ export function useDeskFeeds() {
     let alive = true;
     const load = () => {
       latestBrief("premarket").then((b) => { if (alive) setMdPre(b); });
-      getAnalysisMd("intraday", etDate()).then((t) => { if (alive) setMdIntra(t); });
       latestBrief("close").then((b) => { if (alive) setMdClose(b); });
     };
     const t0 = setTimeout(load, 2000);
@@ -70,5 +68,5 @@ export function useDeskFeeds() {
     return () => { alive = false; window.clearInterval(id); };
   }, []);
 
-  return { live, mdPre, mdIntra, mdClose, heat, chan, hl, pipo, ovn, rsHist, scrHist };
+  return { live, mdPre, mdClose, heat, chan, hl, pipo, ovn, rsHist, scrHist };
 }

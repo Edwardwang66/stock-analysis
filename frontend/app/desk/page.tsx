@@ -34,7 +34,7 @@ export default function DeskPage() {
   const t = useT();
   const night = useNightQuotes();
   const [evFilter, setEvFilter] = useState<EventFilter>("all");
-  const { live, mdPre, mdIntra, mdClose, heat, chan, hl, pipo, ovn, rsHist, scrHist } = useDeskFeeds();
+  const { live, mdPre, mdClose, heat, chan, hl, pipo, ovn, rsHist, scrHist } = useDeskFeeds();
   const { pools, sector, sort, setSector, setSort, togglePool, reset, active } = useDeskFilters();
   const tzKey = useTz();
   const nowTick = useNow(1000);
@@ -96,7 +96,7 @@ export default function DeskPage() {
             </div>
           )}
           <div id="briefs" className="anchor">
-            <ReportCadence mdPre={mdPre} mdIntra={mdIntra} mdClose={mdClose} ovn={ovn} />
+            <ReportCadence mdPre={mdPre} mdClose={mdClose} ovn={ovn} />
           </div>
           {(hasNight || repairs.length > 0) && (
             <div id="overnight" className="anchor">

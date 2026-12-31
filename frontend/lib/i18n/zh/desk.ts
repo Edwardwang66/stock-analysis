@@ -62,7 +62,6 @@ const zh: Shape<typeof desk> = {
     asia: "亚洲 {list}",
     btc: "BTC 24 小时 {pct}%",
     closed: "休市",
-    intraSummary: "盘中事件解读滚动(最新在下,点开看全部)",
     preSummary: "{date} 盘前简报(点开)",
   },
   night: {

@@ -90,7 +90,7 @@ export default function AINote({ symbol }: { symbol: string }) {
         </p>
       )}
       <p style={{ fontSize: 14, lineHeight: 1.7 }}>{note.view}</p>
-      <table>
+      <table className="table-prose">
         <tbody>
           {note.thesis && <tr><th style={{ width: 80 }}>{t("widgets.aiNote.fields.thesis")}</th><td>{note.thesis}</td></tr>}
           {note.earnings && <tr><th>{t("widgets.aiNote.fields.earnings")}</th><td>{note.earnings}</td></tr>}
@@ -106,7 +106,7 @@ export default function AINote({ symbol }: { symbol: string }) {
               <span className="badge ml-2 text-xs">{term(t, note.fundamentals.verdict)}</span>
             )}
           </h3>
-          <table>
+          <table className="table-prose">
             <tbody>
               {note.fundamentals.valuation && <tr><th style={{ width: 80 }}>{t("widgets.aiNote.fields.valuation")}</th><td>{note.fundamentals.valuation}</td></tr>}
               {note.fundamentals.quality && <tr><th>{t("widgets.aiNote.fields.quality")}</th><td>{note.fundamentals.quality}</td></tr>}

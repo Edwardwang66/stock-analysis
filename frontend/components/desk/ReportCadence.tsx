@@ -1,5 +1,5 @@
 "use client";
-// 最近的盘前与收盘前简报;6 月以前的盘中滚动报告如果当天存在也一并显示。
+// 最近的盘前与收盘前简报,以及盘前要素。
 import Link from "next/link";
 
 import { recentWeekdays } from "@/lib/etDate";
@@ -12,7 +12,6 @@ import type { Brief } from "./useDeskFeeds";
 
 interface Props {
   mdPre: Brief | null;
-  mdIntra: string | null;
   mdClose: Brief | null;
   ovn: OvernightDoc | null;
 }
@@ -22,7 +21,7 @@ const PRE_STYLE = {
   background: "var(--bg)", borderRadius: 8, padding: 12, marginTop: 8, maxHeight: 320, overflow: "auto",
 } as const;
 
-export default function ReportCadence({ mdPre, mdIntra, mdClose, ovn }: Props) {
+export default function ReportCadence({ mdPre, mdClose, ovn }: Props) {
   const t = useT();
   const lang = useLang();
   const list = (block: Record<string, OvernightBlock>) => Object.entries(block).map(([code, f]) =>
@@ -42,15 +41,7 @@ export default function ReportCadence({ mdPre, mdIntra, mdClose, ovn }: Props) {
           {ovn.crypto?.BTCUSDT && <> ｜ {t("desk.cadence.btc", { pct: `${ovn.crypto.BTCUSDT.pct >= 0 ? "+" : ""}${ovn.crypto.BTCUSDT.pct.toFixed(1)}` })}</>}
         </p>
       )}
-      {mdIntra && (
-        <details>
-          <summary style={{ cursor: "pointer", fontSize: 13 }} className="src">{t("desk.cadence.intraSummary")}</summary>
-          <pre style={PRE_STYLE}>
-            {mdIntra.trim()}
-          </pre>
-        </details>
-      )}
-      {mdPre && !mdIntra && (
+      {mdPre && (
         <details>
           <summary style={{ cursor: "pointer", fontSize: 13 }} className="src">{t("desk.cadence.preSummary", { date: mdPre.date.slice(5) })}</summary>
           <pre style={PRE_STYLE}>

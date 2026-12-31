@@ -60,7 +60,6 @@ const desk = {
     asia: "Asia {list}",
     btc: "BTC 24h {pct}%",
     closed: "closed",
-    intraSummary: "Rolling intraday commentary (newest at the bottom, expand for all)",
     preSummary: "{date} pre-market brief (expand)",
   },
   night: {
