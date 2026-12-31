@@ -6,6 +6,7 @@ import { getAlerts, type PriceAlert } from "@/lib/alerts";
 import { getExtendedQuote, getOHLCV, type Bar, type ExtendedQuote, type Quote } from "@/lib/datasource";
 import { useLang, useT } from "@/lib/i18n";
 import { nameOf } from "@/lib/markets";
+import { fmtPrice } from "@/lib/price";
 
 import type { LoadError } from "./helpers";
 
@@ -61,7 +62,7 @@ export function useSymbolTitle(symbol: string, quote: Quote | null): void {
     const site = t("symbol.doc.site");
     const base = `${nameOf(symbol, lang)} ${symbol}`;
     document.title = quote?.price != null
-      ? `${quote.price.toLocaleString(undefined, { maximumFractionDigits: 2 })} ${quote.changePct != null ? `${quote.changePct >= 0 ? "+" : ""}${quote.changePct.toFixed(2)}%` : ""} · ${base}`
+      ? `${fmtPrice(quote.price)} ${quote.changePct != null ? `${quote.changePct >= 0 ? "+" : ""}${quote.changePct.toFixed(2)}%` : ""} · ${base}`
       : `${base} · ${site}`;
     return () => { document.title = site; };
   }, [symbol, quote, lang, t]);

@@ -4,7 +4,7 @@ const reports = {
     title: "Report center",
     tag: "Pre-market and pre-close briefs, daily stock summary · last {n} trading days · readable as soon as generated (raw GitHub)",
   },
-  kinds: { intraday: "Intraday rolling", close: "Pre-close", summary: "Post-close summary" },
+  kinds: { close: "Pre-close", summary: "Post-close summary" },
   list: {
     scanning: "Scanning reports…",
     emptyTitle: "No reports yet",

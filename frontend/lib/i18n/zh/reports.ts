@@ -6,7 +6,7 @@ const zh: Shape<typeof reports> = {
     title: "报告中心",
     tag: "盘前与收盘前简报、当日个股汇总 · 最近 {n} 个交易日 · 生成即可读(raw 直连)",
   },
-  kinds: { intraday: "盘中滚动", close: "收盘前", summary: "收盘后汇总" },
+  kinds: { close: "收盘前", summary: "收盘后汇总" },
   list: {
     scanning: "扫描报告中…",
     emptyTitle: "还没有报告",

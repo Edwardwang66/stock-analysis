@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { getIntraday, parseSymbol, type Bar } from "@/lib/datasource";
-import { getCryptoFlow, getOrderBook, type OrderBook } from "@/lib/crypto";
+import { flowSpan, getCryptoFlow, getOrderBook, type OrderBook } from "@/lib/crypto";
 import { computeMoneyFlow, fmtAmount, type MoneyFlow } from "@/lib/moneyflow";
 import { useLang, useT, type Key } from "@/lib/i18n";
 import { LoadingState } from "@/components/ui/State";
@@ -161,7 +161,9 @@ export default function MoneyFlow({ symbol }: { symbol: string }) {
   return (
     <div className="section">
       <h2>
-        {t("widgets.moneyFlow.title")}
+        {mf?.real && mf.bars > 0
+          ? t("widgets.moneyFlow.titleTrades", { n: mf.bars, span: flowSpan(mf, t) })
+          : t("widgets.moneyFlow.title")}
         {mf?.real
           ? <span className="badge ml-2 text-xs" style={{ borderColor: UP, color: UP }}>{t("widgets.moneyFlow.realTicks")}</span>
           : <span className="badge ml-2 text-xs">{t("widgets.moneyFlow.barEstimate")}</span>}

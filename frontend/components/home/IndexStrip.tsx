@@ -6,6 +6,7 @@ import type { MarketSnapshot } from "@/lib/feed";
 import { useLang, useT } from "@/lib/i18n";
 import { nameOf } from "@/lib/markets";
 import { fngColor, type FearGreed } from "@/lib/sentiment";
+import { fmtDateTime, useTz } from "@/lib/timefmt";
 
 import { signedPct, sparkValues, type Quotes } from "./helpers";
 
@@ -32,10 +33,11 @@ interface Props {
 export default function IndexStrip({ fng, idxList, idxQuotes, history }: Props) {
   const t = useT();
   const lang = useLang();
+  const tz = useTz();
   return (
     <div className="indices">
       {fng && (
-        <span className="index-pill" title={t("home.indices.fngTitle", { date: new Date(fng.at).toLocaleDateString() })}>
+        <span className="index-pill" title={t("home.indices.fngTitle", { date: fmtDateTime(fng.at, tz) })}>
           <span className="muted">{t("home.indices.fngLabel")}</span>
           <strong style={{ color: fngColor(fng.value) }}>{fng.value}</strong>
           <span style={{ color: fngColor(fng.value) }}>{fng.label}</span>

@@ -1,5 +1,6 @@
 // 模拟持仓(paper portfolio):localStorage 存储,行情走统一数据层实时估值。
 // 无账号体系;与自选/提醒一起进 JSON 备份。
+import { usdPer, type Forex } from "./forex";
 
 export interface Holding {
   id: string;
@@ -45,4 +46,17 @@ export function restoreHolding(h: Holding): void {
 
 export function updateHolding(id: string, patch: Partial<Pick<Holding, "qty" | "cost" | "note">>): void {
   write(read().map((h) => (h.id === id ? { ...h, ...patch } : h)));
+}
+
+/** 折成美元的合计。没有报价、不知道币种或没有汇率的算不进去,放在 excluded 里由界面写明。 */
+export function usdTotal<R extends { currency: string; mv: number | null; costTotal: number }>(rows: R[], fx: Forex) {
+  let mv = 0, cost = 0;
+  const excluded: R[] = [];
+  for (const r of rows) {
+    const rate = usdPer(fx, r.currency);
+    if (r.mv == null || rate == null) { excluded.push(r); continue; }
+    mv += r.mv * rate;
+    cost += r.costTotal * rate;
+  }
+  return { mv, cost, excluded };
 }

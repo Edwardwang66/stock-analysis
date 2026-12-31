@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import type { Bar } from "@/lib/datasource";
 import { computeChan } from "@/lib/chan";
 import { useLang, useT, type Key } from "@/lib/i18n";
+import { priceDecimals } from "@/lib/price";
 
 const UP = "var(--up)", DOWN = "var(--down)", WARN = "var(--warn)", MUT = "var(--muted)";
 const KIND_LABEL: Record<string, Key> = {
@@ -51,7 +52,7 @@ export default function ChanPanel({ bars }: { bars: Bar[] }) {
         {piv && price != null && (
           <span className="badge ml-2 text-xs">
             {t("widgets.chan.pivot", {
-              zd: piv.zd.toFixed(2), zg: piv.zg.toFixed(2),
+              zd: piv.zd.toFixed(priceDecimals(piv.zd)), zg: piv.zg.toFixed(priceDecimals(piv.zg)),
               where: t(price > piv.zg ? "widgets.chan.above" : price < piv.zd ? "widgets.chan.below" : "widgets.chan.inside"),
             })}
           </span>
@@ -84,7 +85,7 @@ export default function ChanPanel({ bars }: { bars: Bar[] }) {
                 <tr key={`${r.time}${r.kind}`}>
                   <td className="muted">{fmtD(r.time)}</td>
                   <td style={{ color: r.kind.endsWith("B") ? UP : DOWN }}>{KIND_LABEL[r.kind] ? t(KIND_LABEL[r.kind]) : r.kind}</td>
-                  <td>{r.price.toFixed(2)}</td>
+                  <td>{r.price.toFixed(priceDecimals(r.price))}</td>
                   {cell(r.r5)}
                   {cell(r.r20)}
                   <td className="src">{r.detail}</td>

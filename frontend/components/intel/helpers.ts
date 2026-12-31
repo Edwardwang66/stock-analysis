@@ -8,8 +8,6 @@ export const UP = "var(--green)", DOWN = "var(--red)", WARN = "var(--warn)", MUT
 
 export const pct = (x?: number | null, d = 1) => (x == null ? "—" : `${(x * 100).toFixed(d)}%`);
 export const num = (x?: number | null, d = 2) => (x == null ? "—" : x.toFixed(d));
-/** 以十亿美元计的公司估值:1485.1 → $1.485T。 */
-export const valuation = (bn: number) => (bn >= 1000 ? `$${(bn / 1000).toFixed(3)}T` : `$${bn.toFixed(1)}B`);
 
 /** 市场状态(regime)的颜色与文案键。 */
 export const REGIME: Record<string, { c: string; label: Key }> = {

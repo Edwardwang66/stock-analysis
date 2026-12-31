@@ -81,7 +81,7 @@ async function fetchJson<T>(rel: string): Promise<T | null> {
 
 
 // 当日报告(markdown 文本;文件存在即已生成):盘前与收盘前简报、当日个股汇总
-export async function getAnalysisMd(kind: "premarket" | "intraday" | "close" | "", date: string): Promise<string | null> {
+export async function getAnalysisMd(kind: "premarket" | "close" | "", date: string): Promise<string | null> {
   const name = kind ? `analysis-${kind}-${date}.md` : `analysis-${date}.md`;
   for (const base of [REMOTE, LOCAL]) {
     try {

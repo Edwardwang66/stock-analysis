@@ -271,7 +271,8 @@ html { scroll-behavior: smooth; }
   .symbol-watch-label { display: none; }   /* 窄屏只留星标,把宽度让给名称和价格 */
   .symbol-watch { min-width: 44px; justify-content: center; padding: 6px 10px; font-size: 16px; }
   .symbol-quote .price { font-size: 18px; }
-  .symbol-quote { font-size: 13px; gap: 5px; }
+  /* 低价币的价格有十来位:一行放不下时先把涨跌折到第二行,再截名称 */
+  .symbol-quote { font-size: 13px; gap: 0 5px; flex-wrap: wrap; flex-shrink: 1000; line-height: 1.3; }
 }
 
 /* ============ 报告页:左列表、右正文;手机上先列表、点开后只显示正文 ============ */
@@ -351,7 +352,7 @@ a { color: inherit; text-decoration: none; }
   border-radius: 8px; cursor: pointer; font-size: 14px; }
 .btn.subtle { background: transparent; border: 1px solid var(--border); color: var(--text); }
 .btn:disabled { cursor: not-allowed; opacity: .55; }
-.toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: -8px 0 22px; }
+.toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 10px 0 22px; }
 .stat { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; min-height: 34px;
   padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel);
   color: var(--muted); font-size: 12px; }
@@ -397,7 +398,7 @@ th { color: var(--muted); font-weight: 500; }
 .ext-quote { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin: 8px 0 0;
   padding: 8px 12px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; font-size: 14px; }
 .alert-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 12px 0 0; font-size: 13px; }
-.alert-bar input { width: 170px; background: var(--panel); border: 1px solid var(--border); color: var(--text);
+.alert-bar input { width: 200px; background: var(--panel); border: 1px solid var(--border); color: var(--text);
   padding: 7px 10px; border-radius: 8px; font-size: 13px; }
 .alert-bar .badge .x { background: transparent; border: 0; color: inherit; cursor: pointer; margin-left: 4px; font-size: 11px; }
 .movers { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 14px; font-size: 12px; }
@@ -440,12 +441,17 @@ th { color: var(--muted); font-weight: 500; }
   .segmented button { padding: 6px 8px; font-size: 11px; }
   table { font-size: 12px; }
   th, td { padding: 6px 6px; white-space: nowrap; } /* 配合 section 横滚,不挤压换行 */
+  /* 名称加一段文字的两列表格(解读、帮助):名称在上、文字在下,不横滚 */
+  .table-prose, .table-prose tbody, .table-prose tr, .table-prose th, .table-prose td { display: block; width: auto !important; white-space: normal; }
+  .table-prose th { padding-bottom: 0; border-bottom: 0; }
+  /* 多列表格里的长文字列 */
+  td.cell-text { min-width: 180px; white-space: normal; }
   .signal { flex-wrap: wrap; }
 }
 /* 触控设备:点击目标加大,去 hover 缩放抖动 */
 .chart-legend { position: absolute; top: 8px; left: 10px; z-index: 3; font-size: 12px;
   color: var(--text); background: color-mix(in srgb, var(--panel) 84%, transparent); padding: 4px 8px; border-radius: 6px;
-  border: 1px solid var(--border); pointer-events: none; white-space: nowrap; max-width: 100%; overflow: hidden; }
+  border: 1px solid var(--border); pointer-events: none; max-width: calc(100% - 80px); } /* 窄屏放不下时折行,让开右侧价格轴 */
 .range52 { height: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
 .range52-fill { height: 100%; background: linear-gradient(90deg, var(--down), var(--warn), var(--up)); }
 .range52-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
@@ -470,8 +476,6 @@ th { color: var(--muted); font-weight: 500; }
 .chart-exit { position: fixed; top: 12px; right: 12px; z-index: 62; background: var(--panel); }
 .chart-legend-full { position: fixed; z-index: 61; top: 12px; left: 12px; max-width: calc(100vw - 190px); }
 
-/* 单元格里是整段文字的表:窄屏上照常折行,不套用数字表的 nowrap */
-.table-prose td { white-space: normal; }
 .link-chips { margin: 8px 2px; }
 .link-chips .badge { font-size: 12px; padding: 4px 10px; }
 

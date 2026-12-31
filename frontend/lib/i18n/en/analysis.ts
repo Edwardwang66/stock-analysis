@@ -37,8 +37,8 @@ const analysis = {
     bucket: { xl: "X-Large", large: "Large", medium: "Medium", small: "Small" },
     note: {
       empty: "Not enough data to estimate money flow.",
-      tradesIn: "Net large-order inflow: aggressive buying dominates, money is coming in.",
-      tradesOut: "Net large-order outflow: aggressive selling dominates, money is leaving.",
+      tradesIn: "Large orders in these trades were mostly aggressive buys.",
+      tradesOut: "Large orders in these trades were mostly aggressive sells.",
       barsIn: "Net large-order inflow led by {bucket} orders, money is coming in.",
       barsOut: "Net large-order outflow led by {bucket} orders, money is leaving.",
       balanced: "Large-order flow is roughly balanced.",

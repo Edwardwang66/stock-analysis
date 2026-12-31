@@ -78,7 +78,7 @@ export function useDeskBriefing(input: BriefingInput): BriefItem[] {
     // 4.5) 领涨且动量加速(RS≥85 且 r63-r126≥25pp)
     if (rs?.ranks) {
       const acc = Object.entries(rs.ranks)
-        .filter(([, v]) => (v.rs ?? 0) >= 85 && v.r63 != null && v.r126 != null && v.r63 - v.r126 >= 25)
+        .filter(([, v]) => !v.extra && (v.rs ?? 0) >= 85 && v.r63 != null && v.r126 != null && v.r63 - v.r126 >= 25)
         .sort((a, b) => (b[1].r63! - b[1].r126!) - (a[1].r63! - a[1].r126!))
         .slice(0, 4);
       if (acc.length) {

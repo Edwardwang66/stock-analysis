@@ -71,7 +71,6 @@ const zh: Shape<typeof desk> = {
     sp500: "标普永续", xyz100: "纳指100永续", h24: "24 小时",
     colPerp: "个股永续", colPrice: "24/7 价", colVsStock: "vs 正股",
     colFunding: "资金费率(年化)", fundingDefault: "默认费率", colVol: "24h 量",
-    spcx: "SpaceX", dram: "存储ETF DRAM", ewy: "韩国ETF EWY",
     gapTitle: "永续价 vs 正股最新价;闭市时=隐含跳空,盘中≈0 为正常",
     footer: "美股闭市时这里仍在跳动(链上永续 24/7);开盘后以正股实价为准。资金费率高于默认(年化约 5.5%)=多头额外付费(看多拥挤),低于默认=偏空,负=空头付费。非投资建议。",
   },
@@ -81,7 +80,7 @@ const zh: Shape<typeof desk> = {
     note: "(链上合约对私有公司的 24/7 定价;🔥=资金费率>30%=多头狂热)",
   },
   crypto: {
-    summary: "加密情绪:BTC 费率 {btc}% · ETH {eth}% · 正费率占比 {pos}% · 总持仓 ${oi}B",
+    summary: "加密情绪:BTC 费率 {btc}% · ETH {eth}% · 付费做多的币 {long}、付费做空 {short} · 总持仓 ${oi}B",
     crowded: "拥挤",
     extremes: "极端费率:{list}",
     dislocated: "跨所错位 {n} 个",

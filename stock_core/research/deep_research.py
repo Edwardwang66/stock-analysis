@@ -110,7 +110,7 @@ def q_score_vs_rs() -> dict:
         claim += f"注意两份数据日期不同({scores.get('date')} 与 {ranks.get('date')})。"
     return {"claim": claim, "sample": len(pairs), "asof": scores.get("date"),
             "evidence": [ev("screener/scores.json", "scores", f"{len(scores.get('scores') or {})} 只", scores.get("date")),
-                         ev("signals/rs-ranks.json", "ranks[].rs", f"{len(ranks.get('ranks') or {})} 只", ranks.get("date"))]}
+                         ev("signals/rs-ranks.json", "ranks[].rs", f"{ranks.get('universe') or len(ranks.get('ranks') or {})} 只", ranks.get("date"))]}
 
 
 def q_notes_coverage() -> dict:

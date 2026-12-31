@@ -7,8 +7,9 @@ import { anchoredVwap, superTrend, tdSetup, ttmSqueeze, volumeRatio } from "@/li
 import { computeChan } from "@/lib/chan";
 import { getRsRanks, type RsTable } from "@/lib/feed";
 import { useLang, useT } from "@/lib/i18n";
-import { useNightQuotes } from "@/lib/nightquotes";
+import { nightGap, useNightQuotes } from "@/lib/nightquotes";
 import { marketStatus } from "@/lib/marketstatus";
+import { priceDecimals } from "@/lib/price";
 
 const UP = "var(--up)", DOWN = "var(--down)", WARN = "var(--warn)", MUT = "var(--muted)";
 
@@ -46,9 +47,10 @@ export default function SignalRadar({ symbol, bars }: { symbol: string; bars: Ba
       out.push({ label: `RS ${rk.rs}`, tone: rk.rs >= 80 ? "up" : rk.rs < 40 ? "down" : "mut",
                  title: t("widgets.radar.rsTip"), vote: rk.rs >= 80 ? 1 : rk.rs < 40 ? -1 : 0 });
       if (rk.w52dd != null) {
+        const atHigh = rk.w52new || rk.w52dd >= -3;
         out.push({ label: rk.w52new ? t("widgets.radar.w52High") : t("widgets.radar.w52Off", { pct: rk.w52dd }),
-                   tone: rk.w52dd >= -3 ? "up" : rk.w52dd <= -30 ? "down" : "mut",
-                   title: t("widgets.radar.w52Tip"), vote: rk.w52dd >= -3 ? 1 : 0 });
+                   tone: atHigh ? "up" : rk.w52dd <= -30 ? "down" : "mut",
+                   title: t("widgets.radar.w52Tip"), vote: atHigh ? 1 : 0 });
       }
     }
     // 3) SuperTrend
@@ -92,7 +94,7 @@ export default function SignalRadar({ symbol, bars }: { symbol: string; bars: Ba
     const a = av[av.length - 1];
     if (a != null) {
       out.push({ label: t(price >= a ? "widgets.radar.avwapAbove" : "widgets.radar.avwapBelow"), tone: price >= a ? "up" : "down",
-                 title: t("widgets.radar.avwapTip", { price: a.toFixed(2) }), vote: price >= a ? 1 : -1 });
+                 title: t("widgets.radar.avwapTip", { price: a.toFixed(priceDecimals(a)) }), vote: price >= a ? 1 : -1 });
     }
     // 6.5) 量比(今量/20日均量)
     const vr = volumeRatio(bars.map((b) => b.volume));
@@ -102,9 +104,10 @@ export default function SignalRadar({ symbol, bars }: { symbol: string; bars: Ba
     }
     // 7) 夜盘(闭市)
     const nq = night.map[symbol];
-    if (nq && nq.chg24h != null && !marketStatus(symbol.split(":")[0]).open) {
-      out.push({ label: `🌙 ${nq.chg24h >= 0 ? "+" : ""}${(nq.chg24h * 100).toFixed(1)}%`,
-                 tone: nq.chg24h >= 0 ? "up" : "down",
+    if (nq && !marketStatus(symbol.split(":")[0]).open) {
+      const gap = nightGap(nq, price);
+      if (gap != null) out.push({ label: `🌙 ${gap >= 0 ? "+" : ""}${(gap * 100).toFixed(1)}%`,
+                 tone: gap >= 0 ? "up" : "down",
                  title: t("widgets.radar.nightTip"), vote: 0 });
     }
     return out;

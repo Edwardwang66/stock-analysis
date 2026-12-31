@@ -12,6 +12,7 @@ export const SECTORS: Record<string, string> = {
   "US:LITE": "光模块", "US:HOLOW": "光学/全息",
   // AI 算力/数据中心(SA LP 主题)
   "US:CRWV": "AI算力", "US:CORZ": "AI算力", "US:IREN": "AI算力", "US:APLD": "AI算力",
+  "US:NBIS": "AI算力", "US:SHAZ": "AI算力", "US:SPCX": "航天", "US:DRAM": "ETF/指数", "US:EWY": "ETF/指数",
   "US:BE": "电力/能源", "US:MVST": "电池/储能", "CN:300750": "电池/储能",
   // 互联网/软件
   "US:MSFT": "软件", "US:NOW": "软件", "US:PLTR": "软件/AI", "US:APP": "软件/广告",

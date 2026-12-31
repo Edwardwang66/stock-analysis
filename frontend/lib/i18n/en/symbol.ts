@@ -4,8 +4,9 @@ const symbol = {
   nav: { label: "Sections on this page", chart: "Chart", note: "AI note", verdict: "Verdict", chan: "Chan", flow: "Money flow", fundamentals: "Fundamentals", news: "News", indicators: "Indicators" },
   header: {
     back: "Back",
-    nightTitle: "Hyperliquid perp {symbol} · measured corr 0.965 · funding rate {funding}",
+    nightTitle: "Hyperliquid perp {symbol} vs the last stock close (implied opening gap) · funding rate {funding}",
     night: "Overnight {price}",
+    nightGap: "{pct}% vs close",
     watching: "Watching",
     watch: "Watch",
     dayRange: "Day high {high} · low {low}",
@@ -14,7 +15,6 @@ const symbol = {
     source: "source",
   },
   ext: {
-    at: "{time} {tz}",
     vsClose: "vs today's close",
     vsPrevClose: "vs prev close",
     noOvernight: "free feeds have no overnight session",
@@ -26,11 +26,11 @@ const symbol = {
   alert: {
     title: "Price alert",
     target: "Target price",
-    targetNow: "Target price (now {price})",
+    targetNow: "Target (now {price})",
     set: "Set",
     triggered: "{target} (triggered)",
     remove: "Remove alert",
-    hint: "Notifies when price crosses the target (checked about every 30s while the board page is open)",
+    hint: "Notifies when price crosses the target (checked about every 30s while the home or alerts page is open)",
   },
   chart: {
     daily: "Daily",

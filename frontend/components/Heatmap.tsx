@@ -4,9 +4,10 @@ import { useEffect, useMemo, useState } from "react";
 import { type Quote } from "@/lib/datasource";
 import { useLang, useT } from "@/lib/i18n";
 import { cnLimitTag, marketOf, nameOf } from "@/lib/markets";
-import { useNightQuotes } from "@/lib/nightquotes";
+import { nightGap, useNightQuotes } from "@/lib/nightquotes";
 import { getRsRanks, type RsTable } from "@/lib/feed";
 import { marketStatus } from "@/lib/marketstatus";
+import { fmtPrice } from "@/lib/price";
 import { useUrlState } from "@/lib/urlState";
 import Segmented from "@/components/ui/Segmented";
 import { LoadingState } from "@/components/ui/State";
@@ -48,12 +49,12 @@ function Tiles({ symbols, quotes, mode, limit }: { symbols: string[]; quotes: Re
   }, [mode]);
   const tiles = useMemo<(Tile & { night?: boolean })[]>(
     () => symbols.map((s) => {
-      // 🌙 闭市 + 有 HIP-3 映射 → 用永续 24h 上色(瓦片角标区分口径)
-      const nq = night.map[s];
-      if (nq && nq.chg24h != null && !marketStatus(marketOf(s)).open) {
-        return { symbol: s, pct: nq.chg24h * 100, price: nq.mark, night: true };
+      // 🌙 闭市 + 有 HIP-3 映射 → 从前收算到夜盘价(上一交易日 + 夜盘),与其他瓦片同一个起点
+      const q = quotes[s], nq = night.map[s];
+      if (q && nq && nightGap(nq, q.price) != null && !marketStatus(marketOf(s)).open) {
+        return { symbol: s, pct: (nq.mark / (q.price - (q.change ?? 0)) - 1) * 100, price: nq.mark, night: true };
       }
-      return { symbol: s, pct: quotes[s]?.changePct ?? null, price: quotes[s]?.price ?? null };
+      return { symbol: s, pct: q?.changePct ?? null, price: q?.price ?? null };
     }).sort((a, b) => (b.pct ?? -99) - (a.pct ?? -99)),
     [quotes, symbols, night],
   );
@@ -68,7 +69,7 @@ function Tiles({ symbols, quotes, mode, limit }: { symbols: string[]; quotes: Re
             className="tile"
             style={{ ...(mode === "rs" ? rsStyle(rsT?.ranks?.[tile.symbol.replace(/^US:/, "")]?.rs) : pctStyle(tile.pct)),
               ...(cnLimitTag(tile.symbol, tile.pct) ? { border: "1.5px solid var(--warn)", boxShadow: "0 0 6px color-mix(in srgb, var(--warn) 40%, transparent)" } : {}) }}
-            title={`${nameOf(tile.symbol, lang)} ${tile.price ?? "—"} · ${tile.pct == null ? "—" : `${tile.pct >= 0 ? "+" : ""}${tile.pct.toFixed(2)}%`}${tile.night ? t("widgets.heatmap.tagNight") : marketOf(tile.symbol) === "CRYPTO" ? "(24h)" : t("widgets.heatmap.tagToday")}`}
+            title={`${nameOf(tile.symbol, lang)} ${fmtPrice(tile.price)} · ${tile.pct == null ? "—" : `${tile.pct >= 0 ? "+" : ""}${tile.pct.toFixed(2)}%`}${tile.night ? t("widgets.heatmap.tagNight") : marketOf(tile.symbol) === "CRYPTO" ? "(24h)" : t("widgets.heatmap.tagToday")}`}
           >
             <div className="tile-name">{tile.night ? "🌙" : ""}{nameOf(tile.symbol, lang)}</div>
             <div className="tile-pct">{mode === "rs"

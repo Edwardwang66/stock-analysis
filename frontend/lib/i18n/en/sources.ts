@@ -42,7 +42,7 @@ const sources = {
   catalog: {
     binance: {
       provides: "Crypto quotes / candles / trades / order book",
-      note: "Real trades (aggTrades) + order book (depth) → true large-order flow and bid/ask",
+      note: "Real trades (aggTrades, latest 1000) + order book (depth) → money flow by order size and bid/ask",
     },
     yahooChart: {
       provides: "US / HK / A-share quotes + candles (incl. minute bars)",

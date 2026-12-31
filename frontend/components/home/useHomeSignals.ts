@@ -2,17 +2,15 @@
 // 首页行情卡片之外的数据:盘中事件、价格提醒、情报 feed 新鲜度、指数概览条。
 import { useEffect, useMemo, useState } from "react";
 
-import { checkAlerts, clearTriggered, getAlerts, notify, type PriceAlert } from "@/lib/alerts";
+import { clearTriggered, pollAlerts, type PriceAlert } from "@/lib/alerts";
 import { getCachedQuotesSync, getQuotes } from "@/lib/datasource";
 import { getIndex, getIntradayLive, getMarketHistory, type IntradayDoc, type MarketSnapshot } from "@/lib/feed";
-import { INDEX_SYMBOLS, nameOf } from "@/lib/markets";
-import { marketStatus } from "@/lib/marketstatus";
-import type { NightBoard } from "@/lib/nightquotes";
+import { INDEX_SYMBOLS } from "@/lib/markets";
 import { getFearGreed, type FearGreed } from "@/lib/sentiment";
 
 import type { Quotes } from "./helpers";
 
-export function useHomeNotices(refreshId: number, night: NightBoard) {
+export function useHomeNotices(refreshId: number) {
   // 盘中事件跑马灯(live 分支,交易时段才有;90s 轮询足够轻)
   const [liveEvents, setLiveEvents] = useState<IntradayDoc["events"]>([]);
   useEffect(() => {
@@ -23,29 +21,11 @@ export function useHomeNotices(refreshId: number, night: NightBoard) {
     return () => { alive = false; window.clearInterval(id); };
   }, []);
 
-  // 价格提醒:随 30s 刷新循环检查(提醒标的不在当前视图也会被拉取,缓存命中近乎零成本)
+  // 价格提醒:随首页刷新检查(提醒标的不在当前视图也会被拉取,缓存命中近乎零成本)
   const [firedAlerts, setFiredAlerts] = useState<PriceAlert[]>([]);
   useEffect(() => {
-    const syms = Array.from(new Set(getAlerts().filter((a) => !a.triggeredAt).map((a) => a.symbol)));
-    if (!syms.length) return;
-    let alive = true;
-    getQuotes(syms).then((m) => {
-      if (!alive) return;
-      const prices: Record<string, number | null | undefined> =
-        Object.fromEntries(Object.entries(m).map(([k, v]) => [k, v?.price]));
-      // 🌙 夜盘增强:闭市标的若有 HIP-3 永续映射,用夜盘价参与触发(夜里突破也能报)
-      for (const sym of syms) {
-        const nq = night.map[sym];
-        if (nq && !marketStatus(sym.split(":")[0]).open) prices[sym] = nq.mark;
-      }
-      const fired = checkAlerts(prices);
-      if (fired.length) {
-        setFiredAlerts((prev) => [...prev, ...fired]);
-        notify(fired, nameOf);
-      }
-    }).catch(() => {});
-    return () => { alive = false; };
-  }, [refreshId, night]);
+    pollAlerts((fired) => setFiredAlerts((prev) => [...prev, ...fired]));
+  }, [refreshId]);
   const dismissAlerts = () => { clearTriggered(); setFiredAlerts([]); };
 
   // 情报 feed 新鲜度:陈旧时在首页轻提示(与情报看板同一判定)

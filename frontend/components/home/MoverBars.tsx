@@ -1,15 +1,16 @@
 "use client";
 // 首页的三条异动条:盘中事件、夜盘异动、今日强弱。
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
-import type { Quote } from "@/lib/datasource";
+import { getQuotes, type Quote } from "@/lib/datasource";
 import type { IntradayDoc } from "@/lib/feed";
 import { eventText } from "@/lib/feedText";
 import { useLang, useT, type Key } from "@/lib/i18n";
 import { nameOf } from "@/lib/markets";
-import type { NightBoard } from "@/lib/nightquotes";
+import { nightGap, type NightBoard } from "@/lib/nightquotes";
 
-import { signedPct, type Movers } from "./helpers";
+import { signedPct, type Movers, type Quotes } from "./helpers";
 
 const symbolHref = (symbol: string) => `/symbol/?s=${encodeURIComponent(symbol)}`;
 
@@ -20,7 +21,7 @@ export function LiveTicker({ events }: { events: IntradayDoc["events"] }) {
   const t = useT();
   const lang = useLang();
   return (
-    <div className="movers" style={{ marginTop: -6 }}>
+    <div className="movers">
       <span className="src">⚡ {t("home.live.title")}</span>
       {events.slice(0, 6).map((e, i) => (
         <Link key={i} href={symbolHref(e.symbol)}
@@ -33,21 +34,30 @@ export function LiveTicker({ events }: { events: IntradayDoc["events"] }) {
   );
 }
 
-/** 夜盘 24h 涨跌超过 4% 的标的,按幅度取前 6;没有则不渲染。 */
+/** 夜盘价较正股上一收盘变动 3% 以上的标的(与盘前要素同一条线),按幅度取前 6;没有则不渲染。 */
 export function NightMovers({ night }: { night: NightBoard }) {
   const t = useT();
   const lang = useLang();
+  // 有永续的标的不一定在页面上(如杠杆 ETF),正股收盘价在这里单独取
+  const [quotes, setQuotes] = useState<Quotes>({});
+  const symbols = Object.keys(night.map).join();
+  useEffect(() => {
+    let alive = true;
+    getQuotes(symbols.split(",")).then((q) => { if (alive) setQuotes(q); }).catch(() => {});
+    return () => { alive = false; };
+  }, [symbols]);
   const movers = Object.entries(night.map)
-    .filter(([, v]) => v.chg24h != null && Math.abs(v.chg24h) >= 0.04)
-    .sort((a, b) => Math.abs(b[1].chg24h!) - Math.abs(a[1].chg24h!))
+    .map(([sym, nq]) => ({ sym, gap: nightGap(nq, quotes[sym]?.price) ?? 0 }))
+    .filter((m) => Math.abs(m.gap) >= 0.03)
+    .sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap))
     .slice(0, 6);
   if (!movers.length) return null;
   return (
-    <div className="movers" style={{ marginTop: -6 }}>
+    <div className="movers">
       <span className="src">🌙 {t("home.night.movers")}</span>
-      {movers.map(([sym, v]) => (
-        <Link key={sym} href={symbolHref(sym)} className={`mover ${v.chg24h! >= 0 ? "up" : "down"}`}>
-          {nameOf(sym, lang)} {v.chg24h! >= 0 ? "+" : ""}{(v.chg24h! * 100).toFixed(1)}%
+      {movers.map(({ sym, gap }) => (
+        <Link key={sym} href={symbolHref(sym)} className={`mover ${gap >= 0 ? "up" : "down"}`}>
+          {nameOf(sym, lang)} {gap >= 0 ? "+" : ""}{(gap * 100).toFixed(1)}%
         </Link>
       ))}
       <span className="src">{t("home.night.source")}</span>

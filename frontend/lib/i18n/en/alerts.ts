@@ -9,8 +9,10 @@ const alerts = {
     symbol: "Symbol, e.g. MU or HK:0700",
     target: "Target price",
     submit: "Add",
+    checking: "Checking price…",
     added: "Alert added: {symbol} at {target}",
-    hint: "Direction is automatic: a target below the current price alerts on a drop to it, a target above alerts on a breakout.",
+    noPrice: "Alert not saved: no price for {symbol} right now, so its direction is unknown. Check the symbol or try again later.",
+    hint: "Direction is automatic: a target below the current price alerts on a drop to it, a target above alerts on a breakout. While the market is closed, the overnight perp price (if there is one) counts as the current price.",
   },
   list: {
     activeTitle: "Active ({n})",

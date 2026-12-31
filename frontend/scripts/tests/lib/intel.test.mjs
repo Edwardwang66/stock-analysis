@@ -3,12 +3,13 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { holdingLabel, valuation } from "../../../components/intel/helpers.ts";
+import { holdingLabel } from "../../../components/intel/helpers.ts";
+import { fmtValuation } from "../../../lib/price.ts";
 import { translate } from "../../../lib/i18n/index.ts";
 
 test("以十亿美元计的估值不能当成股价", () => {
-  assert.equal(valuation(1485.1), "$1.485T");
-  assert.equal(valuation(965.8), "$965.8B");
+  assert.equal(fmtValuation(1485.1), "$1.485T");
+  assert.equal(fmtValuation(965.8), "$965.8B");
 });
 
 test("13F 持仓类型按当前语言显示", () => {
