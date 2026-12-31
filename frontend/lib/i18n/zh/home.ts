@@ -41,7 +41,7 @@ const zh: Shape<typeof home> = {
     refresh: "刷新行情",
     updated: "更新 {time}({ago})",
   },
-  movers: { title: "今日强弱" },
+  movers: { title: "涨跌居前" },
   cloud: {
     title: "云端跟踪池({n})",
     collapse: "收起",

@@ -5,7 +5,7 @@ import { lastTradedOn, type Quote } from "@/lib/datasource";
 import { term, useLang, useT } from "@/lib/i18n";
 import { cnLimitTag, marketOf, nameOf } from "@/lib/markets";
 import { nightGap, useNightQuotes } from "@/lib/nightquotes";
-import { marketStatus } from "@/lib/marketstatus";
+import { marketStatus, pastSession } from "@/lib/marketstatus";
 import { fmtPrice } from "@/lib/price";
 import { inWatchlist, toggleWatchlist } from "@/lib/watchlist";
 
@@ -78,7 +78,7 @@ export default function QuoteCard({
             <div className={dir}>
               {q.change != null && `${q.change >= 0 ? "+" : ""}${fmtPrice(q.change, q.price)} `}
               {q.changePct != null ? `${q.changePct >= 0 ? "+" : ""}${q.changePct.toFixed(2)}%` : "—"}
-              {q.changePct != null && <span className="muted text-xs">{isCrypto ? " 24h" : ` ${t("widgets.quote.today")}`}</span>}
+              {q.changePct != null && <span className="muted text-xs">{isCrypto ? " 24h" : ` ${pastSession(symbol, q.session) ?? t("widgets.quote.today")}`}</span>}
               <span className="muted"> {q.currency}</span>
               {lastTraded && <span className="c-warn"> · {t("analysis.marketStatus.lastTraded", { date: lastTraded.slice(5) })}</span>}
             </div>

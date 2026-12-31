@@ -128,6 +128,17 @@ def test_a_holiday_run_leaves_the_published_list_alone(market, monkeypatch):
     assert market.run() == 0 and market.files() == before
 
 
+def test_force_rewrites_a_list_that_was_already_published(market):
+    """清单有误,或发布之后建 Issue 那步失败时,手动勾选 force 重做当天这一份。"""
+    assert market.run() == 0
+    before = {r["symbol"] for r in market.read("screener/latest.json")["items"]}
+    market.data["US:M001"] = daily(growth=0.02)                     # 换成一路上涨的日线
+    assert market.run(force=True) == 0
+    latest = market.read("screener/latest.json")
+    assert latest["date"] == LAST and {r["symbol"] for r in latest["items"]} - before == {"M001"}
+    assert [d["date"] for d in market.read("signals/rs-history.json")] == [LAST]      # 同一天替换,不追加
+
+
 def test_the_first_run_after_an_upgrade_still_writes_the_chan_file(market):
     """旧版本发布过同一天的清单、但还没有 chan-active.json 时,不能当成「已发布」跳过。"""
     assert market.run() == 0

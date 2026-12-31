@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { marketStatus, noteTrade, phaseOf } from "../../../lib/marketstatus.ts";
+import { marketStatus, noteTrade, pastSession, phaseOf } from "../../../lib/marketstatus.ts";
 
 const ms = (iso) => Date.parse(iso);
 const sec = (iso) => Date.parse(iso) / 1000;
@@ -83,4 +83,14 @@ test("状态取同一市场里最新的一笔成交,个别停牌标的不影响�
   noteTrade("GB:NEW", undefined);
   assert.equal(marketStatus("GB", "en").label, "Open");
   assert.equal(marketStatus("DE", "en").label, "Open");
+});
+
+test("涨跌不属于今天时给出日期:按交易所当地的日期比", () => {
+  const at = (symbol, session, now) => pastSession(symbol, session, ms(now));
+  assert.equal(at("US:AAPL", "2026-12-31", "2027-01-01T01:00:00Z"), null);      // 美东仍是 12-31
+  assert.equal(at("US:AAPL", "2026-12-31", "2027-01-01T15:00:00Z"), "12-31");   // 元旦休市
+  assert.equal(at("KR:000660", "2026-12-30", "2026-12-30T15:30:00Z"), "12-30"); // 首尔已是 12-31
+  assert.equal(at("HK:0700", "2026-12-31", "2026-12-31T01:00:00Z"), null);
+  assert.equal(at("CRYPTO:BTCUSDT", undefined, "2027-01-01T15:00:00Z"), null);  // 加密全天交易,没有交易日
+  assert.equal(at("IDX:ES=F", "2026-12-31", "2027-01-01T15:00:00Z"), null);     // 不认识的市场不判断
 });

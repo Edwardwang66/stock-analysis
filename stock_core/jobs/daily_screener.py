@@ -25,6 +25,7 @@ import argparse
 import csv
 import io
 import json
+import os
 import sys
 import time
 import urllib.request
@@ -191,14 +192,14 @@ def replace_day(path: Path, day: dict) -> bool:
     return True
 
 
-def run(threshold: int, limit: int, concurrency: int, out_dir: Path, asof: str = "") -> int:
+def run(threshold: int, limit: int, concurrency: int, out_dir: Path, asof: str = "", force: bool = False) -> int:
     signals_dir = ROOT / "feed" / "signals"
     now = datetime.now(timezone.utc)
     if asof:
         now = datetime.fromisoformat(f"{asof}T20:00:00").replace(tzinfo=nyse.TZ)
     today = nyse.last_closed(now)
     latest = fl.load_json(str(out_dir / "latest.json"), {})
-    if not asof and (latest.get("date"), latest.get("threshold")) == (today, threshold) \
+    if not asof and not force and (latest.get("date"), latest.get("threshold")) == (today, threshold) \
             and fl.load_json(str(signals_dir / "chan-active.json"), {}).get("date") == today:
         print(f"[skip] 最后一个收盘日 {today} 的清单已经发布过(休市日或重复触发),不重写")
         return 0
@@ -358,8 +359,10 @@ def main() -> int:
     ap.add_argument("--out", default=str(ROOT / "feed" / "screener"))
     ap.add_argument("--asof", type=closed_session, default="",
                     help="补算这个交易日(YYYY-MM-DD),成分用现在的名单:只替换当日存档、history.json 与 rs-history.json 里已有的那一天")
+    ap.add_argument("--force", action="store_true", default=os.environ.get("SCREENER_FORCE") == "true",
+                    help="最后一个收盘日的清单已经发布过也重做一遍(清单有误,或发布之后建 Issue 那步失败时用)")
     args = ap.parse_args()
-    return run(args.threshold, args.limit, args.concurrency, Path(args.out), args.asof)
+    return run(args.threshold, args.limit, args.concurrency, Path(args.out), args.asof, args.force)
 
 
 if __name__ == "__main__":

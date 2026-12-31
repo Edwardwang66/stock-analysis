@@ -32,6 +32,20 @@ test("报价:Edge 一次批量请求,缺的那只再经代理补上", async (t) 
   assert.ok(!calls.some((c) => SNAPSHOT_URL.test(c)), "只缺一两只时不拉全池快照");
 });
 
+test("报价:雅虎明确答没有的代码不再去试公共代理", async () => {
+  installFetch([
+    [/0011\.HK/, { chart: { result: null, error: { code: "Not Found", description: "No data found, symbol may be delisted" } } }],
+    [/MMATQ/, { chart: { result: [{ meta: { symbol: "MMATQ", instrumentType: "EQUITY" }, indicators: { quote: [{}] } }], error: null } }],   // 有记录,没有任何价格
+    [/BUSY/, { chart: { result: null, error: { code: "Internal Server Error" } } }],
+  ]);
+  const reply = await (await quoteRoute.GET(new Request("https://edge.example.test/api/quote/?symbols=HK:0011,US:MMATQ,US:BUSY"))).json();
+  assert.deepEqual(reply.map((r) => r.error), ["not found", "not found", "no data"]);   // 临时故障不算「没有」,照旧回退
+
+  const calls = installFetch([[/edge\.example\.test\/api\/quote/, reply.slice(0, 2)]]);   // 别的请求一概没有准备,发出去就会报错
+  assert.deepEqual(await getQuotes(["HK:0011", "US:MMATQ"]), {});
+  assert.equal(calls.length, 1);
+});
+
 test("报价:Edge 整体不可用时照常回退,不抛错", async () => {
   const calls = installFetch([
     [/edge\.example\.test/, "fail"],
