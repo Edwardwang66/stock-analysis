@@ -1,5 +1,7 @@
 // Vercel Edge Function:K线代理。GET /api/ohlcv/?symbol=US:AAPL&range=1y&interval=1d
 // 边缘缓存:日/周线 60s,分钟线 30s。
+import { parseYahooBars } from "@/lib/datasource/yahooBars";
+
 export const runtime = "edge";
 
 const UA = { "User-Agent": "Mozilla/5.0 (compatible; stock-dashboard-edge/1.0)" };
@@ -48,14 +50,7 @@ export async function GET(req: Request) {
     );
     const res = (await r.json())?.chart?.result?.[0];
     if (!res) return new Response(JSON.stringify({ error: "no data" }), { status: 404, headers: HEADERS });
-    const ts: number[] = res.timestamp ?? [];
-    const q = res.indicators.quote[0];
-    const bars: any[] = [];
-    for (let i = 0; i < ts.length; i++) {
-      if ([q.open[i], q.high[i], q.low[i], q.close[i]].some((x: any) => x == null)) continue;
-      bars.push({ time: ts[i], open: q.open[i], high: q.high[i], low: q.low[i], close: q.close[i], volume: q.volume?.[i] ?? 0 });
-    }
-    return ok(bars, ["1d", "1wk"].includes(interval) ? 60 : 30);
+    return ok(parseYahooBars(res, interval), ["1d", "1wk"].includes(interval) ? 60 : 30);
   } catch (e: any) {
     return new Response(JSON.stringify({ error: String(e?.message ?? e) }), { status: 502, headers: HEADERS });
   }

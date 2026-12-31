@@ -8,7 +8,9 @@ import pytest
 from stock_core import yahoo
 from stock_core.jobs import market_snapshot
 
-CASES = json.loads((pathlib.Path(__file__).parent / "fixtures" / "parity" / "yahoo-quotes.json").read_text(encoding="utf-8"))
+PARITY = pathlib.Path(__file__).parent / "fixtures" / "parity"
+CASES = json.loads((PARITY / "yahoo-quotes.json").read_text(encoding="utf-8"))
+BAR_CASES = json.loads((PARITY / "yahoo-bars.json").read_text(encoding="utf-8"))
 
 
 @pytest.mark.parametrize("case", CASES, ids=lambda c: c["name"])
@@ -80,6 +82,12 @@ def at_utc(ts):
 
 
 CLOSE_30 = OPEN + 2 * DAY + int(6.5 * HOUR)        # 2026-12-30 21:00 UTC
+
+
+@pytest.mark.parametrize("case", BAR_CASES, ids=lambda c: c["name"])
+def test_daily_bars_match_the_shared_cases(case):
+    """样例与前端共用(frontend/scripts/tests/lib/yahoo-bars.test.mjs)。"""
+    assert yahoo.daily_bars(case["chart"], at_utc(case["now"])) == case["expected"]
 
 
 def test_daily_bars_fill_an_empty_close_from_the_session_quote():

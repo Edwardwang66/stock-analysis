@@ -1,0 +1,317 @@
+[
+ {
+  "name": "收盘后当天那根没有收盘价:用现价补上,不丢这一天",
+  "now": 1798739531,
+  "chart": {
+   "meta": {
+    "symbol": "600519.SS",
+    "instrumentType": "EQUITY",
+    "gmtoffset": 28800,
+    "regularMarketTime": 1798700402,
+    "regularMarketPrice": 1568.0,
+    "regularMarketDayHigh": 1576.0,
+    "regularMarketDayLow": 1555.88,
+    "regularMarketVolume": 2882499,
+    "currentTradingPeriod": {
+     "regular": {
+      "start": 1798680600,
+      "end": 1798700400
+     }
+    }
+   },
+   "timestamp": [
+    1798507800,
+    1798594200,
+    1798680600
+   ],
+   "indicators": {
+    "quote": [
+     {
+      "open": [
+       1528.0,
+       1531.8800048828125,
+       1567.9000244140625
+      ],
+      "high": [
+       1542.0,
+       1575.0,
+       1576.0
+      ],
+      "low": [
+       1523.0,
+       1529.0,
+       1555.8800048828125
+      ],
+      "close": [
+       1532.0,
+       1568.0,
+       null
+      ],
+      "volume": [
+       2310170,
+       4165456,
+       2882499
+      ]
+     }
+    ]
+   }
+  },
+  "expected": [
+   {
+    "session": "2026-12-29",
+    "time": 1798507800,
+    "open": 1528.0,
+    "high": 1542.0,
+    "low": 1523.0,
+    "close": 1532.0,
+    "volume": 2310170
+   },
+   {
+    "session": "2026-12-30",
+    "time": 1798594200,
+    "open": 1531.8800048828125,
+    "high": 1575.0,
+    "low": 1529.0,
+    "close": 1568.0,
+    "volume": 4165456
+   },
+   {
+    "session": "2026-12-31",
+    "time": 1798680600,
+    "open": 1567.9000244140625,
+    "high": 1576.0,
+    "low": 1555.8800048828125,
+    "close": 1568.0,
+    "volume": 2882499
+   }
+  ]
+ },
+ {
+  "name": "高低点与成交量也缺时一并用当日数据补",
+  "now": 1798739533,
+  "chart": {
+   "meta": {
+    "symbol": "0700.HK",
+    "instrumentType": "EQUITY",
+    "gmtoffset": 28800,
+    "regularMarketTime": 1798690108,
+    "regularMarketPrice": 350.6,
+    "regularMarketDayHigh": 354.4,
+    "regularMarketDayLow": 346.4,
+    "regularMarketVolume": 11311768,
+    "currentTradingPeriod": {
+     "regular": {
+      "start": 1798680600,
+      "end": 1798689960
+     }
+    }
+   },
+   "timestamp": [
+    1798594200,
+    1798680600
+   ],
+   "indicators": {
+    "quote": [
+     {
+      "open": [
+       347.0,
+       350.0
+      ],
+      "high": [
+       357.3999938964844,
+       null
+      ],
+      "low": [
+       345.79998779296875,
+       null
+      ],
+      "close": [
+       352.79998779296875,
+       null
+      ],
+      "volume": [
+       17828244,
+       null
+      ]
+     }
+    ]
+   }
+  },
+  "expected": [
+   {
+    "session": "2026-12-30",
+    "time": 1798594200,
+    "open": 347.0,
+    "high": 357.3999938964844,
+    "low": 345.79998779296875,
+    "close": 352.79998779296875,
+    "volume": 17828244
+   },
+   {
+    "session": "2026-12-31",
+    "time": 1798680600,
+    "open": 350.0,
+    "high": 354.4,
+    "low": 346.4,
+    "close": 350.6,
+    "volume": 11311768
+   }
+  ]
+ },
+ {
+  "name": "今天还没有成交的占位行:最后成交在前一天,不能拿它的价格补",
+  "now": 1798739533,
+  "chart": {
+   "meta": {
+    "symbol": "APCX",
+    "instrumentType": "EQUITY",
+    "gmtoffset": -18000,
+    "regularMarketTime": 1798664400,
+    "regularMarketPrice": 0.164,
+    "regularMarketDayHigh": 0.19,
+    "regularMarketDayLow": 0.15,
+    "regularMarketVolume": 8278,
+    "currentTradingPeriod": {
+     "regular": {
+      "start": 1798727400,
+      "end": 1798750800
+     }
+    }
+   },
+   "timestamp": [
+    1798554600,
+    1798641000,
+    1798727400
+   ],
+   "indicators": {
+    "quote": [
+     {
+      "open": [
+       0.1599999964237213,
+       0.15000000596046448,
+       null
+      ],
+      "high": [
+       0.16500000655651093,
+       0.1899999976158142,
+       null
+      ],
+      "low": [
+       0.15000000596046448,
+       0.15000000596046448,
+       null
+      ],
+      "close": [
+       0.15800000727176666,
+       0.164000004529953,
+       null
+      ],
+      "volume": [
+       51300,
+       29500,
+       null
+      ]
+     }
+    ]
+   }
+  },
+  "expected": [
+   {
+    "session": "2026-12-29",
+    "time": 1798554600,
+    "open": 0.1599999964237213,
+    "high": 0.16500000655651093,
+    "low": 0.15000000596046448,
+    "close": 0.15800000727176666,
+    "volume": 51300
+   },
+   {
+    "session": "2026-12-30",
+    "time": 1798641000,
+    "open": 0.15000000596046448,
+    "high": 0.1899999976158142,
+    "low": 0.15000000596046448,
+    "close": 0.164000004529953,
+    "volume": 29500
+   }
+  ]
+ },
+ {
+  "name": "更早的行缺一个字段就整根去掉;盘中没走完的那根只有前端保留",
+  "now": 1798739531,
+  "chart": {
+   "meta": {
+    "symbol": "AAPL",
+    "instrumentType": "EQUITY",
+    "gmtoffset": -18000,
+    "regularMarketTime": 1798739529,
+    "regularMarketPrice": 335.21,
+    "regularMarketDayHigh": 340.216,
+    "regularMarketDayLow": 335.2,
+    "regularMarketVolume": 8332583,
+    "currentTradingPeriod": {
+     "regular": {
+      "start": 1798727400,
+      "end": 1798750800
+     }
+    }
+   },
+   "timestamp": [
+    1798554600,
+    1798641000,
+    1798727400
+   ],
+   "indicators": {
+    "quote": [
+     {
+      "open": [
+       344.30999755859375,
+       342.2799987792969,
+       339.94000244140625
+      ],
+      "high": [
+       345.17999267578125,
+       343.17999267578125,
+       340.2159118652344
+      ],
+      "low": [
+       null,
+       338.1199951171875,
+       335.20001220703125
+      ],
+      "close": [
+       343.3999938964844,
+       339.9800109863281,
+       335.2099914550781
+      ],
+      "volume": [
+       20693500,
+       27764800,
+       8332583
+      ]
+     }
+    ]
+   }
+  },
+  "expected": [
+   {
+    "session": "2026-12-30",
+    "time": 1798641000,
+    "open": 342.2799987792969,
+    "high": 343.17999267578125,
+    "low": 338.1199951171875,
+    "close": 339.9800109863281,
+    "volume": 27764800
+   }
+  ],
+  "trading": {
+   "session": "2026-12-31",
+   "time": 1798727400,
+   "open": 339.94000244140625,
+   "high": 340.2159118652344,
+   "low": 335.20001220703125,
+   "close": 335.2099914550781,
+   "volume": 8332583
+  }
+ }
+]
