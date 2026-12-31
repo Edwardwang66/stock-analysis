@@ -14,6 +14,11 @@ export function edgeBase(): string | null {
   return null;
 }
 
+// 末尾的斜杠不能省:站点开了 trailingSlash,不带斜杠会先回 308,而跳转响应没有 CORS 头,浏览器直接拦下
+// (GitHub Pages 站点在 2026-12-31 之前因此一直用不上 Edge)。
+export const EDGE_QUOTE = "/api/quote/";
+export const EDGE_OHLCV = "/api/ohlcv/";
+
 // 多个公共 CORS 代理,依次回退以提升美股(Yahoo)稳定性。
 // 2026-06 实测:allorigins 最稳;corsproxy.io 已改为落地页不可用,放最后兜底;
 // thingproxy 已停摆,不再列入(每次轮到都白等 8s 超时)。

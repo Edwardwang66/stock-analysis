@@ -1,7 +1,7 @@
 // K 线入口。新鲜期内直接用 localStorage;否则 Edge 代理 → 直连;网络全挂时用 24 小时内的旧数据。
 import { BARS_STALE_MAX_MS, barsFreshMs, barsKey, readBarsCache, writeBarsCache } from "./cache";
 import { getLang, type Lang } from "../i18n";
-import { edgeBase, fetchT } from "./http";
+import { EDGE_OHLCV, edgeBase, fetchT } from "./http";
 import { fetchBarsDirect } from "./providers";
 import type { Bar } from "./types";
 
@@ -10,7 +10,7 @@ async function fetchBars(symbol: string, range: string, interval: string, lang: 
   const eb = edgeBase();
   if (eb !== null) {
     try {
-      const r = await fetchT(`${eb}/api/ohlcv?symbol=${encodeURIComponent(symbol)}&range=${range}&interval=${interval}`, 9000);
+      const r = await fetchT(`${eb}${EDGE_OHLCV}?symbol=${encodeURIComponent(symbol)}&range=${range}&interval=${interval}`, 9000);
       if (r.ok) {
         const j = await r.json();
         if (Array.isArray(j?.bars) && j.bars.length) return j.bars as Bar[];
