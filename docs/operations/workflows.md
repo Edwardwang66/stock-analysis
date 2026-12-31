@@ -44,14 +44,14 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 | `premarket-pack` | 盘前要素包（永续异动按标记价相对正股上一收盘计算），并把 `live` 盘中快照存一份每日副本 | `40 12 * * 1-5` | `data`（`intraday/overnight.json`、`intraday/latest.json`） | `contents: write` |
 | `brief-premarket`、`brief-close` | 盘前与收盘前简报：代码整理数据，模型写解读（可缺）；美股休市日不发 | `55 12 * * 1-5`、`45 19 * * 1-5` | `data`（`screener/analysis-premarket-*.md`、`analysis-close-*.md`） | `contents: write`；Secret `ANTHROPIC_API_KEY`（可缺） |
 | `market-state` | 收盘后的市场状态，再跑一轮公式因子工厂（[市场状态与因子工厂](market-state.md)） | `30 22 * * 1-5` | `data`（报告、市场状态、因子候选、索引） | `contents: write` |
-| `daily-screener` | 技术评分选股、RS 排名、当日 Issue；输入 `threshold` | `30 22 * * 1-5` | `data`（`screener/`、`watchlist.json`、RS 文件）；Issue | `contents: write`、`issues: write` |
+| `daily-screener` | 技术评分选股、RS 排名、进行中的缠论信号、当日 Issue；最后收盘日的清单已发布过（休市日）就直接结束；输入 `threshold`、`asof`（补算某个交易日，只替换存档与历史里那一天，不动 Issue） | `30 22 * * 1-5` | `data`（`screener/`、`watchlist.json`、`signals/` 的 RS 文件与 `chan-active.json`）；Issue | `contents: write`、`issues: write` |
 | `market-snapshot` | 指数、FNG、BTC 历史 | `30 7 * * 1-5`、`45 22 * * 1-5` | `data`（`market/history.json`） | `contents: write` |
 | `daily-digest` | 选股前瞻胜率、研究简报；选股追踪入库与日报 Issue（美股休市日跳过这两项） | `30 23 * * 1-5` | `data`（`screener/history.json`、`screener/winrate.json`、`research/latest.json`）；Issue | `contents: write`、`issues: write` |
 | `stock-notes` | 个股解读：代码取数，模型撰写叙述字段，规则版兜底；接在选股之后、日报之前；输入 `throttle`、`model_limit`、`force` | `50 22 * * 1-5` | `data`（`stock-notes/`、当日汇总 Markdown） | `contents: write`；Secret `ANTHROPIC_API_KEY`（可缺） |
 | `hyperliquid-monitor` | Hyperliquid 衍生品快照与 Pre-IPO 历史 | `10 */2 * * *` | `data` | `contents: write` |
 | `feed-watchdog` | 审计新鲜度与一致性；盘中快照断流时补跑；critical 时开 Issue | `0 9,21 * * *`、`25 0-20 * * 1-5` | `data`（`health.json`）；`live`；Issue | `contents: write`、`issues: write` |
 | `funds-13f` | 13F 持仓，每次重新解析最新一期；有新披露才开 Issue | `0 10 * * 1,4` | `data`（`funds/`）；Issue | `contents: write`、`issues: write` |
-| `chan-stats` | 缠论买卖点统计 | `30 0 * * 6` | `data`（`signals/chan-stats.json`） | `contents: write` |
+| `chan-stats` | 缠论买卖点的历史胜率统计 | `30 0 * * 6` | `data`（`signals/chan-stats.json`） | `contents: write` |
 | `data-archive` | 每月归档超期与已停用的 feed 文件 | `17 3 1 * *` | `data`；Release `feed-archive-YYYY-MM` | `contents: write` |
 
 合并前，选股、缠论统计、盘前要素包、市场快照会在相关脚本 push 到 `main` 时自动跑一次；合并后不再自动跑，改了这些脚本要手动运行对应任务确认。

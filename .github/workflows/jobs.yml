@@ -28,6 +28,9 @@ on:
       threshold:
         description: "daily-screener:技术评分阈值"
         default: "80"
+      asof:
+        description: "daily-screener:补算某个交易日(YYYY-MM-DD),只替换已有文件里那一天的内容,不动当日清单与 Issue;留空为正常运行"
+        default: ""
       throttle:
         description: "stock-notes:每只之间的间隔秒数"
         default: "1.0"
@@ -154,19 +157,22 @@ jobs:
       - name: 扫描并生成清单
         env:
           THRESH: ${{ inputs.threshold || '80' }}
-        run: python -m stock_core.jobs.daily_screener --threshold "$THRESH" --concurrency 10
+          ASOF: ${{ inputs.asof }}
+        run: python -m stock_core.jobs.daily_screener --threshold "$THRESH" --asof "$ASOF" --concurrency 10
 
       - name: 发布到 data 分支
+        id: publish
         run: |
-          python -m stock_core.feed.publish publish --author "daily-screener[bot]" -m "screener: 每日技术评分清单 $(date -u +%F)" feed/screener feed/watchlist.json feed/signals/rs-ranks.json feed/signals/rs-history.json
+          python -m stock_core.feed.publish publish --author "daily-screener[bot]" -m "screener: 每日技术评分清单 $(date -u +%F)" feed/screener feed/watchlist.json feed/signals/rs-ranks.json feed/signals/rs-history.json feed/signals/chan-active.json
 
+      # 休市日没有新清单,什么都不会发布;补算历史某一天也不动 Issue
       - name: 创建/更新当日 Issue(同日去重防刷屏,旧日自动关闭)
+        if: steps.publish.outputs.published == 'true' && inputs.asof == ''
         env:
           GH_TOKEN: ${{ github.token }}
           THRESH: ${{ inputs.threshold || '80' }}
         run: |
-          DATE=$(date -u +%F)
-          COUNT=$(python -c "import json;print(json.load(open('feed/screener/latest.json'))['count'])")
+          read -r DATE COUNT < <(python -c "import json;d=json.load(open('feed/screener/latest.json'));print(d['date'],d['count'])")
           TITLE="📈 每日选股 技术评分≥$THRESH · $DATE($COUNT 只)"
           gh label create daily-screener --color 0E8A16 --description "每日技术评分选股清单" 2>/dev/null || true
           # push 路径触发/手动 dispatch 会让本工作流一天跑多次:已有当日 Issue 则更新,不再新开

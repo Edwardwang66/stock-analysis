@@ -7,7 +7,7 @@
   "properties": {
     "date": {"type": "string"},
     "generated_at": {"type": "string"},
-    "universe": {"type": "number"},
+    "universe": {"type": "number", "description": "参与排名的成分数,不含 extra"},
     "ranks": {"type": "object", "additionalProperties": {"$ref": "#/$defs/RsEntry"}},
     "note": {"type": "string"}
   },
@@ -21,8 +21,10 @@
         "r63": {"type": ["number", "null"]},
         "r252": {"type": ["number", "null"]},
         "r126": {"type": ["number", "null"]},
-        "w52dd": {"type": ["number", "null"]},
-        "w52pos": {"type": ["number", "null"]}
+        "w52dd": {"type": ["number", "null"], "description": "收盘价距最近 252 根日线盘中最高价的回撤 %"},
+        "w52pos": {"type": ["number", "null"], "description": "收盘价在最近 252 根日线盘中最低与最高之间的位置,0–100"},
+        "w52new": {"type": "boolean", "description": "最后一天的盘中最高价就是 252 根里的最高"},
+        "extra": {"type": "boolean", "description": "自选池里不属于标普 500 与纳指 100 的标的:按成分的分布取百分位,不参与排名"}
       },
       "additionalProperties": true
     }

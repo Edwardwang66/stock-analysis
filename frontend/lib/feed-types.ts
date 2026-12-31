@@ -125,11 +125,14 @@ export interface ScreenerItem {
 
 /** 每日 ≥阈值 的看多清单(stock_core/jobs/daily_screener.py);按日期命名的文件是同一结构的历史副本。 */
 export interface ScreenerList {
+  /** 最后一个已收盘的交易日 */
   date: string;
   generated_at: string;
   threshold: number;
   universe_size: number;
   scanned: number;
+  /** 缺近期日线、没有参与评分的成分 */
+  missing?: string[];
   count: number;
   items: ScreenerItem[];
   note: string;
@@ -387,6 +390,7 @@ export interface ChanStatsDoc {
     d5: ChanStatCell;
     d20: ChanStatCell;
   }>;
+  /** 已停用:2026 年底以前的旧文件里还有,进行中的信号改看 chan-active.json */
   active?: {
     symbol: string;
     kind: string;
@@ -423,14 +427,21 @@ export interface RsEntry {
   r63: number | null;
   r252: number | null;
   r126?: number | null;
+  /** 收盘价距最近 252 根日线盘中最高价的回撤 % */
   w52dd?: number | null;
+  /** 收盘价在最近 252 根日线盘中最低与最高之间的位置,0–100 */
   w52pos?: number | null;
+  /** 最后一天的盘中最高价就是 252 根里的最高 */
+  w52new?: boolean;
+  /** 自选池里不属于标普 500 与纳指 100 的标的:按成分的分布取百分位,不参与排名 */
+  extra?: boolean;
 }
 
 /** 相对强度排名(1–99 百分位)与 52 周位置。 */
 export interface RsTable {
   date: string;
   generated_at: string;
+  /** 参与排名的成分数,不含 extra */
   universe: number;
   ranks: Record<string, RsEntry>;
   note?: string;

@@ -5,11 +5,12 @@
   "type": "object",
   "required": ["date", "generated_at", "threshold", "universe_size", "scanned", "count", "items", "note"],
   "properties": {
-    "date": {"type": "string"},
+    "date": {"type": "string", "description": "最后一个已收盘的交易日"},
     "generated_at": {"type": "string"},
     "threshold": {"type": "number"},
     "universe_size": {"type": "number"},
     "scanned": {"type": "number"},
+    "missing": {"type": "array", "items": {"type": "string"}, "description": "缺近期日线、没有参与评分的成分"},
     "count": {"type": "number"},
     "items": {"type": "array", "items": {"$ref": "#/$defs/ScreenerItem"}},
     "note": {"type": "string"}
