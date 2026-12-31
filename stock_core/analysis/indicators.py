@@ -116,6 +116,74 @@ def atr(highs: list[float], lows: list[float], closes: list[float], period: int 
     return value
 
 
+def td_setup(highs: list[float], lows: list[float], closes: list[float]) -> list[dict]:
+    """TD9 九转(仅 Setup 段):收盘连续高于(sell)或低于(buy)4 根前的收盘,数满 9 从 1 重新数。
+
+    与 frontend/lib/indicators.ts 的 tdSetup 一致。每项 {idx, count, side, perfected, run_max},
+    side 为 buy 是下跌九转(可能反弹),sell 是上涨九转(可能衰竭)。
+    """
+    marks: list[dict] = []
+    runs: dict[str, list[dict]] = {"buy": [], "sell": []}
+
+    def flush(side: str) -> None:
+        for m in runs[side]:
+            m["run_max"] = runs[side][-1]["count"]
+        marks.extend(runs[side])
+        runs[side] = []
+
+    for i in range(4, len(closes)):
+        for side in ("buy", "sell"):
+            if not (closes[i] < closes[i - 4] if side == "buy" else closes[i] > closes[i - 4]):
+                flush(side)
+                continue
+            count, perfected = len(runs[side]) + 1, False
+            if count == 9:   # 完美 9:第 8 或第 9 根越过第 6、7 根的极值
+                if side == "buy":
+                    perfected = min(lows[i], lows[i - 1]) <= min(lows[i - 2], lows[i - 3])
+                else:
+                    perfected = max(highs[i], highs[i - 1]) >= max(highs[i - 2], highs[i - 3])
+            runs[side].append({"idx": i, "count": count, "side": side, "perfected": perfected, "run_max": 0})
+            if count == 9:
+                flush(side)
+    flush("buy")
+    flush("sell")
+    return sorted(marks, key=lambda m: m["idx"])
+
+
+def supertrend(highs: list[float], lows: list[float], closes: list[float], period: int = 10,
+               mult: float = 3.0) -> tuple[list[Optional[float]], list[int]]:
+    """SuperTrend(10,3):ATR 用 Wilder 平滑,上下轨带棘轮;与 frontend/lib/indicators.ts 的 superTrend 一致。
+
+    返回 (线值, 方向),方向 1 为多头、-1 为空头。前 period 根没有线值,方向固定填 1,不要当作趋势使用。
+    """
+    n = len(closes)
+    line: list[Optional[float]] = [None] * n
+    trend = [1] * n
+    if n <= period:
+        return line, trend
+    ranges = [0.0] + [max(highs[i] - lows[i], abs(highs[i] - closes[i - 1]), abs(lows[i] - closes[i - 1])) for i in range(1, n)]
+    avg = sum(ranges[1:period + 1]) / period
+    upper = lower = 0.0
+    for i in range(period, n):
+        if i > period:
+            avg = (avg * (period - 1) + ranges[i]) / period
+        mid = (highs[i] + lows[i]) / 2
+        raw_upper, raw_lower = mid + mult * avg, mid - mult * avg
+        if i == period:
+            upper, lower, trend[i] = raw_upper, raw_lower, -1
+        else:
+            before = closes[i - 1]
+            upper = raw_upper if raw_upper < upper or before > upper else upper   # 空头时上轨只降不升
+            lower = raw_lower if raw_lower > lower or before < lower else lower   # 多头时下轨只升不降
+            trend[i] = trend[i - 1]
+            if trend[i] == -1 and closes[i] > upper:
+                trend[i] = 1
+            elif trend[i] == 1 and closes[i] < lower:
+                trend[i] = -1
+        line[i] = lower if trend[i] == 1 else upper
+    return line, trend
+
+
 def pct_return(values: list[float], lookback: int) -> Optional[float]:
     if len(values) <= lookback or values[-1 - lookback] == 0:
         return None

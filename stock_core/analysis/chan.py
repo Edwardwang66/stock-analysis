@@ -4,9 +4,10 @@
   包含合并 → 分型 → 笔(简化:合并 K 线序号差 ≥ 2)→ 中枢(连续 3 笔重叠)→
   三类买卖点 + 背驰(同色 MACD 柱面积按笔端点截取)。
 
-两个入口:
+三个入口:
   - structure(bars):与前端 computeChan 一一对应的当前结构,`tests/test_parity.py` 用它和
     TypeScript 实现对拍。
+  - divergence(bars, strokes):最后一笔的背驰度,与前端 computeDivergence 一一对应。
   - rolling_points(bars):逐日滚动识别出的买卖点信号及其之后的收益,不含未来信息,
     供 `stock_core/jobs/chan_stats.py` 统计胜率。
 
@@ -14,6 +15,8 @@ bars 是带 time(epoch 秒)、high、low、close 属性的对象序列。只有�
 界面上的缠论标注由 TypeScript 计算。
 """
 from __future__ import annotations
+
+import math
 
 from . import indicators as ind
 
@@ -155,6 +158,40 @@ def stroke_areas(st: list[dict], bars) -> None:
             if (s["dir"] == "up" and h > 0) or (s["dir"] == "down" and h < 0):
                 total += h
         s["area"] = total
+
+
+def divergence(bars, st: list[dict]) -> dict | None:
+    """最后一笔 C 与上一笔同向笔 A 的背驰度(docs/methodology.md §4),与前端 computeDivergence 一致。
+
+    degree = 1 − 面积(C)/面积(A)。显著背驰要同时满足:degree ≥ 0.3、C 创新高/新低、中间的反向笔 B 上
+    |DIF| 回拉到峰值的四分之一以内、C 的 |DIF| 峰值小于 A。side 为 top 是顶背驰,bottom 是底背驰。
+    """
+    if len(st) < 3:
+        return None
+    c, a, b = st[-1], None, None
+    for s in reversed(st[1:-1]):
+        if s["dir"] == c["dir"]:
+            a = s
+            break
+        b = s
+    if a is None or b is None or abs(a["area"]) < 1e-9:
+        return None
+    dif, _, _ = ind.macd([x.close for x in bars])
+    idx_by_time = {x.time: i for i, x in enumerate(bars)}
+
+    def abs_dif(s: dict, pick) -> float:
+        lo, hi = sorted((idx_by_time.get(s["frm"]["time"], 0), idx_by_time.get(s["to"]["time"], 0)))
+        values = [abs(v) for v in dif[lo:hi + 1] if v is not None]
+        return pick(values) if values else 0.0
+
+    up = c["dir"] == "up"
+    extended = c["to"]["price"] > a["to"]["price"] if up else c["to"]["price"] < a["to"]["price"]
+    degree = 1 - abs(c["area"]) / abs(a["area"])
+    peak_a, peak_c = abs_dif(a, max), abs_dif(c, max)
+    peak = max(peak_a, peak_c)
+    pulled, shrunk = peak > 0 and abs_dif(b, min) < 0.25 * peak, peak_c < peak_a
+    return {"side": "top" if up else "bottom", "degree": math.floor(degree * 1000 + 0.5) / 1000, "price_extended": extended,
+            "dif_pull": pulled, "dif_peak_shrink": shrunk, "significant": degree >= 0.3 and extended and pulled and shrunk}
 
 
 def structure(bars) -> dict:
