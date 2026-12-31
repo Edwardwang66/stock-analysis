@@ -1,65 +1,136 @@
 {
   "symbol": "US:AMD",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "中性",
-  "thesis": "偏多的一面:现价 473.05 站上 20 日均线 459.2695 和 200 日均线 460.9277,近 20 日上涨 10.58%。SuperTrend 处于多头,约 32 个交易日前翻转,相对强度 RS 为 94,短线修复势头较强。TD9 目前仅为上行1,远未进入短线衰竭区间,短期不存在计数层面的过热信号。偏空的一面:股价仍低于 50 日均线 482.8464,近 60 日累计下跌 25.38%,中期跌幅尚未收复。52 周位置为距高点 -28.2%、处于 61 分位,属区间中上部而非强势新高区。缠论近似显示为震荡笔、位于中枢内部,暂未见明显的 MACD 面积背驰,方向尚未选择。综合来看,这是一轮中期回调后的反弹,能否站稳 50 日线是关键。",
-  "earnings": "最近一期 SEC 数据来自 10-Q,期末日为 2026-09-26:营收 351.66 亿美元,净利润 61.08 亿美元,EPS 为 3.69。单季盈利为正且规模可观,说明基本面处于盈利状态。事实包没有提供同比或环比数据,也没有毛利率和业绩指引,因此无法判断增长趋势和盈利质量的变化方向。",
-  "news": "近端有两条新闻线索。第一条来自 Stocktwits,称 OpenAI 据报在考虑「全面垂直整合」,背景是 AI 正在重塑芯片与数据中心格局。如果属实,大型 AI 客户自研芯片可能压缩第三方 GPU 供应商的空间,但也可能意味着 AI 算力投入继续扩张,对 AMD 的含义是双向的。第二条来自 TIKR,引述观点称 Oracle 在未来几年已不需要再融资,削弱了空头最常用的论据。这条间接缓解了市场对 AI 云厂商资本开支可持续性的担忧,对 AI 芯片需求预期偏正面。两条均为标题层面的线索,尚未核实。",
-  "risks": "第一,股价仍在 50 日均线 482.8464 下方,近 60 日跌幅 25.38%,反弹若在该均线附近受阻,可能重回中枢震荡甚至下探。第二,缠论近似位于中枢内部,方向未定,技术面缺乏明确的突破确认。第三,AMD 的增长叙事高度依赖数据中心 AI 加速器;若 OpenAI 等头部客户推进自研芯片或垂直整合,中长期份额预期可能受压。第四,AI 资本开支周期的情绪波动对这类高弹性半导体股影响较大。 本文仅信息参考,非投资建议。",
-  "view": "中性:SuperTrend 多头、RS 94 且 TD9 仅上行1,短线反弹动能尚可,但股价仍低于 50 日线、60 日跌幅较深且处于缠论中枢内部,需要观察能否有效站上 482.8464 一线再确认趋势。",
-  "sources": [
-    {
-      "title": "Yahoo Finance chart: AMD",
-      "url": "https://finance.yahoo.com/quote/AMD/chart/"
-    },
-    {
-      "title": "Yahoo Finance search/news: AMD",
-      "url": "https://finance.yahoo.com/quote/AMD/news/"
-    },
-    {
-      "title": "SEC companyfacts CIK0000002488",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json"
-    },
-    {
-      "title": "OpenAI Reportedly Weighs ‘Full Vertical Integration’ As AI Reshapes Silicon and Data Centers",
-      "url": "https://finance.yahoo.com/technology/ai/articles/openai-reportedly-weighs-full-vertical-230928350.html"
-    },
-    {
-      "title": "Oracle Is “Done With the Capital Raising” for Four Years, per Jim Lebenthal. That Takes Away the Bears’ Favorite Argument",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/oracle-done-capital-raising-four-215036789.html"
-    }
-  ],
+  "thesis": "看多的一面在于基本面强劲,截至 2026-09-26 的单季财报显示营收同比增长 44.7%、净利润同比增长 95.3%,AI 需求带来的增长动能仍在;价格层面,截至 2026 年 12 月 31 日收盘价 466.37 已站上 20 日均线 460.17 和 200 日均线 463.66,近 20 日小幅回升 1.88%,显示前期急跌后有企稳迹象。看空的一面在于中期趋势仍偏弱:近 60 日下跌 28.19%,收盘价仍低于 50 日均线 480.18,SuperTrend 处于空头方向且已持续 28 根日线,缠论最近一笔为下行笔、收盘位于最近中枢下方且无显著背驰,说明下行结构尚未出现衰竭信号。综合来看,技术评分为 0,属中性区间,不在当日高分选股清单内;RSI14 为 48.9;TD9 为下行计数 2,尚未进入 7 及以上的短线衰竭区;52 周位置距高点回撤 29.2%,处于区间 59 分位,位置居中。",
+  "view": "中性:截至 2026 年 12 月 31 日收盘,AMD 单季财报高增长提供基本面支撑,价格也已收复 20 日与 200 日均线,但 SuperTrend 空头、缠论下行笔位于中枢下方且技术评分为 0,中期趋势尚未扭转,宜等待结构转强的确认。",
   "methodology": {
-    "td9": "上行1",
-    "week52": "距高 -28.2% · 61分位",
-    "supertrend": "多头·约 32 个交易日前翻转",
-    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
-    "rs": 94,
+    "td9": "下行2",
+    "week52": "距高 -29.2% · 59分位",
+    "supertrend": "空头·已 28 根",
+    "chan": "下行笔，在最近中枢下方，无显著背驰",
     "data": {
       "td9": {
-        "dir": "up",
-        "count": 1
+        "dir": "down",
+        "count": 2
       },
       "week52": {
-        "from_high_pct": -28.2,
-        "percentile": 61
+        "from_high_pct": -29.2,
+        "percentile": 59
       },
       "supertrend": {
-        "dir": "up",
-        "flip_bars": 32
+        "dir": "down",
+        "flip_bars": 28
       },
       "chan": {
-        "stroke": "range",
-        "zone": "inside",
+        "stroke": "down",
+        "zone": "below",
         "divergence": false
+      }
+    },
+    "rs": 94
+  },
+  "sources": [
+    {
+      "title": "Yahoo Finance: AMD",
+      "url": "https://finance.yahoo.com/quote/AMD/"
+    },
+    {
+      "title": "SEC 10-Q(2026-09-26)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/"
+    },
+    {
+      "title": "Stock Market Today, Dec. 31: Nvidia Ends 2026 Down Amid AI Chip Probe Fallout",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-31-223921054.html"
+    },
+    {
+      "title": "Bad Timing for Meta: Its AI Chief Says AI Will Beat Humans “at Building Businesses” Before Zuckerberg Testifies",
+      "url": "https://finance.yahoo.com/technology/ai/articles/bad-timing-meta-ai-chief-212027146.html"
+    },
+    {
+      "title": "Is Advanced Micro Devices (AMD) Undervalued After AI Demand Surged?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/advanced-micro-devices-amd-undervalued-210747090.html"
+    }
+  ],
+  "earnings": "最近一期为 2026 年 11 月 4 日提交的 10-Q,报告期为 2026-06-28 至 2026-09-26 的单季,币种为美元。该季营收 133.77 亿美元,上年同期 92.46 亿美元,同比增长 44.7%;毛利 72.10 亿美元,上年同期 47.80 亿美元,同比增长 50.8%;净利润 24.28 亿美元,上年同期 12.43 亿美元,同比增长 95.3%;稀释每股收益 1.46 美元,上年同期 0.75 美元,同比增长 94.7%。毛利增速快于营收、净利润增速接近营收增速的两倍,显示经营杠杆明显释放,盈利质量在改善。",
+  "news": "2026 年 12 月 31 日有三条相关标题:Motley Fool 称英伟达在 AI 芯片调查余波中以下跌结束 2026 年,这一行业层面的监管事件可能拖累整个 AI 芯片板块的情绪,对 AMD 而言既可能是同业风险传导,也可能带来份额层面的相对受益,具体影响有待核实;Simply Wall St. 发文讨论 AMD 在 AI 需求激增后是否被低估,反映部分市场观点在其回调后重新审视估值;TIKR 关于 Meta AI 负责人言论与扎克伯格作证的标题,涉及大型 AI 资本开支客户的舆论与监管环境,与 AMD 的关联较间接。以上均为标题线索,尚未核实具体内容。",
+  "risks": "一是 AI 芯片监管风险:英伟达受调查的余波若扩大为针对整个 AI 加速芯片行业的审查或出口限制,AMD 的数据中心业务可能受波及;二是趋势风险:SuperTrend 空头已持续 28 根、缠论下行笔仍在中枢下方且无背驰,若价格重新跌破 200 日均线 463.66,下行结构可能延续;三是预期风险:单季营收与利润的高增长已使市场预期抬升,后续季度增速一旦放缓,可能引发估值再调整;四是大客户资本开支风险,Meta 等超大规模客户若因监管或舆论压力调整 AI 投入,将影响需求端。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0000002488",
+    "entity": "ADVANCED MICRO DEVICES INC",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-11-04",
+      "accession": "0000002488-26-000191",
+      "period_start": "2026-06-28",
+      "period_end": "2026-09-26",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 13377000000,
+          "prev": 9246000000
+        },
+        "net_income": {
+          "value": 2428000000,
+          "prev": 1243000000
+        },
+        "eps_diluted": {
+          "value": 1.46,
+          "prev": 0.75
+        },
+        "gross_profit": {
+          "value": 7210000000,
+          "prev": 4780000000
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-02-04",
+      "accession": "0000002488-26-000018",
+      "period_start": "2024-12-29",
+      "period_end": "2025-12-27",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 34639000000,
+          "prev": 25785000000
+        },
+        "net_income": {
+          "value": 4335000000,
+          "prev": 1641000000
+        },
+        "eps_diluted": {
+          "value": 2.65,
+          "prev": 1
+        },
+        "gross_profit": {
+          "value": 17152000000,
+          "prev": 12725000000
+        },
+        "operating_cash_flow": {
+          "value": 7709000000,
+          "prev": 3041000000
+        },
+        "assets": {
+          "value": 76926000000,
+          "prev": 69226000000
+        },
+        "equity": {
+          "value": 62999000000,
+          "prev": 57568000000
+        }
       }
     }
   },
   "fundamentals": {
-    "quality": "最近一期 10-Q(期末日 2026-09-26)显示营收 351.66 亿美元、净利润 61.08 亿美元、EPS 3.69,处于实质盈利状态。由于缺少历史对比数据,无法评估增速与利润率趋势。",
-    "catalysts": "潜在催化来自 AI 数据中心需求的延续,例如新闻中提到的 Oracle 融资压力缓解。OpenAI 垂直整合的传闻则可能成为情绪上的变量,方向未定。",
-    "verdict": "盈利数字扎实,但缺少增长与估值参照,基本面单凭本期数据只能判断为健康,不足以单独支撑方向性结论。"
+    "quality": "截至 2026-09-26 的单季,营收 133.77 亿美元、同比增长 44.7%,毛利 72.10 亿美元、同比增长 50.8%,净利润 24.28 亿美元、同比增长 95.3%,稀释每股收益 1.46 美元、同比增长 94.7%,毛利与利润增速均高于营收,显示盈利能力和经营杠杆在增强。",
+    "catalysts": "潜在催化因素包括 AI 数据中心需求的持续释放,以及同业英伟达受调查背景下行业格局可能的变化;后者方向不确定,属于一般性判断,并非来自当日数据。",
+    "verdict": "最近一季的增长与盈利改善相当强劲,基本面偏正面,但缺少估值数据,无法判断当前价格是否已充分反映这些增长。"
   }
 }

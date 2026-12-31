@@ -1,65 +1,136 @@
 {
   "symbol": "US:MCK",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "看多",
-  "thesis": "看多一面:McKesson 处于明确的强势趋势中,最新价 1105.25 高于 20 日均线 1068.382、50 日均线 1054.0692 和 200 日均线 894.5645,呈多头排列。近 60 日涨 22.5%,近 20 日涨 2.66%,技术评分 80,相对强度 rs 为 93。SuperTrend 为多头,约 123 个交易日前翻转,趋势持续时间较长。52 周位置距高点仅 -1.4%、处于 96 分位,说明股价贴近一年高位运行。看空或谨慎一面:TD9 上行计数已到 7,进入短线可能衰竭的区间,但这不代表趋势反转。缠论近似显示上行笔接近中枢上沿并有背驰迹象,RSI14 为 63.8,虽未到极端,也提示上攻动能可能放缓。",
-  "earnings": "本次取得的是截至 2026-09-30 的 10-Q 数据:营收 2163.37 亿美元,净利润 18.32 亿美元,EPS 15.53。营收体量很大、净利润相对较薄,符合医药分销行业高周转、低利润率的一般特征(这是行业常识,不来自当日数据)。需要注意,事实包没有说明这些数字是单季还是年初至今累计,也没有上年同期可比数据,因此本次无法判断增速和利润率变化。",
-  "news": "近端新闻有三条。第一、二条是 Motley Fool 的比较类文章,分别讨论 AbbVie 与 Bristol Myers Squibb、Amgen 与 Eli Lilly 谁更值得在 2027 年看好,都是制药股之间的对比,和 McKesson 没有直接关系,最多反映市场对医疗板块的关注度。第三条来自 24/7 Wall St.,标题称亿万富翁 Stephen Mandel 旗下机构在某家医疗巨头上的持仓从 0.43 亿美元增长到 6.48 亿美元。标题没有点名公司,不能确认指的就是 McKesson;即便是,也只说明这笔持仓的市值随股价上涨而增长,属于情绪层面的线索,不构成基本面信息。",
-  "risks": "第一个风险是短线技术面过热后的回撤。TD9 已到 7,缠论近似有背驰迹象,股价又处在 52 周 96 分位、距高点仅 -1.4%,而且明显偏离 200 日均线 894.5645,一旦动能减弱,向 20 日或 50 日均线回归的空间不小。第二个风险来自业务本身。医药分销利润率很薄(一般性认识),药品定价政策、大客户合同续约和阿片类诉讼等行业性事项若有变化,对利润的影响会被放大。此外,本次财报数据缺少同比对照,基本面趋势无法从当日数据验证。 本文仅信息参考,非投资建议。",
-  "view": "看多:中长期趋势、均线排列和相对强度都支持多头格局,但 TD9 上行 7 叠加缠论背驰迹象,提示短线可能出现衰竭或震荡,宜把它看作强势趋势中的高位整理风险,而不是反转信号。",
+  "thesis": "看多的一面:截至 2026 年 12 月 31 日收盘,McKesson 收于 1093.0,高于 20 日均线 1073.3、50 日均线 1057.22 和 200 日均线 896.13,均线呈多头排列;近 20 日上涨 3.58%,近 60 日上涨 18.59%。技术评分为 80,属强烈看多区间,并进入当日评分 80 及以上的选股清单,相对强度为 91。SuperTrend 为多头,已持续 5 根;缠论最近一笔为上行笔,两笔同向笔之间无显著背驰。基本面上,最近一季营收、净利润、毛利与摊薄每股收益同比均有增长。需要谨慎的一面:TD9 已数到上行 9,提示短线可能衰竭,但这不代表趋势反转;52 周位置为距高点 -2.5%、处于 93 分位,股价贴近区间高位,追高空间有限。缠论显示收盘价仍位于最近中枢内部,尚未形成向上脱离中枢的结构。RSI14 为 58.3,未到超买区。",
+  "view": "看多:截至 2026 年 12 月 31 日收盘,McKesson 均线多头排列,SuperTrend 多头已 5 根,缠论上行笔无背驰,评分 80 并进入清单,最近一季利润增速快于营收,整体偏多;但 TD9 上行 9 叠加接近 52 周高点,短线衰竭风险值得留意。",
+  "methodology": {
+    "td9": "上行9(防衰竭)",
+    "week52": "距高 -2.5% · 93分位",
+    "supertrend": "多头·已 5 根",
+    "chan": "上行笔，位于中枢内部，无显著背驰",
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 9
+      },
+      "week52": {
+        "from_high_pct": -2.5,
+        "percentile": 93
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 5
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "inside",
+        "divergence": false
+      }
+    },
+    "rs": 91
+  },
   "sources": [
     {
-      "title": "Yahoo Finance chart: MCK",
-      "url": "https://finance.yahoo.com/quote/MCK/chart/"
+      "title": "Yahoo Finance: MCK",
+      "url": "https://finance.yahoo.com/quote/MCK/"
     },
     {
-      "title": "Yahoo Finance search/news: MCK",
-      "url": "https://finance.yahoo.com/quote/MCK/news/"
+      "title": "SEC 10-Q(2026-09-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/927653/000092765326000281/"
     },
     {
-      "title": "SEC companyfacts CIK0000927653",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000927653.json"
+      "title": "New Strong Buy Stocks for December 31st",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/strong-buy-stocks-december-31st-092400363.html"
+    },
+    {
+      "title": "Best Growth Stocks to Buy for December 31st",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/best-growth-stocks-buy-december-084300712.html"
     },
     {
       "title": "AbbVie vs. Bristol Myers Squibb: Which Pharma Giant's Stock Is a Better Buy for 2027?",
       "url": "https://finance.yahoo.com/healthcare/articles/abbvie-vs-bristol-myers-squibb-000501160.html"
-    },
-    {
-      "title": "Amgen vs. Eli Lilly: Which Pharmaceutical Stock Is a Better Buy for 2027?",
-      "url": "https://finance.yahoo.com/healthcare/articles/amgen-vs-eli-lilly-pharmaceutical-230502886.html"
     }
   ],
-  "methodology": {
-    "td9": "上行7(防衰竭)",
-    "week52": "距高 -1.4% · 96分位",
-    "supertrend": "多头·约 123 个交易日前翻转",
-    "chan": "上行笔，接近中枢上沿，有背驰迹象",
-    "rs": 93,
-    "data": {
-      "td9": {
-        "dir": "up",
-        "count": 7
-      },
-      "week52": {
-        "from_high_pct": -1.4,
-        "percentile": 96
-      },
-      "supertrend": {
-        "dir": "up",
-        "flip_bars": 123
-      },
-      "chan": {
-        "stroke": "up",
-        "zone": "upper",
-        "divergence": true
+  "earnings": "最近一期财报为 2026 年 11 月 4 日提交的 10-Q,报告期为 2026-07-01 至 2026-09-30,属单季数据,币种为美元。该季营收 1109.57 亿美元,上年同期为 1031.50 亿美元,同比增长 7.6%;净利润 12.18 亿美元,上年同期为 11.10 亿美元,同比增长 9.7%;毛利 39.56 亿美元,上年同期为 35.42 亿美元,同比增长 11.7%;摊薄每股收益 10.44 美元,上年同期为 8.92 美元,同比增长 17.0%。利润端增速逐级快于营收,毛利增速高于营收增速,每股收益增速又明显高于净利润增速。这说明该季盈利质量有所改善,每股层面还可能受益于股本减少。不过,股本变化的具体原因本次数据中没有提供。",
+  "news": "近期新闻均来自 2026 年 12 月 31 日。Zacks 发布了两则名单类文章,标题分别是当日新增的强烈看好股票和看好后市的成长股。这类标题通常基于量化评级筛选,可视为市场情绪偏正面的线索,但标题未必直接点名 McKesson,也不构成已核实的公司事件。另一则 Motley Fool 文章比较 AbbVie 与 Bristol Myers Squibb 在 2027 年的前景,与 McKesson 没有直接关联,至多反映市场对医药板块的关注。总体来看,本次没有取得关于 McKesson 自身经营、并购或监管的具体新闻。",
+  "risks": "第一是短线技术风险:TD9 已到上行 9,股价距 52 周高点仅 -2.5%,位于 93 分位;近 60 日已涨 18.59%,短期获利盘集中,容易出现回撤或横盘消化。第二是结构风险:缠论显示收盘价仍在中枢内部,若上行笔转向,可能回到中枢区间震荡。第三是行业层面的一般性认识,并非来自本次数据:医药分销行业利润率天然较薄,盈利对药价政策、仿制药定价、大客户合同续约以及阿片类诉讼相关事项较为敏感。第四,强烈看好类名单文章带来的情绪推动可能是短期的。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0000927653",
+    "entity": "McKESSON CORPORATION",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-11-04",
+      "accession": "0000927653-26-000281",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 110957000000,
+          "prev": 103150000000
+        },
+        "net_income": {
+          "value": 1218000000,
+          "prev": 1110000000
+        },
+        "eps_diluted": {
+          "value": 10.44,
+          "prev": 8.92
+        },
+        "gross_profit": {
+          "value": 3956000000,
+          "prev": 3542000000
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-05-08",
+      "accession": "0000927653-26-000069",
+      "period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 403430000000,
+          "prev": 359051000000
+        },
+        "net_income": {
+          "value": 4762000000,
+          "prev": 3295000000
+        },
+        "eps_diluted": {
+          "value": 38.38,
+          "prev": 25.72
+        },
+        "gross_profit": {
+          "value": 14550000000,
+          "prev": 13323000000
+        },
+        "operating_cash_flow": {
+          "value": 6155000000,
+          "prev": 6085000000
+        },
+        "assets": {
+          "value": 82323000000,
+          "prev": 75140000000
+        },
+        "equity": {
+          "value": -2172000000,
+          "prev": -2074000000
+        }
       }
     }
   },
   "fundamentals": {
-    "quality": "截至 2026-09-30 的 10-Q 显示营收 2163.37 亿美元、净利润 18.32 亿美元、EPS 15.53,盈利为正且体量庞大。但缺少历史可比数据,无法评估盈利质量的变化趋势。",
-    "catalysts": "当日事实包中没有公司层面的明确催化事件。唯一相关的线索是一条未点名公司的机构持仓增值新闻,只能视为市场情绪层面的参考。",
-    "verdict": "财报数字显示公司盈利规模稳健,但缺少估值和增速数据,基本面判断只能停留在定性层面。当前的看多倾向主要来自技术趋势。"
+    "quality": "2026 年 7 月 1 日至 9 月 30 日这一单季,营收 1109.57 亿美元,同比增长 7.6%;毛利 39.56 亿美元,同比增长 11.7%;净利润 12.18 亿美元,同比增长 9.7%;摊薄每股收益 10.44 美元,同比增长 17.0%。毛利增速快于营收,说明经营杠杆为正;每股收益增速更高,也体现出较强的股东回报效应。作为一般性认识而非本次数据:大型药品分销商营收规模庞大、利润率很低,现金流通常较为稳定。",
+    "catalysts": "本次数据中没有具体的指引或事件日程。一般而言,下一份季度财报能否延续利润增速快于营收的趋势,以及专科药和肿瘤等较高毛利业务的进展,是常被市场关注的方向;这些属于一般性认识,并非当日数据。",
+    "verdict": "最近一季增长稳健,利润端增速快于收入端,基本面支持当前的多头技术结构;但缺少估值数据,无法判断价格是否已充分反映这些增长。"
   }
 }

@@ -1,64 +1,132 @@
 {
   "symbol": "US:IONQ",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "中性",
-  "thesis": "偏多的一面在于短线修复较明显:最新价 33.92 已站上 20 日均线 31.322 和 50 日均线 29.8136,近 20 日上涨 29.17%;SuperTrend(10,3) 为多头,约 18 个交易日前翻转,说明短期趋势已经转强。TD9 当前为下行 4,尚未进入 7 及以上的衰竭区间,短线暂无计数层面的衰竭提示。偏空的一面在于中期结构仍弱:价格仍低于 200 日均线 40.31,近 60 日下跌 22.5%;52 周位置为距高点 -53.9%、处于 26 分位,属于深度回撤后的低位反弹。缠论近似显示为震荡笔、位于中枢内部,暂未见明显的 MACD 面积背驰,方向尚未明朗。事实包里没有技术评分,无法据此给出排序参考。",
-  "earnings": "最近一期 SEC 数据来自 10-Q,期末日为 2026-09-30:营收 3.19 亿美元,净利润为 -4.98 亿美元,每股收益 -1.34。单季亏损额超过同期营收,说明公司仍处在高投入、远未盈利的阶段。本次没有取得同比、环比或指引数据,无法判断营收增长的趋势和亏损是否在收窄。",
-  "news": "近端有三条标题线索,均未经核实。第一条是 Motley Fool 拿 Rigetti Computing 与 IonQ 比较哪只量子计算股更值得长期持有,反映市场仍把它放在量子计算赛道的同类对比中讨论。第二条同样来自 Motley Fool,称 IonQ 在大盘下跌的某个交易日逆势上涨,与近 20 日的强势反弹相互印证。第三条来自 Trefis,标题指出 IonQ 股东更大的成本来自新增股份,暗示股权稀释是值得关注的问题。",
-  "risks": "一是亏损规模大:单季净亏损 4.98 亿美元,高于同期营收,持续投入可能依赖外部融资。结合 Trefis 关于新增股份的标题,增发和股权激励带来的稀释可能持续压制每股价值。二是技术面上价格仍在 200 日均线 40.31 下方,距 52 周高点回撤 53.9%;若反弹在长期均线附近受阻,当前修复可能只是中枢内的震荡。三是量子计算板块的情绪驱动较强,同类公司之间股价联动明显,波动可能被放大。 本文仅信息参考,非投资建议。",
-  "view": "中性:短线均线与 SuperTrend 已转多,TD9 下行 4 尚无衰竭信号,但价格仍低于 200 日均线、处于 52 周 26 分位,缠论在中枢内震荡,加上大额亏损与稀释隐忧,中期方向仍待确认。",
-  "sources": [
-    {
-      "title": "Yahoo Finance chart: IONQ",
-      "url": "https://finance.yahoo.com/quote/IONQ/chart/"
-    },
-    {
-      "title": "Yahoo Finance search/news: IONQ",
-      "url": "https://finance.yahoo.com/quote/IONQ/news/"
-    },
-    {
-      "title": "SEC companyfacts CIK0001824920",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001824920.json"
-    },
-    {
-      "title": "Rigetti Computing vs. IonQ: Which Is the Better Quantum Computing Stock to Own for the Next 5 Years?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/rigetti-computing-vs-ionq-better-225702545.html"
-    },
-    {
-      "title": "Stock Market Today, Dec. 30: IonQ Rises, Defying the Broader Market's Decline",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-30-221214633.html"
-    }
-  ],
+  "thesis": "偏多的一面:截至 2026 年 12 月 31 日收盘,IonQ 收于 32.49 美元,站上 20 日均线 31.81 和 50 日均线 29.9,近 20 个交易日涨 12.85%。技术评分 25,属于看多区间。SuperTrend(10,3) 为多头,已持续 20 根日线。TD9 只数到上行第 2 根,暂无短线衰竭提示。基本面上,2026 年第三季度(单季)营收同比增长 336.0%,并实现盈利。偏空的一面:收盘价仍明显低于 200 日均线 40.31,近 60 个交易日跌 24.95%。52 周位置距高点回撤 -55.9%,处于区间 23 分位,中期趋势尚未修复。缠论最近一笔为下行笔,收盘位于中枢内部,两笔之间无显著背驰,日线结构仍在震荡整理,还没有走出中枢。",
+  "view": "中性:截至 2026 年 12 月 31 日收盘,短线 SuperTrend 转多、技术评分 25 偏多,单季营收高增,但股价仍远在 200 日均线之下、处于 52 周区间 23 分位,缠论下行笔仍在中枢内,中期修复尚待确认。",
   "methodology": {
-    "td9": "下行4",
-    "week52": "距高 -53.9% · 26分位",
-    "supertrend": "多头·约 18 个交易日前翻转",
-    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
+    "td9": "上行2",
+    "week52": "距高 -55.9% · 23分位",
+    "supertrend": "多头·已 20 根",
+    "chan": "下行笔，位于中枢内部，无显著背驰",
     "data": {
       "td9": {
-        "dir": "down",
-        "count": 4
+        "dir": "up",
+        "count": 2
       },
       "week52": {
-        "from_high_pct": -53.9,
-        "percentile": 26
+        "from_high_pct": -55.9,
+        "percentile": 23
       },
       "supertrend": {
         "dir": "up",
-        "flip_bars": 18
+        "flip_bars": 20
       },
       "chan": {
-        "stroke": "range",
+        "stroke": "down",
         "zone": "inside",
         "divergence": false
+      }
+    },
+    "rs": 7
+  },
+  "sources": [
+    {
+      "title": "Yahoo Finance: IONQ",
+      "url": "https://finance.yahoo.com/quote/IONQ/"
+    },
+    {
+      "title": "SEC 10-Q(2026-09-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526449829/"
+    },
+    {
+      "title": "IonQ’s Index Inclusion Is Not Why I’m Bullish on the Stock",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/ionq-index-inclusion-not-why-200718128.html"
+    },
+    {
+      "title": "D-Wave Quantum Is Down 5% Today and 68% in 2026 as Quantum Stocks Cool. What Will It Take to Get QBTS Stock Back to $10?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/d-wave-quantum-down-5-165245202.html"
+    },
+    {
+      "title": "Prediction: IonQ’s $1.2 Billion Backlog Could Change Its Growth Story",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/prediction-ionq-1-2-billion-160357363.html"
+    }
+  ],
+  "earnings": "最近一期为 2026 年 11 月 5 日提交的 10-Q,报告期为 2026 年 7 月 1 日至 9 月 30 日的单季,币种为美元。当季营收 1.74 亿,上年同期为 3986.60 万,同比增长 336.0%。当季净利润 5.64 亿,上年同期为净亏损 10.55 亿。摊薄每股收益 1.35,上年同期为 -3.58。由于上年同期为亏损,净利润与每股收益不计算百分比变化。值得注意的是,当季净利润远高于营收。按一般认识,这类情况常与公允价值变动等非经营性项目有关,但当期报表并未给出利润构成,无法确认盈利是否来自主营业务,解读时宜谨慎。",
+  "news": "12 月 31 日有三条相关标题。TipRanks 一篇文章称作者看好 IonQ 的理由并不在于其被纳入指数,这暗示公司近期可能有指数纳入事件,可能带来被动资金关注。24/7 Wall St. 一篇预测性文章讨论 IonQ 的积压订单可能改变其增长叙事,说明市场开始关注订单向收入的转化。另一篇 24/7 Wall St. 文章提到同业 D-Wave 当日下跌、全年大幅回落,并称量子计算板块降温,反映板块整体情绪偏弱。以上均为标题线索,具体内容未经核实。",
+  "risks": "第一,当季盈利与营收规模明显不匹配,若主要来自非经营性项目,则盈利不具可持续性,市场可能更看重营收增长与现金消耗。第二,量子计算板块情绪降温,同业股价大幅回撤,IonQ 作为板块代表性个股容易受到板块资金流出的拖累。第三,股价仍在 200 日均线 40.31 下方,距 52 周高点回撤 -55.9%,上方存在套牢筹码压力;缠论下行笔叠加中枢内震荡,反弹可能反复。第四,积压订单能否按时转化为收入仍有执行不确定性。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0001824920",
+    "entity": "IonQ, Inc.",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-11-05",
+      "accession": "0001193125-26-449829",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 173831000,
+          "prev": 39866000
+        },
+        "net_income": {
+          "value": 563957000,
+          "prev": -1054955000
+        },
+        "eps_diluted": {
+          "value": 1.35,
+          "prev": -3.58
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "accession": "0001193125-26-071562",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 130016000,
+          "prev": 43073000
+        },
+        "net_income": {
+          "value": -510378000,
+          "prev": -331647000
+        },
+        "eps_diluted": {
+          "value": -1.82,
+          "prev": -1.56
+        },
+        "operating_cash_flow": {
+          "value": -283187000,
+          "prev": -105683000
+        },
+        "assets": {
+          "value": 6570358000,
+          "prev": 508388000
+        },
+        "liabilities": {
+          "value": 2756666000,
+          "prev": 124526000
+        },
+        "equity": {
+          "value": 3799517000,
+          "prev": 383862000
+        }
       }
     }
   },
   "fundamentals": {
-    "quality": "截至 2026-09-30 的 10-Q 显示,营收 3.19 亿美元,净利润 -4.98 亿美元,每股收益 -1.34。亏损大于营收,盈利质量目前偏弱,经营仍以投入换增长为主。",
-    "catalysts": "事实包未提供具体催化事件。从一般性认识看(不是来自当日数据),量子计算公司的催化通常来自技术里程碑、商业合同与融资动向;近端标题提到的新增股份问题可能成为影响股价的因素。",
-    "verdict": "基本面处于大额亏损的投入期,现有数据不足以判断估值高低和增长质量,基本面层面维持中性。"
+    "quality": "2026 年第三季度(单季)营收 1.74 亿美元,同比增长 336.0%,增长强劲。净利润 5.64 亿、摊薄每股收益 1.35,较上年同期的净亏损 10.55 亿、每股 -3.58 明显扭转。不过盈利远超营收,质量有待从利润构成和现金流层面进一步核实,当前数据不足以判断。",
+    "catalysts": "潜在催化剂来自新闻线索:指数纳入可能带来的资金关注,以及积压订单向收入的转化进度;下一份季度财报能否延续营收高增也值得关注。",
+    "verdict": "营收高速增长是核心亮点,但盈利来源不明、板块情绪偏弱,基本面整体偏正面,仍需验证。"
   }
 }

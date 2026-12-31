@@ -1,65 +1,132 @@
 {
   "symbol": "US:UBER",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "看空",
-  "thesis": "空方逻辑以趋势为主。最新价 58.27 低于 20 日均线 61.4785、50 日均线 65.1102 和 200 日均线 71.0058,三条均线呈空头排列。近 20 日收益 -11.5%,近 60 日收益 -14.45%。SuperTrend 处于空头,约 26 个交易日前翻转。52 周位置距高点 -34.0%,处在区间 7 分位,接近年内低位。缠论近似为下行笔,相对强度读数为 6,弱势特征明显。多方逻辑在于最近一期 10-Q 显示公司处于盈利状态,净利润和 EPS 均为正。TD9 当前只是下行计数 1,远未到 7–9 的衰竭区,短线尚无技术性反弹信号。缠论显示价格接近中枢下沿,但暂未见明显的 MACD 面积背驰,底部确认仍需等待。",
-  "earnings": "最近一期 SEC 财报为 10-Q,期末日 2026-09-30。营收 421.60 亿美元,净利润 31.69 亿美元,EPS 1.54。数字显示公司处于盈利状态。需要注意,10-Q 口径可能是单季,也可能是年初至今累计,事实包没有注明,因此本次无法据此判断同比或环比变化。事实包里也没有增速、利润率或指引数据。",
-  "news": "第一条标题称标普 500 和纳指连续第三个交易日下跌,科技股整体走弱,美联储会议纪要显示通胀担忧仍在,UBER 被列为关注个股之一。这提示近期下跌可能部分来自大盘和科技板块的系统性压力。第二条是 Trefis 的标题,大意是 Uber 历史上回调后坚持持有者往往受益,属于看好后市的观点性文章,不是事实。第三条称同属出行与外卖平台的 Grab 跌至 12 个月低点且成交放量,可能反映市场对同类平台的情绪偏弱。以上都只是标题线索,未经核实。",
-  "risks": "一是趋势风险:价格位于三条均线之下,SuperTrend 为空头,缠论下行笔尚未出现背驰,下跌可能继续,过早判断见底的风险较高。二是板块与宏观风险:新闻线索显示科技股连续走弱、通胀担忧未消,UBER 作为被点名的高关注个股,容易随风险偏好收缩而承压。三是同业情绪传导:Grab 跌至 12 个月低点,可能拖累出行平台的整体估值情绪。四是财报口径不明:10-Q 数字口径未注明,读者不宜据此直接推断季度盈利趋势。 本文仅信息参考,非投资建议。",
-  "view": "看空:UBER 均线空头排列,SuperTrend 处于空头,52 周位置仅 7 分位,TD9 下行仅计数 1、缠论未见背驰,盈利数据暂时无法扭转弱势趋势,需等待企稳或背驰信号再重新评估。",
-  "sources": [
-    {
-      "title": "Yahoo Finance chart: UBER",
-      "url": "https://finance.yahoo.com/quote/UBER/chart/"
-    },
-    {
-      "title": "Yahoo Finance search/news: UBER",
-      "url": "https://finance.yahoo.com/quote/UBER/news/"
-    },
-    {
-      "title": "SEC companyfacts CIK0001543151",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001543151.json"
-    },
-    {
-      "title": "S&P 500, Nasdaq Drop For Third Session Amid Broader Tech Weakness, While Fed Minutes Reveal Lingering Inflation —  ANT, UBER, INTC, NVDA, SPCX In Focus",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-nasdaq-drop-third-235120943.html"
-    },
-    {
-      "title": "Uber Stock's Dip Record Favors Buyers Who Hold On",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/uber-stocks-dip-record-favors-231045386.html"
-    }
-  ],
+  "thesis": "截至2026年12月31日收盘,Uber报58.37美元,低于20日均线60.71、50日均线64.66和200日均线70.83,呈空头排列。近20日下跌11.73%,近60日下跌15.5%。技术评分为-50,处于看空区间的下沿,不在当日高分选股清单内。空方的核心依据是趋势:SuperTrend已连续28根处于空头方向;52周位置距高点回撤33.9%,处于区间约7分位的低位,弱势明显。多方的依据主要有两点。一是RSI14为33.6,接近超卖区域。二是缠论最近一笔为上行笔,说明短线有反弹结构,但收盘仍在最近中枢下方,且无显著背驰,尚不足以确认结构转强。TD9下行计数为3,还没到7及以上的衰竭区间,短线下跌节奏未见衰竭信号。基本面上,2026年第三季度营收同比增长9.6%,业务扩张仍在延续,这对多方是支撑;但当季净利润同比大幅回落,削弱了盈利叙事。",
+  "view": "看空:截至2026年12月31日收盘,Uber处于SuperTrend空头第28根、均线空头排列、52周低分位的弱势格局。营收仍在增长,缠论也出现上行笔,但尚不足以扭转趋势,短线以弱势看待为主。",
   "methodology": {
-    "td9": "下行1",
-    "week52": "距高 -34.0% · 7分位",
-    "supertrend": "空头·约 26 个交易日前翻转",
-    "chan": "下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰",
-    "rs": 6,
+    "td9": "下行3",
+    "week52": "距高 -33.9% · 7分位",
+    "supertrend": "空头·已 28 根",
+    "chan": "上行笔，在最近中枢下方，无显著背驰",
     "data": {
       "td9": {
         "dir": "down",
-        "count": 1
+        "count": 3
       },
       "week52": {
-        "from_high_pct": -34.0,
+        "from_high_pct": -33.9,
         "percentile": 7
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 26
+        "flip_bars": 28
       },
       "chan": {
-        "stroke": "down",
-        "zone": "lower",
+        "stroke": "up",
+        "zone": "below",
         "divergence": false
+      }
+    },
+    "rs": 7
+  },
+  "sources": [
+    {
+      "title": "Yahoo Finance: UBER",
+      "url": "https://finance.yahoo.com/quote/UBER/"
+    },
+    {
+      "title": "SEC 10-Q(2026-09-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/"
+    },
+    {
+      "title": "Coupang vs. Uber Technologies: Which Stock Is a Better Buy for 2027?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/coupang-vs-uber-technologies-stock-212002636.html"
+    },
+    {
+      "title": "Musk Calls Cybercab “a Gamechanger.” Gary Marcus’s No Highways and 50 MPH Cap Say It’s Still Early",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/musk-calls-cybercab-gamechanger-gary-182004660.html"
+    },
+    {
+      "title": "The Road Ahead for Uber Stock Looks More Interesting Than Ever",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/road-ahead-uber-stock-looks-180437521.html"
+    }
+  ],
+  "earnings": "最近一期为2026年11月4日申报的10-Q,对应2026年7月1日至9月30日的单季数据。当季营收147.66亿美元,上年同期为134.67亿美元,同比增长9.6%。净利润5.12亿美元,上年同期为66.26亿美元,同比下降92.3%。稀释每股收益0.25美元,上年同期为3.11美元,同比下降92.0%。从数字看,收入端保持增长,利润端则出现大幅同比回落。利润与收入走势如此背离,一般认识上往往与上年同期存在一次性项目(如税务或投资重估)有关,但这一点无法从本次数据中核实,需查阅财报附注确认。",
+  "news": "三条新闻均发布于2026年12月31日。Motley Fool一文比较Coupang与Uber,讨论哪只股票在2027年更值得看好,属常规对比类文章。TIKR一文涉及马斯克称Cybercab为「改变游戏规则者」,以及Gary Marcus指出其不能上高速、限速50英里等局限、认为仍处早期;这条线索指向自动驾驶对网约车平台的潜在竞争,是市场关注的长期变量。24/7 Wall St.一文称Uber前景「比以往更有看点」,偏正面。以上均为标题层面的线索,未经核实,不宜视为事实。",
+  "risks": "第一是趋势风险:SuperTrend空头已持续28根,股价低于全部主要均线,52周位置处于低分位,下跌趋势尚未出现衰竭信号(TD9仅下行3)。第二是盈利质量风险:第三季度净利润和每股收益同比降幅均超过九成,若市场以利润为定价锚,可能继续承压。第三是自动驾驶竞争风险:特斯拉Cybercab等Robotaxi的推进,可能被市场视为对Uber平台模式的长期威胁,相关消息容易放大波动。第四是反弹失败风险:当前上行笔仍位于中枢下方,若反弹未能回到中枢,日线弱势结构可能延续。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0001543151",
+    "entity": "Uber Technologies, Inc",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-11-04",
+      "accession": "0001543151-26-000041",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 14766000000,
+          "prev": 13467000000
+        },
+        "net_income": {
+          "value": 512000000,
+          "prev": 6626000000
+        },
+        "eps_diluted": {
+          "value": 0.25,
+          "prev": 3.11
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-02-13",
+      "accession": "0001543151-26-000015",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 52017000000,
+          "prev": 43978000000
+        },
+        "net_income": {
+          "value": 10053000000,
+          "prev": 9856000000
+        },
+        "eps_diluted": {
+          "value": 4.73,
+          "prev": 4.56
+        },
+        "operating_cash_flow": {
+          "value": 10099000000,
+          "prev": 7137000000
+        },
+        "assets": {
+          "value": 61802000000,
+          "prev": 51244000000
+        },
+        "liabilities": {
+          "value": 33719000000,
+          "prev": 28768000000
+        },
+        "equity": {
+          "value": 27041000000,
+          "prev": 21558000000
+        }
       }
     }
   },
   "fundamentals": {
-    "quality": "最近一期 10-Q(期末 2026-09-30)显示营收 421.60 亿美元、净利润 31.69 亿美元、EPS 1.54,公司处于盈利状态。由于缺少历史期数据和口径说明,无法判断盈利质量的变化趋势。",
-    "catalysts": "事实包未提供财报日期或公司层面的事件。近端线索主要是宏观和板块情绪,包括科技股走弱、美联储纪要中的通胀表述,以及同业 Grab 的走势。",
-    "verdict": "基本面数据显示公司盈利,但仅有单期数字,不足以判断成长性和估值水平,当前股价主要受技术面和市场情绪主导。"
+    "quality": "2026年第三季度单季营收147.66亿美元,同比增长9.6%,收入端保持稳健扩张。净利润5.12亿美元,同比下降92.3%;稀释每股收益0.25美元,同比下降92.0%。利润同比大幅回落,可能受上年同期高基数影响,具体原因需核实。",
+    "catalysts": "潜在的催化因素包括:后续季度营收能否延续增长并带动利润改善;自动驾驶相关合作或竞争格局的进展;以及市场对Robotaxi冲击预期的变化。",
+    "verdict": "收入增长尚可,但单季利润同比大幅下滑,技术面又处弱势。基本面不足以单独扭转偏空的格局,整体偏谨慎。"
   }
 }

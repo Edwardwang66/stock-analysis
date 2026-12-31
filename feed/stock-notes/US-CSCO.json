@@ -1,65 +1,140 @@
 {
   "symbol": "US:CSCO",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "看多",
-  "thesis": "多方逻辑在于趋势结构完整且强势。最新价 137.38 站在 20 日均线 120.545、50 日均线 108.661 与 200 日均线 107.2056 之上，呈多头排列。20 日涨幅 40.0%，60 日涨幅 22.44%，RS 为 96。SuperTrend 约 18 个交易日前翻为多头并保持至今；52 周位置距高点仅 -1.9%，处于 96 分位；缠论近似为上行笔，暂未见明显 MACD 面积背驰。空方逻辑在于短线过热：TD9 已计数到上行 9，处于提示短线衰竭的区间，但这不代表趋势反转。20 日 40.0% 的涨幅使价格明显偏离中长期均线，缠论笔也已接近中枢上沿，继续上行可能遇到阻力，回踩整理的概率上升。",
-  "earnings": "本次取得的最近一期 SEC 财报为 10-Q，期末日为 2026-10-24。当期营收 185.17 亿美元，净利润 45.52 亿美元，EPS 为 1.14。仅凭单季数字看，公司盈利规模可观，利润占营收的比重不低，能对当前走势提供一定基本面支撑。不过事实包里没有同比数据、往期对比或公司指引，无法判断增长趋势，也无法判断这轮上涨是否已被业绩充分消化。",
-  "news": "近端有三条新闻标题。Simply Wall St. 提到思科因 AI 安全顾虑获得新的网络安全需求；Motley Fool 解读思科股价当日上涨的原因；Trefis 认为投资者尚未错过思科，但门槛已经很高。这些标题只是线索，并未核实。合起来看，市场在把思科的叙事往 AI 相关的安全与网络需求上靠，这可能是近期大涨的情绪来源之一；Trefis 的措辞则提示，市场对其后续表现的预期已被抬高。",
-  "risks": "最直接的风险是短线衰竭。TD9 已到上行 9，20 日涨幅高达 40.0%，价格较 20 日均线 120.545 的乖离很大，一旦情绪降温，向均线回归的回撤幅度可能不小。其次，价格距 52 周高点只有 -1.9%，缠论笔接近中枢上沿，前高附近可能出现获利盘压力。再者，AI 安全需求的叙事目前只见于新闻标题，若后续财报无法兑现市场被抬高的预期，即 Trefis 所说的门槛很高，估值和情绪都可能同步回落。最后，事实包没有估值和增速数据，无法评估当前价格是否已透支基本面。 本文仅信息参考,非投资建议。",
-  "view": "看多：思科均线多头排列、SuperTrend 多头、52 周 96 分位、上行笔未见背驰，趋势依旧强势，但 TD9 已到上行 9 且 20 日已涨 40.0%，短线衰竭与回踩风险需要重点留意，不宜在追高情绪下忽视波动。",
-  "sources": [
-    {
-      "title": "Yahoo Finance chart: CSCO",
-      "url": "https://finance.yahoo.com/quote/CSCO/chart/"
-    },
-    {
-      "title": "Yahoo Finance search/news: CSCO",
-      "url": "https://finance.yahoo.com/quote/CSCO/news/"
-    },
-    {
-      "title": "SEC companyfacts CIK0000858877",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000858877.json"
-    },
-    {
-      "title": "Cisco Systems (CSCO) Sees Fresh Cybersecurity Demand From AI Security Concerns",
-      "url": "https://finance.yahoo.com/technology/ai/articles/cisco-systems-csco-sees-fresh-000931989.html"
-    },
-    {
-      "title": "Why Cisco Stock Bumped Higher Today",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/why-cisco-stock-bumped-higher-000630131.html"
-    }
-  ],
+  "thesis": "看多一面,截至 12 月 31 日收盘,思科收于 134.31 美元,高于 20 日均线 123.97、50 日均线 109.83 和 200 日均线 107.77,均线呈多头排列。近 20 日上涨 32.4%,近 60 日上涨 13.88%。技术评分 70,属于强烈看多区间,不过未进入当日评分 80 及以上的选股清单。方法论信号同样偏多:SuperTrend 为多头,已持续 20 根;缠论最近一笔为上行笔,收盘价位于最近中枢上方,无显著背驰;52 周位置距高点 -4.1%,处于 92 分位,接近区间顶部;相对强度为 96。最近一季财报营收、净利润同比都明显增长,为走势提供了基本面支撑。看空一面,短期涨幅过快,RSI14 为 70.9,已进入超买区域,收盘价与 50 日、200 日均线的距离也较大,存在回调消化的需要。TD9 目前为上行 2,尚未到 7 及以上的短线衰竭区。",
+  "view": "看多:截至 12 月 31 日收盘,趋势、结构与最近一季财报增长相互印证,技术评分处于强烈看多区间,但 RSI 已超买且近 20 日涨幅较大,短线需留意回调消化的可能。",
   "methodology": {
-    "td9": "上行9(防衰竭)",
-    "week52": "距高 -1.9% · 96分位",
-    "supertrend": "多头·约 18 个交易日前翻转",
-    "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "rs": 96,
+    "td9": "上行2",
+    "week52": "距高 -4.1% · 92分位",
+    "supertrend": "多头·已 20 根",
+    "chan": "上行笔，在最近中枢上方，无显著背驰",
     "data": {
       "td9": {
         "dir": "up",
-        "count": 9
+        "count": 2
       },
       "week52": {
-        "from_high_pct": -1.9,
-        "percentile": 96
+        "from_high_pct": -4.1,
+        "percentile": 92
       },
       "supertrend": {
         "dir": "up",
-        "flip_bars": 18
+        "flip_bars": 20
       },
       "chan": {
         "stroke": "up",
-        "zone": "upper",
+        "zone": "above",
         "divergence": false
+      }
+    },
+    "rs": 96
+  },
+  "sources": [
+    {
+      "title": "Yahoo Finance: CSCO",
+      "url": "https://finance.yahoo.com/quote/CSCO/"
+    },
+    {
+      "title": "SEC 10-Q(2026-10-24)",
+      "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000185/"
+    },
+    {
+      "title": "Arista Is Up 74% in 2026 at Record Highs: Take Profits, or Buy More?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/arista-74-2026-record-highs-183636433.html"
+    },
+    {
+      "title": "Best Momentum Stocks to Buy for December 31st",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/best-momentum-stocks-buy-december-140000064.html"
+    },
+    {
+      "title": "Brokers Suggest Investing in Cisco (CSCO): Read This Before Placing a Bet",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/brokers-suggest-investing-cisco-csco-133003205.html"
+    }
+  ],
+  "earnings": "最近一期为 2026 年 11 月 17 日提交的 10-Q,报告期为 2026-07-26 至 2026-10-24,是单季数据,币种为美元。营收 185.17 亿美元,上年同期为 148.83 亿美元,同比增长 24.4%。净利润 45.52 亿美元,上年同期为 28.60 亿美元,同比增长 59.2%。稀释每股收益 1.14 美元,上年同期为 0.72 美元,同比增长 58.3%。毛利润 117.88 亿美元,上年同期为 97.45 亿美元,同比增长 21.0%。利润增速明显快于营收增速,说明经营杠杆在释放。毛利润增速略低于营收增速,则提示毛利率可能有所承压。",
+  "news": "近期新闻都在 12 月 31 日。Zacks 有一篇文章称券商建议关注思科,并提醒下注前先读相关分析,可视为卖方情绪偏正面的线索。Zacks 另一篇是当日动量股推荐,与思科近期强劲的动量表现相互呼应,但标题未必直接点名思科。TIKR 一篇讨论同业 Arista 在 2026 年上涨 74% 并创历史新高,探讨应获利了结还是继续加仓,反映网络设备板块整体热度很高,也暗示板块内存在获利了结的讨论。以上均为标题线索,尚未核实具体内容。",
+  "risks": "第一,短线过热:近 20 日涨幅 32.4%,RSI14 达 70.9,收盘价明显高于 50 日均线,如果板块热度降温,回撤空间可能不小。第二,网络设备板块整体涨幅很大,同业 Arista 年内涨幅已引发获利了结的讨论,板块性的资金撤离可能拖累思科。第三,最近一季毛利润增速低于营收增速,如果毛利率持续承压,利润的高增速可能难以维持。第四,当前股价接近 52 周高点,距高点仅 -4.1%,上方可能面临前高附近的抛压。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0000858877",
+    "entity": "CISCO SYSTEMS, INC.",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-11-17",
+      "accession": "0000858877-26-000185",
+      "period_start": "2026-07-26",
+      "period_end": "2026-10-24",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 18517000000,
+          "prev": 14883000000
+        },
+        "net_income": {
+          "value": 4552000000,
+          "prev": 2860000000
+        },
+        "eps_diluted": {
+          "value": 1.14,
+          "prev": 0.72
+        },
+        "gross_profit": {
+          "value": 11788000000,
+          "prev": 9745000000
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-09-02",
+      "accession": "0000858877-26-000132",
+      "period_start": "2025-07-27",
+      "period_end": "2026-07-25",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 63325000000,
+          "prev": 56654000000
+        },
+        "net_income": {
+          "value": 13267000000,
+          "prev": 10180000000
+        },
+        "eps_diluted": {
+          "value": 3.33,
+          "prev": 2.55
+        },
+        "gross_profit": {
+          "value": 40860000000,
+          "prev": 36790000000
+        },
+        "operating_cash_flow": {
+          "value": 14177000000,
+          "prev": 14193000000
+        },
+        "assets": {
+          "value": 129637000000,
+          "prev": 122291000000
+        },
+        "liabilities": {
+          "value": 79352000000,
+          "prev": 75448000000
+        },
+        "equity": {
+          "value": 50285000000,
+          "prev": 46843000000
+        }
       }
     }
   },
   "fundamentals": {
-    "quality": "据 2026-10-24 期末的 10-Q，当期营收 185.17 亿美元，净利润 45.52 亿美元，EPS 为 1.14，单季盈利能力较强。由于缺少往期数据，无法判断利润率与增长的变化方向。",
-    "catalysts": "新闻线索指向 AI 安全顾虑带来的网络安全新需求，这可能成为后续业绩与市场叙事的催化因素，但目前只是标题层面的信息，有待财报验证。",
-    "verdict": "单季盈利数字为强势股价提供了基本面底色，但缺少增速、指引和估值数据，无法确认当前价格是否已充分反映基本面，基本面结论仅能作为技术趋势的辅助参考。"
+    "quality": "最近一季(2026-07-26 至 2026-10-24)营收同比增长 24.4%,净利润同比增长 59.2%,稀释每股收益同比增长 58.3%,盈利增长质量较好,利润端放大效应明显。毛利润同比增长 21.0%,略低于营收增速,毛利率可能小幅承压,需要后续季度验证。",
+    "catalysts": "后续季度财报能否延续营收与利润的双位数增长,以及网络设备板块热度和券商观点的变化,是潜在催化因素。",
+    "verdict": "仅就最近一季财报看,增长强劲,基本面对当前偏多的技术面形成支撑。由于缺少估值数据,无法判断价格是否已充分反映这一增长。"
   }
 }

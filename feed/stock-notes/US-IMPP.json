@@ -1,22 +1,46 @@
 {
   "symbol": "US:IMPP",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
-  "stance": "中性",
-  "thesis": "偏多的一面在于短线已经企稳反弹：最新价 4.14 站上 20 日均线 4.049，近 20 日收益 4.55%；缠论近似显示当前处于上行笔，暂未见明显的 MACD 面积背驰，反弹结构尚未被破坏。偏空的一面在于中长期趋势仍然向下：价格低于 50 日均线 4.3234 和 200 日均线 4.7842，近 60 日收益 -23.05%；SuperTrend 为空头，约 52 个交易日前翻转后一直没有转多；52 周位置距高点 -31.0%，处于 35 分位的偏低区间。此外，TD9 上行计数已到 7，提示短线存在衰竭风险，而缠论上行笔已接近中枢上沿，反弹空间可能受到压制。综合来看，这更像是空头趋势中的技术性反弹，而不是趋势反转。本次事实包没有提供技术评分，无法据此排序。",
-  "earnings": "本次没有取得 IMPP 最近一期的 SEC 财报数字，因此无法摘录营收、利润或现金流等数据，也无法判断基本面的变化方向。新闻标题提到了 Q3 2026 业绩电话会，但具体数字不在事实包内，这里不做推测。",
-  "news": "近端新闻有三条：Motley Fool 的《Imperial Petroleum: 3 Key Takeaways for Long-Term Investors》、Motley Fool 的 Q3 2026 业绩电话会文字稿，以及 Moby 的 Q3 2026 业绩电话会摘要。这说明公司刚发布季度业绩并召开了电话会，市场关注点可能集中在业绩与管理层表述上，近期的反弹或许与此有关。不过标题本身没有透露业绩好坏，以上只是事件线索，内容未经核实。",
-  "risks": "第一，TD9 上行计数已到 7，缠论上行笔又接近中枢上沿，短线反弹可能在 50 日均线 4.3234 附近遇阻回落。第二，SuperTrend 空头已持续约 52 个交易日，价格明显低于 200 日均线 4.7842，若反弹失败，可能重回下行趋势并跌破 20 日均线 4.049。第三，本次缺少财报数字，无法验证业绩对股价的支撑。另外，按一般性认识（并非来自当日数据），Imperial Petroleum 的业务与油品运输相关，景气度受运价与油市周期影响较大；作为低价小盘股，其波动和流动性风险也较高。 本文仅信息参考,非投资建议。",
-  "view": "中性：短线站上 20 日均线、处于上行笔，但 SuperTrend 空头、均线压制且 TD9 上行已计到 7，反弹的持续性有待确认，财报数据缺失也限制了基本面判断。",
+  "stance": "看空",
+  "thesis": "看空的一面:截至 2026 年 12 月 31 日收盘,股价 4.14 美元,低于 50 日均线 4.29 和 200 日均线 4.78,近 60 日下跌 20.38%;技术评分为 -40,落在看空区间;SuperTrend 处于空头方向且已持续 69 根日线,中期趋势仍向下;52 周位置距高点回撤 31.0%,处于区间 35 分位,偏弱。看多或缓和的一面:股价略高于 20 日均线 4.06,近 20 日上涨 2.48%,RSI14 为 49.9,短线不算超卖也不算过热;缠论最近一笔为上行笔,收盘位于中枢内部,无显著背驰,说明短线在中枢内反弹整理,尚未形成向上突破;TD9 为下行计数 2,远未到 7 以上,暂无短线衰竭信号。基本面上 2025 全年营收增长、净利润基本持平,对股价有一定支撑,但不足以扭转技术面的空头格局。",
+  "view": "看空:截至 2026 年 12 月 31 日收盘,技术评分 -40、SuperTrend 空头已 69 根、股价低于中长期均线且 52 周位置仅 35 分位,虽然缠论上行笔在中枢内带来短线反弹、TD9 仅下行 2 无衰竭信号、2025 全年营收增长 9.2%,但中期偏弱格局尚未改变。",
+  "methodology": {
+    "td9": "下行2",
+    "week52": "距高 -31.0% · 35分位",
+    "supertrend": "空头·已 69 根",
+    "chan": "上行笔，位于中枢内部，无显著背驰",
+    "data": {
+      "td9": {
+        "dir": "down",
+        "count": 2
+      },
+      "week52": {
+        "from_high_pct": -31.0,
+        "percentile": 35
+      },
+      "supertrend": {
+        "dir": "down",
+        "flip_bars": 69
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "inside",
+        "divergence": false
+      }
+    },
+    "rs": 20
+  },
   "sources": [
     {
-      "title": "Yahoo Finance chart: IMPP",
-      "url": "https://finance.yahoo.com/quote/IMPP/chart/"
+      "title": "Yahoo Finance: IMPP",
+      "url": "https://finance.yahoo.com/quote/IMPP/"
     },
     {
-      "title": "Yahoo Finance search/news: IMPP",
-      "url": "https://finance.yahoo.com/quote/IMPP/news/"
+      "title": "SEC 20-F(2025-12-31)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1876581/000119312526192203/"
     },
     {
       "title": "Imperial Petroleum: 3 Key Takeaways for Long-Term Investors",
@@ -25,31 +49,76 @@
     {
       "title": "Imperial Petro (IMPP) Q3 2026 Earnings Call Transcript",
       "url": "https://finance.yahoo.com/markets/stocks/articles/imperial-petro-impp-q3-2026-154334610.html"
+    },
+    {
+      "title": "Imperial Petroleum Inc. Q3 2026 Earnings Call Summary",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/imperial-petroleum-inc-q3-2026-133000729.html"
     }
   ],
-  "methodology": {
-    "td9": "上行7(防衰竭)",
-    "week52": "距高 -31.0% · 35分位",
-    "supertrend": "空头·约 52 个交易日前翻转",
-    "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "data": {
-      "td9": {
-        "dir": "up",
-        "count": 7
-      },
-      "week52": {
-        "from_high_pct": -31.0,
-        "percentile": 35
-      },
-      "supertrend": {
-        "dir": "down",
-        "flip_bars": 52
-      },
-      "chan": {
-        "stroke": "up",
-        "zone": "upper",
-        "divergence": false
+  "earnings": "最近一期可得的 SEC 财报为 2026 年 4 月 29 日提交的 20-F 年报,覆盖 2025 年 1 月 1 日至 12 月 31 日全年,币种为美元。2025 全年营收 1.61 亿美元,上年同期为 1.47 亿美元,同比增长 9.2%;全年净利润 4997.82 万美元,上年同期为 5015.78 万美元,同比下降 0.4%。含义是收入规模扩大但利润没有同步增长,盈利基本持平,成本或其他费用增幅可能吞噬了收入增量。需要注意这是 2025 全年数据,较新的 2026 年季度数字本次没有取得。",
+  "news": "近期新闻主要围绕 2026 年第三季度业绩:2026 年 12 月 11 日 Motley Fool 和 Moby 分别发布了 Q3 2026 业绩电话会的文字记录与摘要,12 月 12 日 Motley Fool 发布了面向长期投资者的三点要点总结。这些标题只说明公司已召开三季度业绩会并受到一定关注,具体业绩数字和管理层表述本次没有取得,无法判断季度结果是好于还是差于预期;从业绩会后股价近 20 日仅小幅上涨来看,市场反应似乎较为平淡。",
+  "risks": "一是趋势风险:SuperTrend 空头已持续 69 根日线,股价仍在 50 日和 200 日均线下方,若中枢内的上行笔未能突破,可能继续回落。二是盈利动能风险:2025 全年营收增长 9.2% 而净利润同比下降 0.4%,增收不增利,若最新季度延续这一特征,将削弱基本面支撑。三是行业属性风险:按一般认识(非当日数据),该公司业务与油品运输相关,收益对运价与油市周期较敏感,波动可能较大。四是信息时效风险:可得的年度财报截至 2025 年底,2026 年季度数据缺失,基本面判断可能滞后。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0001876581",
+    "entity": "Imperial Petroleum Inc./Marshall Islands",
+    "latest": {
+      "form": "20-F",
+      "filed": "2026-04-29",
+      "accession": "0001193125-26-192203",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 161004306,
+          "prev": 147479980
+        },
+        "net_income": {
+          "value": 49978247,
+          "prev": 50157772
+        }
+      }
+    },
+    "annual": {
+      "form": "20-F",
+      "filed": "2026-04-29",
+      "accession": "0001193125-26-192203",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 161004306,
+          "prev": 147479980
+        },
+        "net_income": {
+          "value": 49978247,
+          "prev": 50157772
+        },
+        "operating_cash_flow": {
+          "value": 80781402,
+          "prev": 77695426
+        },
+        "assets": {
+          "value": 547407779,
+          "prev": 449505061
+        },
+        "liabilities": {
+          "value": 16593682,
+          "prev": 28837393
+        },
+        "equity": {
+          "value": 530814097,
+          "prev": 420667668
+        }
       }
     }
+  },
+  "fundamentals": {
+    "quality": "2025 全年营收 1.61 亿美元、净利润 4997.82 万美元,公司处于盈利状态,但净利润同比下降 0.4%,与营收 9.2% 的增长不匹配,盈利质量的改善动能有限。",
+    "catalysts": "潜在催化剂包括 2026 年第三季度业绩会(12 月 11 日)所披露内容的后续消化,以及下一份年度报告对 2026 年全年业绩的确认;具体数字本次没有取得。",
+    "verdict": "基本面显示公司保持盈利、收入增长,但利润持平,叠加较弱的技术面,整体偏谨慎。"
   }
 }

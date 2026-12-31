@@ -1,37 +1,140 @@
 {
   "symbol": "US:CBOE",
-  "date": "2026-12-10",
-  "model": "OpenClaw notes (Actions)",
-  "producer": "openclaw-agent:stock-analyst",
+  "date": "2026-12-31",
+  "session": "2026-12-31",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "看多",
-  "thesis": "多头: Cboe Global Markets 属于 Financial Services/Financial Data & Stock Exchanges，当前进入看多清单，技术评分 85、RSI14 67.1；最新价约 378.99，20/50/200日均线约 367.74/338.45/304.86；TD9 上行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -3.2%、92分位；SuperTrend(10,3) 多头·约 45 个交易日前翻转；缠论近似: 当前上行笔，位于中枢内部，有背驰迹象。；feed/watchlist.json 必析池；同时属于当日 >=80 v2 看多清单。；近20/60交易日收益约 2.7%/40.1%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Autonomous Research Adjusts Price Target on Cboe Global Markets to $352 From $327(MT Newswires)；Cboe and Ondo Finance Agree to Study Tokenized Versions of Cboe-Listed ETFs and Stocks(Unchained)；Can CME Capitalize on Rising Demand for Derivatives & Risk Management?(Zacks)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "看多: TD9 上行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -3.2%、92分位；SuperTrend(10,3) 多头·约 45 个交易日前翻转；缠论近似: 当前上行笔，位于中枢内部，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "看多一面:截至 2026 年 12 月 31 日收盘,Cboe Global Markets 收于 384.87,位于 20 日均线 374.69、50 日均线 360.43 和 200 日均线 310.32 之上,均线呈多头排列。近 20 日上涨 4.35%,近 60 日上涨 38.34%。技术评分为 80,属强烈看多区间,并进入当日评分 80 及以上的选股清单;相对强度为 97。SuperTrend 为多头,已持续 59 根。股价距 52 周高点 -1.7%,处于 96 分位,接近区间顶部。基本面方面,2026 年第三季度营收与利润均有两位数同比增长,为趋势提供支撑。谨慎一面:TD9 上行计数到 7,提示短线可能衰竭,但这不代表趋势反转。缠论最近一笔为下行笔,说明日线级别已出现回落段;不过收盘价仍在最近中枢上方,且没有显著背驰,结构尚未破坏。RSI14 为 64.0,还没到极端水平,但 60 日涨幅已经较大,短期追高的性价比在下降。",
+  "view": "看多:截至 2026 年 12 月 31 日收盘,趋势、相对强度和单季盈利增长都偏强,但 TD9 上行 7 与缠论下行笔提示短线有衰竭和整理的可能,更适合关注回调中中枢上方的支撑能否守住。",
+  "methodology": {
+    "td9": "上行7(防衰竭)",
+    "week52": "距高 -1.7% · 96分位",
+    "supertrend": "多头·已 59 根",
+    "chan": "下行笔，在最近中枢上方，无显著背驰",
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 7
+      },
+      "week52": {
+        "from_high_pct": -1.7,
+        "percentile": 96
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 59
+      },
+      "chan": {
+        "stroke": "down",
+        "zone": "above",
+        "divergence": false
+      }
+    },
+    "rs": 97
+  },
   "sources": [
     {
-      "title": "Yahoo Finance chart: CBOE",
-      "url": "https://finance.yahoo.com/quote/CBOE/chart/"
+      "title": "Yahoo Finance: CBOE",
+      "url": "https://finance.yahoo.com/quote/CBOE/"
     },
     {
-      "title": "Yahoo Finance search/news: CBOE",
-      "url": "https://finance.yahoo.com/quote/CBOE/news/"
+      "title": "SEC 10-Q(2026-09-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1374310/000162828026068447/"
     },
     {
-      "title": "Autonomous Research Adjusts Price Target on Cboe Global Markets to $352 From $327",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/autonomous-research-adjusts-price-target-134018708.html"
+      "title": "3 US Exchange Stocks In Focus After Perpetual Futures Crackdown",
+      "url": "https://finance.yahoo.com/markets/options/articles/3-us-exchange-stocks-focus-210942027.html"
     },
     {
-      "title": "Cboe and Ondo Finance Agree to Study Tokenized Versions of Cboe-Listed ETFs and Stocks",
-      "url": "https://finance.yahoo.com/markets/crypto/articles/cboe-ondo-finance-agree-study-183500776.html"
+      "title": "Crypto Perpetuals Halt Leaves A Less Obvious ETF Split",
+      "url": "https://finance.yahoo.com/markets/crypto/articles/crypto-perpetuals-halt-leaves-less-141014058.html"
+    },
+    {
+      "title": "Judge temporarily halts stock perpetuals, finding Trump's CFTC likely overstepped",
+      "url": "https://finance.yahoo.com/markets/stocks/article/judge-temporarily-halts-stock-perpetuals-finding-trumps-cftc-likely-overstepped-201301713.html"
     }
   ],
-  "methodology": {
-    "td9": "上行9(防衰竭)",
-    "week52": "距高 -3.2% · 92分位",
-    "supertrend": "多头·约 45 个交易日前翻转",
-    "chan": "上行笔，位于中枢内部，有背驰迹象",
-    "rs": 94
+  "earnings": "最近一期为 2026 年 10 月 30 日提交的 10-Q,报告期为 2026 年 7 月 1 日至 9 月 30 日的单季,币种为美元。该季营收 13.59 亿,上年同期 11.42 亿,同比增长 19.0%。毛利 7.12 亿,上年同期 6.06 亿,同比增长 17.6%。净利润 4.28 亿,上年同期 3.01 亿,同比增长 42.4%。稀释每股收益 4.08,上年同期 2.85,同比增长 43.2%。净利润和每股收益的增速明显快于营收,说明该季盈利端的弹性较强,这是近期股价走强的基本面背景之一。",
+  "news": "近期新闻集中在永续合约的监管议题上。2026 年 12 月 29 日 Yahoo Finance 的标题称,法官暂时叫停了股票永续合约,认为 CFTC 可能越权。2026 年 12 月 30 日 Simply Wall St. 有两篇相关报道,标题分别提到永续期货受到整顿后有三只美国交易所股票受关注,以及加密永续合约暂停对 ETF 格局的影响。这些只是事件线索,标题本身未说明 Cboe 在其中的具体业务敞口。一般认识上,交易所的新产品线高度依赖监管许可,这一司法和监管动向可能影响市场对交易所新衍生品业务前景的预期,具体影响有待后续信息确认。",
+  "risks": "第一,TD9 上行计数到 7,缠论最近一笔转为下行,而股价 60 日上涨 38.34%、处于 52 周区间 96 分位,短线存在获利回吐和回调的风险。第二,永续合约相关的司法裁决和 CFTC 监管走向尚不明朗,如果这类新产品受限,市场对交易所衍生品创新带来增量的预期可能落空。第三,一般而言,交易所收入与市场成交量和波动率相关,若市场活跃度回落,上一季高速增长的可持续性会受到考验。第四,股价与 200 日均线 310.32 的距离较大,一旦趋势转弱,回撤空间不小。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0001374310",
+    "entity": "Cboe Global Markets, Inc.",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-10-30",
+      "accession": "0001628280-26-068447",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 1358800000,
+          "prev": 1141700000
+        },
+        "net_income": {
+          "value": 428200000,
+          "prev": 300800000
+        },
+        "eps_diluted": {
+          "value": 4.08,
+          "prev": 2.85
+        },
+        "gross_profit": {
+          "value": 712200000,
+          "prev": 605500000
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-02-20",
+      "accession": "0001628280-26-010013",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 4714200000,
+          "prev": 4094500000
+        },
+        "net_income": {
+          "value": 1100000000,
+          "prev": 764900000
+        },
+        "eps_diluted": {
+          "value": 10.42,
+          "prev": 7.21
+        },
+        "gross_profit": {
+          "value": 2429100000,
+          "prev": 2072400000
+        },
+        "operating_cash_flow": {
+          "value": 1752600000,
+          "prev": 1100600000
+        },
+        "assets": {
+          "value": 9305300000,
+          "prev": 7789100000
+        },
+        "liabilities": {
+          "value": 4167000000,
+          "prev": 3509500000
+        },
+        "equity": {
+          "value": 5138300000,
+          "prev": 4279600000
+        }
+      }
+    }
+  },
+  "fundamentals": {
+    "quality": "2026 年第三季度营收同比增长 19.0%,毛利同比增长 17.6%,净利润同比增长 42.4%,稀释每股收益同比增长 43.2%。利润增速高于收入增速,显示该季盈利质量和经营杠杆表现较好;但这只是单季数据,持续性还需更多期数据验证。",
+    "catalysts": "永续合约等新衍生品的监管与司法进展,是近期最直接的事件变量;后续季度的成交活跃度与财报表现,也会影响市场对增长延续性的判断。",
+    "verdict": "仅就最近一个单季的数据看,增长强劲,基本面对当前偏强的技术面形成支撑;由于缺少估值与同业可比数据,无法判断定价是否已充分反映这些增长。"
   }
 }

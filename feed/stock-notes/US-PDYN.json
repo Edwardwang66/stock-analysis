@@ -1,26 +1,46 @@
 {
   "symbol": "US:PDYN",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
-  "stance": "中性",
-  "thesis": "偏多的一面：SuperTrend(10,3) 处于多头，约 20 个交易日前翻转；缠论近似显示当前为下行笔、位于中枢内部且有背驰迹象，说明下跌动能可能在减弱；现价 3.11 略高于 20 日均线 3.0902，短线在低位企稳。偏空的一面：现价仍低于 50 日均线 3.1714，并远低于 200 日均线 5.3153，近 60 日下跌 41.65%、近 20 日下跌 6.33%，中长期下行趋势没有扭转；52 周位置为距高点 -68.9%、处于 13 分位，接近区间底部。TD9 当前为上行 1，刚开始计数，没有短线衰竭信号。总体看，这是深跌后的初步企稳，还不是趋势反转。",
-  "earnings": "最近一期财报为截至 2026-09-30 的 10-Q。当季营收 1787.80 万美元，净利润 -3694.70 万美元，每股收益 -0.79 美元。净亏损规模明显大于营收，公司仍处于高投入、未盈利阶段，持续经营依赖现金储备或外部融资。事实包里没有现金流、资产负债表和同比增速数据，因此无法判断亏损是在收窄还是扩大。",
-  "news": "近端有三条新闻线索。第一，MT Newswires 报道 Chardan 首次覆盖 Palladyne AI，并给出正面评级和较乐观的估值预期，可能带来关注度和短线情绪支撑，但这只是单一机构的观点。第二，Business Wire 发布公司稿称，公司获得一项智能自主相关的基础专利，可让机器把已习得的技能用于新任务；这有助于技术叙事，但专利能否转化为收入还需要观察。第三，Zacks 关于 RCAT 库存积压的文章讨论的是另一家公司，与本股的直接关联有限，最多算同类小盘机器人和无人系统板块的情绪参考。以上均为标题线索，内容未经核实。",
-  "risks": "一是盈利与融资风险：单季净亏损 3694.70 万美元，远超 1787.80 万美元的营收，若后续需要股权融资，可能摊薄股东权益并压制股价。二是趋势风险：股价远低于 200 日均线，60 日跌幅达 41.65%，当前多头 SuperTrend 和背驰迹象都可能只是下跌中途的反弹。三是叙事风险：AI 与机器人题材波动大，分析师覆盖和专利消息带来的情绪可能很快消退，商业化进展一旦不及预期，估值容易继续承压。 本文仅信息参考,非投资建议。",
-  "view": "中性：深跌至 52 周区间 13 分位后出现 SuperTrend 翻多和缠论背驰的初步企稳迹象，但股价仍远在 200 日均线之下，且公司亏损明显大于营收，趋势反转和基本面改善都有待进一步确认。",
+  "stance": "看空",
+  "thesis": "空方逻辑占优。截至 12 月 31 日收盘,股价 2.87 美元,低于 20 日均线 3.03、50 日均线 3.14 和 200 日均线 5.28,近 20 日下跌 19.15%,近 60 日下跌 46.46%。十因子技术评分为 -55,属于强烈看空区间。52 周位置距高点回撤 71.3%,处于区间约 10 分位,接近一年低位。最近一季亏损同比明显扩大,也削弱了基本面支撑。多方的看点在于:最近一季营收同比增长 895.0%,业务规模在快速放大;SuperTrend 已连续 22 根日线处于多头方向;缠论最近一笔为上行笔,说明短线有反弹结构。不过收盘价仍在最近中枢下方,且无显著背驰,反弹力度尚未得到确认。TD9 当前为下行计数 1,没有出现短线衰竭信号。",
+  "view": "看空:截至 12 月 31 日收盘,技术评分 -55 且股价处于 52 周约 10 分位、全面低于主要均线,单季亏损同比扩大;营收高增与上行笔只提供短线反弹的可能,尚不足以扭转偏弱格局。",
+  "methodology": {
+    "td9": "下行1",
+    "week52": "距高 -71.3% · 10分位",
+    "supertrend": "多头·已 22 根",
+    "chan": "上行笔，在最近中枢下方，无显著背驰",
+    "data": {
+      "td9": {
+        "dir": "down",
+        "count": 1
+      },
+      "week52": {
+        "from_high_pct": -71.3,
+        "percentile": 10
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 22
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "below",
+        "divergence": false
+      }
+    },
+    "rs": 1
+  },
   "sources": [
     {
-      "title": "Yahoo Finance chart: PDYN",
-      "url": "https://finance.yahoo.com/quote/PDYN/chart/"
+      "title": "Yahoo Finance: PDYN",
+      "url": "https://finance.yahoo.com/quote/PDYN/"
     },
     {
-      "title": "Yahoo Finance search/news: PDYN",
-      "url": "https://finance.yahoo.com/quote/PDYN/news/"
-    },
-    {
-      "title": "SEC companyfacts CIK0001826681",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001826681.json"
+      "title": "SEC 10-Q(2026-09-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1826681/000119312526454426/"
     },
     {
       "title": "Chardan Initiates Palladyne AI at Buy With $5 Price Target",
@@ -29,36 +49,84 @@
     {
       "title": "Palladyne AI Secures Foundational Patent for Intelligent Autonomy, Enabling Machines to Apply Learned Skills to New Tasks",
       "url": "https://finance.yahoo.com/technology/ai/articles/palladyne-ai-secures-foundational-patent-120000638.html"
+    },
+    {
+      "title": "RCAT's Inventory Buildup: Fueling Growth or Straining Cash Flow?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/rcats-inventory-buildup-fueling-growth-130500793.html"
     }
   ],
-  "methodology": {
-    "td9": "上行1",
-    "week52": "距高 -68.9% · 13分位",
-    "supertrend": "多头·约 20 个交易日前翻转",
-    "chan": "下行笔，位于中枢内部，有背驰迹象",
-    "data": {
-      "td9": {
-        "dir": "up",
-        "count": 1
-      },
-      "week52": {
-        "from_high_pct": -68.9,
-        "percentile": 13
-      },
-      "supertrend": {
-        "dir": "up",
-        "flip_bars": 20
-      },
-      "chan": {
-        "stroke": "down",
-        "zone": "inside",
-        "divergence": true
+  "earnings": "最近一期为 10-Q 季报,于 2026-11-10 申报,报告期为 2026-07-01 至 2026-09-30 的单季,币种为美元。当季营收 855.70 万美元,上年同期为 86.00 万,同比增长 895.0%。当季净亏损 1201.30 万美元,上年同期亏损 374.00 万。稀释每股收益为 -0.25 美元,上年同期为 -0.09 美元。这说明营收从很低的基数快速放大,但亏损扩大的幅度同样明显,公司仍处于投入期,规模扩张尚未转化为盈利改善。",
+  "news": "12 月 21 日,MT Newswires 标题显示 Chardan 以正面评级首次覆盖 Palladyne AI,属于卖方看好后市的情绪线索,但评级观点不等于基本面已改善。12 月 15 日,Business Wire 标题称公司获得一项关于智能自主的基础性专利,让机器可把习得技能迁移到新任务,这是技术储备层面的消息,商业化影响尚待观察。12 月 14 日的 Zacks 标题讨论的是 RCAT 的库存积累问题,与本公司没有直接关系,只能作为同类主题股市场关注度的背景。从股价表现看,这些消息在 12 月下旬并未扭转下跌走势。",
+  "risks": "第一,单季净亏损扩大到 1201.30 万美元,是上年同期的数倍。若营收增长不能持续覆盖投入,公司可能需要外部融资,带来稀释压力。第二,营收基数很小,895.0% 的同比增速很大程度来自低基数,后续季度能否维持存在较大不确定性。第三,股价已跌至 2.87 美元、处于 52 周约 10 分位,远低于 200 日均线,趋势性弱势明显。SuperTrend 的多头方向与均线及评分相互矛盾,一旦转向,可能加速下行。第四,作为 AI 与机器人概念小盘股,股价容易受题材情绪和个别评级消息左右,波动较大。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0001826681",
+    "entity": "Palladyne AI Corp.",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-11-10",
+      "accession": "0001193125-26-454426",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 8557000,
+          "prev": 860000
+        },
+        "net_income": {
+          "value": -12013000,
+          "prev": -3740000
+        },
+        "eps_diluted": {
+          "value": -0.25,
+          "prev": -0.09
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-03-05",
+      "accession": "0001193125-26-092443",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 5246000,
+          "prev": 7786000
+        },
+        "net_income": {
+          "value": 10039000,
+          "prev": -72617000
+        },
+        "eps_diluted": {
+          "value": 0.24,
+          "prev": -2.71
+        },
+        "operating_cash_flow": {
+          "value": -27637000,
+          "prev": -22627000
+        },
+        "assets": {
+          "value": 95712000,
+          "prev": 56253000
+        },
+        "liabilities": {
+          "value": 21037000,
+          "prev": 65786000
+        },
+        "equity": {
+          "value": 74675000,
+          "prev": -9533000
+        }
       }
     }
   },
   "fundamentals": {
-    "quality": "截至 2026-09-30 的 10-Q 显示，营收 1787.80 万美元，净利润 -3694.70 万美元，每股收益 -0.79 美元。亏损明显大于营收，盈利质量较弱，公司仍处于商业化早期。",
-    "catalysts": "潜在催化来自新闻线索：Chardan 首次覆盖并给出正面评级，以及公司获得智能自主相关基础专利。两者都属于情绪和叙事层面，实际影响需看后续订单与收入表现。",
-    "verdict": "基本面处于高亏损的早期阶段，单凭当期数字难以支撑趋势性看多，需要后续财报验证收入增长和亏损收窄。"
+    "quality": "2026-07-01 至 2026-09-30 单季营收 855.70 万美元,同比增长 895.0%,显示业务开始放量。但同期净亏损 1201.30 万美元,稀释每股收益 -0.25 美元,均较上年同期恶化,盈利质量仍弱,经营尚未自我造血。",
+    "catalysts": "潜在催化包括:12 月 15 日标题提到的智能自主基础专利能否带来商业合作,12 月 21 日卖方首次覆盖带来的市场关注度,以及下一份季报能否在营收延续增长的同时收窄亏损。",
+    "verdict": "营收高速增长但亏损同步扩大,基本面处于早期投入阶段,尚不足以支撑当前弱势技术面的反转,整体偏谨慎。"
   }
 }

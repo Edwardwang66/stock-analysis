@@ -1,65 +1,128 @@
 {
   "symbol": "US:FOXA",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "看多",
-  "thesis": "多方逻辑：趋势结构完整，最新价 74.18 位于 20 日均线 70.47、50 日均线 67.751 与 200 日均线 63.2669 之上，均线呈多头排列；近 20 日上涨 11.0%、近 60 日上涨 19.11%，技术评分 85，相对强度 81。SuperTrend 为多头，约 47 个交易日前翻转，趋势已延续较长时间；缠论近似为上行笔，暂未见明显 MACD 面积背驰。空方逻辑：短线已偏热，TD9 当前为上行 6，再延续一两根就进入 7 及以上的衰竭提示区；RSI14 为 68.2，接近超买区；52 周位置距高点 -2.9%、处于 92 分位，缠论笔也接近中枢上沿，上方空间与追高性价比需要谨慎看待。",
-  "earnings": "最近一期 SEC 财报为 10-Q，截至 2026-09-30 的季度营收为 45.71 亿美元，EPS 为 2.2。事实包没有提供同比、环比或市场预期数据，因此无法据此判断这一季是加速还是放缓，只能确认公司处于盈利状态。",
-  "news": "近端新闻标题均非直接针对 Fox 的公司事件：一条是 Trefis 关于 Skydance 股价「在 9 美元仍不算便宜」的评论，一条是 TIKR 关于 Netflix 在 2026 年下跌 27.9%、并报道其押注约 40 亿美元世界杯转播的文章，另一条是 Investing.com 转述的花旗美国互动媒体与娱乐板块首选股名单。这些更像是行业层面的线索，体现市场对体育转播权与传统媒体估值的关注；标题未说明 Fox 是否在花旗名单中，不应据此推断。",
-  "risks": "其一是短线过热风险：TD9 上行 6 接近衰竭区、RSI14 为 68.2、价格接近 52 周高点且缠论笔靠近中枢上沿，若出现 MACD 背驰，回撤到 20 日均线 70.47 附近的可能性上升。其二是行业竞争风险：从新闻线索看，流媒体平台在争夺体育赛事转播权，这是 Fox 以体育和新闻为核心的业务模式需要面对的一般性压力（属定性认识，非当日数据）。其三是财报信息有限，缺少增速与指引数据，基本面对当前涨幅的支撑程度难以确认。 本文仅信息参考,非投资建议。",
-  "view": "看多：趋势、均线与 SuperTrend 均指向多头，且有盈利季报支撑，但 TD9 上行 6、RSI14 为 68.2、价格处于 52 周 92 分位，短线追高的性价比下降，更适合关注回踩均线后趋势是否延续。",
+  "thesis": "看多的一面:截至 2026 年 12 月 31 日收盘,FOXA 收于 73.55,位于 20 日均线 71.05、50 日均线 68.06 和 200 日均线 63.43 之上,均线呈多头排列。近 20 日上涨 8.18%,近 60 日上涨 18.48%。十因子技术评分为 80,属于强烈看多区间,并进入当日评分 80 及以上的选股清单。SuperTrend 为多头,已持续 51 根日线;缠论最近一笔为上行笔,收盘价在最近中枢上方,且无显著背驰,日线结构偏强。基本面上,截至 2026 年 9 月 30 日的单季营收、净利润和摊薄每股收益同比均明显增长。看空或需谨慎的一面:股价距 52 周高点仅 -3.7%,处于区间 90 分位,已接近前高,上方可能有阻力。RSI14 为 64.5,偏热但尚未超买。TD9 当前为下行 1,短线计数未到 7 及以上的衰竭提示区。另有新闻标题提及大额 Roku 收购,市场对其资本配置可能存在分歧。",
+  "view": "看多:截至 2026 年 12 月 31 日收盘,FOXA 技术评分 80 且在选股清单内,SuperTrend 多头已 51 根,缠论上行笔位于中枢上方且无背驰,TD9 仅为下行 1,单季营收与利润同比高增,趋势与基本面相互印证;但股价已接近 52 周高点,传闻中的大额 Roku 收购是需要跟踪的主要变数。",
+  "methodology": {
+    "td9": "下行1",
+    "week52": "距高 -3.7% · 90分位",
+    "supertrend": "多头·已 51 根",
+    "chan": "上行笔，在最近中枢上方，无显著背驰",
+    "data": {
+      "td9": {
+        "dir": "down",
+        "count": 1
+      },
+      "week52": {
+        "from_high_pct": -3.7,
+        "percentile": 90
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 51
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "above",
+        "divergence": false
+      }
+    },
+    "rs": 82
+  },
   "sources": [
     {
-      "title": "Yahoo Finance chart: FOXA",
-      "url": "https://finance.yahoo.com/quote/FOXA/chart/"
+      "title": "Yahoo Finance: FOXA",
+      "url": "https://finance.yahoo.com/quote/FOXA/"
     },
     {
-      "title": "Yahoo Finance search/news: FOXA",
-      "url": "https://finance.yahoo.com/quote/FOXA/news/"
-    },
-    {
-      "title": "SEC companyfacts CIK0001754301",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001754301.json"
-    },
-    {
-      "title": "Skydance Stock At $9 Is No Bargain Yet",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/skydance-stock-9-no-bargain-154504725.html"
+      "title": "SEC 10-Q(2026-09-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1754301/000162828026068670/"
     },
     {
       "title": "Netflix Fell 27.9% in 2026. Its Reported $4 Billion World Cup Bet Has to Pay Off",
       "url": "https://finance.yahoo.com/markets/stocks/articles/netflix-fell-27-9-2026-083626907.html"
+    },
+    {
+      "title": "Fox Stock: Was It The Industry Or The Company?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/fox-stock-industry-company-182004664.html"
+    },
+    {
+      "title": "Fox Corporation (FOXA) Detracted on $22B Roku Purchase Despite Strong World Cup Broadcasts",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/fox-corporation-foxa-detracted-22b-164944062.html"
     }
   ],
-  "methodology": {
-    "td9": "上行6",
-    "week52": "距高 -2.9% · 92分位",
-    "supertrend": "多头·约 47 个交易日前翻转",
-    "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "rs": 81,
-    "data": {
-      "td9": {
-        "dir": "up",
-        "count": 6
-      },
-      "week52": {
-        "from_high_pct": -2.9,
-        "percentile": 92
-      },
-      "supertrend": {
-        "dir": "up",
-        "flip_bars": 47
-      },
-      "chan": {
-        "stroke": "up",
-        "zone": "upper",
-        "divergence": false
+  "earnings": "最近一期为 2026 年 11 月 2 日申报的 10-Q,报告期为 2026 年 7 月 1 日至 9 月 30 日,单季,币种美元。单季营收 45.71 亿美元,上年同期 37.38 亿美元,同比增长 22.3%;净利润 9.43 亿美元,上年同期 5.99 亿美元,同比增长 57.4%;摊薄每股收益 2.2 美元,上年同期 1.32 美元,同比增长 66.7%。利润和每股收益增速都快于营收,说明该季度经营杠杆明显,盈利质量的改善超过了收入扩张本身。不过这只是单季数据,是否包含体育赛事等阶段性因素,本次没有取得进一步拆分,无法判断。",
+  "news": "2026 年 12 月 23 日 Insider Monkey 的标题称,FOXA 因一笔约 220 亿美元的 Roku 收购而拖累了某基金表现,尽管世界杯转播表现强劲。该事件本身及其细节需以公司公告为准,但如果属实,市场对大额并购的融资、整合和回报的疑虑,可能成为后续股价的分歧点。同日 Trefis 的标题讨论 Fox 股价表现是由行业还是公司自身驱动,属于分析评论。2026 年 12 月 28 日 TIKR 的标题称 Netflix 在 2026 年下跌 27.9%,并提到其据报约 40 亿美元的世界杯投入,反映流媒体与传统媒体在体育内容上的竞争正在加剧。",
+  "risks": "一是并购风险:标题提及的约 220 亿美元 Roku 收购若推进,可能带来负债上升、整合难度和股东回报被稀释等问题,而且标题本身已显示部分投资者持负面看法。二是体育版权成本与竞争:流媒体平台加大对世界杯等顶级赛事的投入,可能推高版权价格,压缩 Fox 以体育和新闻为核心的内容优势。三是业绩基数:2026 年 7 月至 9 月单季的高增长,若部分来自大型赛事等一次性因素,后续季度同比可能面临高基数压力。四是技术位置:股价距 52 周高点仅 -3.7%、处于 90 分位,短线继续上攻可能遇到前高阻力。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0001754301",
+    "entity": "Fox Corp",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-11-02",
+      "accession": "0001628280-26-068670",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 4571000000,
+          "prev": 3738000000
+        },
+        "net_income": {
+          "value": 943000000,
+          "prev": 599000000
+        },
+        "eps_diluted": {
+          "value": 2.2,
+          "prev": 1.32
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-08-06",
+      "accession": "0001628280-26-053960",
+      "period_start": "2025-07-01",
+      "period_end": "2026-06-30",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 17126000000,
+          "prev": 16300000000
+        },
+        "net_income": {
+          "value": 1685000000,
+          "prev": 2263000000
+        },
+        "eps_diluted": {
+          "value": 3.84,
+          "prev": 4.91
+        },
+        "operating_cash_flow": {
+          "value": 1970000000,
+          "prev": 3324000000
+        },
+        "assets": {
+          "value": 22482000000,
+          "prev": 23195000000
+        },
+        "equity": {
+          "value": 11628000000,
+          "prev": 11962000000
+        }
       }
     }
   },
   "fundamentals": {
-    "quality": "最近一期 10-Q（截至 2026-09-30）营收 45.71 亿美元、EPS 为 2.2，显示公司处于盈利状态；但事实包未提供利润率、现金流或增速，质量判断仅限于此。",
-    "catalysts": "新闻线索显示市场关注体育转播权竞争以及卖方对媒体娱乐板块的选股观点，这些行业层面的讨论可能影响板块情绪；事实包中没有 Fox 自身的明确催化事件。",
-    "verdict": "基本面数据只有单季营收与 EPS，能确认盈利但无法评估估值与成长，当前看多倾向主要依赖技术面趋势。"
+    "quality": "2026 年 7 月至 9 月单季,净利润同比增长 57.4%、摊薄每股收益同比增长 66.7%,均快于营收 22.3% 的同比增速,显示该季度盈利能力明显提升。每股收益增速高于净利润增速,可能与股本减少有关,但本次没有取得相关数据可以核实。",
+    "catalysts": "后续季度财报能否延续高增长;新闻标题提及的 Roku 收购,其进展、融资安排与监管审查;以及体育赛事版权与广告收入的表现。",
+    "verdict": "仅就最近一期单季财报看,营收与盈利同比显著增长,基本面偏正面;但缺少估值与同业可比数据,且潜在的大额并购带来不确定性,基本面判断需结合后续季度数据和并购细节。"
   }
 }

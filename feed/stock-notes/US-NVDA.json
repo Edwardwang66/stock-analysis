@@ -1,65 +1,140 @@
 {
   "symbol": "US:NVDA",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "中性",
-  "thesis": "空方逻辑以技术面为主。最新价 136.67 远低于 50 日均线 164.2222 和 200 日均线 197.6614，近 20 日收益为 -10.41%，近 60 日为 -41.58%。52 周位置显示距高点 -43.8%，处于区间 15 分位。SuperTrend 为空头，约 52 个交易日前翻转。缠论近似为下行笔，位于中枢内部，暂未见明显的 MACD 面积背驰，说明下跌动能尚无衰竭证据。多方逻辑主要有两点：一是价格已回到 20 日均线 136.525 附近，短线有企稳迹象；二是最近一期 10-Q 中营收、净利润和 EPS 的绝对规模很大，基本面支撑较强。需要注意，TD9 当前为上行 8，接近 Setup 段尾声，提示这波短线反弹可能衰竭，但这不代表趋势反转。事实包里的 rs 字段为 2，但没有说明其口径，本次不作解读；事实包也没有提供十因子技术评分。",
-  "earnings": "最近一期 SEC 数据来自截至 2026-10-25 的 10-Q：营收 2936.81 亿美元，净利润 1832.97 亿美元，EPS 7.55。从数字看，盈利规模和利润转化都非常强。不过事实包没有给出同比或环比数据，也没有给出指引，因此无法判断增速趋势。10-Q 的口径可能是单季，也可能是年初至今累计，本次数据未注明，引用时应留意这一点。",
-  "news": "近端新闻有三条。TheStreet 的标题称马斯克关于英伟达的发言忽略了一个面向 2027 年的股价警示，属于偏负面的观点性线索，具体内容未经核实。24/7 Wall St. 的文章讨论 Jim Cramer 关于指数基金的建议，与英伟达本身关系不大。Motley Fool 的文章关于思科股价上涨，只能作为同属科技硬件板块的情绪参考。整体来看，没有直接涉及英伟达经营的实质性公司事件。",
-  "risks": "第一，趋势风险：股价位于 50 日和 200 日均线之下，SuperTrend 仍为空头，缠论下行笔尚未出现背驰，下跌趋势可能延续。第二，短线风险：TD9 上行 8，若反弹在 20 日均线附近受阻，可能再度回落。第三，基本面与股价背离：财报数字强劲，股价却在 60 日内下跌 -41.58%，说明市场可能在为远期需求或估值方面的担忧定价，新闻标题中的远期警示也指向这类叙事风险。第四，数据风险：财报口径和期间存在不确定性，可能影响对基本面强度的判断。 本文仅信息参考,非投资建议。",
-  "view": "中性：技术面仍处于空头趋势和 52 周低分位，TD9 上行 8 提示反弹可能短线衰竭，但最近一期财报的盈利规模强劲，在下行笔出现背驰或 SuperTrend 翻多之前，宜以观察为主。",
-  "sources": [
-    {
-      "title": "Yahoo Finance chart: NVDA",
-      "url": "https://finance.yahoo.com/quote/NVDA/chart/"
-    },
-    {
-      "title": "Yahoo Finance search/news: NVDA",
-      "url": "https://finance.yahoo.com/quote/NVDA/news/"
-    },
-    {
-      "title": "SEC companyfacts CIK0001045810",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json"
-    },
-    {
-      "title": "Elon Musk’s Nvidia post misses a big 2027 stock warning",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/elon-musk-nvidia-post-misses-003700652.html"
-    },
-    {
-      "title": "Jim Cramer Has Been Picking Stocks for Decades but Says Your First $10,000 Belongs in an Index Fund",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/jim-cramer-picking-stocks-decades-000719157.html"
-    }
-  ],
+  "thesis": "多方的核心依据是基本面：截至 2026-10-25 的单季营收为 1158.44 亿美元，同比增长 103.2%，净利润 652.87 亿美元，同比增长 104.6%，盈利能力并未走弱。另外，截至 12 月 31 日收盘价 134.85 略高于 20 日均线 134.68，缠论最近一笔虽为下行笔，但收盘仍在最近中枢上方。空方的依据是技术面明显偏弱：技术评分 -55，属强烈看空区间；收盘价远低于 50 日均线 160.98 和 200 日均线 197.19；近 20 日下跌 11.12%，近 60 日下跌 43.63%。SuperTrend 为空头，已持续 55 根，52 周位置距高点回撤 44.6%，处于区间 13 分位。TD9 为下行第 2 根，尚未进入 7 以上的衰竭区，短线看不到计数层面的止跌提示。缠论两笔之间也无显著背驰，下跌动能尚未出现减弱迹象。",
+  "view": "中性：截至 2026 年 12 月 31 日收盘，单季营收和利润同比翻倍的强劲基本面，与技术评分 -55、SuperTrend 空头已 55 根、52 周 13 分位的弱势走势相互拉扯。TD9 下行仅第 2 根、缠论下行笔无背驰，短线尚未见止跌信号，需观察芯片调查事件的进展以及价格能否守住最近中枢。",
   "methodology": {
-    "td9": "上行8(防衰竭)",
-    "week52": "距高 -43.8% · 15分位",
-    "supertrend": "空头·约 52 个交易日前翻转",
-    "chan": "下行笔，位于中枢内部，暂未见明显 MACD 面积背驰",
-    "rs": 2,
+    "td9": "下行2",
+    "week52": "距高 -44.6% · 13分位",
+    "supertrend": "空头·已 55 根",
+    "chan": "下行笔，在最近中枢上方，无显著背驰",
     "data": {
       "td9": {
-        "dir": "up",
-        "count": 8
+        "dir": "down",
+        "count": 2
       },
       "week52": {
-        "from_high_pct": -43.8,
-        "percentile": 15
+        "from_high_pct": -44.6,
+        "percentile": 13
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 52
+        "flip_bars": 55
       },
       "chan": {
         "stroke": "down",
-        "zone": "inside",
+        "zone": "above",
         "divergence": false
+      }
+    },
+    "rs": 2
+  },
+  "sources": [
+    {
+      "title": "Yahoo Finance: NVDA",
+      "url": "https://finance.yahoo.com/quote/NVDA/"
+    },
+    {
+      "title": "SEC 10-Q(2026-10-25)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/"
+    },
+    {
+      "title": "Stock Market Today, Dec. 31: Nvidia Ends 2026 Down Amid AI Chip Probe Fallout",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-31-223921054.html"
+    },
+    {
+      "title": "3 Tech Giants to Buy in January and Hold for 20 Years",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/3-tech-giants-buy-january-223602196.html"
+    },
+    {
+      "title": "Musk: “Dynamic Looping Is Next” for Grok. That’s Good News for SpaceX’s Serving Bill",
+      "url": "https://finance.yahoo.com/technology/ai/articles/musk-dynamic-looping-next-grok-215023268.html"
+    }
+  ],
+  "earnings": "最近一期为 2026-12-09 提交的 10-Q，报告期 2026-07-27 至 2026-10-25，为单季数据。营收 1158.44 亿美元，上年同期 570.06 亿美元，同比增长 103.2%；毛利 866.76 亿美元，上年同期 418.49 亿美元，同比增长 107.1%；净利润 652.87 亿美元，上年同期 319.10 亿美元，同比增长 104.6%；稀释每股收益 2.7 美元，上年同期 1.3 美元，同比增长 107.7%。毛利和净利润的增速都略快于营收，说明规模扩张的同时利润端没有被稀释。这与近 60 日股价下跌 43.63% 形成明显背离，股价走弱更可能来自市场对后续需求、监管等方面的担忧，而非已公布的业绩本身。",
+  "news": "12 月 31 日 Motley Fool 的标题称英伟达在“AI 芯片调查余波”中以下跌收官 2026 年。这提示近期可能存在与 AI 芯片相关的监管或调查事件，具体内容和影响需另行核实，但它可能是近期股价承压的线索之一。同日 Motley Fool 另有一篇标题，介绍值得在 1 月布局并长期持有的三家科技巨头，属于长期看好科技龙头的观点类文章，未必针对英伟达。TIKR 同日关于马斯克称 Grok 下一步是“动态循环”、并提到 SpaceX 算力开支的标题，与 AI 算力需求相关，对英伟达只是间接线索。",
+  "risks": "第一，标题中提到的 AI 芯片调查，若涉及出口管制、反垄断或客户层面的限制，可能直接冲击这家公司的数据中心业务预期。第二，股价已处于 52 周区间 13 分位，SuperTrend 空头持续 55 根，趋势惯性较强。TD9 仅数到下行第 2 根，缠论下行笔也无背驰，技术上尚无企稳迹象；若跌破最近中枢，下行结构可能延续。第三，单季营收和利润已翻倍，基数极高，市场可能担心增速见顶或 AI 资本开支放缓，这类预期变化往往先于业绩体现在股价上。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0001045810",
+    "entity": "NVIDIA CORP",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-12-09",
+      "accession": "0001045810-26-000101",
+      "period_start": "2026-07-27",
+      "period_end": "2026-10-25",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 115844000000,
+          "prev": 57006000000
+        },
+        "net_income": {
+          "value": 65287000000,
+          "prev": 31910000000
+        },
+        "eps_diluted": {
+          "value": 2.7,
+          "prev": 1.3
+        },
+        "gross_profit": {
+          "value": 86676000000,
+          "prev": 41849000000
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "accession": "0001045810-26-000021",
+      "period_start": "2025-01-27",
+      "period_end": "2026-01-25",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 215938000000,
+          "prev": 130497000000
+        },
+        "net_income": {
+          "value": 120067000000,
+          "prev": 72880000000
+        },
+        "eps_diluted": {
+          "value": 4.9,
+          "prev": 2.94
+        },
+        "gross_profit": {
+          "value": 153463000000,
+          "prev": 97858000000
+        },
+        "operating_cash_flow": {
+          "value": 102718000000,
+          "prev": 64089000000
+        },
+        "assets": {
+          "value": 206803000000,
+          "prev": 111601000000
+        },
+        "liabilities": {
+          "value": 49510000000,
+          "prev": 32274000000
+        },
+        "equity": {
+          "value": 157293000000,
+          "prev": 79327000000
+        }
       }
     }
   },
   "fundamentals": {
-    "quality": "截至 2026-10-25 的 10-Q 显示营收 2936.81 亿美元、净利润 1832.97 亿美元、EPS 7.55，净利润占营收的比重很高，盈利质量从绝对数字看非常强；但缺少历史对比，无法评估趋势。",
-    "catalysts": "事实包中没有财报日期或公司层面的事件催化；新闻仅有关于远期股价警示的观点性标题，未经核实。",
-    "verdict": "基本面数字强劲，但缺少增速和估值数据，与当前弱势的技术面形成背离，单凭现有数据难以判定股价已充分反映基本面。"
+    "quality": "截至 2026-10-25 的单季毛利 866.76 亿美元，同比增长 107.1%；净利润 652.87 亿美元，同比增长 104.6%。利润增速略快于营收的 103.2%，盈利质量在高增长下保持稳健。",
+    "catalysts": "潜在催化剂包括 AI 芯片调查事件的后续进展，以及下一份季度财报能否延续高增长；大型 AI 公司对算力需求的表态也可能影响市场预期。",
+    "verdict": "已公布的单季业绩非常强劲，但股价近 60 日下跌 43.63%，说明市场的关注点已转向监管风险和增长持续性，基本面支撑与价格趋势暂时背离。"
   }
 }

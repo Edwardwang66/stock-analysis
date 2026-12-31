@@ -1,26 +1,46 @@
 {
   "symbol": "US:EBS",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "看空",
-  "thesis": "偏空的核心逻辑是中长期趋势仍弱。现价 5.51 低于 50 日均线 5.688 和 200 日均线 7.0148,60 日收益为 -12.95%。SuperTrend 处于空头,约 29 个交易日前翻转。52 周位置距高点 -60.8%,处于区间 12 分位,接近年内低位。最近一期 10-Q 净亏损 2.06 亿美元,每股收益 -3.99,基本面暂时撑不起反转叙事。偏多的一面是短线有企稳迹象:价格站上 20 日均线 5.214,20 日收益 2.04%。TD9 目前为下行 2,还远没到衰竭区间。缠论近似为震荡笔、接近中枢上沿,未见明显 MACD 面积背驰。近期新闻中沙特批准其炭疽治疗产品,算是一个事件性利好线索。本次事实包没有提供技术评分,无法据此给出排序参考。",
-  "earnings": "最近一期 SEC 数据来自 10-Q,截至 2026-09-30:营收 5.00 亿美元,净利润 -2.06 亿美元,每股收益 -3.99。单季亏损规模相对营收不小,说明公司在该季度仍处于明显的亏损状态。事实包没有同比数据、指引或现金流数字,无法判断亏损是一次性项目造成还是经营性的,需要对照完整财报确认。",
-  "news": "近端有三条标题线索。其一,MT Newswires 报道 Emergent BioSolutions 的炭疽治疗产品获沙特批准,标题称股价随之上涨;这可能意味着海外市场准入扩大,但对收入的实际贡献未知。其二,GlobeNewswire 的一篇医疗对策市场预测报告把公司列为主要参与者之一,这属于行业研究类通稿,参考价值有限。其三,一条医疗保健板块周一午后小幅走高的综述,反映的是板块情绪而非公司个体事件。以上均为标题,未经核实,不宜过度解读。",
-  "risks": "第一是持续亏损风险。单季净亏损 2.06 亿美元、每股 -3.99,如果后续季度没有改善,可能继续压制股价。第二是业务依赖政府采购,这是对其业务模式的一般性认识,并非当日数据:公司以生物防御类产品为主,订单节奏与政府预算高度相关,单一国家的审批未必能抵消主要客户订单的波动。第三是技术面风险:价格仍处于 SuperTrend 空头,且在 50 日和 200 日均线之下。缠论显示当前接近中枢上沿,若不能有效突破,短线反弹可能回落。 本文仅信息参考,非投资建议。",
-  "view": "看空:短线站上 20 日均线、并有沙特审批的消息利好,但 SuperTrend 空头、价格低于 50 日和 200 日均线、52 周处于 12 分位,加上单季大额亏损,中期趋势尚未扭转,应视为下行趋势中的反弹观察而非反转确认。",
+  "thesis": "偏空的一面:截至 2026 年 12 月 31 日收盘,股价 5.39 美元,低于 50 日均线 5.65 和 200 日均线 6.99,近 60 日下跌 22.45%。技术评分 -45,处于看空区间。SuperTrend 为空头,已持续 40 根日线。52 周位置距高点回撤 -61.7%,处于区间 11 分位,接近一年低位。2026 年 7 月 1 日至 9 月 30 日单季营收同比下降 52.4%,并由盈转亏,基本面也在走弱。偏多或缓和的一面:股价略高于 20 日均线 5.23,近 20 日仅下跌 0.37%,RSI14 为 49.8,短线跌势已趋于横盘。TD9 只是下行第 1 根,没有衰竭信号。缠论显示最近一笔为下行笔,收盘价位于中枢内部,无显著背驰,结构上属于震荡区间,尚未看到底部背驰。12 月 21 日沙特批准其炭疽治疗产品的消息,是少有的正面事件。",
+  "view": "看空:截至 2026 年 12 月 31 日收盘,技术评分 -45,SuperTrend 空头已持续 40 根,股价处于 52 周区间 11 分位,最近一季营收腰斩并转为亏损;短线虽在 20 日均线附近企稳,但尚无背驰或衰竭信号支持反转判断。",
+  "methodology": {
+    "td9": "下行1",
+    "week52": "距高 -61.7% · 11分位",
+    "supertrend": "空头·已 40 根",
+    "chan": "下行笔，位于中枢内部，无显著背驰",
+    "data": {
+      "td9": {
+        "dir": "down",
+        "count": 1
+      },
+      "week52": {
+        "from_high_pct": -61.7,
+        "percentile": 11
+      },
+      "supertrend": {
+        "dir": "down",
+        "flip_bars": 40
+      },
+      "chan": {
+        "stroke": "down",
+        "zone": "inside",
+        "divergence": false
+      }
+    },
+    "rs": 2
+  },
   "sources": [
     {
-      "title": "Yahoo Finance chart: EBS",
-      "url": "https://finance.yahoo.com/quote/EBS/chart/"
+      "title": "Yahoo Finance: EBS",
+      "url": "https://finance.yahoo.com/quote/EBS/"
     },
     {
-      "title": "Yahoo Finance search/news: EBS",
-      "url": "https://finance.yahoo.com/quote/EBS/news/"
-    },
-    {
-      "title": "SEC companyfacts CIK0001367644",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001367644.json"
+      "title": "SEC 10-Q(2026-09-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1367644/000136764426000112/"
     },
     {
       "title": "Medical Countermeasures Market Forecast to Grow from $55.1 Billion (2026) to $90.3 Billion by 2033, Profiling Pfizer, Emergent BioSolutions, Bavarian Nordic & 12 Other Key Players",
@@ -29,36 +49,84 @@
     {
       "title": "Sector Update: Healthcare Stocks Edge Higher Monday Afternoon",
       "url": "https://finance.yahoo.com/healthcare/articles/sector-healthcare-stocks-edge-higher-190404632.html"
+    },
+    {
+      "title": "Emergent BioSolutions Wins Saudi Approval for Anthrax Treatment; Shares Rise",
+      "url": "https://finance.yahoo.com/healthcare/articles/emergent-biosolutions-wins-saudi-approval-180712770.html"
     }
   ],
-  "methodology": {
-    "td9": "下行2",
-    "week52": "距高 -60.8% · 12分位",
-    "supertrend": "空头·约 29 个交易日前翻转",
-    "chan": "震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "data": {
-      "td9": {
-        "dir": "down",
-        "count": 2
-      },
-      "week52": {
-        "from_high_pct": -60.8,
-        "percentile": 12
-      },
-      "supertrend": {
-        "dir": "down",
-        "flip_bars": 29
-      },
-      "chan": {
-        "stroke": "range",
-        "zone": "upper",
-        "divergence": false
+  "earnings": "最近一期为 2026 年 11 月 3 日提交的 10-Q,报告期为 2026 年 7 月 1 日至 9 月 30 日,是单季数据,币种美元。单季营收 1.10 亿美元,上年同期为 2.31 亿美元,同比下降 52.4%。净利润为亏损 3270 万美元,上年同期为盈利 5120 万美元。稀释每股收益 -0.64 美元,上年同期为 0.91 美元。收入腰斩并由盈转亏,说明该季度主营需求或订单交付明显收缩,盈利能力显著恶化。",
+  "news": "近期新闻线索有三条。2026 年 12 月 21 日,MT Newswires 报道公司的炭疽治疗产品获得沙特批准,股价随之上涨,这可能意味着海外市场拓展取得进展,但对收入的实际贡献尚不清楚。同日另有一则医疗板块周一午后小幅走高的行业综述,与公司本身关联有限。2026 年 12 月 22 日,GlobeNewswire 发布一份医疗对策市场的行业预测报告,称该市场到 2033 年将扩大,并把公司列为主要参与者之一。这属于行业研究机构的宣传性稿件,只能作为赛道背景参考。",
+  "risks": "第一,收入高度集中于政府采购类医疗对策产品,单季营收同比下降 52.4%,显示订单节奏波动大,后续季度能否回升存在较大不确定性。第二,该季度已由盈转亏,若收入持续低迷,亏损可能延续,对资产负债表形成压力。第三,技术面上 SuperTrend 空头已持续 40 根,股价仍低于 50 日和 200 日均线,缠论下行笔尚无背驰,弱势结构可能延续。第四,海外审批之类的消息带来的上涨可能只是短暂的情绪反应,能否转化为实际订单仍需后续财报验证。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0001367644",
+    "entity": "EMERGENT BIOSOLUTIONS INC.",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-11-03",
+      "accession": "0001367644-26-000112",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 110000000,
+          "prev": 231100000
+        },
+        "net_income": {
+          "value": -32700000,
+          "prev": 51200000
+        },
+        "eps_diluted": {
+          "value": -0.64,
+          "prev": 0.91
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-02-27",
+      "accession": "0001367644-26-000015",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 742900000,
+          "prev": 1043600000
+        },
+        "net_income": {
+          "value": 52600000,
+          "prev": -190600000
+        },
+        "eps_diluted": {
+          "value": 0.93,
+          "prev": -3.6
+        },
+        "operating_cash_flow": {
+          "value": 170600000,
+          "prev": 58700000
+        },
+        "assets": {
+          "value": 1318600000,
+          "prev": 1389700000
+        },
+        "liabilities": {
+          "value": 796000000,
+          "prev": 906900000
+        },
+        "equity": {
+          "value": 522600000,
+          "prev": 482800000
+        }
       }
     }
   },
   "fundamentals": {
-    "quality": "截至 2026-09-30 的 10-Q 显示,营收 5.00 亿美元,净利润 -2.06 亿美元,每股收益 -3.99,盈利质量偏弱。由于缺少同比和现金流数据,无法评估趋势变化。",
-    "catalysts": "沙特批准其炭疽治疗产品(据新闻标题),属于海外市场拓展线索;行业报告将其列为医疗对策市场主要参与者,但只是背景信息。",
-    "verdict": "基本面处于亏损状态,现有数据不足以支持反转判断,需要后续季度的盈利改善来确认。"
+    "quality": "2026 年 7 月 1 日至 9 月 30 日单季营收 1.10 亿美元,同比下降 52.4%。净利润为亏损 3270 万美元,上年同期为盈利 5120 万美元。稀释每股收益由上年同期的 0.91 美元降至 -0.64 美元。盈利质量明显恶化,收入稳定性偏弱。",
+    "catalysts": "潜在催化因素包括:12 月 21 日报道的沙特炭疽治疗产品获批,可能带来的海外订单;行业报告所描绘的医疗对策市场长期扩张背景;以及下一期财报能否显示收入回升。",
+    "verdict": "基本面在最近一季明显转弱,收入减半并由盈转亏;正面事件目前仅停留在审批和行业层面,尚不足以扭转偏空判断。"
   }
 }

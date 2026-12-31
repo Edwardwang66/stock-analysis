@@ -1,65 +1,132 @@
 {
   "symbol": "US:ADP",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "看多",
-  "thesis": "看多一面,ADP 最新价 321.51 高于 20 日均线 313.952、50 日均线 307.1974 和 200 日均线 256.6098,均线呈多头排列。近 60 日收益 24.77%,技术评分 80,相对强度 rs 为 93,当日同时进入 >=80 v2 看多清单。SuperTrend 为多头,约 53 个交易日前翻转;缠论近似显示上行笔,暂未见明显 MACD 面积背驰,趋势结构完整。看空或谨慎一面,TD9 已到上行 7,进入短线可能衰竭的区间,但这不代表趋势反转。52 周位置距高点 -1.7%、处于 96 分位,紧贴年内高位;缠论近似显示价格接近中枢上沿。近 20 日收益只有 2.01%,远低于 60 日的 24.77%,说明短线涨势在放缓。RSI14 为 61.8,尚未到极端区域。",
-  "earnings": "本次取得的最近一期 SEC 财报为截至 2026-09-30 的 10-Q:营收 54.91 亿美元,净利润 11.25 亿美元,每股收益 2.83 美元。事实包只有这一期的单点数字,没有上年同期或上一季度的对比,也没有公司指引,因此无法判断增速或利润率的变化方向。从量级看,这一季仍是有稳定盈利的状态。",
-  "news": "本次三条新闻标题都没有直接涉及 ADP,都是同业或相邻公司的线索,而且只是标题,内容未经核实。第一条是 Zacks 的报道,称 Intuit 把回购额度提高到 1.5B 美元,并讨论回报能否改善。第二条是 Trefis 的文章,认为在低位布局 Intuit 的前提是 QuickBooks 持续增长。第三条也来自 Zacks,称 Paychex 股价三个月上涨 14.7%,并讨论投资者该如何应对。Paychex 是 ADP 在薪酬与人力资源外包领域的直接同业,这条标题或许反映该板块近期整体走强,与 ADP 近 60 日的涨幅方向一致。不过这只是推测,缺少 ADP 自身的事件驱动。",
-  "risks": "第一是短线衰竭风险:TD9 上行 7,价格距 52 周高点仅 -1.7%,又接近缠论中枢上沿,在高位出现横盘或回踩的概率在上升。第二是价格与均线的乖离:现价明显高于 200 日均线 256.6098,一旦出现回撤,可能先向 20 日或 50 日均线靠拢。第三是近期缺少 ADP 自身的新闻催化,走势可能更多随同业情绪波动,Paychex 等同业若出现转弱信号,可能连带影响。第四是一般性认识,不来自当日数据:ADP 的业务与就业人数和利率环境相关,就业数据或利率预期转向会影响其基本面预期。 本文仅信息参考,非投资建议。",
-  "view": "看多:ADP 均线多头排列,SuperTrend 为多头,缠论上行笔且未见背驰,技术评分 80、rs 93,趋势强势;但 TD9 已到上行 7,价格处于 52 周 96 分位并接近中枢上沿,需留意短线衰竭带来的震荡或回踩。",
+  "thesis": "看多的一面:截至 2026 年 12 月 31 日收盘,ADP 收于 317.76,站在 20 日均线 314.44、50 日均线 308.39 和 200 日均线 257.71 之上,均线呈多头排列。近 60 个交易日上涨 21.12%,技术评分 80,处于强烈看多区间,并进入当日评分 80 及以上的选股清单。52 周位置距高点 -2.9%,处于 93 分位,接近区间高位。SuperTrend 为多头,但仅持续 3 根,趋势刚确立不久。缠论最近一笔为上行笔,无显著背驰。基本面上,截至 2026 年 9 月 30 日的单季营收、净利润和稀释每股收益均同比增长。需要警惕的一面:TD9 上行计数已到 9,提示短线可能衰竭,但这不代表趋势反转。近 20 个交易日仅涨 0.19%,RSI 为 56.5,说明前期急涨后动能已明显放缓。缠论显示价格仍在最近一个中枢内部,尚未向上脱离中枢。",
+  "view": "看多:截至 2026 年 12 月 31 日收盘,ADP 均线多头排列,技术评分 80 并入选清单,最近一季盈利同比稳健增长,趋势偏多;但 TD9 上行 9 提示短线衰竭风险,价格仍在中枢内部且近 20 日动能停滞,短期更可能先整理而非直线延续。",
+  "methodology": {
+    "td9": "上行9(防衰竭)",
+    "week52": "距高 -2.9% · 93分位",
+    "supertrend": "多头·已 3 根",
+    "chan": "上行笔，位于中枢内部，无显著背驰",
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 9
+      },
+      "week52": {
+        "from_high_pct": -2.9,
+        "percentile": 93
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 3
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "inside",
+        "divergence": false
+      }
+    },
+    "rs": 92
+  },
   "sources": [
     {
-      "title": "Yahoo Finance chart: ADP",
-      "url": "https://finance.yahoo.com/quote/ADP/chart/"
+      "title": "Yahoo Finance: ADP",
+      "url": "https://finance.yahoo.com/quote/ADP/"
     },
     {
-      "title": "Yahoo Finance search/news: ADP",
-      "url": "https://finance.yahoo.com/quote/ADP/news/"
+      "title": "SEC 10-Q(2026-09-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/"
     },
     {
-      "title": "SEC companyfacts CIK0000008670",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000008670.json"
+      "title": "NSP's Per-Employee Cost Gap Tightens: Can It Break Even Going Forward?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nsps-per-employee-cost-gap-123800112.html"
+    },
+    {
+      "title": "Paychex Stock Rises 14.7% in Three Months: How Should Investors Play? (Revised)",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/paychex-stock-rises-14-7-063100755.html"
     },
     {
       "title": "Intuit Boosts Buybacks to $1.5B: Will Returns Improve?",
       "url": "https://finance.yahoo.com/markets/stocks/articles/intuit-boosts-buybacks-1-5b-133600529.html"
-    },
-    {
-      "title": "Buying Intuit Cheap Only Works If QuickBooks Keeps Growing",
-      "url": "https://finance.yahoo.com/markets/options/articles/buying-intuit-cheap-only-works-123027311.html"
     }
   ],
-  "methodology": {
-    "td9": "上行7(防衰竭)",
-    "week52": "距高 -1.7% · 96分位",
-    "supertrend": "多头·约 53 个交易日前翻转",
-    "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "rs": 93,
-    "data": {
-      "td9": {
-        "dir": "up",
-        "count": 7
-      },
-      "week52": {
-        "from_high_pct": -1.7,
-        "percentile": 96
-      },
-      "supertrend": {
-        "dir": "up",
-        "flip_bars": 53
-      },
-      "chan": {
-        "stroke": "up",
-        "zone": "upper",
-        "divergence": false
+  "earnings": "最近一期为 2026 年 10 月 30 日提交的 10-Q,报告期为 2026 年 7 月 1 日至 9 月 30 日单季,币种美元。当季营收 54.91 亿美元,上年同期 51.75 亿美元,同比增长 6.1%。净利润 11.25 亿美元,上年同期 10.13 亿美元,同比增长 11.1%。稀释每股收益 2.83 美元,上年同期 2.49 美元,同比增长 13.7%。利润与每股收益的增速明显快于营收,说明这一季盈利能力有所提升;每股收益增速又高于净利润增速,可能部分来自股本减少,但当期数据中没有回购或利润率的具体数字可以印证。",
+  "news": "近期没有直接以 ADP 为主题的新闻标题,相关线索都来自同业。2026 年 12 月 31 日 Zacks 有一篇文章讨论 Insperity(NSP)每名员工成本差距收窄、能否实现盈亏平衡,反映人力资源外包同业的成本压力仍受关注。同日 Zacks 发布了 Paychex 近三个月股价上涨、讨论投资者应如何应对的文章(修订版),可视为薪酬与人力服务板块近期整体走强的线索。2026 年 12 月 30 日 Zacks 报道 Intuit 扩大回购,反映同属应用软件领域的公司在加大股东回报。这些都只是标题层面的线索,未经核实,对 ADP 的直接影响有限。",
+  "risks": "第一是短线技术层面:TD9 上行计数已达 9,近 60 日涨幅 21.12%,而近 20 日几乎横盘;价格距 52 周高点仅 -2.9%,又位于中枢内部,存在高位整理或回落、回补部分涨幅的可能。收盘价与 200 日均线 257.71 的距离较大,一旦动能减弱,回撤空间不小。第二是业务层面:按一般认识,ADP 的薪酬与人力资源业务对就业人数和客户雇员规模敏感,客户资金利息收入也受利率影响,降息或就业放缓可能拖累增长。当季营收同比增速为 6.1%,并不算高,若利润端扩张放缓,对估值的支撑可能减弱。Insperity 等同业的成本压力也提示行业竞争与成本环境需要持续跟踪。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0000008670",
+    "entity": "AUTOMATIC DATA PROCESSING, INC.",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-10-30",
+      "accession": "0000008670-26-000044",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 5490700000,
+          "prev": 5175200000
+        },
+        "net_income": {
+          "value": 1125200000,
+          "prev": 1013000000
+        },
+        "eps_diluted": {
+          "value": 2.83,
+          "prev": 2.49
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-08-05",
+      "accession": "0000008670-26-000030",
+      "period_start": "2025-07-01",
+      "period_end": "2026-06-30",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 21947400000,
+          "prev": 20560900000
+        },
+        "net_income": {
+          "value": 4413500000,
+          "prev": 4079700000
+        },
+        "eps_diluted": {
+          "value": 10.94,
+          "prev": 9.98
+        },
+        "operating_cash_flow": {
+          "value": 5441200000,
+          "prev": 4939700000
+        },
+        "assets": {
+          "value": 63193300000,
+          "prev": 53369300000
+        },
+        "liabilities": {
+          "value": 57162100000,
+          "prev": 47181300000
+        },
+        "equity": {
+          "value": 6031200000,
+          "prev": 6188000000
+        }
       }
     }
   },
   "fundamentals": {
-    "quality": "截至 2026-09-30 的 10-Q 显示,营收 54.91 亿美元,净利润 11.25 亿美元,每股收益 2.83 美元,单季盈利规模可观。由于缺少历史对比数据,无法评估增长趋势和利润率变化。",
-    "catalysts": "事实包中没有 ADP 自身的催化事件。同业 Paychex 三个月上涨 14.7% 的标题,可能说明薪酬服务板块的关注度在上升,但这一点仍需后续 ADP 自身的财报或公告来印证。",
-    "verdict": "仅凭这一期财报数字,可以确认公司处于稳定盈利状态,但无法对估值和增速做出判断。基本面方面暂时只能作为趋势强势的辅助背景,不能作为独立的看多依据。"
+    "quality": "2026 年 7 月 1 日至 9 月 30 日单季,净利润同比增长 11.1%,稀释每股收益同比增长 13.7%,均快于营收 6.1% 的增速,体现出较好的盈利质量和经营杠杆。当季净利润 11.25 亿美元,对应营收 54.91 亿美元,盈利能力扎实。",
+    "catalysts": "后续季度财报能否延续盈利增速快于营收的态势,是主要看点。薪酬服务同业近期股价走强的板块情绪,也可能形成一定带动。",
+    "verdict": "最近一季财报显示 ADP 收入温和增长、利润增长更快,基本面稳健。由于缺乏估值与同业对比数据,无法判断当前价格是否已经充分反映这些表现。"
   }
 }

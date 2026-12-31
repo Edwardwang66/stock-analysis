@@ -1,65 +1,140 @@
 {
   "symbol": "US:ANET",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "看多",
-  "thesis": "多方的核心是趋势和相对强度都处在高位。现价 233.24 站在 20 日均线 208.484、50 日均线 191.4444 和 200 日均线 176.8209 之上,均线呈多头排列。近 20 日涨 28.06%,近 60 日涨 12.49%,技术评分 85,相对强度 RS 为 97。SuperTrend 处于多头,约 32 个交易日前翻转。缠论近似显示上行笔,暂未见明显的 MACD 面积背驰。52 周位置距高点仅 -2.1%,处于 96 分位,接近年内高点。空方要点集中在短线过热:TD9 已计到上行 9,属于短线可能衰竭的区间,但这不代表趋势反转。RSI14 为 67.9,接近超买。缠论笔接近中枢上沿,20 日内的急涨也让价格明显偏离中短期均线,短线回撤或横盘消化的概率上升。另外,近端新闻标题暗示市场对其增长预期已较充分。",
-  "earnings": "最近一期 SEC 财报为截至 2026-09-30 的 10-Q,营收 94.02 亿美元,净利润 37.96 亿美元,EPS 为 2.98。从这组数字看,净利润相对营收的规模可观,说明盈利能力较强。不过事实包没有提供同比、环比或指引数据,无法判断增长是在加速还是放缓。10-Q 数字是单季还是年初至今的累计口径,也需要以原始文件为准。",
-  "news": "近端有三条标题。Trefis 的两篇分别指向「股价已计入增长、而管理层预期增速放缓」,以及「后续收益取决于能否超出预期」,可理解为提示估值对业绩超预期的依赖较高。TIKR 的一篇援引 Scott Bessent 关于美国「投资超级周期」的说法,并提到 Dell 和 Nvidia 受益,属于 AI 与数据中心资本开支的行业背景线索,与 Arista 的网络设备业务方向相关。以上都只是标题层面的线索,未经核实,不能当作已确认的事实。",
-  "risks": "第一,短线衰竭风险:TD9 上行 9、RSI14 为 67.9、缠论笔逼近中枢上沿,叠加 20 日 28.06% 的急涨和距 52 周高点仅 -2.1% 的位置,回吐或震荡的可能性较大。第二,预期风险:新闻标题提到管理层预期增长放缓、股价已反映增长,若后续业绩或指引未能超出市场预期,高位股价容易被重新定价。第三,行业集中风险:其增长逻辑与 AI 及数据中心资本开支周期高度相关(这是一般性认识,非当日数据),大客户开支节奏一旦变化,会直接影响预期。 本文仅信息参考,非投资建议。",
-  "view": "看多,但短线偏谨慎:趋势、均线结构、SuperTrend 多头和 RS 97 都支持中期强势,而 TD9 上行 9 和 52 周 96 分位提示短线可能衰竭,更适合观察回踩均线后趋势能否延续,不宜追高解读。",
-  "sources": [
-    {
-      "title": "Yahoo Finance chart: ANET",
-      "url": "https://finance.yahoo.com/quote/ANET/chart/"
-    },
-    {
-      "title": "Yahoo Finance search/news: ANET",
-      "url": "https://finance.yahoo.com/quote/ANET/news/"
-    },
-    {
-      "title": "SEC companyfacts CIK0001596532",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001596532.json"
-    },
-    {
-      "title": "Arista Stock Prices In Growth Management Expects To Slow",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/arista-stock-prices-growth-management-164008061.html"
-    },
-    {
-      "title": "Your Arista Gain Now Depends On Beating Forecasts",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/arista-gain-now-depends-beating-162502404.html"
-    }
-  ],
+  "thesis": "看多的一面:截至 2026 年 12 月 31 日收盘,Arista Networks 报 228.02 美元,站在 20 日均线 211.82、50 日均线 193.39 和 200 日均线 177.79 之上,均线呈多头排列。技术评分 85,属强烈看多区间,并进入当日评分 80 及以上的选股清单。近 20 日涨 14.65%,相对强度 97。SuperTrend 为多头且已持续 11 根。缠论最近一笔为上行笔,收盘位于最近中枢上方,无显著背驰。基本面上,截至 2026 年 9 月 30 日的单季营收、净利润同比分别增长 58.5% 和 82.9%。看空的一面:股价距 52 周高点仅 -4.3%,处于区间 92 分位,接近前高,上方空间可能受压。近 60 日涨幅只有 5.88%,说明此前有过一段回调。另有外部文章认为股价可能高于现金流估算的公允价值。TD9 目前是下行计数 1,尚未出现短线衰竭信号。",
+  "view": "看多:截至 2026 年 12 月 31 日收盘,趋势结构(均线多头排列、SuperTrend 多头 11 根、缠论上行笔在中枢上方且无背驰)与单季高增长的财报相互印证,但股价逼近 52 周高点,外部也有估值偏高的观点,追高需留意波动。",
   "methodology": {
-    "td9": "上行9(防衰竭)",
-    "week52": "距高 -2.1% · 96分位",
-    "supertrend": "多头·约 32 个交易日前翻转",
-    "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "rs": 97,
+    "td9": "下行1",
+    "week52": "距高 -4.3% · 92分位",
+    "supertrend": "多头·已 11 根",
+    "chan": "上行笔，在最近中枢上方，无显著背驰",
     "data": {
       "td9": {
-        "dir": "up",
-        "count": 9
+        "dir": "down",
+        "count": 1
       },
       "week52": {
-        "from_high_pct": -2.1,
-        "percentile": 96
+        "from_high_pct": -4.3,
+        "percentile": 92
       },
       "supertrend": {
         "dir": "up",
-        "flip_bars": 32
+        "flip_bars": 11
       },
       "chan": {
         "stroke": "up",
-        "zone": "upper",
+        "zone": "above",
         "divergence": false
+      }
+    },
+    "rs": 97
+  },
+  "sources": [
+    {
+      "title": "Yahoo Finance: ANET",
+      "url": "https://finance.yahoo.com/quote/ANET/"
+    },
+    {
+      "title": "SEC 10-Q(2026-09-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000254/"
+    },
+    {
+      "title": "Arista Networks (ANET) Dips More Than Broader Market: What You Should Know",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/arista-networks-anet-dips-more-214504756.html"
+    },
+    {
+      "title": "Bad Timing for Meta: Its AI Chief Says AI Will Beat Humans “at Building Businesses” Before Zuckerberg Testifies",
+      "url": "https://finance.yahoo.com/technology/ai/articles/bad-timing-meta-ai-chief-212027146.html"
+    },
+    {
+      "title": "Arista (ANET) Stock Could Be 29% Above Fair Value On Cash Flow",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/arista-anet-stock-could-29-210825085.html"
+    }
+  ],
+  "earnings": "最近一期为 2026 年 11 月 4 日申报的 10-Q,报告期 2026 年 7 月 1 日至 9 月 30 日,为单季数据,币种美元。营收 36.58 亿,上年同期 23.08 亿,同比增长 58.5%。毛利 23.26 亿,上年同期 14.90 亿,同比增长 56.1%。净利润 15.60 亿,上年同期 8.53 亿,同比增长 82.9%。摊薄每股收益 1.22 美元,上年同期 0.67 美元,同比增长 82.1%。利润增速明显快于营收增速,说明这一季经营杠杆在释放,盈利能力同比改善。",
+  "news": "12 月 31 日有三条相关标题。Zacks 称 ANET 当日跌幅大于大盘,只是单日表现的线索。Simply Wall St. 的标题称,按现金流估算,股价可能高出公允价值 29%,这是该机构基于自身模型的看法,未经核实,但提示市场对估值存在分歧。TIKR 一条讲的是 Meta 的 AI 话题,与 Arista 没有直接关系。一般认为大型云厂商的 AI 投入与数据中心网络需求相关,但这条标题本身并不提供 Arista 的具体信息。",
+  "risks": "第一是估值风险:外部现金流估值观点认为股价偏高,股价又处于 52 周区间 92 分位、距高点仅 4.3%,一旦增长预期松动,回撤可能被放大。第二是需求集中:按一般认识,公司收入较依赖少数大型云和 AI 数据中心客户,这些客户资本开支的节奏变化会直接影响订单。第三是高基数:单季营收同比已达 58.5%,后续增速放缓可能引发估值重估。第四是短线:近 20 日已涨 14.65%,12 月 31 日当天又跑输大盘,需留意冲高回落。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0001596532",
+    "entity": "Arista Networks, Inc.",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-11-04",
+      "accession": "0001596532-26-000254",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 3657600000,
+          "prev": 2308300000
+        },
+        "net_income": {
+          "value": 1560400000,
+          "prev": 853000000
+        },
+        "eps_diluted": {
+          "value": 1.22,
+          "prev": 0.67
+        },
+        "gross_profit": {
+          "value": 2325700000,
+          "prev": 1490200000
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-02-17",
+      "accession": "0001596532-26-000013",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 9005700000,
+          "prev": 7003100000
+        },
+        "net_income": {
+          "value": 3511400000,
+          "prev": 2852100000
+        },
+        "eps_diluted": {
+          "value": 2.75,
+          "prev": 2.23
+        },
+        "gross_profit": {
+          "value": 5768700000,
+          "prev": 4491300000
+        },
+        "operating_cash_flow": {
+          "value": 4371900000,
+          "prev": 3708200000
+        },
+        "assets": {
+          "value": 19448600000,
+          "prev": 14043900000
+        },
+        "liabilities": {
+          "value": 7078100000,
+          "prev": 4049100000
+        },
+        "equity": {
+          "value": 12370500000,
+          "prev": 9994800000
+        }
       }
     }
   },
   "fundamentals": {
-    "quality": "截至 2026-09-30 的 10-Q 显示营收 94.02 亿美元、净利润 37.96 亿美元、EPS 2.98,净利润占营收的比重较高,反映较强的盈利质量。事实包没有现金流、毛利率和增速数据,无法做更全面的质量评估。",
-    "catalysts": "潜在催化来自 AI 与数据中心投资周期的行业背景(新闻标题线索),以及下一次财报能否超出市场预期。标题同时提示管理层预期增速放缓,催化方向存在双向不确定性。",
-    "verdict": "已披露的盈利规模和每股收益显示基本面扎实,但缺少增速与估值数据,无法判断当前股价是否已充分反映这些基本面。结合新闻对预期偏高的提示,基本面对股价的支撑偏中性偏正面。"
+    "quality": "截至 2026 年 9 月 30 日的单季,毛利 23.26 亿,营收 36.58 亿;净利润同比增长 82.9%,快于营收的 58.5%,反映出较强的盈利质量与经营杠杆。",
+    "catalysts": "按一般认识,AI 数据中心网络建设与大型云客户的资本开支是主要驱动;本期单季营收同比增长 58.5%,与这一背景一致。下一份季度财报是否延续高增长,将是关键观察点。",
+    "verdict": "单季财报显示营收和利润同比高速增长,基本面支持偏多判断;但缺少估值数据,外部观点又提示可能高估,宜视为高质量、高预期的标的。"
   }
 }

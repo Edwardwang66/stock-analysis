@@ -1,26 +1,46 @@
 {
   "symbol": "US:BSIN",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "中性",
-  "thesis": "偏多的一面在于,SuperTrend(10,3) 约 19 个交易日前已翻为多头,近 20 日收益为 5.83%,缠论近似显示当前处于上行笔,TD9 只数到上行2,短线还没有进入衰竭区;新闻标题提到氦气工厂按计划推进,这可能是公司的潜在看点。偏空的一面在于,最新价 1.09 仍低于 20 日均线 1.144、50 日均线 1.2232 和 200 日均线 1.1866,近 60 日下跌 23.24%,中期弱势还没有扭转;52 周位置为距高点回撤 -34.7%、处于区间 43 分位,属于中低位;缠论上行笔位于中枢内部且已有背驰迹象,说明这轮反弹的力度可能在减弱,能否突破中枢还要观察。事实包没有提供技术评分,因此无法据此给出排序参考。",
-  "earnings": "最近一期为截至 2026-09-30 的 10-Q:营收 569.40 万美元,净利润 -896.00 万美元,EPS 为 -0.18。亏损规模超过当期营收,说明公司仍处于投入期,尚未实现盈利,经营现金和融资安排可能是关注重点。事实包没有提供上年同期或上一季度数据,因此无法判断增速和趋势。",
-  "news": "近端标题中,Motley Fool 的《Big Sky Industrial Q3: Helium Plant on Schedule》提到三季度氦气工厂按计划推进。从标题看,这可能对应本股票,但事实包没有直接确认名称对应关系。若该项目属实且如期投产,可能成为收入结构变化的线索。InvestorsHub 的标题把公司描述为有望受益于全球氦气供应紧张的近端生产商,看好后市的措辞带有明显的推介色彩,应当谨慎看待。ACCESS Newswire 关于 New to The Street 节目的标题列出的公司中并未出现本股,与其关联度不明。以上均为标题线索,并未经过核实。",
-  "risks": "一是公司仍处于亏损状态,单季净亏损超过营收,若氦气项目延期或超支,可能需要再融资,从而带来股权稀释压力;二是股价处于低价区间且明显低于各条中长期均线,低价股的波动和流动性风险较高,若继续走弱,还可能面临交易所最低股价合规方面的压力;三是缠论背驰迹象与中枢内部位置提示反弹可能受阻,SuperTrend 多头信号存在再次翻转的可能;四是部分新闻来源偏推介性质,情绪驱动的波动可能放大。 本文仅信息参考,非投资建议。",
-  "view": "中性:SuperTrend 翻多、TD9 仅上行2,短线反弹仍在延续,但股价低于全部主要均线、52 周处于 43 分位且缠论出现背驰迹象,加上财报持续亏损,看多的依据仍取决于氦气项目能否兑现,目前宜继续观察。",
+  "thesis": "偏多的一面:截至 2026 年 12 月 31 日收盘,SuperTrend 仍为多头,已持续 21 根;截至 2026-09-30 的单季营收同比增长 12.5%;近期新闻标题均指向氦气工厂按计划推进,短期题材尚在。偏空的一面:收盘价 1.13 低于 20 日均线 1.14、50 日均线 1.21 和 200 日均线 1.19,近 20 日下跌 10.32%,近 60 日下跌 22.07%;单季仍为净亏损,且亏损额同比扩大。技术评分为 -10,属中性区间,RSI 为 49.1,相对强度为 46,都没有给出明确方向。方法论上,TD9 为上行第 1 根,刚开始计数,没有短线衰竭提示。52 周位置距高点回撤 32.3%,处于区间 47 分位,位置居中。缠论最近一笔为下行笔,收盘价位于中枢内部,没有显著背驰,结构仍在震荡整理之中。",
+  "view": "中性:截至 2026 年 12 月 31 日收盘,SuperTrend 仍为多头,但价格已跌破主要均线,缠论处于下行笔、位于中枢内部,TD9 仅为上行第 1 根,52 周位置在 47 分位居中;基本面上营收增长,但亏损扩大,方向需要等待氦气项目进展的验证。",
+  "methodology": {
+    "td9": "上行1",
+    "week52": "距高 -32.3% · 47分位",
+    "supertrend": "多头·已 21 根",
+    "chan": "下行笔，位于中枢内部，无显著背驰",
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 1
+      },
+      "week52": {
+        "from_high_pct": -32.3,
+        "percentile": 47
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 21
+      },
+      "chan": {
+        "stroke": "down",
+        "zone": "inside",
+        "divergence": false
+      }
+    },
+    "rs": 46
+  },
   "sources": [
     {
-      "title": "Yahoo Finance chart: BSIN",
-      "url": "https://finance.yahoo.com/quote/BSIN/chart/"
+      "title": "Yahoo Finance: BSIN",
+      "url": "https://finance.yahoo.com/quote/BSIN/"
     },
     {
-      "title": "Yahoo Finance search/news: BSIN",
-      "url": "https://finance.yahoo.com/quote/BSIN/news/"
-    },
-    {
-      "title": "SEC companyfacts CIK0000101594",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000101594.json"
+      "title": "SEC 10-Q(2026-09-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/101594/000143774926036207/"
     },
     {
       "title": "Big Sky Industrial Q3: Helium Plant on Schedule",
@@ -29,36 +49,84 @@
     {
       "title": "New to The Street Show #786 Premieres Tonight on Bloomberg Television with SafeSpace Global, Roadzen, CleanGo Innovations and The Metals Company",
       "url": "https://finance.yahoo.com/technology/ai/articles/street-show-786-premieres-tonight-153000703.html"
+    },
+    {
+      "title": "This near-term helium producer is ready to rise above the global supply crunch",
+      "url": "https://finance.yahoo.com/markets/commodities/articles/near-term-helium-producer-ready-115900266.html"
     }
   ],
-  "methodology": {
-    "td9": "上行2",
-    "week52": "距高 -34.7% · 43分位",
-    "supertrend": "多头·约 19 个交易日前翻转",
-    "chan": "上行笔，位于中枢内部，有背驰迹象",
-    "data": {
-      "td9": {
-        "dir": "up",
-        "count": 2
-      },
-      "week52": {
-        "from_high_pct": -34.7,
-        "percentile": 43
-      },
-      "supertrend": {
-        "dir": "up",
-        "flip_bars": 19
-      },
-      "chan": {
-        "stroke": "up",
-        "zone": "inside",
-        "divergence": true
+  "earnings": "最近一期为 2026 年 11 月 10 日提交的 10-Q,覆盖 2026-07-01 至 2026-09-30 这一单季,币种为美元。该季营收 195.50 万美元,上年同期为 173.80 万美元,同比增长 12.5%。净利润为 -349.60 万美元,上年同期为 -334.10 万美元,亏损额略有扩大。摊薄每股收益为 -0.07 美元,上年同期为 -0.1 美元。营收规模很小,还不足以覆盖亏损,公司整体仍处在投入期;收入端的增长尚未转化为盈利改善。",
+  "news": "12 月 27 日 Motley Fool 的标题称公司第三季度氦气工厂进度符合计划,这是与公司直接相关的经营线索,但仅凭标题无法核实具体进度。12 月 15 日 InvestorsHub 的标题把公司描述为有望受益于全球氦气供应紧张的近期生产商,措辞偏宣传性质,应谨慎看待。12 月 26 日 ACCESS Newswire 关于 New to The Street 节目的标题,列出的是其他公司,看不出与本公司有直接关联。",
+  "risks": "第一是项目执行风险:公司的叙事高度依赖氦气工厂按期投产,一旦延期或产量、成本不及预期,当前营收体量难以支撑估值。第二是持续亏损与融资风险:单季净亏损 349.60 万美元且同比扩大,而每股亏损反而收窄,这可能意味着股本有所扩大(这是推断,未经核实),后续若继续靠股权融资,存在进一步摊薄的可能。第三是低价股风险:股价在 1 美元附近,一般而言这类股票波动大、流动性弱,若长期跌破 1 美元还可能面临交易所的上市合规问题。第四是题材风险:部分新闻带有宣传色彩,氦气价格与供需的预期也可能变化。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0000101594",
+    "entity": "BIG SKY INDUSTRIAL INC.",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-11-10",
+      "accession": "0001437749-26-036207",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 1955000,
+          "prev": 1738000
+        },
+        "net_income": {
+          "value": -3496000,
+          "prev": -3341000
+        },
+        "eps_diluted": {
+          "value": -0.07,
+          "prev": -0.1
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-03-13",
+      "accession": "0001437749-26-008057",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 7353000,
+          "prev": 20619000
+        },
+        "net_income": {
+          "value": -14374000,
+          "prev": -25633000
+        },
+        "eps_diluted": {
+          "value": -0.43,
+          "prev": -0.96
+        },
+        "operating_cash_flow": {
+          "value": -7138000,
+          "prev": 4587000
+        },
+        "assets": {
+          "value": 40630000,
+          "prev": 49667000
+        },
+        "liabilities": {
+          "value": 16435000,
+          "prev": 25466000
+        },
+        "equity": {
+          "value": 24195000,
+          "prev": 24201000
+        }
       }
     }
   },
   "fundamentals": {
-    "quality": "截至 2026-09-30 的 10-Q 显示,营收 569.40 万美元,净亏损 896.00 万美元,EPS 为 -0.18,盈利质量偏弱,公司仍处于项目投入阶段,尚未形成稳定的利润来源。",
-    "catalysts": "新闻标题提到氦气工厂按计划推进,如果项目如期投产,可能成为营收结构改善的催化因素;但事实包中没有投产时间或产能数据,无法量化其影响。",
-    "verdict": "基本面处于亏损的投入期,能否改善主要取决于氦气项目的落地进度,现有数据不足以支持明确的多空判断,倾向中性。"
+    "quality": "截至 2026-09-30 的单季营收为 195.50 万美元,同比增长 12.5%;净亏损为 349.60 万美元,上年同期为 334.10 万美元;摊薄每股收益从 -0.1 美元变为 -0.07 美元。收入规模小、尚未盈利,盈利质量较弱,属于典型的项目开发期公司。",
+    "catalysts": "潜在催化在于氦气工厂按计划推进并开始贡献收入,新闻标题对此有所提及,但尚待公司披露加以核实。",
+    "verdict": "基本面处于早期投入阶段,营收在增长但亏损未见收窄,能否改善取决于氦气项目的落地情况,目前的依据不足以形成明确的多空判断。"
   }
 }

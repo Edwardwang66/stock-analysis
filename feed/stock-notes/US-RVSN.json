@@ -1,22 +1,46 @@
 {
   "symbol": "US:RVSN",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "看空",
-  "thesis": "空方逻辑占主导：最新价 1.02 远低于 20 日均线 1.4436、50 日均线 2.0739 和 200 日均线 4.5851，均线呈空头排列；近 20 日跌 37.8%，近 60 日跌 70.04%；52 周位置为距高点 -99.7%、处于 0 分位，即贴着一年来的最低区域；SuperTrend 为空头，约 78 个交易日前翻转后一直未转向；缠论近似为下行笔，接近中枢下沿，暂未见明显的 MACD 面积背驰，说明下跌动能还没有出现减弱迹象。多方能找到的支撑主要是两点：一是 TD9 当前为下行 5，还没到 7 及以上的衰竭区间，但若继续下跌，计数接近衰竭区后可能出现技术性反抽；二是公司公告通过降本和裁员把现金跑道延长至 2028 年，若属实，可以暂时缓解市场对短期融资压力的担忧。本次事实包没有提供技术评分。",
-  "earnings": "本次事实包没有取得 Rail Vision 的 SEC 财报数字，无法摘录收入、亏损或现金等指标，也无法据此核对新闻中关于现金跑道的说法。",
-  "news": "近端三条标题都指向同一事件：公司宣布成本削减和人员重组计划，标题称目的是把现金跑道延长到 2028 年，并聚焦战略性商业机会；Barchart 的标题提到公司裁减了数十个岗位，并讨论如何应对该股。这类动作通常意味着公司优先保存现金，而不是扩张业务。它对融资压力可能是正面信号，但也可能反映商业化进展慢于预期。以上只是基于标题的线索，具体裁员规模、节省金额和现金余额都需要以公司正式披露为准。",
-  "risks": "最直接的风险是趋势本身：价格贴近 52 周低点，均线和 SuperTrend 都是空头，缠论下行笔也没有出现背驰，继续下探的可能性不能排除。其次是低价小市值股常见的融资和稀释风险：如果降本未能如期延长现金跑道，公司可能需要增发融资。第三，裁员可能拖慢铁路视觉检测产品的研发和商业落地。此外，股价已接近 1 美元，如果长期低于该水平，美股交易所的上市合规问题可能成为额外压力，这是对美股规则的一般性认识，并非来自当日数据。 本文仅信息参考,非投资建议。",
-  "view": "看空：价格低于全部均线、处在 52 周 0 分位，SuperTrend 空头且下行笔未见背驰，TD9 下行 5 尚未进入衰竭区，降本延长现金跑道的消息暂不足以扭转弱势，需要等待背驰或趋势翻转信号再重新评估。",
+  "thesis": "看空一面占主导。截至 2026 年 12 月 31 日收盘，Rail Vision 收于 0.95,低于 20 日均线 1.36、50 日均线 2.0 和 200 日均线 4.51,呈完整空头排列。近 20 日下跌 45.81%,近 60 日下跌 73.32%。技术评分 -65,属于强烈看空区间。方法论上，SuperTrend 处于空头且已持续 82 根;52 周位置距高点 -99.7%,处于区间 0 分位，即贴着一年低点;缠论最近一笔为下行笔，收盘位于最近中枢下方，两笔之间没有显著背驰，看不到下跌动能减弱的结构迹象。多头可以依托的只有两点：一是 TD9 下行计数已到 7,RSI14 为 22.7 处于超卖区域，短线存在下跌衰竭、技术性反弹的可能，但这不代表趋势反转;二是公司 12 月宣布削减成本，称要把现金跑道延长到 2028 年，同时 2025 全年毛利和营收有所增长、亏损明显收窄。",
+  "view": "看空：截至 2026 年 12 月 31 日收盘，均线、SuperTrend、缠论结构和 52 周位置都指向下行趋势未改，降本裁员消息也未能扭转跌势;TD9 下行计数到 7 叠加深度超卖，只提示短线可能出现衰竭式反弹，不足以改变整体偏空的判断。",
+  "methodology": {
+    "td9": "下行7(防衰竭)",
+    "week52": "距高 -99.7% · 0分位",
+    "supertrend": "空头·已 82 根",
+    "chan": "下行笔，在最近中枢下方，无显著背驰",
+    "data": {
+      "td9": {
+        "dir": "down",
+        "count": 7
+      },
+      "week52": {
+        "from_high_pct": -99.7,
+        "percentile": 0
+      },
+      "supertrend": {
+        "dir": "down",
+        "flip_bars": 82
+      },
+      "chan": {
+        "stroke": "down",
+        "zone": "below",
+        "divergence": false
+      }
+    },
+    "rs": 1
+  },
   "sources": [
     {
-      "title": "Yahoo Finance chart: RVSN",
-      "url": "https://finance.yahoo.com/quote/RVSN/chart/"
+      "title": "Yahoo Finance: RVSN",
+      "url": "https://finance.yahoo.com/quote/RVSN/"
     },
     {
-      "title": "Yahoo Finance search/news: RVSN",
-      "url": "https://finance.yahoo.com/quote/RVSN/news/"
+      "title": "SEC 20-F(2025-12-31)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1743905/000149315226014134/"
     },
     {
       "title": "Rail Vision Layoffs: How to Play RVSN Stock as Company Cuts Dozens of Jobs",
@@ -25,31 +49,84 @@
     {
       "title": "Rail Vision Announces Cost Reduction and Workforce Restructuring Plan to Extend Cash Runway Into 2028",
       "url": "https://finance.yahoo.com/markets/stocks/articles/rail-vision-announces-cost-reduction-133956714.html"
+    },
+    {
+      "title": "Rail Vision Implements Strategic Optimization Plan to Reduce Operating Costs, Extend Cash Runway Deep into 2028 and Focus on Strategic Commercial Opportunities",
+      "url": "https://finance.yahoo.com/technology/ai/articles/rail-vision-implements-strategic-optimization-130500124.html"
     }
   ],
-  "methodology": {
-    "td9": "下行5",
-    "week52": "距高 -99.7% · 0分位",
-    "supertrend": "空头·约 78 个交易日前翻转",
-    "chan": "下行笔，接近中枢下沿，暂未见明显 MACD 面积背驰",
-    "data": {
-      "td9": {
-        "dir": "down",
-        "count": 5
-      },
-      "week52": {
-        "from_high_pct": -99.7,
-        "percentile": 0
-      },
-      "supertrend": {
-        "dir": "down",
-        "flip_bars": 78
-      },
-      "chan": {
-        "stroke": "down",
-        "zone": "lower",
-        "divergence": false
+  "earnings": "本次取得的最近一期财报是 2026 年 3 月 31 日提交的 20-F 年报，报告期为 2025 年 1 月 1 日至 12 月 31 日全年，币种美元。距 12 月 31 日这个时点已过去较久，不能反映 2026 年的经营情况。2025 全年营收 148.70 万美元，上年为 130.00 万美元，同比增长 14.4%。毛利 55.20 万美元，上年为 45.00 万美元，同比增长 22.7%。净亏损 1110.00 万美元，上年净亏损 3070.80 万美元，亏损幅度明显收窄。从量级看，公司营收规模仍很小，全年亏损是营收的数倍，依然处在依赖现金储备支撑运营的早期商业化阶段。",
+  "news": "近期新闻都围绕降本和裁员。2026 年 12 月 17 日，GlobeNewswire 和 InvestorsHub 的标题显示，公司宣布成本削减与人员重组计划，目标是降低运营成本、把现金跑道延长到 2028 年，并聚焦战略性商业机会。12 月 28 日 Barchart 的标题提到公司裁减了数十个岗位，并讨论如何应对这只股票。这些标题只是事件线索。可能的含义有两层：一方面，管理层在主动压缩开支、优先保住现金，有助于降低短期融资压力;另一方面，裁员通常说明商业化进展慢于预期，收缩研发或销售人力也可能拖慢后续的营收增长。股价在消息前后继续大幅下跌，显示市场整体更偏向后一种解读。",
+  "risks": "第一是持续亏损下的现金与融资风险：降本计划能否真的把现金跑道撑到 2028 年尚待验证，如果仍需股权融资，在股价不足 1 美元的位置可能造成明显稀释。第二是交易所合规风险：收盘价已跌到 0.95,若长期低于 1 美元，可能面临纳斯达克最低股价要求，进而引发反向拆股等操作。第三是商业化风险：营收规模很小，裁员和收缩之后，铁路障碍物检测产品的落地节奏可能进一步放缓。第四是技术面风险：各项趋势指标一致向下且无背驰，下跌惯性仍在。另外，此类低价小盘股波动极大，超卖后的反弹可能来得快、去得也快。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0001743905",
+    "entity": "Rail Vision Ltd.",
+    "latest": {
+      "form": "20-F",
+      "filed": "2026-03-31",
+      "accession": "0001493152-26-014134",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 1487000,
+          "prev": 1300000
+        },
+        "net_income": {
+          "value": -11100000,
+          "prev": -30708000
+        },
+        "gross_profit": {
+          "value": 552000,
+          "prev": 450000
+        }
+      }
+    },
+    "annual": {
+      "form": "20-F",
+      "filed": "2026-03-31",
+      "accession": "0001493152-26-014134",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 1487000,
+          "prev": 1300000
+        },
+        "net_income": {
+          "value": -11100000,
+          "prev": -30708000
+        },
+        "gross_profit": {
+          "value": 552000,
+          "prev": 450000
+        },
+        "operating_cash_flow": {
+          "value": -9122000,
+          "prev": -9682000
+        },
+        "assets": {
+          "value": 22543000,
+          "prev": 20597000
+        },
+        "liabilities": {
+          "value": 2209000,
+          "prev": 2895000
+        },
+        "equity": {
+          "value": 20334000,
+          "prev": 17702000
+        }
       }
     }
+  },
+  "fundamentals": {
+    "quality": "根据 2025 全年 20-F,营收 148.70 万美元，同比增长 14.4%;毛利 55.20 万美元，同比增长 22.7%,毛利增速快于营收，毛利率有所改善。但净亏损 1110.00 万美元，远超营收规模，盈利质量很弱，经营仍依赖现金储备，属于早期商业化阶段的高风险公司。",
+    "catalysts": "潜在催化剂包括：2026 年 12 月公布的降本与重组计划的执行效果，以及现金跑道能否如公司所称延长到 2028 年;是否拿到新的商业订单或合作，验证公司所说的聚焦战略性商业机会;下一份年报披露的 2026 年营收与亏损变化。",
+    "verdict": "营收和毛利保持增长、亏损收窄是边际改善，但营收体量过小、亏损仍重，再加上 12 月的裁员降本，说明公司处在以保现金为先的收缩阶段。基本面暂时不足以支撑扭转技术面的下行趋势，整体偏空。"
   }
 }

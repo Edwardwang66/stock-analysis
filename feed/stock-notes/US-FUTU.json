@@ -1,22 +1,46 @@
 {
   "symbol": "US:FUTU",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "看空",
-  "thesis": "空方逻辑占主导：最新价 86.61 位于 20 日均线 90.2305、50 日均线 93.7114 和 200 日均线 112.8168 之下，呈空头排列；近 20 日收益 -5.16%，近 60 日收益 -15.23%；SuperTrend(10,3) 为空头，约 61 个交易日前翻转，下行趋势已持续较长时间；52 周位置距高点 -54.3%，处于 6 分位，接近一年区间底部。多方的看点主要来自技术面的边际信号：缠论近似显示当前为下行笔，接近中枢下沿且有背驰迹象，说明下跌动能可能在减弱；TD9 当前为下行 2，尚未进入 7 以上的衰竭区，短线还谈不上超卖衰竭信号。事实包本次未提供技术评分。",
-  "earnings": "本次事实包没有取得 FUTU 最近一期的 SEC 财报数字，因此无法摘录营收、利润或现金流等数据，也无法据此判断基本面趋势。按一般认识，该公司作为在美上市的外国发行人，财报节奏和表格类型与美国本土公司不同，这可能是数据缺失的原因之一，但这并非来自当日数据。",
-  "news": "近端有三条标题线索：Investing.com 的《4 unfairly beaten-down stocks that could rebound in 2027》将一批被认为跌幅过度的股票列为可能反弹的对象，标题未显示 FUTU 是否在列，即便在列也只代表个别作者看好后市的观点；Insider Monkey 关于 Archegos Capital Management 崩盘后五家公司去向的文章，属于回顾性内容，与 FUTU 的直接关联无法从标题确认；Simply Wall St. 关于高利率重塑嘉信理财等「现金停泊」类标的的文章，涉及券商利息收入这一行业主题，对同为券商平台的 FUTU 可能有间接参考意义。以上均为未经核实的标题线索，不构成对公司的具体事件判断。",
-  "risks": "最直接的风险是趋势惯性：价格低于三条均线且 SuperTrend 空头已维持约 61 个交易日，接近 52 周低位并不等于见底，缠论背驰迹象只是近似信号，可能失效后继续下破中枢下沿。基本面方面，本次缺少财报数据，无法验证下跌是否有业绩支撑或背离，信息盲区较大。按一般认识，FUTU 作为面向华人投资者的线上券商，对交易活跃度、利率环境以及跨境监管政策较为敏感，这些因素的变化可能放大股价波动，但这属于一般性认识而非当日数据。 本文仅信息参考,非投资建议。",
-  "view": "看空：价格处于全部均线之下、SuperTrend 空头延续、52 周位置仅 6 分位，趋势仍偏弱，TD9 下行 2 尚未到衰竭区，缠论接近中枢下沿的背驰迹象是唯一值得跟踪的转折线索，在缺少财报数据的情况下暂以趋势为主要判断依据。",
+  "thesis": "看空一面:截至 2026 年 12 月 31 日收盘,富途报 87.29 美元,低于 20 日均线 89.61、50 日均线 92.97 和 200 日均线 112.2,近 20 日下跌 6.0%,近 60 日下跌 22.9%。技术评分为 -50,落在看空区间的下沿。SuperTrend 为空头且已持续 76 根日线。52 周位置距高点回撤 -53.9%,处于区间约 6 分位,接近一年低位。看多一面:最近一期 2025 全年财报显示收入与净利润大幅增长,基本面与股价走势明显背离。缠论最近一笔为上行笔,但收盘仍在最近中枢下方,两笔之间无显著背驰,说明短线有反弹,结构上尚未修复。TD9 为下行计数 4,还没进入 7 至 9 的衰竭区间,暂不构成短线见底提示。RSI14 为 41.9,也没有到超卖极端。",
+  "view": "看空:截至 2026 年 12 月 31 日收盘,技术面处于长期空头趋势且接近 52 周低位,尽管 2025 全年财报增长强劲,短期内在 SuperTrend 翻多或股价收复中枢之前,倾向谨慎看待。",
+  "methodology": {
+    "td9": "下行4",
+    "week52": "距高 -53.9% · 6分位",
+    "supertrend": "空头·已 76 根",
+    "chan": "上行笔，在最近中枢下方，无显著背驰",
+    "data": {
+      "td9": {
+        "dir": "down",
+        "count": 4
+      },
+      "week52": {
+        "from_high_pct": -53.9,
+        "percentile": 6
+      },
+      "supertrend": {
+        "dir": "down",
+        "flip_bars": 76
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "below",
+        "divergence": false
+      }
+    },
+    "rs": 4
+  },
   "sources": [
     {
-      "title": "Yahoo Finance chart: FUTU",
-      "url": "https://finance.yahoo.com/quote/FUTU/chart/"
+      "title": "Yahoo Finance: FUTU",
+      "url": "https://finance.yahoo.com/quote/FUTU/"
     },
     {
-      "title": "Yahoo Finance search/news: FUTU",
-      "url": "https://finance.yahoo.com/quote/FUTU/news/"
+      "title": "SEC 20-F(2025-12-31)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1754581/000110465926043451/"
     },
     {
       "title": "4 unfairly beaten-down stocks that could rebound in 2027",
@@ -25,31 +49,84 @@
     {
       "title": "What Became of These 5 Companies After the Collapse of Archegos Capital Management?",
       "url": "https://finance.yahoo.com/markets/stocks/articles/became-5-companies-collapse-archegos-214402894.html"
+    },
+    {
+      "title": "Higher Rates Are Reshaping Charles Schwab Stock And Other Cash Parking Plays",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/higher-rates-reshaping-charles-schwab-180954674.html"
     }
   ],
-  "methodology": {
-    "td9": "下行2",
-    "week52": "距高 -54.3% · 6分位",
-    "supertrend": "空头·约 61 个交易日前翻转",
-    "chan": "下行笔，接近中枢下沿，有背驰迹象",
-    "data": {
-      "td9": {
-        "dir": "down",
-        "count": 2
-      },
-      "week52": {
-        "from_high_pct": -54.3,
-        "percentile": 6
-      },
-      "supertrend": {
-        "dir": "down",
-        "flip_bars": 61
-      },
-      "chan": {
-        "stroke": "down",
-        "zone": "lower",
-        "divergence": true
+  "earnings": "最近一期财报为 2026 年 4 月 15 日提交的 20-F 年报,报告期为 2025 年 1 月 1 日至 12 月 31 日全年,币种为港元。全年收入 228.47 亿港元,上年同期 135.90 亿港元,同比增长 68.1%。毛利 199.05 亿港元,上年同期 111.45 亿港元,同比增长 78.6%。净利润 113.38 亿港元,上年同期 54.43 亿港元,同比增长 108.3%。利润增速明显快于收入增速,说明 2025 年经营杠杆释放充分。需要注意,这是全年数据,不代表最近一个季度,且距 2026 年底已有相当时间,无法反映 2026 年的经营变化。",
+  "news": "近期新闻线索有限,且与公司本身的直接关联不明确。2026 年 12 月 29 日 Investing.com 有一篇关于「2027 年可能反弹的四只被错杀股票」的文章,仅从标题无法确认富途是否在列;若在列,说明部分市场观点认为其跌幅过度、存在逢低布局的机会。2026 年 12 月 22 日 Insider Monkey 一篇回顾 Archegos 爆仓后五家公司去向的文章,标题未显示与富途的具体关系。2026 年 12 月 19 日 Simply Wall St. 讨论高利率对嘉信理财等「现金停泊」类券商的影响,可作为观察利率环境对券商利息收入影响的行业背景。以上均为标题线索,未经核实。",
+  "risks": "一是趋势风险:SuperTrend 空头已持续 76 根,股价低于全部主要均线,技术评分 -50,弱势趋势可能延续,上行笔若在中枢下方受阻,可能再创新低。二是业绩时效与基数风险:可得的财报是 2025 全年数据,同比高增长建立在较低基数之上,2026 年若交易活跃度回落,增速可能明显放缓,而本次没有取得更新的季度数据来验证。三是公司特有的监管风险:作为以港股、美股及中国内地背景客户为主的跨境互联网券商,跨境展业合规与监管政策变化一直是市场对其估值的核心顾虑之一,这是一般性认识,并非来自当日数据。四是收入对港美股交易量和利率环境较为敏感,行业新闻提示利率变化正在影响券商的利息类收入。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0001754581",
+    "entity": "Futu Holdings Ltd",
+    "latest": {
+      "form": "20-F",
+      "filed": "2026-04-15",
+      "accession": "0001104659-26-043451",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "HKD",
+      "values": {
+        "revenue": {
+          "value": 22846898000,
+          "prev": 13590125000
+        },
+        "net_income": {
+          "value": 11337721000,
+          "prev": 5443094000
+        },
+        "gross_profit": {
+          "value": 19904543000,
+          "prev": 11144654000
+        }
+      }
+    },
+    "annual": {
+      "form": "20-F",
+      "filed": "2026-04-15",
+      "accession": "0001104659-26-043451",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "HKD",
+      "values": {
+        "revenue": {
+          "value": 22846898000,
+          "prev": 13590125000
+        },
+        "net_income": {
+          "value": 11337721000,
+          "prev": 5443094000
+        },
+        "gross_profit": {
+          "value": 19904543000,
+          "prev": 11144654000
+        },
+        "operating_cash_flow": {
+          "value": 40788133000,
+          "prev": 30996323000
+        },
+        "assets": {
+          "value": 228436876000,
+          "prev": 158756933000
+        },
+        "liabilities": {
+          "value": 188115754000,
+          "prev": 130752472000
+        },
+        "equity": {
+          "value": 40001188000,
+          "prev": 28011241000
+        }
       }
     }
+  },
+  "fundamentals": {
+    "quality": "2025 全年收入 228.47 亿港元,毛利 199.05 亿港元,净利润 113.38 亿港元,利润规模接近收入的一半,盈利质量较高。毛利同比增长 78.6%、净利润同比增长 108.3%,均快于收入 68.1% 的增速,显示规模效应明显。",
+    "catalysts": "潜在催化剂包括:2026 年度财报发布,可验证高增长能否延续;港美股市场交投活跃度回升;技术上缠论上行笔能否推动股价回到中枢内并扭转 SuperTrend 方向。",
+    "verdict": "2025 全年基本面强劲,但数据时效有限,股价已较 52 周高点回撤 53.9%,市场对增长持续性或监管风险定价谨慎。在缺乏最新季度数据与估值可比数据的情况下,基本面支撑与技术面弱势相互抵消。"
   }
 }

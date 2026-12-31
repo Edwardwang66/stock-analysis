@@ -1,55 +1,49 @@
 {
   "symbol": "US:DJD",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "中性",
-  "thesis": "DJD(按新闻标题提示为跟踪道琼斯工业平均指数股息成分的 Invesco ETF)目前多空信号交织。偏多的一面是中期结构仍在:现价 66.9 高于 200 日均线 64.017,近 60 日收益 6.92%,52 周位置为距高 -4.7%、处于 76 分位,仍在区间上部;缠论近似为上行笔,暂未见明显 MACD 面积背驰。偏空的一面是短线动能转弱:现价略低于 20 日均线 67.0003 和 50 日均线 67.1545,近 20 日收益 -0.71%;SuperTrend(10,3) 为空头,约 28 个交易日前翻转;TD9 已计到上行 7,进入短线可能衰竭的区间,但这不代表趋势反转。此外,上行笔位于中枢内部,说明价格仍在震荡区间里,方向尚未明确。本次事实包没有提供技术评分。",
-  "earnings": "本次没有取得 SEC 财报数字。DJD 是 ETF,本身没有公司意义上的营收和利润,它的表现取决于成分股的股息与价格。事实包也没有提供持仓、费率或股息率数据,因此这一部分无法做数字分析。",
-  "news": "近端有三条新闻标题。Trefis 的「Is DIA's Smaller Fall Worth $120,000 Of Gains?」讨论道指 ETF 的回撤与收益取舍,和 DJD 同属道指体系,可作为风格对比的线索。Zacks 的「Should Invesco Dow Jones Industrial Average Dividend ETF (DJD) Be on Your Investing Radar?」属于常规的产品介绍类文章。Zacks 的另一条标题提到道指上涨 1,500 点并与国会控制权变化相关联,这只是标题表述,具体事件和因果关系未经核实。整体看,这些标题偏向介绍和市场情绪,没有涉及该 ETF 本身的实质性变化。",
-  "risks": "第一,TD9 上行 7 叠加 SuperTrend 仍为空头,短线反弹可能在均线附近受阻;现价夹在 20 日与 50 日均线下方,一旦失守,可能向 200 日均线 64.017 方向回落。第二,作为高股息道指成分组合,它对利率变化和价值、成长风格轮动较为敏感;若市场资金偏好转向成长股,它可能相对道指本身跑输。第三,新闻标题中与政治事件相关的上涨叙事若不能兑现,可能引发情绪回落。第四,持仓集中度和费率等信息本次缺失,无法评估。 本文仅信息参考,非投资建议。",
-  "view": "中性:中期仍站在 200 日均线上方且处于 52 周区间 76 分位,但 SuperTrend 为空、TD9 上行 7 提示短线衰竭风险,价格又处于缠论中枢内部,方向有待突破来确认。",
-  "sources": [
-    {
-      "title": "Yahoo Finance chart: DJD",
-      "url": "https://finance.yahoo.com/quote/DJD/chart/"
-    },
-    {
-      "title": "Yahoo Finance search/news: DJD",
-      "url": "https://finance.yahoo.com/quote/DJD/news/"
-    },
-    {
-      "title": "Is DIA's Smaller Fall Worth $120,000 Of Gains?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/dias-smaller-fall-worth-120-182807944.html"
-    },
-    {
-      "title": "Should Invesco Dow Jones Industrial Average Dividend ETF (DJD) Be on Your Investing Radar?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/invesco-dow-jones-industrial-average-102002839.html"
-    }
-  ],
+  "thesis": "截至 12 月 31 日收盘,DJD 收于 66.48,技术评分为 0,处于中性区间,RSI14 为 47.2,同样偏中性。偏多的一面:收盘价仍在 200 日均线 64.07 之上,60 日收益为 5.46%,中期上升结构尚未破坏;52 周位置距高点 -5.3%、处于区间 72 分位,仍在年内偏高区域;缠论最近一笔为上行笔,位于中枢内部且无显著背驰,短线结构在中枢内向上运行;相对强度读数为 61。偏空的一面:收盘价低于 20 日均线 66.91 和 50 日均线 67.18,20 日收益为 -2.19%,短期动能转弱;SuperTrend 处于空头方向且已持续 12 根日线,说明近一段时间的短期趋势偏弱。TD9 当前为下行 1,计数刚刚开始,不构成短线衰竭信号。总体看,中期偏多与短期偏弱相互抵消,方向不明。",
+  "view": "中性:截至 12 月 31 日收盘,DJD 在 200 日均线之上、52 周位置处于 72 分位,但短期均线失守且 SuperTrend 偏空,技术评分为 0,TD9 仅下行 1,缠论在中枢内上行,整体呈中期偏强、短期偏弱的震荡格局。",
   "methodology": {
-    "td9": "上行7(防衰竭)",
-    "week52": "距高 -4.7% · 76分位",
-    "supertrend": "空头·约 28 个交易日前翻转",
-    "chan": "上行笔，位于中枢内部，暂未见明显 MACD 面积背驰",
+    "td9": "下行1",
+    "week52": "距高 -5.3% · 72分位",
+    "supertrend": "空头·已 12 根",
+    "chan": "上行笔，位于中枢内部，无显著背驰",
     "data": {
       "td9": {
-        "dir": "up",
-        "count": 7
+        "dir": "down",
+        "count": 1
       },
       "week52": {
-        "from_high_pct": -4.7,
-        "percentile": 76
+        "from_high_pct": -5.3,
+        "percentile": 72
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 28
+        "flip_bars": 12
       },
       "chan": {
         "stroke": "up",
         "zone": "inside",
         "divergence": false
       }
+    },
+    "rs": 61
+  },
+  "sources": [
+    {
+      "title": "Yahoo Finance: DJD",
+      "url": "https://finance.yahoo.com/quote/DJD/"
+    },
+    {
+      "title": "Is DIA's Smaller Fall Worth $120,000 Of Gains?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/dias-smaller-fall-worth-120-182807944.html"
     }
-  }
+  ],
+  "earnings": "这是一只交易所交易基金(跟踪道琼斯工业平均指数中派息成分股的 ETF),本次没有取得其 SEC 财报数字,因此不做财报层面的摘录与解读。",
+  "news": "本次只有一条相关度有限的新闻线索:Trefis 于 2026 年 12 月 7 日发布的标题为「Is DIA's Smaller Fall Worth $120,000 Of Gains?」的文章,讨论对象是跟踪道琼斯工业平均指数的 DIA,而非 DJD 本身。从标题看,大意是在比较道指类产品在下跌中回撤较小与长期收益之间的取舍,可作为道指成分股整体风格的背景参考,但无法据此推断 DJD 的具体表现,也不能视为已核实的结论。",
+  "risks": "一是短期趋势风险:收盘价已跌破 20 日和 50 日均线,SuperTrend 空头已持续 12 根,若继续走弱,可能向 200 日均线 64.07 一带回落,中期结构将受到考验。二是集中度与风格风险:该基金成分来自道指中的派息股票,成分数量有限且偏向价值和高股息风格,一般而言在利率预期上行或市场偏好成长股时容易相对落后,且个别权重股的波动对净值影响较大。三是缠论层面,目前仍在中枢内部运行,若后续形成下行笔并跌出中枢,震荡格局可能转为偏弱。 本文仅信息参考,非投资建议。"
 }

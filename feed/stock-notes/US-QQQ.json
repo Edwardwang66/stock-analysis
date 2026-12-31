@@ -1,55 +1,57 @@
 {
   "symbol": "US:QQQ",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
-  "stance": "中性",
-  "thesis": "偏多的一面:QQQ 近 20 日上涨 1.74%,现价 669.63 已站上 20 日均线 659.241,短线有修复;缠论近似显示为震荡笔、接近中枢上沿,暂未见明显 MACD 面积背驰;新闻线索也提到 QQQ 资金流居前。偏空的一面:现价仍低于 50 日均线 671.1538 和 200 日均线 689.3647,近 60 日下跌 10.67%,中期趋势偏弱;SuperTrend 仍为空头,约 51 个交易日前翻转后至今未转多;52 周位置距高点 -12.2%,处于 55 分位,属于区间中段的回撤状态。TD9 已计到上行 9,这是短线衰竭的提示,意味着这轮反弹可能需要喘息,但并不代表趋势反转。本次事实包没有提供技术评分。",
-  "earnings": "QQQ 是跟踪指数的 ETF,本次事实包没有 SEC 财报数字,因此没有可摘录的财报数据。从一般认识看,它的基本面取决于成分股(以大型科技股为主)的整体盈利表现,但这一点并非来自当日数据。",
-  "news": "第一条标题称标普 500 与纳斯达克因科技股整体走弱连续第三个交易日下跌,同时美联储会议纪要显示通胀压力仍在,点名 INTC、NVDA 等个股。这暗示短期科技板块情绪承压,利率预期可能偏鹰,对以科技为主的 QQQ 不利。另外两条来自 etf.com:一条称 QQQ 在单日 ETF 资金流中居首,另一条称 Invesco 资金流入 $6.7B,反映资金仍在流入该产品。不过资金流入可能包含交易性或对冲性需求,不必然等于看好后市。以上均为标题线索,未经核实。",
-  "risks": "一是 TD9 上行 9 与均线压力叠加:现价紧贴 50 日均线下方,上方还有 200 日均线 689.3647,同时 SuperTrend 仍为空头,反弹在这一带受阻并回落的可能性较大。二是科技股集中度高,若新闻中提到的科技股连续走弱延续,或通胀与利率预期再度上修,高估值成长股的估值压缩会直接拖累 QQQ。三是缠论近似显示价格接近中枢上沿,如果不能有效突破,容易回到震荡区间内。 本文仅信息参考,非投资建议。",
-  "view": "中性:QQQ 短线站上 20 日均线、出现修复,但仍受 50 日与 200 日均线压制,SuperTrend 为空头,TD9 上行 9 提示短线衰竭,宜等待价格站稳 200 日均线或趋势指标翻多后再提高倾向。",
-  "sources": [
-    {
-      "title": "Yahoo Finance chart: QQQ",
-      "url": "https://finance.yahoo.com/quote/QQQ/chart/"
-    },
-    {
-      "title": "Yahoo Finance search/news: QQQ",
-      "url": "https://finance.yahoo.com/quote/QQQ/news/"
-    },
-    {
-      "title": "S&P 500, Nasdaq Drop For Third Session Amid Broader Tech Weakness, While Fed Minutes Reveal Lingering Inflation —  ANT, UBER, INTC, NVDA, SPCX In Focus",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-nasdaq-drop-third-235120943.html"
-    },
-    {
-      "title": "Daily ETF Flows: QQQ On Top",
-      "url": "https://finance.yahoo.com/markets/options/articles/daily-etf-flows-qqq-top-231536225.html"
-    }
-  ],
+  "stance": "看空",
+  "thesis": "偏空的一面:截至 12 月 31 日收盘,QQQ 收于 662.52,低于 50 日均线 669.08 和 200 日均线 690.01,近 60 日下跌 12.79%。SuperTrend 为空头,已持续 55 根日线,中期下行趋势尚未扭转。十因子技术评分为 -25,落在看空区间。相对强度读数为 34,同样偏弱。偏多或缓冲的一面:收盘价仍站在 20 日均线 659.03 之上,近 20 日仅跌 0.56%,短线跌势明显放缓。RSI14 为 48.9,处于中性。缠论最近一笔为上行笔,收盘价位于最近中枢内部,无显著背驰,说明日线处于中枢震荡修复阶段。TD9 为下行计数 2,未进入 7–9 的衰竭区间。52 周位置距高点回撤 13.2%,处于区间 52 分位,大致在年内区间的中段。",
+  "view": "看空(偏弱震荡):截至 12 月 31 日收盘,QQQ 中期趋势仍由 SuperTrend 空头和长期均线压制主导,技术评分为 -25;但短线跌势已放缓,并在缠论中枢内以上行笔修复,TD9 未见衰竭信号,需观察能否收复 50 日均线 669.08 来确认趋势改善。",
   "methodology": {
-    "td9": "上行9(防衰竭)",
-    "week52": "距高 -12.2% · 55分位",
-    "supertrend": "空头·约 51 个交易日前翻转",
-    "chan": "震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
+    "td9": "下行2",
+    "week52": "距高 -13.2% · 52分位",
+    "supertrend": "空头·已 55 根",
+    "chan": "上行笔，位于中枢内部，无显著背驰",
     "data": {
       "td9": {
-        "dir": "up",
-        "count": 9
+        "dir": "down",
+        "count": 2
       },
       "week52": {
-        "from_high_pct": -12.2,
-        "percentile": 55
+        "from_high_pct": -13.2,
+        "percentile": 52
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 51
+        "flip_bars": 55
       },
       "chan": {
-        "stroke": "range",
-        "zone": "upper",
+        "stroke": "up",
+        "zone": "inside",
         "divergence": false
       }
+    },
+    "rs": 34
+  },
+  "sources": [
+    {
+      "title": "Yahoo Finance: QQQ",
+      "url": "https://finance.yahoo.com/quote/QQQ/"
+    },
+    {
+      "title": "Trump Signs 15-Year U.S. Ban on Chinese Cars, yet BYD and NIO Stocks Show Little Stress",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/trump-signs-15-u-ban-190649589.html"
+    },
+    {
+      "title": "Exchange-Traded Funds Drop as US Equities Fall After Midday",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-drop-us-170159430.html"
+    },
+    {
+      "title": "Can the S&P 500 (SPX) Hit 8,800 in 2027? Here’s Why Evercore Sees Growth Stocks and NVDA Leading",
+      "url": "https://finance.yahoo.com/news/p-500-spx-hit-8-163742007.html"
     }
-  }
+  ],
+  "earnings": "QQQ 是跟踪纳斯达克 100 指数的 ETF,本次没有取得可用的 SEC 财报数字,因此不做财报摘录。其基本面取决于成分股(以大型科技股为主)的整体盈利,这一点属于一般性认识,并非来自当日数据。",
+  "news": "12 月 31 日有三条相关标题。MT Newswires 报道午后美股走低,交易所交易基金随之下跌,这与 QQQ 年末偏弱的走势相符。TipRanks 报道 Evercore 讨论标普 500 在 2027 年能否达到 8,800 点,认为成长股和英伟达可能领涨,属于卖方对后市的乐观看法,对以科技成长股为主的 QQQ 情绪偏正面,但仅是观点,不是已发生的事实。另一条关于美国签署 15 年禁止中国汽车的标题,与 QQQ 的直接关联有限,更多反映中美贸易政策层面的背景。",
+  "risks": "第一,中期趋势仍偏空:价格低于 50 日和 200 日均线,SuperTrend 空头已持续 55 根,若反弹在 50 日均线附近受阻,可能继续中枢下沿震荡或再探低点。第二,集中度风险:QQQ 重仓少数大型科技和半导体股,对龙头个股(如新闻中提及的英伟达)的业绩与估值变化高度敏感。第三,政策风险:中美贸易与科技相关的政策升级可能冲击其中依赖供应链或中国市场的成分股。第四,市场普遍对 2027 年成长股领涨抱有乐观预期,若预期落空,回撤可能放大。 本文仅信息参考,非投资建议。"
 }

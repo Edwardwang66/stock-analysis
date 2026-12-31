@@ -1,65 +1,132 @@
 {
   "symbol": "US:VRSN",
-  "date": "2026-12-30",
+  "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "看多",
-  "thesis": "多头逻辑:趋势结构完整。现价 349.15 位于 20 日均线 330.4995、50 日均线 317.8692 和 200 日均线 288.616 之上,均线呈多头排列。近 20 日收益 9.04%,近 60 日 21.7%,技术评分 80,相对强度 rs 为 92。52 周位置为距高 -0.1%、100 分位,基本处在区间最高点。SuperTrend 为多头,约 106 个交易日前翻转,趋势已延续较长时间。空头逻辑:短线过热迹象在累积。RSI14 已到 70.0;TD9 当前计数为上行 6,离提示短线衰竭的 7–9 区间只差一步;缠论近似显示上行笔接近中枢上沿且有背驰迹象。这意味着上涨动能可能放缓,但并不代表趋势反转。",
-  "earnings": "本次取得的最近一期 SEC 数据来自 10-Q,截至 2026-09-30:收入 130650.00 万美元,净利润 64360.00 万美元。从这组数字看,净利润占收入的比重很高,符合市场对该公司高利润率业务模式的一般认识(这是常识性判断,不是来自当日数据)。数据没有说明这是单季还是累计口径,本次也没有同比数据,因此无法判断增长趋势。EPS 只取得 10-K 截至 2022-12-31 的 6.24,时点过旧,与最新一期收入和利润不可直接比较,参考意义有限。",
-  "news": "近端有三条新闻标题。MT Newswires 的「Top Premarket Gainers」暗示该股可能出现在盘前涨幅榜,与近期的强势走势相呼应。Barchart 的标题讨论 VRSN 是否跑赢科技板块,属于相对表现类评述。Motley Fool 的标题把公司比作互联网的「房东」,每次 .com 续费都要「收租」,强调其域名注册业务的收费属性和持续性,偏正面叙事。以上都只是标题线索,具体内容未经核实。",
-  "risks": "一是短线涨幅集中的风险:股价处于 52 周高点附近,RSI14 为 70.0,TD9 上行 6 即将进入衰竭观察区,缠论接近中枢上沿并有背驰迹象,短期回撤或横盘消化的可能性上升。二是与业务相关的一般性风险(非当日数据):公司收入高度依赖 .com 等域名注册续费,监管或合同条款下的定价安排变化、域名注册量波动,都会直接影响这一「收租」逻辑。三是财报数据不完整:缺少同比与增速信息,基本面能否继续支撑高位股价,本次无法验证。 本文仅信息参考,非投资建议。",
-  "view": "看多:趋势、相对强度和 52 周位置都显示强势,财报利润质量突出,但 TD9 上行 6、RSI14 为 70.0 加上缠论背驰迹象提示短线可能过热,宜留意高位震荡。",
+  "thesis": "看多一面:截至 2026 年 12 月 31 日收盘,Verisign 收于 349.98,高于 20 日均线 333.77、50 日均线 320.57 和 200 日均线 290.26,均线呈多头排列;近 20 日上涨 4.76%,近 60 日上涨 19.41%。技术评分为 80,属强烈看多区间,并进入当日评分 80 及以上的选股清单,相对强度为 93。SuperTrend 为多头,已持续 58 根日线;缠论最近一笔为上行笔,收盘价位于最近中枢上方,两笔之间没有显著背驰,日线结构仍偏强。谨慎一面:TD9 上行计数已到 9,RSI14 为 69.2,接近超买,短线有衰竭风险,但这不代表趋势反转。52 周位置距高点仅 -1.4%,处于 97 分位,股价贴近区间顶部,追高的空间有限。基本面上,最近一季营收增速温和,净利润基本持平,对更高的股价支撑有限。",
+  "view": "看多:截至 2026 年 12 月 31 日收盘,趋势、评分与缠论结构都偏强,但 TD9 上行 9 与贴近 52 周高点提示短线衰竭风险,叠加基本面增长温和与估值偏高的讨论,宜关注回调中趋势能否维持。",
+  "methodology": {
+    "td9": "上行9(防衰竭)",
+    "week52": "距高 -1.4% · 97分位",
+    "supertrend": "多头·已 58 根",
+    "chan": "上行笔，在最近中枢上方，无显著背驰",
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 9
+      },
+      "week52": {
+        "from_high_pct": -1.4,
+        "percentile": 97
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 58
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "above",
+        "divergence": false
+      }
+    },
+    "rs": 93
+  },
   "sources": [
     {
-      "title": "Yahoo Finance chart: VRSN",
-      "url": "https://finance.yahoo.com/quote/VRSN/chart/"
+      "title": "Yahoo Finance: VRSN",
+      "url": "https://finance.yahoo.com/quote/VRSN/"
     },
     {
-      "title": "Yahoo Finance search/news: VRSN",
-      "url": "https://finance.yahoo.com/quote/VRSN/news/"
+      "title": "SEC 10-Q(2026-09-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1014473/000101447326000039/"
     },
     {
-      "title": "SEC companyfacts CIK0001014473",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001014473.json"
+      "title": "VeriSign (VRSN) Stock Looks Rich After A 78% Three Year Run",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/verisign-vrsn-stock-looks-rich-160657187.html"
+    },
+    {
+      "title": "Verisign Insider Sold Shares Worth $343,370, According to a Recent SEC Filing",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/verisign-insider-sold-shares-worth-214657184.html"
     },
     {
       "title": "Top Premarket Gainers",
       "url": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-121555602.html"
-    },
-    {
-      "title": "VeriSign Stock: Is VRSN Outperforming the Technology Sector?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/verisign-stock-vrsn-outperforming-technology-101945697.html"
     }
   ],
-  "methodology": {
-    "td9": "上行6",
-    "week52": "距高 -0.1% · 100分位",
-    "supertrend": "多头·约 106 个交易日前翻转",
-    "chan": "上行笔，接近中枢上沿，有背驰迹象",
-    "rs": 92,
-    "data": {
-      "td9": {
-        "dir": "up",
-        "count": 6
-      },
-      "week52": {
-        "from_high_pct": -0.1,
-        "percentile": 100
-      },
-      "supertrend": {
-        "dir": "up",
-        "flip_bars": 106
-      },
-      "chan": {
-        "stroke": "up",
-        "zone": "upper",
-        "divergence": true
+  "earnings": "最近一期为 2026 年 10 月 22 日提交的 10-Q,报告期为 2026 年 7 月 1 日至 9 月 30 日,是单季数据,币种为美元。该季营收 4.43 亿美元,上年同期为 4.19 亿美元,同比增长 5.7%。净利润 2.13 亿美元,同比 -0.1%,与上年同期基本持平。摊薄每股收益 2.35 美元,上年同期为 2.27 美元,同比增长 3.5%。每股收益增速高于净利润增速,可能与股本减少有关(这是一般性推断,不是本期数据的直接结论)。整体看,这是一份增长温和、盈利稳定的季报,没有显示明显加速。",
+  "news": "近期有三条新闻线索。2026 年 12 月 31 日,Simply Wall St. 的标题称该股在三年上涨 78% 后显得估值偏高,反映部分市场声音开始担忧估值。2026 年 12 月 30 日,MT Newswires 报道一名内部人士减持价值 343,370 美元的股份,金额不大,单独看信号有限。2026 年 12 月 28 日,该股出现在 MT Newswires 的盘前涨幅居前名单中,与近期的强势走势相符。以上仅为标题线索,具体内容未经核实。",
+  "risks": "第一是短线衰竭风险:TD9 上行计数已到 9,RSI14 接近 70,股价贴近 52 周高点,技术上容易出现回调或横盘整理。第二是估值风险:媒体已提示三年大涨后估值偏高,而最近一季营收仅增长 5.7%,净利润同比 -0.1%,基本面增速未必能支撑进一步抬升估值,一旦情绪降温,股价可能向 20 日或 50 日均线回归。第三,近期出现内部人减持,金额虽小,但仍需关注是否会持续。此外,该公司以域名注册业务为核心,其增长在一定程度上取决于注册量与定价政策,这属于一般性认识,并非本期数据。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0001014473",
+    "entity": "VERISIGN INC/CA",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-10-22",
+      "accession": "0001014473-26-000039",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 443000000,
+          "prev": 419100000
+        },
+        "net_income": {
+          "value": 212600000,
+          "prev": 212800000
+        },
+        "eps_diluted": {
+          "value": 2.35,
+          "prev": 2.27
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-02-05",
+      "accession": "0001014473-26-000006",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 1656600000,
+          "prev": 1557400000
+        },
+        "net_income": {
+          "value": 825700000,
+          "prev": 785700000
+        },
+        "eps_diluted": {
+          "value": 8.81,
+          "prev": 8
+        },
+        "operating_cash_flow": {
+          "value": 1091100000,
+          "prev": 902600000
+        },
+        "assets": {
+          "value": 1325900000,
+          "prev": 1406500000
+        },
+        "liabilities": {
+          "value": 3480100000,
+          "prev": 3364400000
+        },
+        "equity": {
+          "value": -2154200000,
+          "prev": -1957900000
+        }
       }
     }
   },
   "fundamentals": {
-    "quality": "截至 2026-09-30 的 10-Q 显示,收入 130650.00 万美元,净利润 64360.00 万美元,净利润占收入的比重很高,盈利质量突出。由于缺少同比数据,增长趋势无法判断;EPS 仅有 2022 年 10-K 的 6.24,时效性不足。",
-    "catalysts": "近端新闻标题集中在盘前涨幅、相对科技板块的表现,以及域名续费「收租」模式的叙事,可能继续吸引市场关注。是否构成实质催化,需要看后续财报与业务数据。",
-    "verdict": "就事实包中的财报数字看,盈利能力强,能为当前的强势趋势提供一定支撑;但缺少增长与估值数据,无法判断高位价格是否已充分反映基本面。"
+    "quality": "最近一季(2026 年 7 月 1 日至 9 月 30 日)营收 4.43 亿美元,同比增长 5.7%;净利润 2.13 亿美元,同比 -0.1%;摊薄每股收益 2.35 美元,同比增长 3.5%。净利润规模接近营收的一半,显示盈利能力较强且稳定,但增长偏温和。",
+    "catalysts": "短期催化主要来自技术面的强势延续以及进入高评分选股清单带来的关注度;下一份季报的营收与盈利增速能否改善,是检验当前股价的关键。",
+    "verdict": "基本面稳健但增长温和,股价强势更多由趋势与情绪驱动,基本面对进一步上涨的支撑一般。"
   }
 }

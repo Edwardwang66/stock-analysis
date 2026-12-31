@@ -1,22 +1,41 @@
 {
   "symbol": "CN:300750",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
-  "stance": "中性",
-  "thesis": "空方逻辑占主导：现价 215.85 低于 50 日均线 223.0928，更远低于 200 日均线 342.415。近 60 日下跌 25.85%，SuperTrend(10,3) 处于空头，约 29 个交易日前翻转。52 周位置为距高点 -54.0%、区间 7 分位，处在年内低位区域，中长期趋势仍然偏弱。多方的依据在短线：现价已站上 20 日均线 206.681，近 20 日小幅上涨 1.43%；缠论近似显示当前为上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰，说明这轮反弹的动能还没有出现衰竭迹象。TD9 当前为上行 1，刚开始计数，短线不存在衰竭提示。本次事实包没有提供技术评分，无法据此排序。综合来看，这是一只空头趋势中的短线反弹股，能否收复 50 日均线、扭转 SuperTrend 方向是关键。",
-  "earnings": "本次没有取得财报数字。该股为 A 股（代码 300750），事实包不包含 SEC 财报数据，因此无法对营收、利润或现金流做出判断。",
-  "news": "近端三条标题都是行业或同业报道，没有针对公司本身的公告。第一条称 NIO 押注 CATL 及特斯拉式电池技术以谋求 2027 年翻身，可视为下游车企对 CATL 电池技术依赖的一条线索。第二条是储能系统市场预测报告，预计到 2035 年市场规模较 2025 年大幅扩张，并把 CATL 列为主要参与者之一，指向储能业务的长期需求空间。第三条是中国充电基础设施与超充电池报告，提到比亚迪运营 7,018 座闪充站，兆瓦级充电和 5C+ 电池正在普及，CATL 同样被列入。这一条既说明快充电池方向的技术机会，也提示竞争对手在快充生态上的布局。这些都是第三方研报式标题，只能作为行业景气的线索，不能当作公司已核实的经营事实。",
-  "risks": "最直接的风险是趋势层面：SuperTrend 仍为空头，现价远低于 200 日均线 342.415，当前上行笔接近中枢上沿，若在 50 日均线 223.0928 附近受阻回落，反弹可能就此结束，股价重回低位震荡。其次，新闻显示比亚迪在快充电池与闪充网络上加速布局，快充技术路线的竞争可能挤压龙头电池厂的份额和议价能力，这是一般性的行业认识，并非来自当日数据。另外，本次缺少财报数字，无法从基本面核实股价大幅回撤的原因，判断主要依赖价格行为，确定性有限。 本文仅信息参考,非投资建议。",
-  "view": "中性：该股处于 SuperTrend 空头、距 52 周高点 -54.0% 的弱势格局，但短线已站上 20 日均线，上行笔尚未见背驰，TD9 仅计至上行 1，宜观察能否有效突破 50 日均线及中枢上沿，再判断反弹能否演变为趋势修复。",
+  "stance": "看空",
+  "thesis": "空方逻辑占主导。截至 2026 年 12 月 31 日收盘，宁德时代收于 214.77,低于 50 日均线 222.98,更远低于 200 日均线 341.5,中长期均线压制明显。近 60 日累计下跌 25.1%,技术评分为 -50,处在看空区间的下沿。SuperTrend 为空头方向，已持续 30 根日线。52 周位置距高点回撤 -54.2%,处于区间约 6 分位，接近一年低位。缠论最近一笔为下行笔，结构上仍偏弱。多方可依托的是短线企稳迹象：收盘价站上 20 日均线 206.84,近 20 日微涨 1.47%,RSI14 为 50.9,已脱离超卖区域，动能趋于中性。缠论显示收盘价仍在最近中枢上方，最近两笔同向笔之间没有显著背驰。TD9 当前为上行 2,计数较低，没有短线衰竭信号。总体看，这更像深度回调后的低位整理，中期趋势尚未扭转。",
+  "view": "看空：截至 2026 年 12 月 31 日收盘，宁德时代虽在 52 周低位附近、站上 20 日均线并出现短线企稳，但技术评分 -50、SuperTrend 空头已 30 根、价格远低于 50 日和 200 日均线，中期弱势格局尚未扭转。",
+  "methodology": {
+    "td9": "上行2",
+    "week52": "距高 -54.2% · 6分位",
+    "supertrend": "空头·已 30 根",
+    "chan": "下行笔，在最近中枢上方，无显著背驰",
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 2
+      },
+      "week52": {
+        "from_high_pct": -54.2,
+        "percentile": 6
+      },
+      "supertrend": {
+        "dir": "down",
+        "flip_bars": 30
+      },
+      "chan": {
+        "stroke": "down",
+        "zone": "above",
+        "divergence": false
+      }
+    }
+  },
   "sources": [
     {
-      "title": "Yahoo Finance chart: 300750.SZ",
-      "url": "https://finance.yahoo.com/quote/300750.SZ/chart/"
-    },
-    {
-      "title": "Yahoo Finance search/news: 300750.SZ",
-      "url": "https://finance.yahoo.com/quote/300750.SZ/news/"
+      "title": "Yahoo Finance: 300750.SZ",
+      "url": "https://finance.yahoo.com/quote/300750.SZ/"
     },
     {
       "title": "NIO Stock Trails TSLA, RIVN, LI In 2026 — The EV Maker Is Betting On CATL And Tesla-Style Battery Tech For 2027 Comeback",
@@ -25,31 +44,13 @@
     {
       "title": "Energy Storage Systems Market Forecast to Grow from $266.84 Billion (2025) to $533.93 Billion by 2035, Profiling Tesla, CATL, BYD & Other Key Players",
       "url": "https://finance.yahoo.com/energy/articles/energy-storage-systems-market-forecast-150700735.html?.tsrc=rss"
+    },
+    {
+      "title": "China Charging Infrastructure and Supercharging Battery Report 2026: BYD Runs 7,018 Flash Charging Stations as Megawatt Charging and 5C+ Batteries Spread, Profiling CATL, Huawei, BYD & Other Key Players",
+      "url": "https://finance.yahoo.com/energy/articles/china-charging-infrastructure-supercharging-battery-142000190.html?.tsrc=rss"
     }
   ],
-  "methodology": {
-    "td9": "上行1",
-    "week52": "距高 -54.0% · 7分位",
-    "supertrend": "空头·约 29 个交易日前翻转",
-    "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "data": {
-      "td9": {
-        "dir": "up",
-        "count": 1
-      },
-      "week52": {
-        "from_high_pct": -54.0,
-        "percentile": 7
-      },
-      "supertrend": {
-        "dir": "down",
-        "flip_bars": 29
-      },
-      "chan": {
-        "stroke": "up",
-        "zone": "upper",
-        "divergence": false
-      }
-    }
-  }
+  "earnings": "本次没有取得该公司的财报数字。宁德时代是 A 股上市公司，不向美国 SEC 申报，因此无法摘录最近一期的营收、利润等数据，也无法据此评估业绩趋势。",
+  "news": "近期新闻都是行业层面的线索，没有公司自身的重大公告。2026 年 12 月 23 日有标题称，蔚来 2026 年股价表现落后于特斯拉、Rivian 和理想，并押注宁德时代及特斯拉式电池技术，寄望 2027 年翻身。这暗示宁德时代在下游车企技术路线中仍有存在感，但只是单一客户层面的线索。12 月 22 日的两篇行业报告类标题，一篇预测储能系统市场到 2035 年将显著扩张，把宁德时代列为主要参与者；另一篇关于中国充电基础设施与超充电池，提到比亚迪运营 7018 座闪充站，兆瓦级充电和 5C 以上电池正在普及，同样把宁德时代列入重点企业。这类报告说明储能和快充是该公司所处赛道的长期主题，但属于市场研究机构的预测性内容，不构成对公司业绩的直接验证，也未见对短期股价的明确催化。",
+  "risks": "最直接的风险是趋势惯性。股价较 52 周高点回撤 -54.2%,SuperTrend 空头已持续 30 根，并且仍远低于 200 日均线，反弹可能在 50 日均线 222.98 附近遇到压力。行业层面，比亚迪在快充网络和电池技术上的推进，可能加剧动力电池与快充赛道的竞争。下游方面，蔚来等客户自身经营与股价承压，可能影响需求与议价。此外，本次缺少财报数据，无法确认基本面是否同步走弱，判断主要依赖价格结构，存在信息不完整的风险。 本文仅信息参考,非投资建议。"
 }

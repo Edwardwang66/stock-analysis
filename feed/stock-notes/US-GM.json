@@ -1,65 +1,132 @@
 {
   "symbol": "US:GM",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "看多",
-  "thesis": "多方逻辑:价格 90.63 站在 20 日均线 85.501、50 日均线 84.5026 和 200 日均线 81.6191 之上,均线呈多头排列。近 20 日涨 7.34%,近 60 日涨 15.79%,技术评分 80,相对强度 RS 为 76,在观察清单里属于强趋势一档。SuperTrend 约 6 个交易日前翻为多头,52 周位置距高点 -3.3%、处于 87 分位,趋势和位置都偏强。TD9 当前只是上行1,刚开始计数,还没到短线衰竭区。空方逻辑:缠论近似显示目前是震荡笔、接近中枢上沿,能否有效突破还没有确认。价格离 52 周高点只差 3.3%,前高附近可能有压力。RSI 为 60.7,不算过热,但已经离开中性区。另外,SuperTrend 翻多只有约 6 个交易日,新趋势的持续性还要观察。",
-  "earnings": "最近一期 SEC 数字来自截至 2026-09-30 的 10-Q:营收 1288.17 亿美元,净利润 72.67 亿美元,EPS 为 7.94。按一般认识,10-Q 里的这类数字常常是年初至今的累计口径,事实包没有标明是单季还是累计,解读时需要留意。事实包也没有上年同期数据和公司指引,所以无法判断增速和是否超预期,只能确认这一期处于盈利状态。",
-  "news": "近端标题里没有直接针对通用汽车的消息。《50 Years on Top Isn't Saving Ford Stock》讲的是同业福特的股价表现。《Detroit's Big Three Just Hit an Unfortunate Milestone》涉及底特律三大车企整体的某个不利节点,具体内容从标题无法得知,可能牵涉行业层面的负面叙事,需要看原文才能判断对通用汽车的影响。第三条关于 Alphabet 的标题与本股无关。总体来看,新闻面没有提供明确的个股催化,行业情绪略偏负面。",
-  "risks": "技术面上,价格接近缠论中枢上沿和 52 周高点,如果突破失败,可能退回震荡区间,回撤到 20 日或 50 日均线附近。基本面上,事实包只有一期绝对数,缺少同比和指引,盈利动能无从验证。行业层面,标题提到底特律三大车企遇到不利节点,传统车企整体的情绪或政策、需求变化可能拖累个股。汽车属于周期性行业,对宏观需求和利率环境比较敏感,这一点是一般性认识,不来自当日数据。 本文仅信息参考,非投资建议。",
-  "view": "看多:均线多头排列、SuperTrend 新近翻多、52 周 87 分位且 TD9 仅上行1,趋势结构偏强,但价格处在中枢上沿、逼近前高,需要确认突破是否有效。",
-  "sources": [
-    {
-      "title": "Yahoo Finance chart: GM",
-      "url": "https://finance.yahoo.com/quote/GM/chart/"
-    },
-    {
-      "title": "Yahoo Finance search/news: GM",
-      "url": "https://finance.yahoo.com/quote/GM/news/"
-    },
-    {
-      "title": "SEC companyfacts CIK0001467858",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001467858.json"
-    },
-    {
-      "title": "50 Years on Top Isn’t Saving Ford Stock",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/50-years-top-isn-t-190255749.html"
-    },
-    {
-      "title": "Detroit's Big Three Just Hit an Unfortunate Milestone",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/detroits-big-three-just-hit-152002503.html"
-    }
-  ],
+  "thesis": "看多的一面:截至 2026 年 12 月 31 日收盘,通用汽车收于 90.31,站在 20 日均线 86.17、50 日均线 84.92 和 200 日均线 81.79 之上,均线呈多头排列。近 20 日涨 10.32%,近 60 日涨 10.12%。技术评分 80,属于强烈看多区间,并进入当日评分 80 及以上的选股清单。SuperTrend 为多头方向,已持续 8 根日线。缠论最近一笔为上行笔,收盘价位于最近中枢上方,且没有显著背驰。基本面上,2026 年第三季度单季净利润和稀释每股收益同比大幅增长。谨慎的一面:52 周位置距高点仅 -3.6%,处于 85 分位,股价已接近区间上沿,继续上行可能遇到前高压力。TD9 当前为下行计数 1,尚未进入 7 以上的短线衰竭区,但这也说明最近一根收盘已弱于 4 根之前。RSI14 为 59.7,还不算过热。同期营收同比仅增 2.9%,利润增幅远高于收入增幅,其持续性有待观察。",
+  "view": "看多:截至 2026 年 12 月 31 日收盘,技术评分 80,SuperTrend 多头已持续 8 根,缠论上行笔位于中枢上方且无背驰,TD9 仅为下行 1,第三季度单季利润大幅增长,趋势与基本面相互印证;但股价处于 52 周 85 分位、距高点仅 -3.6%,需留意前高附近的阻力。",
   "methodology": {
-    "td9": "上行1",
-    "week52": "距高 -3.3% · 87分位",
-    "supertrend": "多头·约 6 个交易日前翻转",
-    "chan": "震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "rs": 76,
+    "td9": "下行1",
+    "week52": "距高 -3.6% · 85分位",
+    "supertrend": "多头·已 8 根",
+    "chan": "上行笔，在最近中枢上方，无显著背驰",
     "data": {
       "td9": {
-        "dir": "up",
+        "dir": "down",
         "count": 1
       },
       "week52": {
-        "from_high_pct": -3.3,
-        "percentile": 87
+        "from_high_pct": -3.6,
+        "percentile": 85
       },
       "supertrend": {
         "dir": "up",
-        "flip_bars": 6
+        "flip_bars": 8
       },
       "chan": {
-        "stroke": "range",
-        "zone": "upper",
+        "stroke": "up",
+        "zone": "above",
         "divergence": false
+      }
+    },
+    "rs": 74
+  },
+  "sources": [
+    {
+      "title": "Yahoo Finance: GM",
+      "url": "https://finance.yahoo.com/quote/GM/"
+    },
+    {
+      "title": "SEC 10-Q(2026-09-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000059/"
+    },
+    {
+      "title": "Sector Update: Consumer Stocks Lower in Late Afternoon Trading",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/sector-consumer-stocks-lower-afternoon-202026899.html"
+    },
+    {
+      "title": "Sector Update: Consumer Stocks Decline Thursday Afternoon",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/sector-consumer-stocks-decline-thursday-181126314.html"
+    },
+    {
+      "title": "Sector Update: Consumer",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/sector-consumer-175504852.html"
+    }
+  ],
+  "earnings": "最近一期为 2026 年 10 月 20 日提交的 10-Q,报告期为 2026 年 7 月 1 日至 9 月 30 日的单季,币种为美元。该季营收 500.15 亿美元,上年同期为 485.91 亿美元,同比增长 2.9%。净利润 33.35 亿美元,上年同期为 13.27 亿美元,同比增长 151.3%。稀释每股收益 3.73 美元,上年同期为 1.35 美元,同比增长 176.3%。收入温和增长、利润成倍增长,说明该季盈利改善主要来自利润率或非经营项目,而不是销量或收入扩张。具体驱动因素这份季报摘录没有给出,不宜推断;上年同期基数偏低,也可能放大了同比增幅。",
+  "news": "近期取得的新闻均为 MT Newswires 在 2026 年 12 月 31 日发布的行业动态,标题大意是消费类股票在当天午后至尾盘走低。这些标题针对整个消费板块,并非通用汽车的个股事件,只能说明当天板块情绪偏弱。本次没有看到与该公司业务、产品或财报直接相关的新闻线索。",
+  "risks": "第一,股价距 52 周高点仅 -3.6%,位于 85 分位,且近 20 日已涨 10.32%,短期接近前高,存在获利回吐或冲高受阻的可能。第二,第三季度利润增幅远超 2.9% 的营收增幅,如果改善依赖一次性因素或低基数,后续季度的同比数据可能明显放缓。第三,作为汽车整车厂,公司对消费周期、车贷利率、关税与贸易政策以及电动车投入节奏都较敏感,这是行业层面的一般性认识,并非来自当日数据。第四,12 月 31 日消费板块整体走弱,如果板块情绪延续,可能拖累股价表现。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0001467858",
+    "entity": "GENERAL MOTORS COMPANY",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-10-20",
+      "accession": "0001467858-26-000059",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 50015000000,
+          "prev": 48591000000
+        },
+        "net_income": {
+          "value": 3335000000,
+          "prev": 1327000000
+        },
+        "eps_diluted": {
+          "value": 3.73,
+          "prev": 1.35
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-01-27",
+      "accession": "0001467858-26-000013",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 185019000000,
+          "prev": 187442000000
+        },
+        "net_income": {
+          "value": 2697000000,
+          "prev": 6008000000
+        },
+        "eps_diluted": {
+          "value": 3.27,
+          "prev": 6.37
+        },
+        "operating_cash_flow": {
+          "value": 26867000000,
+          "prev": 20129000000
+        },
+        "assets": {
+          "value": 281284000000,
+          "prev": 279761000000
+        },
+        "liabilities": {
+          "value": 218116000000,
+          "prev": 214171000000
+        },
+        "equity": {
+          "value": 61119000000,
+          "prev": 63072000000
+        }
       }
     }
   },
   "fundamentals": {
-    "quality": "截至 2026-09-30 的 10-Q 显示营收 1288.17 亿美元、净利润 72.67 亿美元、EPS 7.94,处于盈利状态。缺少历史对比数据,无法评估盈利质量的趋势变化。",
-    "catalysts": "事实包没有提供明确的个股催化事件,近端新闻主要是行业和同业层面的线索。",
-    "verdict": "现有财报数字说明公司在盈利,但缺少增速、估值和可比数据,基本面只能算作对技术面看多的中性偏正面背景,不足以单独构成判断依据。"
+    "quality": "2026 年第三季度单季营收 500.15 亿美元,同比增长 2.9%;净利润 33.35 亿美元,同比增长 151.3%;稀释每股收益 3.73 美元,同比增长 176.3%。盈利质量较上年同期明显改善,但收入端增长有限,利润改善的来源与可持续性仍需后续季报验证。",
+    "catalysts": "下一份季报或年报能否延续第三季度的利润改善,是基本面层面最直接的观察点。当日没有看到个股层面的新闻催化,近期新闻仅涉及消费板块的整体走势。",
+    "verdict": "仅凭一个单季的数据看,利润端改善显著、收入端稳定,基本面对技术面的强势形成支撑;但缺少估值与同业对比数据,无法判断当前价格是否已充分反映这一改善。"
   }
 }

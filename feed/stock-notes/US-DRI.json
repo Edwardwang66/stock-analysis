@@ -1,65 +1,140 @@
 {
   "symbol": "US:DRI",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "看多",
-  "thesis": "偏多的一面是趋势结构完整。最新价 248.3 位于 20 日均线 239.177、50 日均线 231.5764 和 200 日均线 211.1154 之上，呈多头排列。近 60 日涨 23.95%，技术评分 80，相对强度 RS 为 89，并且列入当日 >=80 v2 看多清单。SuperTrend(10,3) 为多头，约 51 个交易日前翻转，趋势已持续一段时间。缠论近似显示处于上行笔，暂未见明显的 MACD 面积背驰。TD9 当前为上行2，还在 Setup 早段，没有短线衰竭提示。偏谨慎的一面是股价已贴近一年高点：52 周位置距高点仅 -0.9%，处于 97 分位，上方空间需要突破新高才能打开。近 20 日仅涨 1.65%，明显慢于 60 日表现，说明短期动能在放缓。缠论近似也提示价格接近中枢上沿，RSI14 为 64.6，偏强但未到极端。",
-  "earnings": "最近一期 SEC 10-Q 财报期末为 2026-08-30。该季营收 32.00 亿美元，净利润 2.33 亿美元，每股收益 2.04 美元。从数字看公司处于盈利状态，但事实包没有提供同比数据、指引或分部信息，因此无法判断增长趋势和同店销售表现，只能确认该季度保持盈利。",
-  "news": "近端新闻有三条。Simply Wall St. 的标题称 Darden 基于现金流估算可能接近合理价值，暗示从现金流估值角度看，上行空间可能已部分反映在股价中。同一来源另一条标题称该股今日受到关注，具体原因标题中未说明。Yahoo Finance 一条关于同业 Cracker Barrel 在 2026 年表现强劲的报道，可视为休闲餐饮板块情绪较好的旁证，但与 Darden 本身没有直接关联。以上都是标题线索，未经核实。",
-  "risks": "一是位置风险：股价处于 52 周 97 分位、距高点 -0.9%，又接近缠论中枢上沿，若无法有效突破前高，容易出现高位震荡或回落。二是估值层面，现金流视角的标题提示股价可能已接近合理价值，后续上涨更依赖业绩超预期。三是行业属性：作为可选消费里的休闲餐饮连锁，客流和客单价对消费景气、食材和人工成本较敏感，下一份季报若利润端承压，可能打断目前的多头趋势。四是近 20 日涨幅明显收窄，若动能继续减弱，SuperTrend 的多头状态可能面临考验。 本文仅信息参考,非投资建议。",
-  "view": "看多：均线多头排列、SuperTrend 多头、上行笔未现背驰，且 TD9 仅上行2，趋势仍占优；但股价贴近 52 周高点且短期动能放缓，需要留意前高附近的突破成败。",
+  "thesis": "看多一面:截至 12 月 31 日收盘,Darden 收于 244.79 美元,站在 20 日均线 239.43、50 日均线 232.75 和 200 日均线 211.53 之上,均线呈多头排列。近 60 日涨幅 20.5%,技术评分 80,属于强烈看多区间,并进入当日评分 80 及以上的选股清单;RSI14 为 58.6,未到过热区,相对强度读数为 89。SuperTrend 为多头且已持续 9 根,52 周位置距高点仅 -2.3%、处于 91 分位,股价贴近一年区间上沿。TD9 为下行 1,计数很低,不构成短线衰竭信号。看空一面:近 20 日收益为 0.0%,说明 60 日的上涨在最近一个月已经停滞;缠论显示当前为上行笔,但收盘位于中枢内部,且最近两笔同向上行笔之间出现显著背驰,意味着上攻力度在减弱,日线结构有转入震荡的迹象。基本面上,最近一季营收增长而净利润与每股收益同比下滑,盈利端对高位股价的支撑不算强。",
+  "view": "看多,截至 12 月 31 日收盘股价位于全部主要均线之上、SuperTrend 多头已 9 根、技术评分 80 且贴近 52 周高点,趋势仍偏强,但缠论显著背驰、近 20 日涨幅停滞以及最近一季利润同比下滑提示上行动能在减弱,需关注能否突破中枢上沿。",
+  "methodology": {
+    "td9": "下行1",
+    "week52": "距高 -2.3% · 91分位",
+    "supertrend": "多头·已 9 根",
+    "chan": "上行笔，位于中枢内部，有显著背驰",
+    "data": {
+      "td9": {
+        "dir": "down",
+        "count": 1
+      },
+      "week52": {
+        "from_high_pct": -2.3,
+        "percentile": 91
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 9
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "inside",
+        "divergence": true
+      }
+    },
+    "rs": 89
+  },
   "sources": [
     {
-      "title": "Yahoo Finance chart: DRI",
-      "url": "https://finance.yahoo.com/quote/DRI/chart/"
+      "title": "Yahoo Finance: DRI",
+      "url": "https://finance.yahoo.com/quote/DRI/"
     },
     {
-      "title": "Yahoo Finance search/news: DRI",
-      "url": "https://finance.yahoo.com/quote/DRI/news/"
+      "title": "SEC 10-Q(2026-08-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/940944/000094094426000042/"
     },
     {
-      "title": "SEC companyfacts CIK0000940944",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000940944.json"
+      "title": "Starbucks and 2 Other Restaurant Stocks That Pay Investors While They Wait for Growth",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/starbucks-2-other-restaurant-stocks-161724338.html"
+    },
+    {
+      "title": "Missed Darden Restaurants (DRI)'s Run? What Holders Had To Believe",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/missed-darden-restaurants-dri-run-020732750.html"
     },
     {
       "title": "Darden Restaurants (DRI) Stock May Be Near Fair Value On Cash Flow",
       "url": "https://finance.yahoo.com/markets/stocks/articles/darden-restaurants-dri-stock-may-231156405.html"
-    },
-    {
-      "title": "Why Darden Restaurants (DRI) Is Getting Attention Today",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/why-darden-restaurants-dri-getting-141011322.html"
     }
   ],
-  "methodology": {
-    "td9": "上行2",
-    "week52": "距高 -0.9% · 97分位",
-    "supertrend": "多头·约 51 个交易日前翻转",
-    "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "rs": 89,
-    "data": {
-      "td9": {
-        "dir": "up",
-        "count": 2
-      },
-      "week52": {
-        "from_high_pct": -0.9,
-        "percentile": 97
-      },
-      "supertrend": {
-        "dir": "up",
-        "flip_bars": 51
-      },
-      "chan": {
-        "stroke": "up",
-        "zone": "upper",
-        "divergence": false
+  "earnings": "最近一期为 10-Q 单季报告,报告期 2026-06-01 至 2026-08-30,于 2026-10-02 申报,币种美元。该季营收 32.00 亿美元,上年同期 30.45 亿美元,同比增长 5.1%;毛利 6.03 亿美元,上年同期 5.74 亿美元,同比增长 5.0%;净利润 2.33 亿美元,上年同期 2.58 亿美元,同比下降 9.5%;稀释每股收益 2.04 美元,上年同期 2.19 美元,同比下降 6.8%。含义是收入和毛利保持温和增长,但毛利以下的环节(如经营费用、利息或税项等,具体原因本次数据未给出)侵蚀了利润,出现增收不增利的局面。",
+  "news": "12 月 31 日 24/7 Wall St. 的文章将星巴克等餐饮股列为在等待增长期间仍可提供股息回报的标的,标题未明确点名 Darden,只能视为行业层面的关注线索。同日 Simply Wall St. 有文章回顾 Darden 此前的上涨,讨论持有者需要相信哪些前提,反映市场在评估这轮涨幅背后的预期是否站得住。12 月 30 日 Simply Wall St. 另一篇文章称按现金流衡量股价可能已接近合理价值,暗示估值上行空间或已收窄。以上均为标题线索,具体论证未经核实。",
+  "risks": "一是盈利质量风险:最近一季净利润同比下降 9.5%、稀释每股收益同比下降 6.8%,若后续季度利润端继续承压,与股价处于 52 周 91 分位的强势表现形成背离。二是技术结构风险:缠论上行笔出现显著背驰且股价回到中枢内部,叠加近 20 日收益为 0.0%,短线可能由趋势转为区间震荡甚至回撤。三是估值风险:有外部观点认为按现金流衡量已接近合理价值,高位时对业绩不及预期会更敏感。四是作为休闲正餐连锁,其客流与客单价受居民可选消费意愿影响较大,这是行业层面的一般性认识,并非来自本期数据。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0000940944",
+    "entity": "DARDEN RESTAURANTS, INC.",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-10-02",
+      "accession": "0000940944-26-000042",
+      "period_start": "2026-06-01",
+      "period_end": "2026-08-30",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 3200300000,
+          "prev": 3044700000
+        },
+        "net_income": {
+          "value": 233400000,
+          "prev": 257800000
+        },
+        "eps_diluted": {
+          "value": 2.04,
+          "prev": 2.19
+        },
+        "gross_profit": {
+          "value": 602900000,
+          "prev": 574300000
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-07-24",
+      "accession": "0000940944-26-000025",
+      "period_start": "2025-05-26",
+      "period_end": "2026-05-31",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 13210900000,
+          "prev": 12076700000
+        },
+        "net_income": {
+          "value": 1206700000,
+          "prev": 1049600000
+        },
+        "eps_diluted": {
+          "value": 10.38,
+          "prev": 8.86
+        },
+        "gross_profit": {
+          "value": 2682100000,
+          "prev": 2472700000
+        },
+        "operating_cash_flow": {
+          "value": 1853100000,
+          "prev": 1707000000
+        },
+        "assets": {
+          "value": 12862400000,
+          "prev": 12587000000
+        },
+        "liabilities": {
+          "value": 10654900000,
+          "prev": 10275700000
+        },
+        "equity": {
+          "value": 2207500000,
+          "prev": 2311300000
+        }
       }
     }
   },
   "fundamentals": {
-    "quality": "最近一期 10-Q(期末 2026-08-30)显示营收 32.00 亿美元、净利润 2.33 亿美元、每股收益 2.04 美元，季度盈利为正。由于缺少历史可比期数据，盈利质量的趋势无法从本次数据判断。",
-    "catalysts": "近端催化主要来自市场关注度上升(据新闻标题)和休闲餐饮板块情绪转暖的旁证；下一份季度财报能否延续盈利是关键观察点。",
-    "verdict": "基本面数据只有单季营收、净利润和 EPS，能确认公司盈利，但不足以单独支撑估值判断；目前的偏多倾向主要来自技术面和趋势结构。"
+    "quality": "截至 2026-08-30 的单季,营收 32.00 亿美元、同比增长 5.1%,毛利 6.03 亿美元、同比增长 5.0%,收入端稳健;但净利润 2.33 亿美元、同比下降 9.5%,稀释每股收益 2.04 美元、同比下降 6.8%,利润转化效率较上年同期变弱。",
+    "catalysts": "下一份季度财报能否扭转净利润与每股收益的同比下滑,是检验当前强势股价的关键;股息回报属性被外部文章关注,也可能吸引偏好收益型资产的资金。",
+    "verdict": "收入增长稳定但利润同比回落,基本面对股价的支撑属于中等水平,当前强势更多来自技术面与趋势,后续需要利润端修复来配合。"
   }
 }

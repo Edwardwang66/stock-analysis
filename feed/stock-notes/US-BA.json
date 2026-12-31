@@ -1,60 +1,140 @@
 {
   "symbol": "US:BA",
   "date": "2026-12-31",
-  "model": "rules",
-  "producer": "rule-notes",
-  "stance": "中性",
-  "thesis": "多头: BA 属于 Industrials/Aerospace & Defense，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 160.59，20/50/200日均线约 161.37/168.35/203.02；TD9 下行1；52周位置 距高 -36.9%、12分位；SuperTrend(10,3) 空头·约 84 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，有背驰迹象。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -6.1%/-17.0%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "最近 SEC 10-Q(2026-09-30) revenue=70.97B；net income=-564.00M；diluted/basic EPS=-1.04。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: Is Boeing Stock Still Worth Holding? $100,000 Became $79,000(Trefis)；Joby Stock Could Fall Further If The Market Turns(Trefis)；A $50 Billion Hedge Fund Has 30% of Its Stock Portfolio in GE Aerospace. It’s Climbed 14% Since Sept. 30(TIKR)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 下行1；52周位置 距高 -36.9%、12分位；SuperTrend(10,3) 空头·约 84 个交易日前翻转；缠论近似: 当前下行笔，位于中枢内部，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
-  "sources": [
-    {
-      "title": "Yahoo Finance chart: BA",
-      "url": "https://finance.yahoo.com/quote/BA/chart/"
-    },
-    {
-      "title": "Yahoo Finance search/news: BA",
-      "url": "https://finance.yahoo.com/quote/BA/news/"
-    },
-    {
-      "title": "SEC companyfacts CIK0000012927",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000012927.json"
-    },
-    {
-      "title": "Is Boeing Stock Still Worth Holding? $100,000 Became $79,000",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/boeing-stock-still-worth-holding-142524527.html"
-    },
-    {
-      "title": "Joby Stock Could Fall Further If The Market Turns",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/joby-stock-could-fall-further-120033270.html"
-    }
-  ],
+  "session": "2026-12-31",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
+  "stance": "看空",
+  "thesis": "看空的一面:截至 2026 年 12 月 31 日收盘,波音收于 158.98,低于 20 日均线 160.02、50 日均线 167.1 和 200 日均线 202.49,均线呈空头排列。近 20 日下跌 8.05%,近 60 日下跌 16.25%。技术评分为 -50,处在看空区间的下沿,也不在当日高分选股清单内。SuperTrend 为空头,已持续 92 根日线;52 周位置距高点回撤 37.5%,处于区间 10 分位附近,整体趋势偏弱。看多的一面:最近一季财报显示亏损大幅收窄、毛利由负转正,经营端在修复。TD9 处于下行第 3 根,还没到 7 以上的衰竭区。缠论最近一笔为上行笔,收盘位于中枢内部,无显著背驰,说明日线有反弹结构,但仍在中枢震荡,还没有走出向上突破。RSI14 为 43.5,未到超卖。",
+  "view": "看空:截至 2026 年 12 月 31 日收盘,技术面处于长时间空头趋势且评分 -50,虽然最近一季财报亏损大幅收窄、毛利转正,缠论也有上行笔,但在股价重新站上均线、SuperTrend 翻多之前,倾向仍偏弱。",
   "methodology": {
-    "td9": "下行1",
-    "week52": "距高 -36.9% · 12分位",
-    "supertrend": "空头·约 84 个交易日前翻转",
-    "chan": "下行笔，位于中枢内部，有背驰迹象",
-    "rs": 6,
+    "td9": "下行3",
+    "week52": "距高 -37.5% · 10分位",
+    "supertrend": "空头·已 92 根",
+    "chan": "上行笔，位于中枢内部，无显著背驰",
     "data": {
       "td9": {
         "dir": "down",
-        "count": 1
+        "count": 3
       },
       "week52": {
-        "from_high_pct": -36.9,
-        "percentile": 12
+        "from_high_pct": -37.5,
+        "percentile": 10
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 84
+        "flip_bars": 92
       },
       "chan": {
-        "stroke": "down",
+        "stroke": "up",
         "zone": "inside",
-        "divergence": true
+        "divergence": false
+      }
+    },
+    "rs": 5
+  },
+  "sources": [
+    {
+      "title": "Yahoo Finance: BA",
+      "url": "https://finance.yahoo.com/quote/BA/"
+    },
+    {
+      "title": "SEC 10-Q(2026-09-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/"
+    },
+    {
+      "title": "Tesla’s (TSLA) Global EV and Charging Infrastructure Supports Its Competitive Position",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-tsla-global-ev-charging-181104800.html"
+    },
+    {
+      "title": "Fund Highlights Nvidia’s (NVDA) Unappreciated Free Cash Flow Growth Potential",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/fund-highlights-nvidia-nvda-unappreciated-180716424.html"
+    },
+    {
+      "title": "Meta Platforms’ (META) New AI Agent Muse Is Reinforcing Investor Confidence in Its AI Strategy",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/meta-platforms-meta-ai-agent-180220372.html"
+    }
+  ],
+  "earnings": "最近一期为 2026 年 10 月 27 日提交的 10-Q,报告期为 2026 年 7 月 1 日至 9 月 30 日的单季,币种为美元。营收 241.88 亿,上年同期 232.70 亿,同比增长 3.9%。毛利 21.67 亿,上年同期为 -23.75 亿,由负转正。净利润 -1.16 亿,上年同期 -53.37 亿;稀释每股收益 -0.26,上年同期 -7.14。这一季仍处于亏损,但亏损幅度较上年同期明显收窄,毛利转正显示交付与成本端在改善,不过离稳定盈利还有距离。",
+  "news": "近期没有直接涉及波音的新闻。几条标题均为 2026 年 12 月 31 日 Insider Monkey 发布,分别关于特斯拉的全球电动车与充电网络、基金看好英伟达自由现金流增长潜力、Meta 新 AI 代理 Muse 提振投资者对其 AI 战略的信心,与波音的基本面或股价走势没有直接关联,无法从中得到有关该股的事件线索。",
+  "risks": "一是趋势风险:SuperTrend 空头已延续 92 根,股价低于全部主要均线,且处于 52 周区间 10 分位附近,弱势可能延续,缠论上行笔若在中枢内受阻,反弹可能夭折。二是盈利修复的不确定性:最近一季仍净亏损 1.16 亿,毛利转正能否持续,取决于交付节奏、生产质量与监管审查等波音特有的经营问题,一般性认识是这些因素历来容易反复。三是缺乏公司层面的近期消息,财报之后的催化不明朗。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0000012927",
+    "entity": "THE BOEING COMPANY",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-10-27",
+      "accession": "0001628280-26-067508",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 24188000000,
+          "prev": 23270000000
+        },
+        "net_income": {
+          "value": -116000000,
+          "prev": -5337000000
+        },
+        "eps_diluted": {
+          "value": -0.26,
+          "prev": -7.14
+        },
+        "gross_profit": {
+          "value": 2167000000,
+          "prev": -2375000000
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-01-30",
+      "accession": "0001628280-26-004357",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 89463000000,
+          "prev": 66517000000
+        },
+        "net_income": {
+          "value": 2235000000,
+          "prev": -11817000000
+        },
+        "eps_diluted": {
+          "value": 2.48,
+          "prev": -18.36
+        },
+        "gross_profit": {
+          "value": 4289000000,
+          "prev": -1991000000
+        },
+        "operating_cash_flow": {
+          "value": 1065000000,
+          "prev": -12080000000
+        },
+        "assets": {
+          "value": 168235000000,
+          "prev": 156363000000
+        },
+        "liabilities": {
+          "value": 162778000000,
+          "prev": 160277000000
+        },
+        "equity": {
+          "value": 5454000000,
+          "prev": -3908000000
+        }
       }
     }
+  },
+  "fundamentals": {
+    "quality": "2026 年 7 月 1 日至 9 月 30 日单季营收 241.88 亿美元,同比增长 3.9%;毛利 21.67 亿,上年同期为 -23.75 亿;净亏损 1.16 亿,上年同期净亏损 53.37 亿。盈利质量明显好转,但仍未扭亏。",
+    "catalysts": "后续季度能否延续毛利为正、亏损继续收窄乃至扭亏,是基本面层面的主要观察点。本次没有取得与公司相关的新闻催化。",
+    "verdict": "基本面处于修复通道,单季营收小幅增长、毛利转正,但仍为净亏损;和偏弱的技术面合起来看,修复成果还没有反映到股价趋势上。"
   }
 }

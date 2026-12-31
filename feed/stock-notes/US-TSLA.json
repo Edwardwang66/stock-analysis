@@ -1,65 +1,140 @@
 {
   "symbol": "US:TSLA",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "中性",
-  "thesis": "偏多的一面是价格站在全部三条均线之上：最新价 387.54，高于 20 日均线 383.316、50 日均线 384.0268 和 200 日均线 378.8369，60 日收益为 4.57%。缠论近似显示当前是一段下行笔，但位于中枢内部且有背驰迹象，说明下跌动能可能在减弱。偏空的一面是短期走势转弱：20 日收益为 -6.33%，SuperTrend 约 14 个交易日前翻为空头，相对强度 RS 只有 35。TD9 处于下行第 2 根，离 7 到 9 的衰竭区还远，下跌节奏未必走完。52 周位置距高点 -15.4%，处于区间 56 分位，属于中段，没有明显的超买或超卖。多空信号交织，三条均线又挤在很窄的区间内，方向尚未明确。",
-  "earnings": "最近一期 SEC 文件为 10-Q，期末日 2026-09-30。营收 786.69 亿美元，净利润 23.78 亿美元，EPS 为 0.67。事实包没有提供上年同期或上一季度的数据，因此无法判断增长或利润率的变化方向。这份 10-Q 的营收是单季还是年初至今的累计口径，本次数据也无法确认，读数时需留意。总体看，公司处于盈利状态，但利润规模相对营收体量不算厚，这是一般性观察。",
-  "news": "近端有三条标题线索，均未经核实。第一条来自 TheStreet，称马斯克有关 Nvidia 的发帖忽略了一个 2027 年的股价警示，暗示市场对远期叙事存在分歧。第二条来自 Stocktwits，称一位长期看空特斯拉的人士因多年表现落后而转为看好后市，反映部分观点认为逢低布局的机会已经出现。第三条来自 TIKR，称车门把手调查已扩大到覆盖 3.7 million 辆车、5 款车型，属于监管与召回方面的潜在负面事件。",
-  "risks": "第一是监管风险：车门把手调查的范围据称已扩大到 5 款车型，如果演变为大规模召回或处罚，可能带来成本和品牌两方面的冲击。第二是技术面风险：SuperTrend 仍为空头，RS 偏弱，TD9 刚进入下行计数。价格目前略高于几条均线，一旦跌破 378.8369 附近的 200 日均线，下行笔可能延续。第三是叙事风险：标题显示市场对公司远期前景（如 2027 年相关的警示）看法分歧较大，股价对舆论和管理层言论较为敏感。 本文仅信息参考,非投资建议。",
-  "view": "中性：价格站在均线上方，缠论下行笔出现背驰迹象，但 SuperTrend 为空头、RS 偏弱，且车门把手调查扩大带来监管不确定性，短期方向有待确认。",
-  "sources": [
-    {
-      "title": "Yahoo Finance chart: TSLA",
-      "url": "https://finance.yahoo.com/quote/TSLA/chart/"
-    },
-    {
-      "title": "Yahoo Finance search/news: TSLA",
-      "url": "https://finance.yahoo.com/quote/TSLA/news/"
-    },
-    {
-      "title": "SEC companyfacts CIK0001318605",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001318605.json"
-    },
-    {
-      "title": "Elon Musk’s Nvidia post misses a big 2027 stock warning",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/elon-musk-nvidia-post-misses-003700652.html"
-    },
-    {
-      "title": "Longtime Tesla Skeptic Says Years Of Underperformance Are Fueling His Newfound Bull Case",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/longtime-tesla-skeptic-says-years-235036886.html"
-    }
-  ],
+  "thesis": "截至 2026 年 12 月 31 日收盘,特斯拉报 389.99 美元,站在 20 日均线 379.74、50 日均线 384.74 和 200 日均线 378.75 之上。技术评分 40,处在看多区间,但未达到进入高分选股清单的水平。RSI14 为 53.5,不算过热。偏多的一面是价格仍守在三条均线上方,近 60 日收益为 2.45%。偏空的一面有两点。一是短线走弱,近 20 日下跌 8.15%,SuperTrend 处于空头且已持续 18 根,缠论最近一笔为下行笔,收盘位于中枢内部,两笔之间没有显著背驰,说明下行结构尚未出现衰竭迹象。二是基本面上最近一季净利润与每股收益同比大幅下滑。TD9 当前为下行计数 4,还没到 7 以上的衰竭提示区。52 周位置距高点回撤 14.9%,处于区间 58 分位,属于中间偏上。多空信号交织,整体偏中性。",
+  "view": "中性:截至 2026 年 12 月 31 日收盘,均线支撑与 40 分的技术评分偏多,但 SuperTrend 空头、缠论下行笔未背驰以及单季净利大幅下滑形成制约,宜等待趋势与盈利信号进一步明朗。",
   "methodology": {
-    "td9": "下行2",
-    "week52": "距高 -15.4% · 56分位",
-    "supertrend": "空头·约 14 个交易日前翻转",
-    "chan": "下行笔，位于中枢内部，有背驰迹象",
-    "rs": 35,
+    "td9": "下行4",
+    "week52": "距高 -14.9% · 58分位",
+    "supertrend": "空头·已 18 根",
+    "chan": "下行笔，位于中枢内部，无显著背驰",
     "data": {
       "td9": {
         "dir": "down",
-        "count": 2
+        "count": 4
       },
       "week52": {
-        "from_high_pct": -15.4,
-        "percentile": 56
+        "from_high_pct": -14.9,
+        "percentile": 58
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 14
+        "flip_bars": 18
       },
       "chan": {
         "stroke": "down",
         "zone": "inside",
-        "divergence": true
+        "divergence": false
+      }
+    },
+    "rs": 46
+  },
+  "sources": [
+    {
+      "title": "Yahoo Finance: TSLA",
+      "url": "https://finance.yahoo.com/quote/TSLA/"
+    },
+    {
+      "title": "SEC 10-Q(2026-09-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/"
+    },
+    {
+      "title": "Tesla’s new Gen 3 Optimus robot can play soccer. Can it work a full shift?",
+      "url": "https://finance.yahoo.com/technology/ai/articles/tesla-gen-3-optimus-robot-214608550.html"
+    },
+    {
+      "title": "Tesla stock suffers second-worst annual decline of all time",
+      "url": "https://finance.yahoo.com/technology/article/tesla-stock-suffers-second-worst-annual-decline-of-all-time-210422619.html"
+    },
+    {
+      "title": "Tesla’s Robotaxi Fleet Passes 20 Million Autonomous Miles. So When Do the Miles Show Up in Revenue?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-robotaxi-fleet-passes-20-202608239.html"
+    }
+  ],
+  "earnings": "最近一期为 2026 年 10 月 22 日提交的 10-Q,报告期为 2026 年 7 月 1 日至 9 月 30 日的单季。营收 280.46 亿美元,上年同期为 280.95 亿美元,同比 -0.2%,基本持平。毛利 54.94 亿美元,上年同期 50.54 亿美元,同比增长 8.7%。净利润 7.87 亿美元,上年同期 13.73 亿美元,同比下降 42.7%。稀释每股收益 0.22 美元,上年同期 0.39 美元,同比下降 43.6%。收入停滞、毛利改善而净利大降,说明压力更可能出在毛利以下的费用端或其他非经营项目。具体原因要看财报附注,这里无法确认。",
+  "news": "2026 年 12 月 31 日有三条相关标题。Investing.com 讨论第三代 Optimus 人形机器人,能踢足球,但标题追问它能否胜任完整班次的工作,反映市场关心的是商业化落地而非展示效果。Yahoo Finance 的标题称特斯拉股价录得史上第二差的年度跌幅,这一说法未经核实,可作为全年情绪偏弱的线索。TIKR 的标题提到 Robotaxi 车队自动驾驶里程超过 2000 万英里,并追问这些里程何时转化为收入,与财报中营收停滞的情况相呼应。三条标题的共同主题是新业务叙事与当前财务兑现之间的落差。",
+  "risks": "第一是盈利兑现风险:最近一季营收同比持平、净利润同比下降 42.7%,若后续季度利润端继续承压,估值所依赖的机器人与自动驾驶叙事会被重新审视。第二是叙事落地风险:Optimus 和 Robotaxi 的进展目前更多体现在里程数和演示上,标题已在质疑其收入贡献,一旦商业化时间表推迟,市场情绪可能进一步转弱。第三是技术面风险:SuperTrend 空头已延续 18 根,缠论下行笔未见背驰,若价格跌破 200 日均线 378.75 一带,短线结构可能进一步恶化。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0001318605",
+    "entity": "Tesla, Inc.",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-10-22",
+      "accession": "0001628280-26-066775",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 28046000000,
+          "prev": 28095000000
+        },
+        "net_income": {
+          "value": 787000000,
+          "prev": 1373000000
+        },
+        "eps_diluted": {
+          "value": 0.22,
+          "prev": 0.39
+        },
+        "gross_profit": {
+          "value": 5494000000,
+          "prev": 5054000000
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-01-29",
+      "accession": "0001628280-26-003952",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 94827000000,
+          "prev": 97690000000
+        },
+        "net_income": {
+          "value": 3794000000,
+          "prev": 7091000000
+        },
+        "eps_diluted": {
+          "value": 1.08,
+          "prev": 2.04
+        },
+        "gross_profit": {
+          "value": 17094000000,
+          "prev": 17450000000
+        },
+        "operating_cash_flow": {
+          "value": 14747000000,
+          "prev": 14923000000
+        },
+        "assets": {
+          "value": 137806000000,
+          "prev": 122070000000
+        },
+        "liabilities": {
+          "value": 54941000000,
+          "prev": 48390000000
+        },
+        "equity": {
+          "value": 82137000000,
+          "prev": 72913000000
+        }
       }
     }
   },
   "fundamentals": {
-    "quality": "最近一期 10-Q（期末 2026-09-30）显示营收 786.69 亿美元，净利润 23.78 亿美元，EPS 为 0.67，公司保持盈利。由于缺少可比期数据，盈利质量的趋势无法判断。",
-    "catalysts": "潜在的催化因素来自新闻线索：一是车门把手调查的进展，二是部分原看空人士转向乐观的情绪变化。两者影响方向相反，都有待后续核实。",
-    "verdict": "仅凭单期财报数字，可以确认公司盈利，但无法评估增长和估值，基本面层面暂无法给出明确倾向。"
+    "quality": "2026 年 7 月至 9 月单季营收 280.46 亿美元,同比 -0.2%;毛利 54.94 亿美元,同比增长 8.7%,毛利端有所改善。净利润 7.87 亿美元、稀释每股收益 0.22 美元,同比分别下降 42.7% 和 43.6%,盈利质量在该季明显走弱。",
+    "catalysts": "潜在催化来自 Optimus 人形机器人的商业化进展,以及 Robotaxi 自动驾驶里程向收入的转化,两者在 2026 年 12 月 31 日的新闻标题中均有提及。后续季度财报能否显示利润端修复,也是关键观察点。",
+    "verdict": "收入停滞、毛利改善但净利大降,基本面短期偏弱,长期看点集中在尚未兑现为收入的新业务上,基本面倾向中性偏谨慎。"
   }
 }

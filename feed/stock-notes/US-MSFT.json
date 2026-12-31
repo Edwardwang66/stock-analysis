@@ -1,65 +1,140 @@
 {
   "symbol": "US:MSFT",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "中性",
-  "thesis": "偏多的一面：股价 462.17 已站上 20 日均线 453.9075 和 200 日均线 451.1112，长期均线支撑仍在。最近一期 10-Q 营收 922.79 亿美元、净利润 366.29 亿美元，盈利规模依然扎实。偏空的一面：股价仍明显低于 50 日均线 492.7964，近 20 日下跌 5.14%，近 60 日下跌 10.7%，中期仍处修复阶段。SuperTrend 为空头，约 27 个交易日前翻转。52 周位置距高点 -17.3%，处于 54 分位，属于区间中段。TD9 已到上行 7，短线反弹有衰竭风险，但这不代表趋势反转。缠论近似为震荡笔，位于中枢内部，暂未见明显的 MACD 面积背驰。RS 为 47，相对强度偏中性。",
-  "earnings": "本次取得的最近一期 SEC 财报为 10-Q，截至 2026-09-30：营收 922.79 亿美元，净利润 366.29 亿美元，EPS 4.92。仅凭这一期数字可以看出盈利体量大、利润转化能力强。事实包没有提供同比、环比或公司指引，因此无法判断增速是在加快还是放缓，也看不出股价走弱是否与基本面变化有关。",
-  "news": "近端新闻标题有三条。第一条来自 Motley Fool，讨论微软股价在 2026 年表现落后、之后能否追上，说明市场关注点在于它相对同行的滞涨，以及后续有无补涨契机，但这只是评论观点，不是已核实的事实。第二条来自 TIKR，提到 Bill Gurley 主张让 AI 实验室为违规承担责任，并点名 Anthropic，可视为 AI 行业监管与法律责任讨论升温的线索，对重仓 AI 的大型软件公司可能有间接的情绪影响。第三条是 Jim Cramer 谈指数基金的泛投资话题，与公司基本面关系不大。",
-  "risks": "技术上，股价夹在 200 日均线与 50 日均线之间，SuperTrend 仍为空头。TD9 上行 7 意味着这轮反弹可能临近短线衰竭，若在 50 日均线 492.7964 下方受阻回落，可能重新考验 200 日均线 451.1112 一带。缠论近似处于中枢内震荡，方向尚未选出。基本面和情绪上，市场已在讨论其表现落后的原因；AI 投入的回报兑现节奏，以及 AI 行业监管与法律责任讨论升温，都可能压制估值情绪。这些属于一般性认识，并非来自当日数据。 本文仅信息参考,非投资建议。",
-  "view": "中性：盈利规模稳健，股价也已收复 20 日和 200 日均线，但 SuperTrend 仍为空头，股价低于 50 日均线，TD9 上行 7 提示短线反弹可能衰竭，宜等待股价站回 50 日均线或趋势指标翻多后再提高倾向。",
-  "sources": [
-    {
-      "title": "Yahoo Finance chart: MSFT",
-      "url": "https://finance.yahoo.com/quote/MSFT/chart/"
-    },
-    {
-      "title": "Yahoo Finance search/news: MSFT",
-      "url": "https://finance.yahoo.com/quote/MSFT/news/"
-    },
-    {
-      "title": "SEC companyfacts CIK0000789019",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json"
-    },
-    {
-      "title": "Aggressive: Hold AI Labs Liable “for the Rules They Are Already Breaking,” Demands Bill Gurley. Anthropic Is First Up",
-      "url": "https://finance.yahoo.com/technology/ai/articles/aggressive-hold-ai-labs-liable-003146856.html"
-    },
-    {
-      "title": "Jim Cramer Has Been Picking Stocks for Decades but Says Your First $10,000 Belongs in an Index Fund",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/jim-cramer-picking-stocks-decades-000719157.html"
-    }
-  ],
+  "thesis": "偏多的一面主要在基本面。截至 2026 年 9 月 30 日的单季,营收、净利润和摊薄每股收益都较上年同期明显增长,净利润增速高于营收增速。价格结构上,截至 2026 年 12 月 31 日收盘,股价 457.31 美元,仍在 20 日均线 452.28 和 200 日均线 451.71 之上,长期均线支撑尚未失守。偏空的一面在中期趋势。股价低于 50 日均线 489.88,近 20 日跌 4.04%,近 60 日跌 13.6%。SuperTrend 为空头且已持续 29 根,距 52 周高点回撤 18.2%,处于区间 51 分位,大致在年内区间中部。综合技术评分为 -5,属中性区间,RSI14 为 45.2,也偏中性。TD9 为下行第 1 根,还谈不上短线衰竭。缠论最近一笔向下,收盘位于最近中枢内部,没有显著背驰,说明日线仍在震荡整理,底部结构尚未确认。",
+  "view": "中性:截至 2026 年 12 月 31 日收盘,最近一季财报增长稳健,但中期技术趋势仍为空头,日线处于中枢内部震荡,短期方向有待股价重新站上 50 日均线或跌破 200 日均线来确认。",
   "methodology": {
-    "td9": "上行7(防衰竭)",
-    "week52": "距高 -17.3% · 54分位",
-    "supertrend": "空头·约 27 个交易日前翻转",
-    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
-    "rs": 47,
+    "td9": "下行1",
+    "week52": "距高 -18.2% · 51分位",
+    "supertrend": "空头·已 29 根",
+    "chan": "下行笔，位于中枢内部，无显著背驰",
     "data": {
       "td9": {
-        "dir": "up",
-        "count": 7
+        "dir": "down",
+        "count": 1
       },
       "week52": {
-        "from_high_pct": -17.3,
-        "percentile": 54
+        "from_high_pct": -18.2,
+        "percentile": 51
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 27
+        "flip_bars": 29
       },
       "chan": {
-        "stroke": "range",
+        "stroke": "down",
         "zone": "inside",
         "divergence": false
+      }
+    },
+    "rs": 48
+  },
+  "sources": [
+    {
+      "title": "Yahoo Finance: MSFT",
+      "url": "https://finance.yahoo.com/quote/MSFT/"
+    },
+    {
+      "title": "SEC 10-Q(2026-09-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/"
+    },
+    {
+      "title": "Opinion: “The Next Bailout” Will Be for Altman, Huang and Nadella, per Scott Galloway. Nvidia and Microsoft Holders Should Worry",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/opinion-next-bailout-altman-huang-210714559.html"
+    },
+    {
+      "title": "IonQ’s Index Inclusion Is Not Why I’m Bullish on the Stock",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/ionq-index-inclusion-not-why-200718128.html"
+    },
+    {
+      "title": "Applied Optoelectronics Falls 4% as It Sets a Shareholder Vote to Raise Its Authorized Share Count, Extending a 31% Monthly Slide",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/applied-optoelectronics-falls-4-sets-195337696.html"
+    }
+  ],
+  "earnings": "最近一期为 2026 年 10 月 28 日提交的 10-Q,报告期为 2026 年 7 月 1 日至 9 月 30 日,是单季数据,币种美元。营收 922.79 亿美元,上年同期 776.73 亿美元,同比增长 18.8%。毛利 625.59 亿美元,上年同期 536.30 亿美元,同比增长 16.6%。净利润 366.29 亿美元,上年同期 277.47 亿美元,同比增长 32.0%。摊薄每股收益 4.92 美元,上年同期 3.72 美元,同比增长 32.3%。可以看出收入保持较快增长,利润端增速更高,但毛利增速略低于营收增速,毛利率可能承受一定压力。业内一般认为这与云和 AI 基础设施投入的成本有关,这只是常见解读,并非来自本期数据。",
+  "news": "2026 年 12 月 31 日有一篇 TIKR 的评论文章,标题转述 Scott Galloway 的观点,称「下一次救助」将针对 Altman、黄仁勋和 Nadella,并认为英伟达和微软的持有者应当担忧。这属于观点性内容而非已核实的事件,反映的是市场对 AI 投资泡沫与资本开支回报的疑虑,与近 60 日的回调情绪相互印证。同日另外两条标题分别涉及 IonQ 和 Applied Optoelectronics,与微软没有直接关系。本次没有看到关于微软自身经营或公告的新闻。",
+  "risks": "第一是 AI 相关的巨额资本开支能否换来相应回报,市场对此的质疑正在升温,上述评论即是一例。第二是本季毛利增速低于营收增速,如果基础设施折旧和成本继续上升,利润率可能被拖累。第三是技术面中期趋势仍弱,SuperTrend 空头已持续 29 根,股价位于 50 日均线之下。若跌破 200 日均线 451.71 一带,日线结构可能进一步转弱。第四,作为权重科技股,它容易受整个 AI 板块情绪联动的影响。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0000789019",
+    "entity": "MICROSOFT CORP",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-10-28",
+      "accession": "0001193125-26-436133",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 92279000000,
+          "prev": 77673000000
+        },
+        "net_income": {
+          "value": 36629000000,
+          "prev": 27747000000
+        },
+        "eps_diluted": {
+          "value": 4.92,
+          "prev": 3.72
+        },
+        "gross_profit": {
+          "value": 62559000000,
+          "prev": 53630000000
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-07-29",
+      "accession": "0001193125-26-323660",
+      "period_start": "2025-07-01",
+      "period_end": "2026-06-30",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 331839000000,
+          "prev": 281724000000
+        },
+        "net_income": {
+          "value": 133749000000,
+          "prev": 101832000000
+        },
+        "eps_diluted": {
+          "value": 17.95,
+          "prev": 13.64
+        },
+        "gross_profit": {
+          "value": 225465000000,
+          "prev": 193893000000
+        },
+        "operating_cash_flow": {
+          "value": 182935000000,
+          "prev": 136162000000
+        },
+        "assets": {
+          "value": 758376000000,
+          "prev": 619003000000
+        },
+        "liabilities": {
+          "value": 315989000000,
+          "prev": 275524000000
+        },
+        "equity": {
+          "value": 442387000000,
+          "prev": 343479000000
+        }
       }
     }
   },
   "fundamentals": {
-    "quality": "截至 2026-09-30 的 10-Q 显示，营收 922.79 亿美元、净利润 366.29 亿美元、EPS 4.92，盈利规模与利润水平处于高位，但单期数据无法反映趋势。",
-    "catalysts": "从新闻线索看，市场在讨论其相对落后后的补涨可能，后续财报中 AI 与云业务的兑现情况可能成为关注点。这属于一般性认识，事实包未提供具体指引。",
-    "verdict": "单期财报显示盈利能力扎实，但缺少增速、估值和同行数据，基本面层面难以得出明确的多空结论，整体判断为中性。"
+    "quality": "截至 2026 年 9 月 30 日的单季,营收同比增长 18.8%,净利润同比增长 32.0%,摊薄每股收益同比增长 32.3%,盈利增长质量较高。毛利同比增长 16.6%,略低于营收增速,需留意成本端的压力。",
+    "catalysts": "下一份季度财报中营收增长能否延续、毛利增速是否改善,以及市场对 AI 资本开支回报的讨论,是主要的观察点。具体日期本次没有提供。",
+    "verdict": "从最近一季数据看基本面稳健,利润增速快于收入增速。但毛利增速偏慢,加上市场对 AI 投入回报的疑虑,与偏弱的技术面相互抵消,整体判断为中性。"
   }
 }

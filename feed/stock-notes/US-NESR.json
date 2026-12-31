@@ -1,26 +1,46 @@
 {
   "symbol": "US:NESR",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "中性",
-  "thesis": "多方逻辑是短线反弹已经展开。现价 21.59 站上 20 日均线 19.87 和 50 日均线 20.117,近 20 日收益 7.79%;缠论近似显示正处上行笔,暂未见明显的 MACD 面积背驰;最近一期 10-Q 净利润为正。空方逻辑是中长期趋势仍弱。现价低于 200 日均线 25.246,近 60 日收益 -12.48%;SuperTrend 仍为空头,约 65 个交易日前翻转;52 周位置距高点 -41.6%,处于 29 分位。短线上,TD9 已计到上行 8,缠论笔接近中枢上沿,反弹有衰竭风险,但这不代表趋势反转。本次事实包没有给出技术评分,无法按评分排序。",
-  "earnings": "最近一期 SEC 文件为 10-Q,期末日 2026-09-30。营收 14.30 亿美元,净利润 1.02 亿美元,EPS 0.99。公司处于盈利状态。事实包没有提供上年同期或上一季度数字,也没有说明这些数字是单季还是年初至今累计,因此无法判断增长趋势和利润率变化。",
-  "news": "近端有三条 MT Newswires 标题。其中两条是能源板块综述,一条提到能源股周三盘前走低,反映板块情绪偏弱,可能拖累油服股。另一条称公司完成对 Salttech 多数股权的收购,可能意味着业务向水处理或相关技术延伸。交易对价、并表影响和整合进度都不在事实包中,只能作为待核实的事件线索。",
-  "risks": "第一是短线反弹衰竭风险:TD9 上行 8,缠论笔接近中枢上沿,而现价仍在 200 日均线 25.246 下方、SuperTrend 为空头,反弹可能在中枢上沿或长期均线附近受阻。第二是板块风险:标题显示能源板块盘前走弱,油服股对油价和上游资本开支较敏感,这是一般性认识,不来自当日数据。第三是并购整合风险:收购 Salttech 多数股权的财务影响和整合难度尚不清楚。 本文仅信息参考,非投资建议。",
-  "view": "中性:短线反弹站上 20 日与 50 日均线,财报显示盈利,但 SuperTrend 仍为空头、价格低于 200 日均线且距 52 周高点 -41.6%,叠加 TD9 上行 8 的短线衰竭提示,趋势尚未扭转。",
+  "thesis": "看多的一面:2026 年 7 月 1 日至 9 月 30 日单季财报显示营收、净利润、毛利与稀释每股收益同比都大幅增长,基本面动能强劲。技术上,截至 2026 年 12 月 31 日收盘价 21.21 已站上 20 日均线 20.0 和 50 日均线 20.17,近 20 日上涨 5.26%。SuperTrend 已转为多头且持续 4 根,缠论最近一笔为上行笔,收盘位于最近中枢上方,没有显著背驰,短线结构偏修复。看空的一面:收盘仍明显低于 200 日均线 25.25,近 60 日下跌 13.46%。52 周位置距高点回撤 -42.6%,处于区间 27 分位,中长期趋势尚未扭转。技术评分 15,属于中性区间,相对强度读数 28 也偏弱。TD9 当前为下行计数 1,没有短线衰竭信号。",
+  "view": "中性:单季财报增长强劲,短线 SuperTrend 与缠论结构转向偏多,但截至 2026 年 12 月 31 日收盘价仍低于 200 日均线,且处于 52 周区间低位,技术评分也只在中性区间,中长期趋势有待确认。",
+  "methodology": {
+    "td9": "下行1",
+    "week52": "距高 -42.6% · 27分位",
+    "supertrend": "多头·已 4 根",
+    "chan": "上行笔，在最近中枢上方，无显著背驰",
+    "data": {
+      "td9": {
+        "dir": "down",
+        "count": 1
+      },
+      "week52": {
+        "from_high_pct": -42.6,
+        "percentile": 27
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 4
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "above",
+        "divergence": false
+      }
+    },
+    "rs": 28
+  },
   "sources": [
     {
-      "title": "Yahoo Finance chart: NESR",
-      "url": "https://finance.yahoo.com/quote/NESR/chart/"
+      "title": "Yahoo Finance: NESR",
+      "url": "https://finance.yahoo.com/quote/NESR/"
     },
     {
-      "title": "Yahoo Finance search/news: NESR",
-      "url": "https://finance.yahoo.com/quote/NESR/news/"
-    },
-    {
-      "title": "SEC companyfacts CIK0001698514",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001698514.json"
+      "title": "SEC 10-Q(2026-09-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1698514/000149315226050599/"
     },
     {
       "title": "Sector Update: Energy Stocks Decline Premarket Wednesday",
@@ -29,36 +49,92 @@
     {
       "title": "Sector Update: Energy",
       "url": "https://finance.yahoo.com/energy/articles/sector-energy-140850416.html"
+    },
+    {
+      "title": "National Energy Services Reunited Completes Acquisition of Majority Stake in Salttech",
+      "url": "https://finance.yahoo.com/energy/articles/national-energy-services-reunited-completes-132241185.html"
     }
   ],
-  "methodology": {
-    "td9": "上行8(防衰竭)",
-    "week52": "距高 -41.6% · 29分位",
-    "supertrend": "空头·约 65 个交易日前翻转",
-    "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "data": {
-      "td9": {
-        "dir": "up",
-        "count": 8
-      },
-      "week52": {
-        "from_high_pct": -41.6,
-        "percentile": 29
-      },
-      "supertrend": {
-        "dir": "down",
-        "flip_bars": 65
-      },
-      "chan": {
-        "stroke": "up",
-        "zone": "upper",
-        "divergence": false
+  "earnings": "最近一期为 2026 年 11 月 9 日申报的 10-Q,覆盖 2026 年 7 月 1 日至 9 月 30 日单季,币种为美元。该季营收 5.05 亿,上年同期 2.95 亿,同比增长 70.9%。净利润 3432.80 万,上年同期 1773.70 万,同比增长 93.5%。毛利 6895.40 万,上年同期 3536.00 万,同比增长 95.0%。稀释每股收益 0.33,上年同期 0.18,同比增长 83.3%。利润类指标的增速快于营收,说明这一季的盈利能力有所改善。不过这只是单季数据,能否持续需要后续季度验证。",
+  "news": "2026 年 12 月 30 日有标题称公司完成对 Salttech 多数股权的收购,这是一条业务扩张线索。具体交易条款、对价和对业绩的影响,标题中都没有体现,需要以公司公告为准。同日还有两条能源板块综述,其中一条提到能源股在周三盘前走低,反映板块层面的情绪偏弱,未必针对公司本身。",
+  "risks": "一是股价仍远低于 200 日均线,并较 52 周高点回撤 42.6%,反弹可能只是下行趋势中的修复。二是 Salttech 收购的整合效果与财务影响尚不清楚,可能带来执行和成本方面的不确定性。三是作为油气设备与服务公司,业绩高度依赖客户的资本开支,能源板块整体走弱会拖累估值与订单预期。四是上一季的高增长基数抬高了后续季度的比较门槛。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0001698514",
+    "entity": "NATIONAL ENERGY SERVICES REUNITED CORP.",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-11-09",
+      "accession": "0001493152-26-050599",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 504725000,
+          "prev": 295315000
+        },
+        "net_income": {
+          "value": 34328000,
+          "prev": 17737000
+        },
+        "eps_diluted": {
+          "value": 0.33,
+          "prev": 0.18
+        },
+        "gross_profit": {
+          "value": 68954000,
+          "prev": 35360000
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-03-06",
+      "accession": "0001493152-26-009139",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 1324047000,
+          "prev": 1301704000
+        },
+        "net_income": {
+          "value": 51132000,
+          "prev": 76310000
+        },
+        "eps_diluted": {
+          "value": 0.52,
+          "prev": 0.8
+        },
+        "gross_profit": {
+          "value": 164730000,
+          "prev": 208673000
+        },
+        "operating_cash_flow": {
+          "value": 264242000,
+          "prev": 229329000
+        },
+        "assets": {
+          "value": 1851519000,
+          "prev": 1773678000
+        },
+        "liabilities": {
+          "value": 883603000,
+          "prev": 865446000
+        },
+        "equity": {
+          "value": 967916000,
+          "prev": 908232000
+        }
       }
     }
   },
   "fundamentals": {
-    "quality": "最近一期 10-Q 营收 14.30 亿美元,净利润 1.02 亿美元,EPS 0.99,盈利为正。缺少历史对比数据,无法评估盈利的持续性和增长质量。",
-    "catalysts": "新闻标题显示已完成对 Salttech 多数股权的收购,后续可能带来业务延伸,具体财务贡献有待后续财报验证。",
-    "verdict": "基本面数据显示公司盈利,但缺乏增速、估值和同业可比数据,不足以支撑明确的方向判断,结合技术面维持中性。"
+    "quality": "2026 年第三季度(7 月 1 日至 9 月 30 日)单季营收同比增长 70.9%,净利润同比增长 93.5%,毛利同比增长 95.0%,稀释每股收益同比增长 83.3%。利润端增速高于收入端,显示盈利质量在改善。",
+    "catalysts": "2026 年 12 月 30 日标题提及完成对 Salttech 多数股权的收购,后续的并表情况与整合进展可能成为关注点。下一份季度财报能否延续高增长,也是重要的验证节点。",
+    "verdict": "单季财报数字亮眼,基本面动能强。但缺少估值与同业对比数据,也缺少更长期的财务序列,目前只能确认短期业绩改善,难以据此判断估值是否合理。"
   }
 }

@@ -1,65 +1,140 @@
 {
   "symbol": "US:NOW",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "看空",
-  "thesis": "空方逻辑占上风。现价 81.02 低于 50 日均线 100.4824 和 200 日均线 110.0084,近 20 日下跌 10.65%,近 60 日下跌 39.71%。SuperTrend(10,3) 约 42 个交易日前翻为空头并维持至今。52 周位置距高点回撤 49.2%,处于区间约 8 分位,接近年内低位,下行趋势尚未扭转。多方的支撑主要有两点:一是价格已贴近 20 日均线 81.3735,短期跌势有所放缓;二是缠论近似显示当前为震荡笔、位于中枢内部,虽未见明显 MACD 面积背驰,但也未见新一轮单边下杀的结构。TD9 为上行 3,尚未进入 7–9 的衰竭区间,短线反弹计数还处在早期。最近一期 10-Q 仍然盈利,也为基本面提供一定托底。",
-  "earnings": "本次取得的最近一期 SEC 数据来自 10-Q,期末日为 2026-09-30。营收 118.63 亿美元,净利润 10.44 亿美元,EPS 为 1.01。这说明公司在股价大幅回撤期间仍保持盈利。事实包未提供同比增速、利润率趋势或业绩指引,因此无法判断增长是否放缓。另外,10-Q 中的数字可能是年初至今的累计口径,而非单季数据,解读时需留意。",
-  "news": "近端标题有三条。TIKR 一条把 ServiceNow 在 2026 年下跌 45% 与 Shopify 上涨 14% 对比,讨论哪一只更值得布局,反映市场对其跌幅的关注。Yahoo Finance 一条称 CrowdStrike 与 Datadog 走强,而在所谓「SaaSpocalypse 2.0」中 Salesforce 与 ServiceNow 明显落后,暗示应用型 SaaS 板块整体承压、资金在软件内部轮动。另一条关于 Merck 的标题与本股无关。以上均为标题线索,未经核实。",
-  "risks": "最直接的风险是应用软件板块的估值与情绪压力延续。标题所说的 SaaS 抛售潮若继续,ServiceNow 作为被点名的落后者可能继续跑输网络安全、可观测性等子板块。技术上,SuperTrend 仍为空头,价格远低于 50 日和 200 日均线,任何反弹都可能在均线附近遇到压力。若跌破当前中枢,可能重新进入下行笔。此外,事实包缺少增速与指引数据,如果市场担忧的是增长放缓或 AI 对席位制收费模式的冲击(属一般性行业认识,非当日数据),仅凭盈利数字难以排除这类基本面风险。 本文仅信息参考,非投资建议。",
-  "view": "看空:趋势、均线与 SuperTrend 仍指向空头,52 周位置处于约 8 分位的低位,TD9 上行 3 尚未衰竭,缠论处于中枢内震荡,短线或有企稳,但在价格重新站上关键均线之前,弱势格局未改。",
-  "sources": [
-    {
-      "title": "Yahoo Finance chart: NOW",
-      "url": "https://finance.yahoo.com/quote/NOW/chart/"
-    },
-    {
-      "title": "Yahoo Finance search/news: NOW",
-      "url": "https://finance.yahoo.com/quote/NOW/news/"
-    },
-    {
-      "title": "SEC companyfacts CIK0001373715",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001373715.json"
-    },
-    {
-      "title": "ServiceNow Is Down 45% in 2026 While Shopify Is Up 14%: Which Is the Better Buy?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/servicenow-down-45-2026-while-200721236.html"
-    },
-    {
-      "title": "Merck (MRK) Gained 20 Hedge Fund Holders in Q3. Jim Cramer Called It a Hold in November",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/merck-mrk-gained-20-hedge-194639288.html"
-    }
-  ],
+  "thesis": "空方逻辑占主导。截至 2026 年 12 月 31 日收盘，ServiceNow 收于 81.63,明显低于 50 日均线 97.84 和 200 日均线 109.66。近 20 日下跌 9.34%,近 60 日下跌 40.83%,十因子技术评分为 -55,落在强烈看空区间。SuperTrend 处于空头方向且已持续 44 根日线，股价距 52 周高点回撤 48.8%,位于区间约 9 分位的低位。缠论结构上，最近一笔为上行笔，但收盘仍在最近中枢下方，且无显著背驰，说明这只是下跌趋势中的反弹段，尚未修复结构。多方的支撑有两点：一是收盘已略高于 20 日均线 80.47,RSI14 为 41.5,并未处于极端超卖;二是 TD9 为上行计数 5,短线反弹仍在延续，尚未进入 7 及以上的衰竭提示区。基本面上，最近一季营收仍保持两位数同比增长，这是多方最主要的依据。",
+  "view": "看空：截至 2026 年 12 月 31 日收盘，ServiceNow 技术评分为 -55,SuperTrend 空头已持续 44 根，股价处于 52 周区间低位且在中枢下方，最近一季利润同比大幅下滑，当前的短线反弹尚不足以扭转偏空格局。",
   "methodology": {
-    "td9": "上行3",
-    "week52": "距高 -49.2% · 8分位",
-    "supertrend": "空头·约 42 个交易日前翻转",
-    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
-    "rs": 1,
+    "td9": "上行5",
+    "week52": "距高 -48.8% · 9分位",
+    "supertrend": "空头·已 44 根",
+    "chan": "上行笔，在最近中枢下方，无显著背驰",
     "data": {
       "td9": {
         "dir": "up",
-        "count": 3
+        "count": 5
       },
       "week52": {
-        "from_high_pct": -49.2,
-        "percentile": 8
+        "from_high_pct": -48.8,
+        "percentile": 9
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 42
+        "flip_bars": 44
       },
       "chan": {
-        "stroke": "range",
-        "zone": "inside",
+        "stroke": "up",
+        "zone": "below",
         "divergence": false
+      }
+    },
+    "rs": 2
+  },
+  "sources": [
+    {
+      "title": "Yahoo Finance: NOW",
+      "url": "https://finance.yahoo.com/quote/NOW/"
+    },
+    {
+      "title": "SEC 10-Q(2026-09-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/"
+    },
+    {
+      "title": "What Moved BlackBerry Stock On Wednesday?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/moved-blackberry-stock-wednesday-192502494.html"
+    },
+    {
+      "title": "Arista Networks vs. ServiceNow: Which Technology Stock Is a Better Buy for 2027?",
+      "url": "https://finance.yahoo.com/technology/articles/arista-networks-vs-servicenow-technology-183546388.html"
+    },
+    {
+      "title": "Why Amazon.com (AMZN) Remains a Top Conviction Bet in Cloud Computing",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/why-amazon-com-amzn-remains-162453063.html"
+    }
+  ],
+  "earnings": "最近一期为 2026 年 10 月 28 日提交的 10-Q,对应 2026 年 7 月 1 日至 9 月 30 日的单季。营收 41.06 亿美元，上年同期 34.07 亿美元，同比增长 20.5%。毛利 28.95 亿美元，上年同期 26.33 亿美元，同比增长 10.0%,增速明显慢于营收，意味着毛利率较上年同期收窄。净利润 2.77 亿美元，上年同期 5.02 亿美元，同比下降 44.8%;摊薄每股收益 0.27 美元，上年同期 0.48 美元，同比下降 43.7%。整体呈现「营收增长、利润明显下滑」的格局，盈利质量走弱可能是股价持续承压的原因之一。",
+  "news": "2026 年 12 月 31 日 Motley Fool 发表了一篇对比文章，标题探讨 Arista Networks 与 ServiceNow 哪只科技股更值得在 2027 年配置。这说明市场仍在讨论该股经历大幅回调后的配置价值，但这类文章属于观点性内容，并非公司层面的事件。同日的另外两条标题分别关于 BlackBerry 的股价波动和 Amazon 在云计算领域的地位，与 ServiceNow 没有直接关联。本期没有看到公司自身的重大新闻线索。",
+  "risks": "第一，盈利端风险。最近一季净利润和每股收益同比降幅都超过四成，毛利增速只有营收增速的一半左右。如果成本压力或利润率收窄在下一季延续，市场可能会进一步下调对其盈利能力的预期。第二，趋势风险。SuperTrend 空头已持续 44 根，价格远低于 50 日和 200 日均线，缠论上行笔仍处于中枢下方。若反弹无法收复中枢，下跌结构可能延续。第三，短线反弹本身的回落风险。TD9 上行计数已到 5,若后续数到 7 至 9,需警惕反弹衰竭。第四，作为应用软件公司，行业整体估值情绪的变化也可能放大其股价波动，这属于一般性认识，并非来自当日数据。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0001373715",
+    "entity": "SERVICENOW, INC.",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-10-28",
+      "accession": "0001373715-26-000096",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 4106000000,
+          "prev": 3407000000
+        },
+        "net_income": {
+          "value": 277000000,
+          "prev": 502000000
+        },
+        "eps_diluted": {
+          "value": 0.27,
+          "prev": 0.48
+        },
+        "gross_profit": {
+          "value": 2895000000,
+          "prev": 2633000000
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-01-29",
+      "accession": "0001373715-26-000007",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 13278000000,
+          "prev": 10984000000
+        },
+        "net_income": {
+          "value": 1748000000,
+          "prev": 1425000000
+        },
+        "eps_diluted": {
+          "value": 1.67,
+          "prev": 1.37
+        },
+        "gross_profit": {
+          "value": 10295000000,
+          "prev": 8697000000
+        },
+        "operating_cash_flow": {
+          "value": 5444000000,
+          "prev": 4267000000
+        },
+        "assets": {
+          "value": 26038000000,
+          "prev": 20383000000
+        },
+        "liabilities": {
+          "value": 13074000000,
+          "prev": 10774000000
+        },
+        "equity": {
+          "value": 12964000000,
+          "prev": 9609000000
+        }
       }
     }
   },
   "fundamentals": {
-    "quality": "最近一期 10-Q(期末 2026-09-30)显示营收 118.63 亿美元、净利润 10.44 亿美元、EPS 1.01,公司处于盈利状态。但缺少现金流、利润率趋势与增速数据,质量判断只能停留在「仍盈利」这一层。",
-    "catalysts": "近端可关注的线索是 SaaS 板块情绪能否修复,以及下一份财报能否缓解市场对应用软件增长的担忧。事实包未提供具体财报日期或指引。",
-    "verdict": "基本面仍在盈利,但当前股价主要受板块情绪和下行趋势主导,财报数字本身不足以抵消技术面的弱势。"
+    "quality": "2026 年第三季度(单季)营收同比增长 20.5%,至 41.06 亿美元，显示业务规模仍在扩张。但毛利只增长 10.0%,净利润同比下降 44.8%,至 2.77 亿美元，摊薄每股收益同比下降 43.7%,至 0.27 美元。利润端明显跑输收入端，盈利质量较上年同期走弱。",
+    "catalysts": "下一份季度财报能否显示利润率企稳，是基本面层面最关键的观察点。技术面上，需关注缠论上行笔能否回到最近中枢之内，以及 SuperTrend 是否翻多。",
+    "verdict": "收入增长仍在，但利润和每股收益同比大幅下滑，基本面对股价的支撑有限，整体偏谨慎。"
   }
 }

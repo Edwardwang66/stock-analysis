@@ -1,22 +1,46 @@
 {
   "symbol": "US:EVTL",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "看空",
-  "thesis": "空方逻辑占主导。最新价 0.257 低于 20 日均线 0.2963、50 日均线 0.3378,也远低于 200 日均线 1.3746,呈完整空头排列。近 20 日收益 -25.29%,近 60 日 -56.73%。SuperTrend 为空头,约 132 个交易日前翻转后一直没有转向。52 周位置距高点 -96.2%,处于 0 分位,也就是一年区间的最底部。TD9 为下行 2,只是下跌 Setup 的早期计数,还没到 7–9 的衰竭区,短线尚无计数层面的止跌提示。多方能找到的支撑主要有两点:一是缠论近似显示下行笔接近中枢下沿,并有背驰迹象,说明下跌动能可能在减弱,有技术性反抽的可能;二是近端新闻中有设计评审完成、航司合作等业务进展线索。本次事实包没有提供技术评分,无法用它做排序参考。",
-  "earnings": "本次没有取得该公司最近一期的 SEC 财报数字,收入、亏损、现金储备等都无法摘录或评估。对处于研发和认证阶段的电动航空企业来说,现金消耗和融资能力往往是核心,这一点属于一般性认识,不来自当日数据,建议另行查阅最新财报。",
-  "news": "近端有三条新闻标题。两条来自 InvestorsHub 和 Business Wire,内容是 Vertical Aerospace 与 ITA Airways 签署协议,在意大利探索电动及混合电动航空服务。从措辞「Explore」看,这更像合作意向,不一定是确定订单。另一条来自 Business Wire,称公司完成了 Valo 机型的整机级关键设计评审,这如果属实,是研发进度上的一个节点,但离型号认证和商业化仍有距离。以上均为标题线索,未经核实,从股价走势看,市场目前对这些进展反应有限。",
-  "risks": "第一是趋势风险:SuperTrend 空头已持续约 132 个交易日,52 周处于 0 分位,下跌趋势尚未出现确认性的转折。缠论背驰只是近似迹象,可能失效,下行可能延续。第二是基本面信息缺失:本次没有财报数据,无法判断现金跑道。按一般认识,这类研发期电动飞行器公司常依赖持续融资,股权稀释风险值得关注。第三是低价股特有的风险:股价处于极低价位,按一般认识可能面临交易所最低报价合规问题,以及并股等公司行动,波动和流动性风险较高。第四是商业化不确定性:与 ITA Airways 的协议仍属探索性质,设计评审之后的认证进度和时间表存在变数。 本文仅信息参考,非投资建议。",
-  "view": "看空:股价全面低于各期均线,SuperTrend 空头持续,52 周处于最底部 0 分位,TD9 仅下行 2 尚无衰竭信号;缠论近似的背驰迹象和业务进展新闻只构成反抽可能,不足以扭转弱势判断,且缺少财报数据支撑基本面评估。",
+  "thesis": "看空一面占明显上风。截至 12 月 31 日收盘，股价 0.236,低于 20 日均线 0.2864、50 日均线 0.3313,并远低于 200 日均线 1.34;近 20 日下跌 30.79%,近 60 日下跌 57.86%。技术评分为 -75,属于强烈看空区间。52 周位置显示距高点回撤 -96.6%,处于区间 0 分位，即贴近一年低点。SuperTrend 为空头，已持续 58 根日线。缠论最近一笔为下行笔，收盘价位于最近中枢下方，且两笔同向下行笔之间没有显著背驰，说明下跌动能尚未出现衰减迹象。TD9 当前为下行 4,尚未进入 7 至 9 的短线衰竭区间。看多一面主要是事件层面的线索：12 月中旬的新闻提到 Valo 机型完成整机级关键设计评审，并与 ITA Airways 签署在意大利探索电动及混合电动航空服务的协议。不过这些消息尚未扭转价格结构。RSI14 为 33.2,接近超卖但还没有到极端水平。",
+  "view": "看空：截至 12 月 31 日收盘，技术评分 -75、SuperTrend 空头持续 58 根、缠论下行笔位于中枢下方且无背驰、52 周位置处于 0 分位，12 月中旬的设计评审与合作消息尚未扭转下行结构;TD9 仅为下行 4,短线衰竭信号尚未出现。",
+  "methodology": {
+    "td9": "下行4",
+    "week52": "距高 -96.6% · 0分位",
+    "supertrend": "空头·已 58 根",
+    "chan": "下行笔，在最近中枢下方，无显著背驰",
+    "data": {
+      "td9": {
+        "dir": "down",
+        "count": 4
+      },
+      "week52": {
+        "from_high_pct": -96.6,
+        "percentile": 0
+      },
+      "supertrend": {
+        "dir": "down",
+        "flip_bars": 58
+      },
+      "chan": {
+        "stroke": "down",
+        "zone": "below",
+        "divergence": false
+      }
+    },
+    "rs": 1
+  },
   "sources": [
     {
-      "title": "Yahoo Finance chart: EVTL",
-      "url": "https://finance.yahoo.com/quote/EVTL/chart/"
+      "title": "Yahoo Finance: EVTL",
+      "url": "https://finance.yahoo.com/quote/EVTL/"
     },
     {
-      "title": "Yahoo Finance search/news: EVTL",
-      "url": "https://finance.yahoo.com/quote/EVTL/news/"
+      "title": "SEC 20-F(2025-12-31)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1867102/000110465926033487/"
     },
     {
       "title": "Vertical Aerospace and ITA Airways Sign Agreement to Explore Electric and Hybrid-Electric Air Services in Italy",
@@ -25,31 +49,68 @@
     {
       "title": "Vertical Aerospace and ITA Airways Partner on Electric and Hybrid-Electric Aviation Across Italy",
       "url": "https://finance.yahoo.com/technology/articles/vertical-aerospace-ita-airways-partner-110000609.html"
+    },
+    {
+      "title": "Vertical Aerospace Completes Aircraft-Level Critical Design Review for Valo",
+      "url": "https://finance.yahoo.com/technology/articles/vertical-aerospace-completes-aircraft-level-110000577.html"
     }
   ],
-  "methodology": {
-    "td9": "下行2",
-    "week52": "距高 -96.2% · 0分位",
-    "supertrend": "空头·约 132 个交易日前翻转",
-    "chan": "下行笔，接近中枢下沿，有背驰迹象",
-    "data": {
-      "td9": {
-        "dir": "down",
-        "count": 2
-      },
-      "week52": {
-        "from_high_pct": -96.2,
-        "percentile": 0
-      },
-      "supertrend": {
-        "dir": "down",
-        "flip_bars": 132
-      },
-      "chan": {
-        "stroke": "down",
-        "zone": "lower",
-        "divergence": true
+  "earnings": "最近一期财报为 2026 年 3 月 24 日提交的 20-F 年报，报告期为 2025 年 1 月 1 日至 2025 年 12 月 31 日全年，币种为英镑(GBP)。全年净利润为 2.33 亿英镑，上年同期为净亏损 7.81 亿英镑，两期一正一负，因此不计算同比百分比。本次没有取得营收、经营现金流或现金余额等数字，无法判断盈利转正来自经营改善还是其他因素。按一般认识，处于研发与认证阶段的 eVTOL 公司通常尚无规模化收入，净利润容易受到金融工具公允价值变动等非经营项目的大幅影响。这只是行业层面的一般性理解，并非来自本期数据，因此不宜把这一期的正净利润解读为业务已经盈利。",
+  "news": "近期新闻均来自 12 月中旬。2026 年 12 月 14 日，Business Wire 的标题称公司完成了 Valo 机型的整机级关键设计评审，可视为研发与认证进程中的一个节点。2026 年 12 月 17 日，Business Wire 与 InvestorsHub 的标题均提到公司与 ITA Airways 签署协议，在意大利探索电动及混合电动航空服务。从标题措辞看，这是探索性质的合作，并非确定订单。这些标题只是事件线索，具体条款和约束力未经核实。从价格表现看，消息发布后股价仍在近 20 日内下跌 30.79%,市场反应有限。",
+  "risks": "首要风险是趋势惯性：SuperTrend 空头已持续 58 根，缠论下行笔在中枢下方且无背驰，股价位于 52 周区间 0 分位，目前没有结构性止跌信号。其次，股价已处于仙股区间，可能面临交易所持续上市的最低价格要求，进而引发合股等公司行动。再次，按一般认识，处于认证阶段的 eVTOL 企业资金消耗大，持续融资可能稀释现有股东权益，而本次没有取得现金与负债数据可供评估。此外，Valo 的后续认证、试飞与商业化时间表仍有不确定性，与 ITA Airways 的协议也属于探索性质，可能不会转化为实际业务。最后，年报的正净利润可能主要反映非经营项目，存在被误读的风险。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0001867102",
+    "entity": "Vertical Aerospace Ltd.",
+    "latest": {
+      "form": "20-F",
+      "filed": "2026-03-24",
+      "accession": "0001104659-26-033487",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "GBP",
+      "values": {
+        "net_income": {
+          "value": 232928000,
+          "prev": -781240000
+        }
+      }
+    },
+    "annual": {
+      "form": "20-F",
+      "filed": "2026-03-24",
+      "accession": "0001104659-26-033487",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "GBP",
+      "values": {
+        "net_income": {
+          "value": 232928000,
+          "prev": -781240000
+        },
+        "operating_cash_flow": {
+          "value": -82764000,
+          "prev": -46293000
+        },
+        "assets": {
+          "value": 105171000,
+          "prev": 47732000
+        },
+        "liabilities": {
+          "value": 226616000,
+          "prev": 547073000
+        },
+        "equity": {
+          "value": -121445000,
+          "prev": -499341000
+        }
       }
     }
+  },
+  "fundamentals": {
+    "quality": "2025 全年净利润为 2.33 亿英镑，上年同期为净亏损 7.81 亿英镑。由于缺少营收与现金流数据，无法判断盈利的经营质量;按一般认识，这类研发阶段公司的净利润常受非经营项目影响，参考价值有限。",
+    "catalysts": "Valo 整机级关键设计评审已于 2026 年 12 月 14 日的新闻中提及完成，后续认证与试飞进展是潜在催化;与 ITA Airways 在意大利的电动及混合电动航空合作若落地为具体项目，也可能改善市场预期。",
+    "verdict": "仅凭 2025 全年净利润一项数字，难以确认基本面已经改善;在缺少收入与资金状况数据的情况下，基本面不足以抵消强烈看空的技术结构。"
   }
 }

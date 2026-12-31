@@ -1,65 +1,132 @@
 {
   "symbol": "US:SBUX",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "中性",
-  "thesis": "多方逻辑:最新价 107.37 位于 20 日均线 106.13、50 日均线 105.6924 和 200 日均线 101.857 之上,均线呈多头排列。近 60 日收益 13.37%,52 周位置为距高点 -4.2%、处于 84 分位,RS 为 72,中期强势仍在。空方逻辑:近 20 日收益为 -1.73%,短线动能已经放缓。SuperTrend 约 9 个交易日前翻为空头,与价格站上均线的格局相互矛盾。TD9 计数为上行 8,已进入 7 以上的区间,需要提示短线衰竭风险,但这不代表趋势反转。缠论近似显示为震荡笔,价格接近中枢上沿,暂未见明显的 MACD 面积背驰。整体看,中期结构偏强,短线则处在高位震荡、方向待确认的阶段。",
-  "earnings": "本次取得的是截至 2026-09-27 的 10-K 年报数据:营收 379.11 亿美元,净利润 25.27 亿美元,EPS 为 2.21。事实包没有上年同期数据、增速或管理层指引,因此无法判断业绩是改善还是走弱,只能确认公司在该财年保持盈利。",
-  "news": "近端新闻线索有三条。Business Wire 的标题显示星巴克宣布季度现金股息,说明股东回报安排仍在延续,但具体金额未在本次数据中提供。TheStreet 的标题提到另一家咖啡连锁因某个关键原因关闭全部门店,可能反映咖啡零售赛道的竞争或成本压力,不过它和星巴克之间的直接关联未经核实。Zacks 的标题讨论麦当劳会员到店增长能否支撑客户消费,属于餐饮同业的会员与客流话题,可作为行业消费景气的参考线索。以上都只是标题,不应视为已核实的事实。",
-  "risks": "短线最直接的风险是 TD9 上行 8 叠加价格贴近缠论中枢上沿,同时 SuperTrend 已翻为空头,若价格跌回 20 日和 50 日均线附近,可能演变成更明显的回调。基本面方面,本次只有单期年报数字,缺少同比对比,业绩趋势存在不确定性。新闻中提到的咖啡连锁关店,也提示这条赛道可能面临竞争和成本压力,需要关注这类压力是否会传导到星巴克自身的门店经营。 本文仅信息参考,非投资建议。",
-  "view": "中性:中期均线多头排列、52 周位置处于 84 分位,趋势底子偏强,但 TD9 上行 8 提示短线衰竭风险,SuperTrend 也已翻空,价格又处在震荡笔的中枢上沿,短线宜等待方向进一步确认。",
-  "sources": [
-    {
-      "title": "Yahoo Finance chart: SBUX",
-      "url": "https://finance.yahoo.com/quote/SBUX/chart/"
-    },
-    {
-      "title": "Yahoo Finance search/news: SBUX",
-      "url": "https://finance.yahoo.com/quote/SBUX/news/"
-    },
-    {
-      "title": "SEC companyfacts CIK0000829224",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000829224.json"
-    },
-    {
-      "title": "Another cafe chain closes all locations for one key reason",
-      "url": "https://finance.yahoo.com/small-business/articles/beverage-brand-closing-cafes-blame-153700630.html"
-    },
-    {
-      "title": "Starbucks Declares Quarterly Cash Dividend",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/starbucks-declares-quarterly-cash-dividend-210500315.html"
-    }
-  ],
+  "thesis": "看多的一面:截至2026年12月31日收盘,星巴克报105.71美元,仍在200日均线101.95美元之上,近60日累计上涨9.99%,52周位置处于78分位、距高点-5.7%,相对强度读数为70,中期结构尚可;缠论最近一笔为上行笔,无显著背驰。最近一个完整财年净利润同比增长36.1%,稀释每股收益同比增长35.6%,盈利端有明显改善。看空的一面:短线动能转弱,近20日下跌3.91%,收盘价略低于20日均线105.81美元和50日均线106.01美元;SuperTrend已转为空头并持续11根;缠论显示价格仍位于中枢内部,方向尚未明确;全年营收仅增长2.0%,收入端增长偏慢。TD9当前为下行计数1,尚未进入衰竭区间。技术评分为10,属中性区间,未进入当日高分选股清单。",
+  "view": "中性:截至2026年12月31日收盘,全年利润大幅改善、中期仍站在200日均线之上,但营收增长仅2.0%,且SuperTrend转空、短期均线失守,技术评分10处于中性区间,短线方向有待确认。",
   "methodology": {
-    "td9": "上行8(防衰竭)",
-    "week52": "距高 -4.2% · 84分位",
-    "supertrend": "空头·约 9 个交易日前翻转",
-    "chan": "震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "rs": 72,
+    "td9": "下行1",
+    "week52": "距高 -5.7% · 78分位",
+    "supertrend": "空头·已 11 根",
+    "chan": "上行笔，位于中枢内部，无显著背驰",
     "data": {
       "td9": {
-        "dir": "up",
-        "count": 8
+        "dir": "down",
+        "count": 1
       },
       "week52": {
-        "from_high_pct": -4.2,
-        "percentile": 84
+        "from_high_pct": -5.7,
+        "percentile": 78
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 9
+        "flip_bars": 11
       },
       "chan": {
-        "stroke": "range",
-        "zone": "upper",
+        "stroke": "up",
+        "zone": "inside",
         "divergence": false
+      }
+    },
+    "rs": 70
+  },
+  "sources": [
+    {
+      "title": "Yahoo Finance: SBUX",
+      "url": "https://finance.yahoo.com/quote/SBUX/"
+    },
+    {
+      "title": "SEC 10-K(2026-09-27)",
+      "url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/"
+    },
+    {
+      "title": "Starbucks and 2 Other Restaurant Stocks That Pay Investors While They Wait for Growth",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/starbucks-2-other-restaurant-stocks-161724338.html"
+    },
+    {
+      "title": "Starbucks Owners Need Time: $100,000 Once Fell To $18,000",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/starbucks-owners-time-100-000-110020447.html"
+    },
+    {
+      "title": "Starbucks makes a New Year's decision coffee drinkers will want to know",
+      "url": "https://finance.yahoo.com/small-business/articles/starbucks-makes-years-decision-coffee-103000970.html"
+    }
+  ],
+  "earnings": "根据2026年11月12日提交的10-K,截至2026年9月27日的全年(2025年9月29日至2026年9月27日)营收为379.11亿美元,上年同期为371.84亿美元,同比增长2.0%;净利润为25.27亿美元,上年同期为18.56亿美元,同比增长36.1%;稀释每股收益为2.21美元,上年同期为1.63美元,同比增长35.6%。由此看,这一财年利润增速远快于收入增速,改善主要体现在利润率端而非规模扩张。这种利润修复能否持续,还需要后续季度的数据来验证。",
+  "news": "2026年12月31日有三条相关标题。24/7 Wall St.将星巴克列为一边派息、一边等待增长的餐饮股之一,暗示市场把它视为增长尚待兑现的收息型标的。Trefis的文章回顾了持有者历史上经历过的深度回撤,提示持股需要耐心,也反映部分观点认为复苏需要时间。TheStreet报道公司做出了一项与咖啡消费者相关的新年决定,具体内容标题未说明,可能涉及产品、价格或门店运营。这些标题仅是事件线索,内容尚未核实。",
+  "risks": "首要风险是收入增长乏力:全年营收仅增长2.0%,如果利润改善主要来自成本端或一次性因素,后续利润增速可能难以维持。技术面上,SuperTrend空头已持续11根,收盘价又跌破20日和50日均线,若继续走弱,下一个参考位置是200日均线一带。缠论显示价格仍在中枢内部震荡,上行笔可能无法有效突破。新年相关的经营调整若涉及价格或产品变化,可能影响客流与消费者反馈。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0000829224",
+    "entity": "Starbucks Corporation",
+    "latest": {
+      "form": "10-K",
+      "filed": "2026-11-12",
+      "accession": "0000829224-26-000162",
+      "period_start": "2025-09-29",
+      "period_end": "2026-09-27",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 37910600000,
+          "prev": 37184400000
+        },
+        "net_income": {
+          "value": 2526700000,
+          "prev": 1856400000
+        },
+        "eps_diluted": {
+          "value": 2.21,
+          "prev": 1.63
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-11-12",
+      "accession": "0000829224-26-000162",
+      "period_start": "2025-09-29",
+      "period_end": "2026-09-27",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 37910600000,
+          "prev": 37184400000
+        },
+        "net_income": {
+          "value": 2526700000,
+          "prev": 1856400000
+        },
+        "eps_diluted": {
+          "value": 2.21,
+          "prev": 1.63
+        },
+        "operating_cash_flow": {
+          "value": 4988400000,
+          "prev": 4747500000
+        },
+        "assets": {
+          "value": 28389900000,
+          "prev": 32019700000
+        },
+        "liabilities": {
+          "value": 36051700000,
+          "prev": 40108900000
+        },
+        "equity": {
+          "value": -7669100000,
+          "prev": -8096600000
+        }
       }
     }
   },
   "fundamentals": {
-    "quality": "截至 2026-09-27 的 10-K 显示,营收 379.11 亿美元,净利润 25.27 亿美元,EPS 为 2.21,公司保持盈利。由于缺少历史可比数据,无法评估盈利质量的变化趋势。",
-    "catalysts": "新闻标题显示公司宣布了季度现金股息,股东回报的延续性是一个潜在支撑因素,具体细节未在本次数据中提供。",
-    "verdict": "现有财报数字显示公司规模大且处于盈利状态,但缺少增速、估值和同业对比数据,基本面判断只能维持中性。"
+    "quality": "最近一个完整财年净利润同比增长36.1%,稀释每股收益同比增长35.6%,而营收仅增长2.0%,说明盈利质量的提升主要来自利润率改善。缺少现金流和资产负债数据,无法进一步判断利润的可持续性。",
+    "catalysts": "后续季度能否延续利润改善并带动收入增速回升,是主要的观察点;新闻提到的新年经营决定,其具体影响也有待观察。",
+    "verdict": "利润端改善明显但收入增长偏慢,基本面呈修复态势,增长动能仍待验证,整体偏中性。"
   }
 }

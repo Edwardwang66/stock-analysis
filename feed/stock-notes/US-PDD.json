@@ -1,22 +1,46 @@
 {
   "symbol": "US:PDD",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "中性",
-  "thesis": "偏多的一面在于中期趋势仍有支撑：SuperTrend(10,3) 处于多头，约 54 个交易日前翻转，近 60 日收益为 14.12%，现价 86.02 仍站在 50 日均线 83.9288 之上。偏空的一面在于短线动能转弱：近 20 日收益为 -2.43%，现价已跌破 20 日均线 87.8605 和 200 日均线 87.3262。52 周位置显示距高点回撤 -31.4%，处于区间 26 分位，整体仍在年内偏低区域。事实包中的 RS 字段为 28，相对强度偏弱。TD9 目前为下行计数 1，处在 Setup 初段，没有短线衰竭信号。缠论近似显示为震荡笔，位于中枢内部，暂未见明显的 MACD 面积背驰，方向尚未选择。综合来看，多空因素相互抵消。",
-  "earnings": "本次事实包没有取得 PDD 最近一期的 SEC 财报数字，因此无法摘录营收、利润或现金流，也无法据此判断基本面趋势。PDD 作为外国发行人，通常以 20-F/6-K 形式披露，可能是数据未被收录的原因之一，这只是一般性认识，并非当日数据。",
-  "news": "近端有三条新闻线索。第一条是 Zacks 称 PDD 正受到投资者关注，属于常规的关注度类文章，信息量有限。第二条是 Simply Wall St. 讨论亚马逊围绕购物下单按钮重塑数字广告，与 PDD 的关联在于电商平台广告变现模式的竞争格局，属于间接的行业线索。第三条是 24/7 Wall St. 引述 KWEB 招股书，称中国 VIE 结构的投资者对背后公司“没有所有权”，这触及中概股的结构性风险叙事，可能影响市场情绪。以上均为标题线索，未经核实。",
-  "risks": "PDD 当前最相关的风险有三点。一是中概股的 VIE 结构与监管叙事，近期关于 VIE 投资者“无所有权”的讨论可能压制估值情绪。二是价格已跌破 20 日和 200 日均线，且位于中枢内部震荡，若跌破 50 日均线 83.9288 附近的支撑，SuperTrend 多头可能面临翻转。三是本次缺少财报数据，基本面无法用当日数据验证，加上 RS 仅为 28，相对大盘偏弱。 本文仅信息参考,非投资建议。",
-  "view": "中性：SuperTrend 多头与站上 50 日均线提供支撑，但跌破 20 日和 200 日均线、52 周 26 分位偏低、缠论中枢内震荡且 TD9 仅下行 1，方向尚待确认，同时需留意 VIE 相关情绪风险。",
+  "thesis": "截至 2026 年 12 月 31 日收盘,PDD 报 86.48 美元,技术评分为 10,处于中性区间,多空信号并不明确。偏多的一面:SuperTrend(10,3) 维持多头,已持续 58 根日线;缠论最近一笔为上行笔,且无显著背驰;股价站在 50 日均线 84.12 之上,近 60 日累计上涨 10.31%。偏空的一面:收盘价略低于 20 日均线 87.71 和 200 日均线 87.15,近 20 日小跌 0.46%,短线动能偏弱。52 周位置距高点回撤 -31.0%,处在区间 27 分位,仍属偏低水平。缠论显示价格位于中枢内部,结构上更像震荡而非突破。TD9 为下行 3,尚未进入 7–9 的短线衰竭区。RSI14 为 49.1,相对强度读数为 34,均不突出。",
+  "view": "中性:截至 2026 年 12 月 31 日收盘,SuperTrend 多头和缠论上行笔提供支撑,但价格在中枢内震荡、技术评分仅 10,叠加 2025 全年净利润下滑与 VIE 风险话题,方向尚不明朗。",
+  "methodology": {
+    "td9": "下行3",
+    "week52": "距高 -31.0% · 27分位",
+    "supertrend": "多头·已 58 根",
+    "chan": "上行笔，位于中枢内部，无显著背驰",
+    "data": {
+      "td9": {
+        "dir": "down",
+        "count": 3
+      },
+      "week52": {
+        "from_high_pct": -31.0,
+        "percentile": 27
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 58
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "inside",
+        "divergence": false
+      }
+    },
+    "rs": 34
+  },
   "sources": [
     {
-      "title": "Yahoo Finance chart: PDD",
-      "url": "https://finance.yahoo.com/quote/PDD/chart/"
+      "title": "Yahoo Finance: PDD",
+      "url": "https://finance.yahoo.com/quote/PDD/"
     },
     {
-      "title": "Yahoo Finance search/news: PDD",
-      "url": "https://finance.yahoo.com/quote/PDD/news/"
+      "title": "SEC 20-F(2025-12-31)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1737806/000110465926050727/"
     },
     {
       "title": "PDD Holdings Inc. Sponsored ADR (PDD) is Attracting Investor Attention: Here is What You Should Know",
@@ -25,32 +49,76 @@
     {
       "title": "Amazon Stock Is Rewriting Digital Advertising Around The Buy Button",
       "url": "https://finance.yahoo.com/media-advertising/articles/amazon-stock-rewriting-digital-advertising-051035525.html"
+    },
+    {
+      "title": "KWEB’s Prospectus Says Investors in China’s VIE Structures Have “No Ownership” of the Companies Behind Them",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/kweb-prospectus-says-investors-china-013301150.html"
     }
   ],
-  "methodology": {
-    "td9": "下行1",
-    "week52": "距高 -31.4% · 26分位",
-    "supertrend": "多头·约 54 个交易日前翻转",
-    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
-    "rs": 28,
-    "data": {
-      "td9": {
-        "dir": "down",
-        "count": 1
-      },
-      "week52": {
-        "from_high_pct": -31.4,
-        "percentile": 26
-      },
-      "supertrend": {
-        "dir": "up",
-        "flip_bars": 54
-      },
-      "chan": {
-        "stroke": "range",
-        "zone": "inside",
-        "divergence": false
+  "earnings": "最近一期财报为 2026 年 4 月 29 日提交的 20-F 年报,覆盖 2025 年 1 月 1 日至 12 月 31 日全年,币种为人民币。全年营收 4318.46 亿元,上年同期为 3938.36 亿元,同比增长 9.7%。全年净利润 978.43 亿元,上年同期为 1124.35 亿元,同比下降 13.0%。营收仍在增长、净利润却回落,说明 2025 年整体利润率较上年收窄。具体原因(例如投入加大或竞争加剧)本次数据无法确认。",
+  "news": "近期新闻线索主要有三条。12 月 28 日 Zacks 发文称 PDD 正受到投资者关注,属于常规的关注度类文章,信息量有限。12 月 26 日 Simply Wall St. 一篇关于亚马逊围绕下单按钮重塑数字广告的文章,涉及电商广告变现的行业竞争,与 PDD 的商业模式间接相关。12 月 24 日 24/7 Wall St. 报道称,KWEB 招股说明书提示投资者对中国 VIE 结构背后的公司「没有所有权」,这一提醒涉及中概股普遍面临的结构性风险,可能影响市场对这类股票的风险偏好。以上均为标题线索,未经核实。",
+  "risks": "一是利润端压力:2025 全年营收增长 9.7%,但净利润下降 13.0%,如果利润率继续收窄,可能压制市场预期。二是 VIE 结构与中美监管风险:近期 KWEB 招股书相关报道再次凸显这一点,ADR 持有人的权益保障问题容易引发估值折价。三是技术结构风险:收盘价位于中枢内部,且处在 20 日与 200 日均线下方,如果多头 SuperTrend 在持续 58 根后转向,区间震荡可能演变为下行。四是电商行业竞争加剧,包括广告变现层面的竞争,可能继续侵蚀盈利。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0001737806",
+    "entity": "PDD Holdings Inc.",
+    "latest": {
+      "form": "20-F",
+      "filed": "2026-04-29",
+      "accession": "0001104659-26-050727",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "CNY",
+      "values": {
+        "revenue": {
+          "value": 431845713000,
+          "prev": 393836097000
+        },
+        "net_income": {
+          "value": 97842539000,
+          "prev": 112434512000
+        }
+      }
+    },
+    "annual": {
+      "form": "20-F",
+      "filed": "2026-04-29",
+      "accession": "0001104659-26-050727",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "CNY",
+      "values": {
+        "revenue": {
+          "value": 431845713000,
+          "prev": 393836097000
+        },
+        "net_income": {
+          "value": 97842539000,
+          "prev": 112434512000
+        },
+        "operating_cash_flow": {
+          "value": 106938690000,
+          "prev": 121929292000
+        },
+        "assets": {
+          "value": 630044327000,
+          "prev": 505034316000
+        },
+        "liabilities": {
+          "value": 216659171000,
+          "prev": 191721192000
+        },
+        "equity": {
+          "value": 413385156000,
+          "prev": 313313124000
+        }
       }
     }
+  },
+  "fundamentals": {
+    "quality": "2025 全年营收 4318.46 亿元人民币,同比增长 9.7%;净利润 978.43 亿元,同比下降 13.0%。收入规模继续扩大,但盈利能力较上年有所回落,利润质量需要关注后续期间能否企稳。",
+    "catalysts": "后续财报中利润率能否修复是主要观察点;此外,中概股监管环境与 VIE 相关讨论的变化也可能影响市场情绪。这些属于一般性判断,并非来自当日数据。",
+    "verdict": "基本面呈现收入增长、利润下滑的格局,缺少估值与同业可比数据,整体判断偏中性。"
   }
 }

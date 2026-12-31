@@ -1,60 +1,140 @@
 {
   "symbol": "US:SMCI",
   "date": "2026-12-31",
-  "model": "rules",
-  "producer": "rule-notes",
+  "session": "2026-12-31",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "中性",
-  "thesis": "多头: SMCI 属于 Technology/Computer Hardware，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 26.07，20/50/200日均线约 24.62/27.10/31.45；TD9 上行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -49.3%、21分位；SuperTrend(10,3) 空头·约 53 个交易日前翻转；缠论近似: 当前震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 9.6%/-40.3%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "最近 SEC 10-Q(2026-09-30) revenue=19.95B；net income=1.59B；diluted/basic EPS=1.75。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: Super Micro's Backlog Waits on Customer Build-Outs(Trefis)；Super Micro (SMCI) Trades at Four Times Earnings. Bargain or Value Trap?(Insider Monkey)；Super Micro Is Down 12% in a Year. What Will It Take to Get SMCI Stock Back to $30?(TIKR)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 上行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -49.3%、21分位；SuperTrend(10,3) 空头·约 53 个交易日前翻转；缠论近似: 当前震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
-  "sources": [
-    {
-      "title": "Yahoo Finance chart: SMCI",
-      "url": "https://finance.yahoo.com/quote/SMCI/chart/"
-    },
-    {
-      "title": "Yahoo Finance search/news: SMCI",
-      "url": "https://finance.yahoo.com/quote/SMCI/news/"
-    },
-    {
-      "title": "SEC companyfacts CIK0001375365",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001375365.json"
-    },
-    {
-      "title": "Super Micro's Backlog Waits on Customer Build-Outs",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/super-micros-backlog-waits-customer-210424923.html"
-    },
-    {
-      "title": "Super Micro (SMCI) Trades at Four Times Earnings. Bargain or Value Trap?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/super-micro-smci-trades-four-204442504.html"
-    }
-  ],
+  "thesis": "看多一面:最近一季(2026年7月1日至9月30日)营收、净利润与毛利同比大幅放大,基本面动能强劲;日线结构也有企稳迹象,截至 12 月 31 日收盘 SuperTrend 为多头且已持续 6 根,缠论最近一笔为上行笔,收盘价 25.65 站上 20 日均线 24.64,近 20 日收益 0.27%,RSI14 为 49.7,处于中性区域。看空一面:技术评分为 -35,落在看空区间;收盘价仍低于 50 日均线 26.84 和 200 日均线 31.39,近 60 日下跌 40.98%,距 52 周高点回撤 50.1%,处于 52 周区间的 19 分位,中期趋势仍偏弱。缠论显示价格位于中枢内部且无显著背驰,属于区间整理而非明确突破;TD9 为下行计数 2,尚未进入 7 及以上的衰竭区。",
+  "view": "中性:截至 12 月 31 日收盘,最近一季业绩同比数倍增长构成强基本面支撑,但技术评分 -35、价格低于 50 日与 200 日均线且处于 52 周 19 分位,短线 SuperTrend 转多与缠论上行笔只是中枢内的修复,尚需站上中期均线才能确认趋势扭转。",
   "methodology": {
-    "td9": "上行9(防衰竭)",
-    "week52": "距高 -49.3% · 21分位",
-    "supertrend": "空头·约 53 个交易日前翻转",
-    "chan": "震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "rs": 11,
+    "td9": "下行2",
+    "week52": "距高 -50.1% · 19分位",
+    "supertrend": "多头·已 6 根",
+    "chan": "上行笔，位于中枢内部，无显著背驰",
     "data": {
       "td9": {
-        "dir": "up",
-        "count": 9
+        "dir": "down",
+        "count": 2
       },
       "week52": {
-        "from_high_pct": -49.3,
-        "percentile": 21
+        "from_high_pct": -50.1,
+        "percentile": 19
       },
       "supertrend": {
-        "dir": "down",
-        "flip_bars": 53
+        "dir": "up",
+        "flip_bars": 6
       },
       "chan": {
-        "stroke": "range",
-        "zone": "upper",
+        "stroke": "up",
+        "zone": "inside",
         "divergence": false
       }
+    },
+    "rs": 10
+  },
+  "sources": [
+    {
+      "title": "Yahoo Finance: SMCI",
+      "url": "https://finance.yahoo.com/quote/SMCI/"
+    },
+    {
+      "title": "SEC 10-Q(2026-09-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000027/"
+    },
+    {
+      "title": "Super Micro Computer (SMCI) Unveiled New AI Storage Hardware, Where Does Fair Value Sit?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/super-micro-computer-smci-unveiled-180701153.html"
+    },
+    {
+      "title": "3 AI Stocks That Could Double by 2028",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/3-ai-stocks-could-double-143306329.html"
+    },
+    {
+      "title": "Dell Is Down 40% From Its September High. What Will It Take to Get Back to $590?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/dell-down-40-september-high-140941952.html"
     }
+  ],
+  "earnings": "根据 2026 年 11 月 6 日提交的 10-Q,单季(2026年7月1日至9月30日)营收 199.46 亿美元,上年同期 50.18 亿美元,同比增长 297.5%;净利润 15.94 亿美元,上年同期 1.68 亿美元,同比增长 847.3%;稀释每股收益 1.75 美元,上年同期 0.26 美元,同比增长 573.1%;毛利 25.41 亿美元,上年同期 4.67 亿美元,同比增长 443.7%。利润增速明显快于营收增速,说明这一季规模放大的同时盈利能力也同步提升,AI 服务器需求带来的放量在报表上体现得很充分。不过这只是单季数据,能否持续需要后续季度验证。",
+  "news": "12 月 31 日的几条标题都与 AI 硬件相关:Simply Wall St. 提到公司发布了新的 AI 存储硬件,并讨论其公允价值所在,暗示产品线在服务器之外向存储延伸;24/7 Wall St. 将其列入可能在未来几年大幅上涨的 AI 股票之一,反映部分市场声音看好后市;TIKR 一文讨论戴尔较 9 月高点大幅回落,作为同业 AI 服务器厂商,戴尔的回调与本股近 60 日的深度下跌或有共同的板块情绪因素。以上均为标题线索,具体内容未经核实。",
+  "risks": "一是股价与基本面背离的风险:单季业绩爆发式增长,但股价近 60 日仍下跌 40.98%、距 52 周高点回撤 50.1%,说明市场可能在担忧增长的持续性或利润率,如后续季度增速放缓,回撤可能延续。二是技术面上收盘价仍压在 50 日与 200 日均线之下,SuperTrend 多头仅持续 6 根,若无法有效突破中枢上沿,反弹可能失败。三是同业戴尔同样大幅回调,AI 服务器板块整体情绪若继续转弱,会拖累本股。此外,一般性认识上,AI 服务器业务依赖少数大客户与上游 GPU 供应,订单节奏与毛利率波动较大,这一点并非来自当日数据。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0001375365",
+    "entity": "SUPER MICRO COMPUTER, INC.",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-11-06",
+      "accession": "0001375365-26-000027",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 19945832000,
+          "prev": 5017790000
+        },
+        "net_income": {
+          "value": 1594205000,
+          "prev": 168285000
+        },
+        "eps_diluted": {
+          "value": 1.75,
+          "prev": 0.26
+        },
+        "gross_profit": {
+          "value": 2541043000,
+          "prev": 467373000
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-08-31",
+      "accession": "0001375365-26-000022",
+      "period_start": "2025-07-01",
+      "period_end": "2026-06-30",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 39063072000,
+          "prev": 21972042000
+        },
+        "net_income": {
+          "value": 2230453000,
+          "prev": 1048854000
+        },
+        "eps_diluted": {
+          "value": 3.26,
+          "prev": 1.68
+        },
+        "gross_profit": {
+          "value": 4227251000,
+          "prev": 2429922000
+        },
+        "operating_cash_flow": {
+          "value": -6809886000,
+          "prev": 1659524000
+        },
+        "assets": {
+          "value": 29945467000,
+          "prev": 14018429000
+        },
+        "liabilities": {
+          "value": 15465851000,
+          "prev": 7716558000
+        },
+        "equity": {
+          "value": 14479452000,
+          "prev": 6301693000
+        }
+      }
+    }
+  },
+  "fundamentals": {
+    "quality": "2026年7月1日至9月30日单季营收 199.46 亿美元、净利润 15.94 亿美元、毛利 25.41 亿美元,净利润同比增长 847.3%、毛利同比增长 443.7%,均快于营收 297.5% 的增速,显示规模效应带动盈利质量改善;稀释每股收益由 0.26 美元升至 1.75 美元。",
+    "catalysts": "新近发布的 AI 存储硬件可能拓展产品线;后续季度财报能否延续高增长是关键验证点。",
+    "verdict": "单季财报显示增长与盈利同步强劲,基本面偏正面,但缺乏估值与可比数据,且股价表现与业绩明显背离,综合判断为中性。"
   }
 }

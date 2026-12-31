@@ -1,37 +1,140 @@
 {
   "symbol": "US:NTAP",
-  "date": "2026-10-15",
-  "model": "OpenClaw notes (Actions)",
-  "producer": "openclaw-agent:stock-analyst",
+  "date": "2026-12-31",
+  "session": "2026-12-31",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "看多",
-  "thesis": "多头: NetApp 属于 Technology/Software—Infrastructure，当前进入看多清单，技术评分 80、RSI14 56.8；最新价约 222.20，20/50/200日均线约 215.10/201.24/143.60；TD9 下行1；52周位置 距高 -7.8%、87分位；SuperTrend(10,3) 多头·约 13 个交易日前翻转；缠论近似: 当前震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰。；feed/watchlist.json 必析池；同时属于当日 >=80 v2 看多清单。；近20/60交易日收益约 16.0%/34.0%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "本轮未从 SEC companyfacts 可靠取得最近一季核心字段；不编造财报数字。",
-  "news": "近端公开新闻标题: Dell Just Found Out What Gravity Feels Like(Moby)；NetApp (NTAP) Registers a Bigger Fall Than the Market: Important Facts to Note(Zacks)；Cogent, Flex, Mirion, NetApp, and Viasat Shares Plummet, What You Need To Know(StockStory)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "看多: TD9 下行1；52周位置 距高 -7.8%、87分位；SuperTrend(10,3) 多头·约 13 个交易日前翻转；缠论近似: 当前震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
-  "sources": [
-    {
-      "title": "Yahoo Finance chart: NTAP",
-      "url": "https://finance.yahoo.com/quote/NTAP/chart/"
-    },
-    {
-      "title": "Yahoo Finance search/news: NTAP",
-      "url": "https://finance.yahoo.com/quote/NTAP/news/"
-    },
-    {
-      "title": "Dell Just Found Out What Gravity Feels Like",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/dell-just-found-gravity-feels-212158568.html"
-    },
-    {
-      "title": "NetApp (NTAP) Registers a Bigger Fall Than the Market: Important Facts to Note",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/netapp-ntap-registers-bigger-fall-210004708.html"
-    }
-  ],
+  "thesis": "看多的一面:截至 2026 年 12 月 31 日收盘,NetApp 收于 202.35,高于 20 日均线 186.68、50 日均线 186.28 和 200 日均线 166.91,均线呈多头排列。近 20 日上涨 20.77%,技术评分为 80,属于强烈看多区间,并进入当日评分 80 及以上的选股清单;RSI14 为 60.1,尚未过热。SuperTrend 为多头且已持续 9 根,缠论最近一笔为上行笔,收盘位于最近中枢上方,没有显著背驰,相对强度读数为 95。基本面方面,最近一季营收和利润均明显增长。看空或需谨慎的一面:近 60 日仍下跌 11.42%,说明此前经历过较深的回落,近 20 日的上涨更像修复;52 周位置显示距高点仍有 -16.0%,处于区间 74 分位,上方存在前高附近的套牢压力。TD9 当前为下行计数 1,没有出现短线衰竭信号。",
+  "view": "看多:截至 2026 年 12 月 31 日收盘,均线多头排列,SuperTrend 多头已 9 根,缠论上行笔位于中枢上方且无背驰,TD9 仅为下行 1,叠加最近一季营收同比增长 34.9%、每股收益同比增长 50.3%,技术面与基本面相互印证;需留意毛利率收窄,以及距 52 周高点 -16.0% 附近的阻力。",
   "methodology": {
     "td9": "下行1",
-    "week52": "距高 -7.8% · 87分位",
-    "supertrend": "多头·约 13 个交易日前翻转",
-    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
-    "rs": 96
+    "week52": "距高 -16.0% · 74分位",
+    "supertrend": "多头·已 9 根",
+    "chan": "上行笔，在最近中枢上方，无显著背驰",
+    "data": {
+      "td9": {
+        "dir": "down",
+        "count": 1
+      },
+      "week52": {
+        "from_high_pct": -16.0,
+        "percentile": 74
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 9
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "above",
+        "divergence": false
+      }
+    },
+    "rs": 95
+  },
+  "sources": [
+    {
+      "title": "Yahoo Finance: NTAP",
+      "url": "https://finance.yahoo.com/quote/NTAP/"
+    },
+    {
+      "title": "SEC 10-Q(2026-10-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1002047/000119312526483827/"
+    },
+    {
+      "title": "Is Dell Stock A Real Bargain After Its Drop?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/dell-stock-real-bargain-drop-202507782.html"
+    },
+    {
+      "title": "NetApp (NTAP) Up 23% Since Last Earnings Report: Can It Continue?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/netapp-ntap-23-since-last-153004162.html"
+    },
+    {
+      "title": "NetApp, Inc. (NTAP) Is a Trending Stock: Facts to Know Before Betting on It",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/netapp-inc-ntap-trending-stock-130002832.html"
+    }
+  ],
+  "earnings": "最近一期为 2026 年 12 月 1 日提交的 10-Q,报告期为 2026 年 8 月 1 日至 10 月 30 日,单季数据,币种为美元。该季营收 23.00 亿,上年同期为 17.05 亿,同比增长 34.9%;净利润 4.53 亿,上年同期 3.05 亿,同比增长 48.5%;稀释每股收益 2.27,上年同期 1.51,同比增长 50.3%;毛利 15.17 亿,上年同期 12.27 亿,同比增长 23.6%。利润增速快于营收,说明经营杠杆在发挥作用。但毛利增速明显低于营收增速,意味着本季毛利率较上年同期有所收窄,可能与收入结构中低毛利的硬件占比上升有关。这一点属于推断,本期数据没有给出毛利率的明细。",
+  "news": "近期新闻均为 2026 年 12 月 31 日的标题。Zacks 一则标题称 NetApp 自上次财报以来上涨 23%,并询问能否延续,与近 20 日的强势表现相呼应,反映市场关注财报后的动能能否持续。Zacks 另一则标题将其列为热门股票,并讨论押注前需要了解的要点,说明关注度上升。Trefis 一则关于 Dell 下跌后是否被低估的文章,主角是同属存储与基础设施领域的 Dell,可作为同业情绪的旁证。这些标题只是线索,内容未经核实。",
+  "risks": "一是财报后股价已快速反弹,近 20 日涨幅 20.77%,短期获利回吐的压力较大;52 周高点仍在上方约 16.0% 处,前期套牢盘可能形成阻力。二是近 60 日仍为 -11.42%,说明此前曾有较大幅度的调整,趋势的持续性有待确认。三是毛利增速落后于营收增速,如果毛利率持续承压,利润的高增长可能难以维持。四是 NetApp 所在的存储与数据基础设施行业竞争激烈,Dell 等同业的价格策略和需求波动可能传导过来。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0001002047",
+    "entity": "NetApp, Inc.",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-12-01",
+      "accession": "0001193125-26-483827",
+      "period_start": "2026-08-01",
+      "period_end": "2026-10-30",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 2300000000,
+          "prev": 1705000000
+        },
+        "net_income": {
+          "value": 453000000,
+          "prev": 305000000
+        },
+        "eps_diluted": {
+          "value": 2.27,
+          "prev": 1.51
+        },
+        "gross_profit": {
+          "value": 1517000000,
+          "prev": 1227000000
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-06-05",
+      "accession": "0001193125-26-259683",
+      "period_start": "2025-04-26",
+      "period_end": "2026-04-24",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 6925000000,
+          "prev": 6572000000
+        },
+        "net_income": {
+          "value": 1276000000,
+          "prev": 1186000000
+        },
+        "eps_diluted": {
+          "value": 6.35,
+          "prev": 5.67
+        },
+        "gross_profit": {
+          "value": 4899000000,
+          "prev": 4613000000
+        },
+        "operating_cash_flow": {
+          "value": 2067000000,
+          "prev": 1506000000
+        },
+        "assets": {
+          "value": 10744000000,
+          "prev": 10823000000
+        },
+        "liabilities": {
+          "value": 9393000000,
+          "prev": 9783000000
+        },
+        "equity": {
+          "value": 1351000000,
+          "prev": 1040000000
+        }
+      }
+    }
+  },
+  "fundamentals": {
+    "quality": "截至 2026 年 10 月 30 日的单季,营收 23.00 亿,同比增长 34.9%;净利润 4.53 亿,同比增长 48.5%;稀释每股收益 2.27,同比增长 50.3%。盈利增长质量较好,但毛利同比增长 23.6%,低于营收增速,反映毛利率有所下滑。",
+    "catalysts": "财报后的上涨动能,以及市场关注度提升(新闻标题称其为热门股票);同业 Dell 的动态可能影响板块情绪。下一份季报能否延续高增长是关键观察点。",
+    "verdict": "最近一季的增长数据强劲,对技术面的多头格局形成支撑;毛利率收窄是需要跟踪的主要瑕疵。由于缺少估值数据,无法判断当前价格是否已充分反映这些增长。"
   }
 }

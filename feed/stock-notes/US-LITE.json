@@ -1,65 +1,140 @@
 {
   "symbol": "US:LITE",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "中性",
-  "thesis": "偏多的一面:近 20 日收益为 12.65%,现价 620.41 已站上 20 日均线 610.8755,显示自深度回调后出现一段反弹;TD9 为下行 4,尚未进入 7 及以上的衰竭区,短线暂无计数层面的衰竭提示。新闻标题还提到 Marvell 的收购要约,若属实,可能成为股价的事件性支撑。偏空的一面:近 60 日收益为 -42.84%,现价仍低于 50 日均线 638.1848,更远低于 200 日均线 810.1737;52 周位置为距高点 -45.7%、处于 37 分位,回撤幅度较深;SuperTrend 为空头,约 52 个交易日前翻转,中期趋势尚未扭转;缠论近似显示为震荡笔、位于中枢内部,暂未见明显的 MACD 面积背驰,底部结构尚未确认;事实包中 rs 字段为 19,相对强度偏弱。综合来看,短线反弹与中期空头趋势并存,方向尚不明朗。",
-  "earnings": "本次取得的 SEC 数字来自不同期次,不能直接对应。10-K(期末 2026-06-27)营收为 30.14 亿美元;10-Q(期末 2026-09-26)净利润为 3.60 亿美元,EPS 为 3.54。年度营收与季度利润分属不同期间,无法据此算出利润率或增速。单季净利润为正,说明最近一个季度处于盈利状态,但事实包未提供同比或环比的对照数据,盈利趋势无从判断。",
-  "news": "第一条标题(Insider Monkey)称该公司在第三季度新增 11 家对冲基金持有人,且提及 Marvell 的收购要约。这是最关键的事件线索,但仅为标题,收购的条款、进展与确定性均未核实,需以公司公告为准。第二条标题(Motley Fool)讨论该公司押注光通信、解决数据中心问题,属于对 AI 基础设施光互连叙事的一般性评论。第三条讲 SanDisk 数据中心销售占比上升,与本股票只是行业层面的间接关联,反映数据中心需求的景气线索。",
-  "risks": "第一是收购相关的不确定性:若 Marvell 收购要约的报道不实、条款不及预期或遭监管阻碍,依赖该事件的股价可能大幅波动。第二是技术面风险:SuperTrend 仍为空头,价格低于 50 日和 200 日均线,近 60 日跌幅达 -42.84%,本轮反弹可能只是中枢内部的震荡,而非趋势反转。第三是基本面数据风险:现有财报数字期次错位,难以判断 AI 光模块需求能否持续转化为营收增长。光通信行业的需求周期性与客户集中度较高,这是一般性认识,并非来自当日数据。 本文仅信息参考,非投资建议。",
-  "view": "中性:短线反弹与潜在的收购事件构成支撑,但 SuperTrend 空头、价格低于中长期均线、52 周回撤 -45.7% 与缠论中枢震荡表明中期趋势尚未修复,宜等待趋势或事件进一步明朗。",
-  "sources": [
-    {
-      "title": "Yahoo Finance chart: LITE",
-      "url": "https://finance.yahoo.com/quote/LITE/chart/"
-    },
-    {
-      "title": "Yahoo Finance search/news: LITE",
-      "url": "https://finance.yahoo.com/quote/LITE/news/"
-    },
-    {
-      "title": "SEC companyfacts CIK0001633978",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001633978.json"
-    },
-    {
-      "title": "Lumentum (LITE) Gained 11 Hedge Fund Holders in Q3 Before Marvell’s Buyout Offer",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/lumentum-lite-gained-11-hedge-194236036.html"
-    },
-    {
-      "title": "This AI Infrastructure Company Is Betting on Light to Solve a Growing Data Center Problem",
-      "url": "https://finance.yahoo.com/technology/ai/articles/ai-infrastructure-company-betting-light-194200539.html"
-    }
-  ],
+  "thesis": "看多的一面主要在基本面与短线结构。截至2026年9月26日的单季,营收、净利润与毛利同比大幅增长,净利润同比增幅 8478.6%,盈利能力明显跃升。技术上,截至 2026 年 12 月 31 日收盘,SuperTrend 处于多头方向且已持续 10 根,缠论最近一笔为上行笔,近 20 日收益 3.09%,显示短线有企稳反弹迹象。看空的一面主要在中期趋势。技术评分为 -35,落在看空区间。收盘价 605.44 低于 20 日均线 613.78、50 日均线 629.56,也明显低于 200 日均线 809.93。近 60 日收益为 -46.58%,距 52 周高点回撤 -47.0%,处于 52 周区间的 35 分位。TD9 为下行计数 6,尚未进入 7–9 的衰竭区间。缠论显示价格仍在中枢内部、无显著背驰,结构上尚未形成向上突破。RSI14 为 47.2,处于中性区域。",
+  "view": "中性:截至 2026 年 12 月 31 日收盘,基本面在最近一季表现强劲,SuperTrend 多头与缠论上行笔显示短线企稳,但价格仍低于主要均线、技术评分 -35,且处于 52 周区间的 35 分位,中期修复尚待确认。",
   "methodology": {
-    "td9": "下行4",
-    "week52": "距高 -45.7% · 37分位",
-    "supertrend": "空头·约 52 个交易日前翻转",
-    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
-    "rs": 19,
+    "td9": "下行6",
+    "week52": "距高 -47.0% · 35分位",
+    "supertrend": "多头·已 10 根",
+    "chan": "上行笔，位于中枢内部，无显著背驰",
     "data": {
       "td9": {
         "dir": "down",
-        "count": 4
+        "count": 6
       },
       "week52": {
-        "from_high_pct": -45.7,
-        "percentile": 37
+        "from_high_pct": -47.0,
+        "percentile": 35
       },
       "supertrend": {
-        "dir": "down",
-        "flip_bars": 52
+        "dir": "up",
+        "flip_bars": 10
       },
       "chan": {
-        "stroke": "range",
+        "stroke": "up",
         "zone": "inside",
         "divergence": false
+      }
+    },
+    "rs": 16
+  },
+  "sources": [
+    {
+      "title": "Yahoo Finance: LITE",
+      "url": "https://finance.yahoo.com/quote/LITE/"
+    },
+    {
+      "title": "SEC 10-Q(2026-09-26)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1633978/000162828026069615/"
+    },
+    {
+      "title": "Applied Optoelectronics Falls 4% as It Sets a Shareholder Vote to Raise Its Authorized Share Count, Extending a 31% Monthly Slide",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/applied-optoelectronics-falls-4-sets-195337696.html"
+    },
+    {
+      "title": "This Technology Stock Could Be Approaching a Major Turning Point",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/technology-stock-could-approaching-major-183302536.html"
+    },
+    {
+      "title": "Prediction: This Tiny AI Infrastructure Stock Could Be a Big Winner in 2027",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/prediction-tiny-ai-infrastructure-stock-173347174.html"
+    }
+  ],
+  "earnings": "最近一期为 2026 年 11 月 3 日申报的 10-Q,报告期为 2026 年 6 月 28 日至 9 月 26 日的单季,币种为美元。各项数据与上年同期对比如下:营收 12.63 亿,上年同期 5.34 亿,同比增长 136.5%;毛利 6.44 亿,上年同期 18150.00 万,同比增长 254.8%;净利润 3.60 亿,上年同期 420.00 万,同比增长 8478.6%;稀释每股收益 3.54,上年同期 0.05,同比增长 6980.0%。毛利增速快于营收,说明盈利结构明显改善,利润端的弹性远大于收入端。不过上年同期的利润基数很低,超高的百分比增幅在一定程度上被低基数放大。",
+  "news": "截至 2026 年 12 月 31 日的新闻标题中,没有直接点名 Lumentum 的事件。同日有一条报道称,同属光通信领域的 Applied Optoelectronics 下跌 4%,并计划就增加授权股本举行股东投票,标题称其月度跌幅已达 31%。这一线索可能反映光模块板块近期整体承压的情绪,也与 Lumentum 近 60 日的大幅回调相互呼应,但两家公司的具体情况并不相同。另外两条同日标题分别称「某科技股可能接近重大拐点」和「某小型 AI 基础设施股可能在 2027 年表现突出」,都未点明标的,无法确认与本股相关,只能视为市场对 AI 基础设施题材仍有关注的泛化线索。",
+  "risks": "第一,中期趋势仍偏弱:股价在 200 日均线下方较远,60 日内回撤接近一半,技术评分处于看空区间。当前上行笔若无法带动价格脱离中枢上沿,反弹可能只是区间内震荡。第二,同业 Applied Optoelectronics 的大幅下跌与潜在股本扩张,提示光通信板块存在情绪与估值层面的联动风险。第三,本季利润增幅很大程度上来自低基数,后续季度的同比增速天然会收敛;市场若以增速放缓来定价,可能对股价形成压力。第四,公司业绩与 AI 数据中心光互连需求高度相关,需求节奏或客户资本开支的变化会被高弹性的利润结构放大。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0001633978",
+    "entity": "Lumentum Holdings Inc.",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-11-03",
+      "accession": "0001628280-26-069615",
+      "period_start": "2026-06-28",
+      "period_end": "2026-09-26",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 1262600000,
+          "prev": 533800000
+        },
+        "net_income": {
+          "value": 360300000,
+          "prev": 4200000
+        },
+        "eps_diluted": {
+          "value": 3.54,
+          "prev": 0.05
+        },
+        "gross_profit": {
+          "value": 644000000,
+          "prev": 181500000
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-08-17",
+      "accession": "0001628280-26-057358",
+      "period_start": "2025-06-29",
+      "period_end": "2026-06-27",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 3014000000,
+          "prev": 1645000000
+        },
+        "net_income": {
+          "value": -6935100000,
+          "prev": 25900000
+        },
+        "eps_diluted": {
+          "value": -92.96,
+          "prev": 0.37
+        },
+        "gross_profit": {
+          "value": 1255900000,
+          "prev": 459900000
+        },
+        "operating_cash_flow": {
+          "value": 751400000,
+          "prev": 126300000
+        },
+        "assets": {
+          "value": 7307500000,
+          "prev": 4218700000
+        },
+        "liabilities": {
+          "value": 2663600000,
+          "prev": 3084000000
+        },
+        "equity": {
+          "value": 4643900000,
+          "prev": 1134700000
+        }
       }
     }
   },
   "fundamentals": {
-    "quality": "最近 10-K 营收为 30.14 亿美元,最近 10-Q 净利润为 3.60 亿美元、EPS 为 3.54,季度层面处于盈利状态。由于营收与利润分属不同期间,缺少同期对照,无法评估利润率或盈利质量的趋势。",
-    "catalysts": "新闻标题提及 Marvell 的收购要约,以及第三季度对冲基金持有人增加,是潜在的事件催化。数据中心光互连需求的叙事也构成行业层面的催化。以上均为未核实的标题线索。",
-    "verdict": "财报数字显示公司最近一季盈利,但数据期次不一致,也缺少估值与可比公司数据,基本面只能给出有限的正面信号。结论偏中性,需要关注收购事件的确定性。"
+    "quality": "截至 2026 年 9 月 26 日的单季,毛利 6.44 亿、净利润 3.60 亿,增速均远超营收的 136.5%,经营杠杆显著释放,盈利质量较上年同期大幅提升。但上年同期基数偏低,可持续性需要后续季度验证。",
+    "catalysts": "潜在催化因素包括:后续季度财报能否延续本季的收入与利润水平,以及 AI 基础设施与光通信需求的板块情绪变化。新闻标题中市场对 AI 基础设施题材的关注可作为情绪线索,但尚未与本股直接挂钩。",
+    "verdict": "基本面在最近一季明显走强,与股价近 60 日 -46.58% 的回调形成背离。基本面本身偏正面,但股价表现说明市场对增长持续性或板块估值存在疑虑,综合仍以中性看待。"
   }
 }

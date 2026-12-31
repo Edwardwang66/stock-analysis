@@ -1,26 +1,46 @@
 {
   "symbol": "US:IQV",
   "date": "2026-12-31",
-  "model": "rules",
-  "producer": "rule-notes",
+  "session": "2026-12-31",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "看多",
-  "thesis": "多头: IQVIA 属于 Healthcare/Diagnostics & Research，当前进入看多清单，技术评分 80、RSI14 60.4；最新价约 274.02，20/50/200日均线约 265.16/265.20/223.42；TD9 上行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -3.7%、92分位；SuperTrend(10,3) 空头·约 26 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰。；feed/watchlist.json 必析池；同时属于当日 >=80 v2 看多清单。；近20/60交易日收益约 7.6%/6.1%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "最近 SEC 10-Q(2026-09-30) revenue=12.95B；net income=880.00M；diluted/basic EPS=5.24。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: Big Pharma Is Making a $162 Billion Bet on China. Washington May Be About to Pull the Plug.(24/7 Wall St.)；Iqvia Holdings Insider Sold Shares Worth $3,541,420, According to a Recent SEC Filing(MT Newswires)；IQVIA (IQV) Stock Could Be 28% Undervalued Despite Strong Bookings(Simply Wall St.)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "看多: TD9 上行9，7/8/9 高阶计数需防短线衰竭；52周位置 距高 -3.7%、92分位；SuperTrend(10,3) 空头·约 26 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "看多的一面,截至 2026 年 12 月 31 日收盘,IQVIA 收于 272.96,高于 20 日均线 266.83、50 日均线 265.46 和 200 日均线 224.49,均线呈多头排列。近 20 日涨 4.52%,近 60 日涨 4.99%。技术评分 85,属强烈看多区间,并进入当日评分 80 及以上的选股清单;相对强度为 88,RSI14 为 58.7,尚未过热。方法论上,SuperTrend 为多头且已持续 5 根;52 周位置距高点 -4.1%,处于 91 分位,接近区间高位;缠论最近一笔为上行笔,收盘在最近中枢上方,两笔之间无显著背驰;TD9 当前为下行 1,不在 7 至 9 的衰竭区间,短线没有计数上的衰竭提示。看空的一面,股价已接近 52 周高点,上方空间可能受前高压制;近期还有内部人士出售股份的公告,以及美国对医药业在华布局可能收紧政策的报道,都可能压制情绪。",
+  "view": "看多:截至 2026 年 12 月 31 日收盘,均线多头排列、技术评分 85、SuperTrend 多头、缠论上行笔且无背驰,加上最近一季营收和每股收益稳健增长,倾向看多,但股价接近 52 周高位,对华政策的不确定性也需要留意。",
+  "methodology": {
+    "td9": "下行1",
+    "week52": "距高 -4.1% · 91分位",
+    "supertrend": "多头·已 5 根",
+    "chan": "上行笔，在最近中枢上方，无显著背驰",
+    "data": {
+      "td9": {
+        "dir": "down",
+        "count": 1
+      },
+      "week52": {
+        "from_high_pct": -4.1,
+        "percentile": 91
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 5
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "above",
+        "divergence": false
+      }
+    },
+    "rs": 88
+  },
   "sources": [
     {
-      "title": "Yahoo Finance chart: IQV",
-      "url": "https://finance.yahoo.com/quote/IQV/chart/"
+      "title": "Yahoo Finance: IQV",
+      "url": "https://finance.yahoo.com/quote/IQV/"
     },
     {
-      "title": "Yahoo Finance search/news: IQV",
-      "url": "https://finance.yahoo.com/quote/IQV/news/"
-    },
-    {
-      "title": "SEC companyfacts CIK0001478242",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001478242.json"
+      "title": "SEC 10-Q(2026-09-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1478242/000162828026067646/"
     },
     {
       "title": "Big Pharma Is Making a $162 Billion Bet on China. Washington May Be About to Pull the Plug.",
@@ -29,32 +49,84 @@
     {
       "title": "Iqvia Holdings Insider Sold Shares Worth $3,541,420, According to a Recent SEC Filing",
       "url": "https://finance.yahoo.com/markets/stocks/articles/iqvia-holdings-insider-sold-shares-221022543.html"
+    },
+    {
+      "title": "IQVIA (IQV) Stock Could Be 28% Undervalued Despite Strong Bookings",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/iqvia-iqv-stock-could-28-080705700.html"
     }
   ],
-  "methodology": {
-    "td9": "上行9(防衰竭)",
-    "week52": "距高 -3.7% · 92分位",
-    "supertrend": "空头·约 26 个交易日前翻转",
-    "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "rs": 86,
-    "data": {
-      "td9": {
-        "dir": "up",
-        "count": 9
-      },
-      "week52": {
-        "from_high_pct": -3.7,
-        "percentile": 92
-      },
-      "supertrend": {
-        "dir": "down",
-        "flip_bars": 26
-      },
-      "chan": {
-        "stroke": "up",
-        "zone": "upper",
-        "divergence": false
+  "earnings": "最近一期为 2026 年 10 月 27 日提交的 10-Q,报告期为 2026-07-01 至 2026-09-30 的单季,币种为美元。当季营收 44.28 亿美元,上年同期 41.00 亿美元,同比增长 8.0%;净利润 3.50 亿美元,上年同期 3.31 亿美元,同比增长 5.7%;稀释每股收益 2.1 美元,上年同期 1.93 美元,同比增长 8.8%。营收与每股收益保持稳健增长,但净利润增速低于营收增速,说明当季利润率略有承压;每股收益增速高于净利润增速,可能与股本减少有关,这只是一般性推断,不是来自本期数据。",
+  "news": "12 月 29 日,24/7 Wall St. 的标题称大型药企在中国押下巨额赌注,而华盛顿可能要叫停。IQVIA 作为药企的研发与数据服务商,如果相关政策落地,可能间接影响客户在华的临床与商业活动,但标题本身未经核实。12 月 23 日,MT Newswires 报道一名内部人士出售了价值约 354.14 万美元的股份,依据为一份 SEC 文件;单笔规模相对公司体量有限,常见原因也包括个人财务安排,不宜过度解读。同日,Simply Wall St. 的标题称该股尽管订单强劲,仍可能被低估 28%,这属于第三方模型观点,只能作为市场情绪的参考。",
+  "risks": "第一,股价距 52 周高点仅 -4.1%,处于 91 分位,短期在前高附近可能出现获利回吐或震荡。第二,美国对医药企业在华业务的政策不确定性,可能影响 IQVIA 部分药企客户的研发和商业化投入,进而影响订单。第三,最近一季净利润同比增长 5.7%,低于营收的 8.0%,如果利润率继续收窄,会削弱盈利质量的说服力。第四,内部人士出售股份如果后续变得频繁,可能影响市场情绪。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0001478242",
+    "entity": "IQVIA HOLDINGS INC.",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-10-27",
+      "accession": "0001628280-26-067646",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 4428000000,
+          "prev": 4100000000
+        },
+        "net_income": {
+          "value": 350000000,
+          "prev": 331000000
+        },
+        "eps_diluted": {
+          "value": 2.1,
+          "prev": 1.93
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-02-17",
+      "accession": "0001628280-26-008322",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 16310000000,
+          "prev": 15405000000
+        },
+        "net_income": {
+          "value": 1360000000,
+          "prev": 1373000000
+        },
+        "eps_diluted": {
+          "value": 7.84,
+          "prev": 7.49
+        },
+        "operating_cash_flow": {
+          "value": 2654000000,
+          "prev": 2716000000
+        },
+        "assets": {
+          "value": 29944000000,
+          "prev": 26899000000
+        },
+        "liabilities": {
+          "value": 23314000000,
+          "prev": 20832000000
+        },
+        "equity": {
+          "value": 6503000000,
+          "prev": 6067000000
+        }
       }
     }
+  },
+  "fundamentals": {
+    "quality": "2026 年 7 月至 9 月单季营收 44.28 亿美元,同比增长 8.0%;净利润 3.50 亿美元,同比增长 5.7%;稀释每股收益 2.1 美元,同比增长 8.8%。增长稳健,但利润增速略慢于收入增速。",
+    "catalysts": "潜在的正面线索是第三方报道提及订单强劲;负面线索是美国可能收紧医药业在华投资的政策,以及内部人士出售股份。",
+    "verdict": "基本面呈稳健增长,单季营收和每股收益均实现个位数增长,对偏强的技术面形成一定支撑;由于缺少估值和同业可比数据,无法判断估值水平。"
   }
 }

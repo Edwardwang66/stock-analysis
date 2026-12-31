@@ -1,59 +1,140 @@
 {
   "symbol": "US:CORZ",
   "date": "2026-12-31",
-  "model": "rules",
-  "producer": "rule-notes",
-  "stance": "中性",
-  "thesis": "多头: CORZ 属于 Technology/Software—Infrastructure，当前进入看多清单，技术评分 n/a、RSI14 n/a；最新价约 10.84，20/50/200日均线约 11.43/12.45/18.60；TD9 上行2；52周位置 距高 -64.4%、4分位；SuperTrend(10,3) 空头·约 125 个交易日前翻转；缠论近似: 当前震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰。；云端自选池 feed/watchlist.json symbols，Edward/Claude 维护的完整必析全集。；近20/60交易日收益约 -12.0%/-34.1%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "最近 SEC 10-Q(2026-09-30) revenue=512.31M；net income=-324.37M；diluted/basic EPS=-0.93。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: Cipher Digital COO Patrick Kelly Sold About $750,000 of Stock Last Week. Today Cipher Is Falling 5% as Its Anthropic Rally Fades(24/7 Wall St.)；A $12 Billion Fund Bought These 3 Stocks Last Quarter(TIKR)；Why Crypto Stock Core Scientific Could Be a Big Winner in 2027(Zacks)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "中性: TD9 上行2；52周位置 距高 -64.4%、4分位；SuperTrend(10,3) 空头·约 125 个交易日前翻转；缠论近似: 当前震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
-  "sources": [
-    {
-      "title": "Yahoo Finance chart: CORZ",
-      "url": "https://finance.yahoo.com/quote/CORZ/chart/"
-    },
-    {
-      "title": "Yahoo Finance search/news: CORZ",
-      "url": "https://finance.yahoo.com/quote/CORZ/news/"
-    },
-    {
-      "title": "SEC companyfacts CIK0001839341",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001839341.json"
-    },
-    {
-      "title": "Cipher Digital COO Patrick Kelly Sold About $750,000 of Stock Last Week. Today Cipher Is Falling 5% as Its Anthropic Rally Fades",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/cipher-digital-coo-patrick-kelly-165215344.html"
-    },
-    {
-      "title": "A $12 Billion Fund Bought These 3 Stocks Last Quarter",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/12-billion-fund-bought-3-143840539.html"
-    }
-  ],
+  "session": "2026-12-31",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
+  "stance": "看空",
+  "thesis": "看空一面:截至 2026 年 12 月 31 日收盘,股价 10.64 美元,低于 20 日均线 11.23、50 日均线 12.33 和 200 日均线 18.54,呈空头排列。近 20 日下跌 17.58%,近 60 日下跌 36.21%,技术评分 -55,落在强烈看空区间。SuperTrend 为空头且已持续 128 根日线,52 周位置距高点回撤 65.1%,处于区间 3 分位的低位,中期下行趋势尚未扭转。看多一面:最近一季财报营收和毛利同比大幅增长,净利润由亏转盈,基本面与股价走势明显背离。TD9 当前为下行第 2 根,还没到衰竭区。缠论最近一笔是上行笔,收盘价位于中枢内部,两笔之间无显著背驰,短线有修复迹象,但仍在中枢震荡,结构上没有突破。RSI14 为 42.2,没有到超卖。",
+  "view": "看空:截至 2026 年 12 月 31 日收盘,单季财报改善显著,但技术面处于强烈看空区间,SuperTrend 空头持续 128 根,距 52 周高点回撤 65.1%。缠论上行笔仍困在中枢内,TD9 仅下行第 2 根,在趋势结构修复之前偏谨慎看待。",
   "methodology": {
-    "td9": "上行2",
-    "week52": "距高 -64.4% · 4分位",
-    "supertrend": "空头·约 125 个交易日前翻转",
-    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
+    "td9": "下行2",
+    "week52": "距高 -65.1% · 3分位",
+    "supertrend": "空头·已 128 根",
+    "chan": "上行笔，位于中枢内部，无显著背驰",
     "data": {
       "td9": {
-        "dir": "up",
+        "dir": "down",
         "count": 2
       },
       "week52": {
-        "from_high_pct": -64.4,
-        "percentile": 4
+        "from_high_pct": -65.1,
+        "percentile": 3
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 125
+        "flip_bars": 128
       },
       "chan": {
-        "stroke": "range",
+        "stroke": "up",
         "zone": "inside",
         "divergence": false
       }
+    },
+    "rs": 1
+  },
+  "sources": [
+    {
+      "title": "Yahoo Finance: CORZ",
+      "url": "https://finance.yahoo.com/quote/CORZ/"
+    },
+    {
+      "title": "SEC 10-Q(2026-09-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/"
+    },
+    {
+      "title": "Core Scientific (CORZ) Is Part Of A $23 Billion Data Center Debt Need",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/core-scientific-corz-part-23-120947182.html"
+    },
+    {
+      "title": "Core Scientific (CORZ) Stock Looks Above Fair Value Following Its 32% Slump",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/core-scientific-corz-stock-looks-080657818.html"
+    },
+    {
+      "title": "Core Scientific (CORZ) Stock Dropped, So What Is Driving Attention Now?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/core-scientific-corz-stock-dropped-060752031.html"
     }
+  ],
+  "earnings": "最近一期为 2026 年 11 月 5 日提交的 10-Q,报告期 2026 年 7 月 1 日至 9 月 30 日,单季数据,币种为美元。当季营收 2.33 亿,上年同期 8110.30 万,同比增长 187.1%。毛利 1.23 亿,上年同期 390.50 万,同比增长 3056.8%。净利润 11.78 亿,上年同期为亏损 1.44 亿。稀释每股收益 0.47 美元,上年同期为 -0.45 美元。营收和毛利的跃升说明业务规模与盈利能力在单季内明显改善。需要注意的是,当季净利润远高于营收,一般而言这意味着利润里很可能含有较大的非经营性或公允价值变动项目,这只是常识性判断,当期数据并未给出构成。因此净利润的持续性不宜直接外推,毛利改善更能反映经营面。",
+  "news": "2026 年 12 月 31 日有三条均来自 Simply Wall St. 的标题。第一条把公司列为数据中心巨额债务融资需求的一部分,提示其扩张可能依赖大规模举债。第二条认为股价大幅下跌之后仍高于其估算的公允价值,属于偏谨慎的估值观点。第三条讨论股价下跌后市场关注点所在。这几条只是事件线索与第三方观点,未经核实,整体基调偏审慎,与股价弱势相互呼应。",
+  "risks": "一是融资与杠杆风险:新闻线索指向数据中心建设的巨额债务需求,如果融资成本上升或资金到位不及预期,扩张节奏和资产负债表都会承压。二是利润质量风险:当季净利润远超营收,可能含一次性或估值变动因素,后续季度一旦回落,容易引发盈利预期修正。三是趋势风险:SuperTrend 空头已延续 128 根,股价远在 200 日均线下方,反弹可能在中枢上沿或均线附近受阻。四是估值争议:有第三方观点认为下跌后仍高于公允价值,估值支撑存在分歧。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0001839341",
+    "entity": "Core Scientific, Inc./tx",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-11-05",
+      "accession": "0001839341-26-000030",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 232866000,
+          "prev": 81103000
+        },
+        "net_income": {
+          "value": 1178130000,
+          "prev": -144027000
+        },
+        "eps_diluted": {
+          "value": 0.47,
+          "prev": -0.45
+        },
+        "gross_profit": {
+          "value": 123272000,
+          "prev": 3905000
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-03-02",
+      "accession": "0001628280-26-013305",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 319019000,
+          "prev": 510672000
+        },
+        "net_income": {
+          "value": -288616000,
+          "prev": -1437874000
+        },
+        "eps_diluted": {
+          "value": -0.88,
+          "prev": -4.87
+        },
+        "gross_profit": {
+          "value": 37898000,
+          "prev": 121070000
+        },
+        "operating_cash_flow": {
+          "value": 278250000,
+          "prev": 42896000
+        },
+        "assets": {
+          "value": 2347644000,
+          "prev": 1475946000
+        },
+        "liabilities": {
+          "value": 3310384000,
+          "prev": 2418995000
+        },
+        "equity": {
+          "value": -962740000,
+          "prev": -943049000
+        }
+      }
+    }
+  },
+  "fundamentals": {
+    "quality": "2026 年 7 月至 9 月单季营收 2.33 亿美元,同比增长 187.1%;毛利 1.23 亿美元,同比增长 3056.8%,经营层面改善明显。净利润 11.78 亿美元高于营收,通常意味着含有非经营性项目,利润质量需要后续季度验证。",
+    "catalysts": "后续季度财报能否延续营收与毛利增长,以及数据中心扩张相关融资的落地情况。",
+    "verdict": "单季增长强劲,但利润构成存疑,且扩张可能依赖较重的债务融资,基本面亮点不足以抵消技术面的明显弱势。"
   }
 }

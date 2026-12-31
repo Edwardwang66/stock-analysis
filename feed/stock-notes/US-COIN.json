@@ -1,65 +1,132 @@
 {
   "symbol": "US:COIN",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "看空",
-  "thesis": "偏空的一面占主导。最新价 93.3 低于 20 日均线 97.778、50 日均线 120.8762 和 200 日均线 162.6195，均线呈空头排列。近 20 日收益 -10.21%，近 60 日 -49.02%。52 周位置为距高点 -64.5%、处于 5 分位，接近一年区间底部。SuperTrend(10,3) 处于空头，约 41 个交易日前翻转，趋势延续时间较长。缠论近似显示为下行笔、位于中枢内部，暂未见明显 MACD 面积背驰，说明还没有可靠的止跌信号。偏多的一面主要是位置因素：股价已处 52 周低位分位，深度回撤后存在超跌修复的可能。TD9 当前为下行计数 1，处于新一轮 Setup 的起点，短线衰竭信号尚未出现，不能据此判断下跌已近尾声。",
-  "earnings": "最近一期 SEC 数据来自 10-Q，期末为 2026-09-30。当期营收 38.49 亿美元，净利润 -3488.80 万美元，每股收益 -0.13。营收规模仍然可观，但当期录得小幅净亏损，盈利能力处于盈亏平衡附近。事实包未提供上年同期或上一季度数据，因此无法判断营收与利润的变化方向，也无法判断亏损是经营性的，还是与资产估值变动等非经常项目有关。",
-  "news": "近端新闻有三条线索。第一，有标题称 ZEC 在 ETF 资金流入和抗量子升级的推动下走强，反映部分加密资产仍有局部热度，对交易平台的成交活跃度或有间接支撑。第二，TheStreet 报道 Coinbase 一位董事谈及中本聪的财富，属话题性内容，对基本面影响有限。第三，有标题称 Coinbase、Upbit、Bithumb 在 TAO 遭黑客攻击后暂停 TAO 充提，TAO 随之下跌，这涉及平台对上架资产安全事件的应对，也提示行业层面的安全风险。以上均为标题线索，具体细节未经核实。",
-  "risks": "第一，COIN 的业绩高度依赖加密资产的价格与交易活跃度。近 60 日股价跌幅 -49.02%，显示加密市场整体走弱可能正在传导，若交易量持续萎缩，营收端会继续承压。第二，最近一期已出现净亏损，若市场低迷延续，亏损可能扩大，进一步压制估值情绪。第三，作为平台方，其上架资产频发安全事件（如 TAO 黑客相关的暂停充提），可能带来用户信任与合规层面的连带影响。第四，技术上 SuperTrend 空头已持续约 41 个交易日，缠论下行笔未见背驰，下跌趋势中贸然判断见底的风险较高。 本文仅信息参考,非投资建议。",
-  "view": "看空：股价处于全部均线下方、52 周 5 分位、SuperTrend 空头且缠论下行笔未见背驰，叠加最近一季小幅亏损，趋势与基本面暂未出现扭转信号，低位分位只提供超跌修复的可能而非确认。",
-  "sources": [
-    {
-      "title": "Yahoo Finance chart: COIN",
-      "url": "https://finance.yahoo.com/quote/COIN/chart/"
-    },
-    {
-      "title": "Yahoo Finance search/news: COIN",
-      "url": "https://finance.yahoo.com/quote/COIN/news/"
-    },
-    {
-      "title": "SEC companyfacts CIK0001679788",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001679788.json"
-    },
-    {
-      "title": "ZEC Climbs Toward $1000 on ETF Inflows and Post-Quantum Upgrades",
-      "url": "https://finance.yahoo.com/markets/crypto/articles/zec-climbs-toward-1000-etf-215800059.html"
-    },
-    {
-      "title": "Coinbase director reveals Satoshi's real net worth",
-      "url": "https://finance.yahoo.com/markets/crypto/articles/coinbase-director-reveals-satoshis-real-211626043.html"
-    }
-  ],
+  "thesis": "空方逻辑占优。截至 2026 年 12 月 31 日收盘,COIN 报 94.46 美元,低于 20 日均线 96.28、50 日均线 117.85 和 200 日均线 161.49,均线呈空头排列。近 20 日下跌 12.62%,近 60 日下跌 49.14%。技术评分为 -55,属于强烈看空区间,RSI14 为 40.9。从方法论看,SuperTrend 处于空头,已持续 48 根日线;52 周位置距高点回撤 64.1%,处于区间 5 分位,接近一年低位;缠论最近一笔为下行笔,收盘价位于最近中枢内部,两段同向下行笔之间没有显著背驰,也就是说还看不到下跌动能衰减的结构信号;TD9 为下行第 3 根,离 7 以上的衰竭区还远。多方逻辑主要在基本面:最近一季净利润与稀释每股收益同比大幅增长,股价又已处于 52 周低位附近,对利空的反映可能已经比较充分。但营收同比下滑 35.0%,说明核心交易业务承压,这一点削弱了多方论据。",
+  "view": "看空:截至 2026 年 12 月 31 日收盘,COIN 技术评分 -55,SuperTrend 空头已持续 48 根,缠论下行笔未见背驰,股价处于 52 周 5 分位;单季营收同比下降 35.0%,又叠加衍生品业务的监管挫折,尽管净利润同比增长 66.2%,整体倾向仍偏空。",
   "methodology": {
-    "td9": "下行1",
-    "week52": "距高 -64.5% · 5分位",
-    "supertrend": "空头·约 41 个交易日前翻转",
-    "chan": "下行笔，位于中枢内部，暂未见明显 MACD 面积背驰",
-    "rs": 1,
+    "td9": "下行3",
+    "week52": "距高 -64.1% · 5分位",
+    "supertrend": "空头·已 48 根",
+    "chan": "下行笔，位于中枢内部，无显著背驰",
     "data": {
       "td9": {
         "dir": "down",
-        "count": 1
+        "count": 3
       },
       "week52": {
-        "from_high_pct": -64.5,
+        "from_high_pct": -64.1,
         "percentile": 5
       },
       "supertrend": {
         "dir": "down",
-        "flip_bars": 41
+        "flip_bars": 48
       },
       "chan": {
         "stroke": "down",
         "zone": "inside",
         "divergence": false
       }
+    },
+    "rs": 1
+  },
+  "sources": [
+    {
+      "title": "Yahoo Finance: COIN",
+      "url": "https://finance.yahoo.com/quote/COIN/"
+    },
+    {
+      "title": "SEC 10-Q(2026-09-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000122/"
+    },
+    {
+      "title": "Claude Predicts How Much Bitcoin Could Gain in the Next Halving Cycle",
+      "url": "https://finance.yahoo.com/markets/crypto/articles/claude-predicts-much-bitcoin-could-205645025.html"
+    },
+    {
+      "title": "A Judge Halts Stock Perpetuals, Finding Trump’s CFTC Likely Overstepped. That’s a Setback for Coinbase",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/judge-halts-stock-perpetuals-finding-163642930.html"
+    },
+    {
+      "title": "Strategy's Real Risk: Even 1.5x Bitcoin Swings Since 2024",
+      "url": "https://finance.yahoo.com/markets/crypto/articles/strategys-real-risk-even-1-163004836.html"
+    }
+  ],
+  "earnings": "最近一期为 10-Q 季报,于 2026 年 10 月 29 日申报,报告期为 2026 年 7 月 1 日至 9 月 30 日的单季,币种为美元。该季营收 12.16 亿美元,上年同期为 18.69 亿美元,同比下降 35.0%。净利润 7.19 亿美元,上年同期为 4.33 亿美元,同比增长 66.2%。稀释每股收益 2.51 美元,上年同期为 1.5 美元,同比增长 67.3%。营收大幅下滑而利润大增,两者方向背离。按一般认识(并非来自本次数据),这类交易平台的利润常受所持加密资产公允价值变动等非经营性项目影响,因此利润增长的可持续性需要结合经营层面的明细来判断。本次未取得这些明细。",
+  "news": "近期新闻均为 2026 年 12 月 31 日的标题。其中与公司直接相关的一条来自 TIKR,称一名法官叫停了股票永续合约,认为特朗普政府下的 CFTC 可能越权,标题将此定性为 Coinbase 的挫折。如果属实,这可能影响公司拓展衍生品新产品的进度,监管路径的不确定性也会上升。另两条是 24/7 Wall St. 关于比特币下一个减半周期涨幅的预测文章,以及 Trefis 讨论 Strategy 相对比特币约 1.5 倍波动风险的文章,反映市场仍在关注加密资产价格周期与高波动性。这些只是事件线索,具体内容未经核实。",
+  "risks": "第一,公司营收与加密资产交易活跃度高度相关,最近一季营收同比已下降 35.0%,若币价与成交继续低迷,收入端压力可能延续。第二,监管与法律风险:有标题提到股票永续合约被法官叫停、CFTC 被认为可能越权,新产品线面临司法与监管上的阻碍。第三,利润质量风险:净利润增长与营收下滑背离,若利润主要来自资产重估,币价回落时可能反向侵蚀利润。第四,技术面上 SuperTrend 空头已持续 48 根,缠论下行笔未见背驰,股价也处于各均线下方,下跌趋势尚无结构性止跌迹象。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0001679788",
+    "entity": "Coinbase Global, Inc.",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-10-29",
+      "accession": "0001679788-26-000122",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 1215582000,
+          "prev": 1868693000
+        },
+        "net_income": {
+          "value": 718697000,
+          "prev": 432552000
+        },
+        "eps_diluted": {
+          "value": 2.51,
+          "prev": 1.5
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-02-12",
+      "accession": "0001679788-26-000015",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 7181325000,
+          "prev": 6564028000
+        },
+        "net_income": {
+          "value": 1260327000,
+          "prev": 2579066000
+        },
+        "eps_diluted": {
+          "value": 4.45,
+          "prev": 9.48
+        },
+        "operating_cash_flow": {
+          "value": 2426383000,
+          "prev": 3103935000
+        },
+        "assets": {
+          "value": 29671832000,
+          "prev": 22541951000
+        },
+        "liabilities": {
+          "value": 14878774000,
+          "prev": 12265109000
+        },
+        "equity": {
+          "value": 14793058000,
+          "prev": 10276842000
+        }
+      }
     }
   },
   "fundamentals": {
-    "quality": "截至 2026-09-30 的 10-Q 显示，营收 38.49 亿美元，净利润 -3488.80 万美元，每股收益 -0.13。收入体量较大，但当期利润端处于小幅亏损状态。业务对加密市场周期的敏感度高（属一般性认识，非当日数据），盈利质量与稳定性受市场环境影响较大。",
-    "catalysts": "潜在的正面催化来自加密资产交易活跃度回升，例如新闻中提及的部分币种 ETF 资金流入。负面催化则包括平台上架资产的安全事件及行业整体走弱。事实包未提供公司层面的具体业务指引或事件日程。",
-    "verdict": "仅凭单季数据，可以看到公司营收规模尚可但已转为小幅亏损，缺乏同比数据和估值参照，难以给出完整的基本面判断。结合当前弱势的价格趋势，基本面暂不足以构成扭转空头格局的支撑。"
+    "quality": "2026 年第三季度(7 月 1 日至 9 月 30 日)单季营收 12.16 亿美元,同比下降 35.0%;净利润 7.19 亿美元,同比增长 66.2%;稀释每股收益 2.51 美元,同比增长 67.3%。收入与利润走势背离,利润中可能含有非经营性贡献(此为一般性推断,本次未取得明细),盈利质量有待进一步确认。",
+    "catalysts": "潜在催化剂包括:股票永续合约相关司法与监管进展(据 2026 年 12 月 31 日新闻标题,目前遭法官叫停),以及加密资产价格周期的变化(当日有关于比特币减半周期的讨论)。下一份季报中营收能否企稳也值得关注。",
+    "verdict": "基本面呈现营收大幅下滑、利润大幅增长的分化格局。在缺少估值与可比公司数据的情况下,营收端的疲弱与监管不确定性更值得警惕,基本面对股价的支撑有限。"
   }
 }

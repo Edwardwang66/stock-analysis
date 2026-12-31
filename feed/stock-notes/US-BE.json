@@ -1,65 +1,140 @@
 {
   "symbol": "US:BE",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "中性",
-  "thesis": "偏多的一面是短线修复在延续：现价 210.36 站上 20 日均线 203.5885 和 50 日均线 196.9086，近 20 日上涨 9.32%。SuperTrend(10,3) 约 20 个交易日前翻为多头，RS 为 85，相对强度靠前；TD9 只是上行计数 2，离 7–9 的短线衰竭区间还远。偏空的一面是中期趋势还没修复：近 60 日仍下跌 27.25%，现价低于 200 日均线 229.0585。52 周位置显示距高点回撤 -40.1%，处于区间 47 分位，属于深度回调后的中段位置。缠论近似为震荡笔，价格位于中枢内部，暂未见明显的 MACD 面积背驰，方向尚未选择。总体看，这是一次下跌后的反弹，还不能确认趋势已经反转。",
-  "earnings": "事实包中最近一期 SEC 数据来自截至 2026-09-30 的 10-Q：营收 30.38 亿美元，EPS 为 1.64。数据没有注明该营收是单季还是年内累计口径，也没有同比数据，所以无法据此判断增速。净利润一项只取到截至 2023-12-31 的 10-K 数字，为 -3.02 亿美元，与最新季度时点不匹配，不能用来推断当前的盈利状况。1.64 的 EPS 为正，提示最近一期大概率已经盈利，但完整的利润与现金流情况本次没有取得。",
-  "news": "近端标题中直接相关的是 Trefis 的《Bloom Energy's Cash, Not Its Price, Is The Warning》，意思是警示信号在于公司现金状况而不在股价，提示市场可能在关注现金流或资金消耗，具体内容未经核实。另外两条分别谈 Fervo Energy 从高位大幅回落，以及 GE Vernova 应关注涡轮机价格而非只看订单，属于能源与电力设备板块的同业情绪线索，反映板块此前估值与预期有过较大波动。背景信息方面，看板注明 SA LP 以 Call 形式持有该股（13F 截至 2026-09-30）。",
-  "risks": "一是现金流风险：标题指向现金而非价格是警示所在，而本次缺少现金流与最新净利润数据，无法排除经营现金流偏弱或需要再融资的可能。二是趋势风险：价格仍低于 200 日均线 229.0585，60 日跌幅 27.25%，反弹到长期均线附近可能遇到压力。三是板块情绪风险：同类能源与电力设备标的近期出现大幅回撤，题材估值回落可能拖累该股。四是数据口径风险：净利润停留在 2023 年，营收口径不明，基本面判断依据有限。 本文仅信息参考,非投资建议。",
-  "view": "中性：短线 SuperTrend 翻多、站上 20/50 日均线且 TD9 仅上行 2，但价格仍在 200 日均线下方、距 52 周高点 -40.1%，缠论处于中枢震荡，加上现金状况受到质疑，暂时看不出明确方向。",
-  "sources": [
-    {
-      "title": "Yahoo Finance chart: BE",
-      "url": "https://finance.yahoo.com/quote/BE/chart/"
-    },
-    {
-      "title": "Yahoo Finance search/news: BE",
-      "url": "https://finance.yahoo.com/quote/BE/news/"
-    },
-    {
-      "title": "SEC companyfacts CIK0001664703",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001664703.json"
-    },
-    {
-      "title": "Fervo Energy Is Down 62% From Its May High. What Will It Take to Get Back to $42?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/fervo-energy-down-62-may-162527807.html"
-    },
-    {
-      "title": "Bloom Energy's Cash, Not Its Price, Is The Warning",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/bloom-energys-cash-not-price-150013426.html"
-    }
-  ],
+  "thesis": "看多的一面在于基本面与中期趋势结构。2026-07-01 至 2026-09-30 这一单季，营收同比增长 138.1%，毛利同比增长 175.0%，净利润和稀释每股收益都由上年同期的亏损转为盈利。技术上，截至 2026 年 12 月 31 日收盘，SuperTrend 为多头，已持续 22 根；收盘价 205.54 站上 20 日均线 201.73 和 50 日均线 196.25；缠论最近一笔为上行笔，无显著背驰；相对强度读数为 87。看空的一面在于股价仍处于深度回撤中：收盘价低于 200 日均线 229.57，近 20 日下跌 8.97%，近 60 日下跌 30.51%，距 52 周高点回撤 41.5%，处于 52 周区间的 44 分位。缠论显示收盘价位于中枢内部，方向尚未明朗。技术评分为 20，处在中性与看多的分界上，不在当日高分选股清单内；RSI14 为 51.8，读数居中。TD9 为下行计数 2，尚未进入 7 及以上的短线衰竭区间。",
+  "view": "中性：截至 2026 年 12 月 31 日收盘，单季财报显示营收和利润大幅改善，SuperTrend 维持多头，股价重回短中期均线之上；但股价仍在 200 日均线下方、距 52 周高点回撤 41.5%，缠论处于中枢内部，技术评分仅为 20，趋势修复尚待确认。",
   "methodology": {
-    "td9": "上行2",
-    "week52": "距高 -40.1% · 47分位",
-    "supertrend": "多头·约 20 个交易日前翻转",
-    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
-    "rs": 85,
+    "td9": "下行2",
+    "week52": "距高 -41.5% · 44分位",
+    "supertrend": "多头·已 22 根",
+    "chan": "上行笔，位于中枢内部，无显著背驰",
     "data": {
       "td9": {
-        "dir": "up",
+        "dir": "down",
         "count": 2
       },
       "week52": {
-        "from_high_pct": -40.1,
-        "percentile": 47
+        "from_high_pct": -41.5,
+        "percentile": 44
       },
       "supertrend": {
         "dir": "up",
-        "flip_bars": 20
+        "flip_bars": 22
       },
       "chan": {
-        "stroke": "range",
+        "stroke": "up",
         "zone": "inside",
         "divergence": false
+      }
+    },
+    "rs": 87
+  },
+  "sources": [
+    {
+      "title": "Yahoo Finance: BE",
+      "url": "https://finance.yahoo.com/quote/BE/"
+    },
+    {
+      "title": "SEC 10-Q(2026-09-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1664703/000162828026066931/"
+    },
+    {
+      "title": "Plug Power Is Sliding 5% Today and Has Lost 49% in 2026 as It Hovers Near $1. What Will It Take to Get PLUG Stock Back to $1.50?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/plug-power-sliding-5-today-185811566.html"
+    },
+    {
+      "title": "Prediction: The 1 Energy Stock That SpaceX's AI Spending Will Make a Winner By 2030.",
+      "url": "https://finance.yahoo.com/energy/articles/prediction-1-energy-stock-spacexs-185502517.html"
+    },
+    {
+      "title": "Texas’s Governor-Elect Vows to Block Data Center Permits. That’s a Risk for SpaceX’s $24 Billion Starbase Campus",
+      "url": "https://finance.yahoo.com/economy/policy/articles/texas-governor-elect-vows-block-183639518.html"
+    }
+  ],
+  "earnings": "最近一期为 2026 年 10 月 22 日提交的 10-Q，覆盖 2026-07-01 至 2026-09-30 单季，币种为美元。营收 12.36 亿美元，上年同期为 5.19 亿美元，同比增长 138.1%。毛利 4.17 亿美元，上年同期为 1.52 亿美元，同比增长 175.0%。净利润 2.50 亿美元，上年同期为亏损 2309.30 万美元。稀释每股收益 0.78 美元，上年同期为 -0.1 美元。毛利增速快于营收增速，说明这一季的盈利能力有所改善，公司已从亏损转为可观的单季盈利。不过这只是单季数据，能否持续还需要后续财报验证。",
+  "news": "2026 年 12 月 31 日有三条相关标题。第一条是 24/7 Wall St. 关于同属氢能、燃料电池赛道的 Plug Power 当日下跌、全年大幅走弱的报道，反映板块情绪偏弱，但 Plug 的基本面与本公司不同，不能直接类比。第二条是 Motley Fool 预测某只能源股将受益于 SpaceX 的 AI 支出，标题未点明是哪只股票，只能视为市场在讨论 AI 数据中心带动现场发电需求的题材线索。第三条是 TIKR 报道德州候任州长誓言阻止数据中心许可，若政策落地，可能压制数据中心供电需求的预期，对依赖这一叙事的公司构成潜在利空。以上均为标题线索，尚未核实。另据 13F 披露，Situational Awareness LP 截至 2026-09-30 持有该股看涨期权，这一信息最多滞后 45 天。",
+  "risks": "第一，60 日跌幅超过三成，股价距 52 周高点回撤 41.5%，且仍低于 200 日均线，说明此前的估值溢价在消化，反弹可能只是中枢内震荡。第二，股价叙事与 AI 数据中心电力需求高度绑定，德州等地若收紧数据中心许可，或数据中心资本开支放缓，都可能冲击市场预期。第三，氢能和燃料电池板块情绪偏弱，同业股价疲软可能带来情绪传导。第四，单季营收与利润跳升幅度很大，后续季度若无法延续，基本面支撑可能被重新评估。第五，机构持仓以看涨期权形式出现，这类头寸可能放大股价波动。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0001664703",
+    "entity": "BLOOM ENERGY CORPORATION",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-10-22",
+      "accession": "0001628280-26-066931",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 1235837000,
+          "prev": 519048000
+        },
+        "net_income": {
+          "value": 250271000,
+          "prev": -23093000
+        },
+        "eps_diluted": {
+          "value": 0.78,
+          "prev": -0.1
+        },
+        "gross_profit": {
+          "value": 417104000,
+          "prev": 151675000
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-02-09",
+      "accession": "0001628280-26-006516",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 2023994000,
+          "prev": 1473856000
+        },
+        "net_income": {
+          "value": -87140000,
+          "prev": -27203000
+        },
+        "eps_diluted": {
+          "value": -0.37,
+          "prev": -0.13
+        },
+        "gross_profit": {
+          "value": 587400000,
+          "prev": 404648000
+        },
+        "operating_cash_flow": {
+          "value": 113949000,
+          "prev": 91998000
+        },
+        "assets": {
+          "value": 4396711000,
+          "prev": 2657354000
+        },
+        "liabilities": {
+          "value": 3603748000,
+          "prev": 2072138000
+        },
+        "equity": {
+          "value": 768641000,
+          "prev": 562471000
+        }
       }
     }
   },
   "fundamentals": {
-    "quality": "最近一期 10-Q 显示营收 30.38 亿美元、EPS 1.64，盈利端似乎已经转正。但可得的净利润数据停留在 2023 年的 -3.02 亿美元，现金流数据缺失，盈利质量与现金转化能力无法评估。",
-    "catalysts": "潜在催化在于后续财报能否用现金流数据回应市场对其现金状况的质疑，以及电力设备需求相关的行业情绪变化。以上属于一般性认识，并非来自当日数据。",
-    "verdict": "基本面数据不完整：营收和 EPS 偏正面，但现金与利润口径缺失，不足以支撑明确的基本面倾向，维持中性。"
+    "quality": "2026 年第三季度（7 月 1 日至 9 月 30 日）单季营收 12.36 亿美元，毛利 4.17 亿美元，净利润 2.50 亿美元，稀释每股收益 0.78 美元，上年同期分别为 5.19 亿美元、1.52 亿美元、亏损 2309.30 万美元和 -0.1 美元。毛利增速 175.0% 高于营收增速 138.1%，显示经营杠杆开始体现，盈利质量较上年同期明显改善。",
+    "catalysts": "后续季度财报能否延续营收高增长和盈利；AI 数据中心电力需求相关的订单与政策动向，包括德州数据中心许可政策的走向。",
+    "verdict": "单季财报显示公司已进入高增长且盈利的阶段，基本面明显好于上年同期；由于缺少估值与同业可比数据，且只有一季数据，基本面判断偏正面但需要后续财报确认。"
   }
 }

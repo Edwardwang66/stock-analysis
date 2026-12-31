@@ -1,26 +1,46 @@
 {
   "symbol": "US:RSG",
   "date": "2026-12-31",
-  "model": "rules",
-  "producer": "rule-notes",
+  "session": "2026-12-31",
+  "model": "claude-opus-5-5",
+  "producer": "model-notes",
   "stance": "看多",
-  "thesis": "多头: Republic Services 属于 Industrials/Waste Management，当前进入看多清单，技术评分 80、RSI14 60.1；最新价约 251.16，20/50/200日均线约 246.64/245.76/222.15；TD9 上行6；52周位置 距高 -2.2%、91分位；SuperTrend(10,3) 多头·约 55 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，有背驰迹象。；feed/watchlist.json 必析池；同时属于当日 >=80 v2 看多清单。；近20/60交易日收益约 -0.2%/19.9%。空头: 若 RSI 接近过热或价格远高于短均线，短线回撤风险会上升；财报与新闻仍需逐日复核。",
-  "earnings": "最近 SEC 10-Q(2026-09-30) revenue=13.10B；net income=1.68B；diluted/basic EPS=5.47。SEC companyfacts 口径可能混合 10-Q/10-K，作为事实摘录而非盈利预测。",
-  "news": "近端公开新闻标题: Recessions Don’t Stop Trash Collection and These 3 Dividend Stocks Keep Giving Investors a Raise(24/7 Wall St.)；By the numbers: Recycling trends from 2026(Waste Dive)；Bill Gates’ Foundation Owns 20 Million Waste Management Shares. Retirees Can Collect a Dividend That Grew 130% in 10 Years(24/7 Wall St.)。标题只作事件线索，未把新闻当方向性 alpha。",
-  "risks": "风险: 技术评分同质化、财报/宏观事件窗口、估值回撤、行业 beta 与流动性冲击；本文仅信息参考，非投资建议。",
-  "view": "看多: TD9 上行6；52周位置 距高 -2.2%、91分位；SuperTrend(10,3) 多头·约 55 个交易日前翻转；缠论近似: 当前上行笔，接近中枢上沿，有背驰迹象。 规则化技术面只适合作为观察清单；需要结合后续财报与事件风险复核。",
+  "thesis": "看多的一面:截至 2026 年 12 月 31 日收盘,Republic Services 收于 250.05,高于 20 日均线 246.9、50 日均线 246.54 和 200 日均线 222.41,均线呈多头排列。近 60 日上涨 16.44%,技术评分 80,处于强烈看多区间,并进入当日评分 80 及以上的选股清单,相对强度读数为 78。SuperTrend 为多头,已持续 57 根日线。缠论最近一笔为上行笔,两笔同向笔之间没有显著背驰。基本面上,截至 2026 年 9 月 30 日的单季营收、净利润和稀释每股收益同比均有增长。看空或需要谨慎的一面:TD9 上行计数已到 8,提示短线可能衰竭。股价距 52 周高点仅 -2.6%,处于 89 分位,上方空间相对有限。近 20 日仅上涨 0.51%,动能较前 60 日明显放缓。缠论显示收盘价仍位于最近中枢内部,尚未形成向上突破的结构。",
+  "view": "看多:截至 2026 年 12 月 31 日收盘,趋势结构与单季业绩都偏强,技术评分 80,SuperTrend 多头已 57 根,但 TD9 上行 8 且股价接近 52 周高点,短线需要留意衰竭后的震荡。",
+  "methodology": {
+    "td9": "上行8(防衰竭)",
+    "week52": "距高 -2.6% · 89分位",
+    "supertrend": "多头·已 57 根",
+    "chan": "上行笔，位于中枢内部，无显著背驰",
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 8
+      },
+      "week52": {
+        "from_high_pct": -2.6,
+        "percentile": 89
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 57
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "inside",
+        "divergence": false
+      }
+    },
+    "rs": 78
+  },
   "sources": [
     {
-      "title": "Yahoo Finance chart: RSG",
-      "url": "https://finance.yahoo.com/quote/RSG/chart/"
+      "title": "Yahoo Finance: RSG",
+      "url": "https://finance.yahoo.com/quote/RSG/"
     },
     {
-      "title": "Yahoo Finance search/news: RSG",
-      "url": "https://finance.yahoo.com/quote/RSG/news/"
-    },
-    {
-      "title": "SEC companyfacts CIK0001060391",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001060391.json"
+      "title": "SEC 10-Q(2026-09-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1060391/000106039126000327/"
     },
     {
       "title": "Recessions Don’t Stop Trash Collection and These 3 Dividend Stocks Keep Giving Investors a Raise",
@@ -29,32 +49,80 @@
     {
       "title": "By the numbers: Recycling trends from 2026",
       "url": "https://finance.yahoo.com/economy/policy/articles/numbers-recycling-trends-2026-170453698.html"
+    },
+    {
+      "title": "Bill Gates’ Foundation Owns 20 Million Waste Management Shares. Retirees Can Collect a Dividend That Grew 130% in 10 Years",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/bill-gates-foundation-owns-20-230721930.html"
     }
   ],
-  "methodology": {
-    "td9": "上行6",
-    "week52": "距高 -2.2% · 91分位",
-    "supertrend": "多头·约 55 个交易日前翻转",
-    "chan": "上行笔，接近中枢上沿，有背驰迹象",
-    "rs": 76,
-    "data": {
-      "td9": {
-        "dir": "up",
-        "count": 6
-      },
-      "week52": {
-        "from_high_pct": -2.2,
-        "percentile": 91
-      },
-      "supertrend": {
-        "dir": "up",
-        "flip_bars": 55
-      },
-      "chan": {
-        "stroke": "up",
-        "zone": "upper",
-        "divergence": true
+  "earnings": "最近一期为 2026 年 10 月 30 日提交的 10-Q,报告期为 2026 年 7 月 1 日至 9 月 30 日,单季数据,币种为美元。营收 52.05 亿美元,上年同期 48.27 亿美元,同比增长 7.8%。净利润 5.92 亿美元,上年同期 5.50 亿美元,同比增长 7.6%。稀释每股收益 1.93 美元,上年同期 1.76 美元,同比增长 9.7%。每股收益增速高于营收和净利润增速,说明收入端稳步扩张,利润端大体同步跟上,整体是一份稳健的季度成绩单。",
+  "news": "近期没有直接针对公司本身的重大事件标题,主要是行业与防御属性相关的线索。12 月 28 日 24/7 Wall St. 的文章称经济衰退不会让垃圾收运停下,并介绍了三只持续提高股息的股票。仅凭标题无法确认 Republic Services 是否在列,但这类文章反映了市场对固废行业防御性和股息成长属性的关注。12 月 23 日 Waste Dive 刊发了 2026 年回收趋势盘点,属于行业背景信息。12 月 19 日 24/7 Wall St. 有一篇关于盖茨基金会持有同业 Waste Management 股份及其股息增长的文章,对象是同行而非本公司,只能作为板块情绪的侧面参考。",
+  "risks": "第一是短线衰竭风险:TD9 上行计数到 8,股价贴近 52 周高点,近 20 日涨幅仅 0.51%,在中枢内部震荡后可能出现回落或横盘消化。第二,股价明显高于 200 日均线,前 60 日涨幅较大,若后续季度增速放缓,容易出现估值回调。第三,作为固废运营商,燃料与人工成本、并购整合以及回收商品价格波动都会影响利润率;以上是一般性的行业认识,并非来自当日数据。第四,板块情绪受同业表现与防御资金进出的影响较大,资金风格切换时可能拖累股价。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0001060391",
+    "entity": "REPUBLIC SERVICES, INC.",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-10-30",
+      "accession": "0001060391-26-000327",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 5205000000,
+          "prev": 4827000000
+        },
+        "net_income": {
+          "value": 591562000,
+          "prev": 549672000
+        },
+        "eps_diluted": {
+          "value": 1.93,
+          "prev": 1.76
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-02-18",
+      "accession": "0001060391-26-000094",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 19027000000,
+          "prev": 18418000000
+        },
+        "net_income": {
+          "value": 2139249000,
+          "prev": 2043173000
+        },
+        "eps_diluted": {
+          "value": 6.85,
+          "prev": 6.49
+        },
+        "operating_cash_flow": {
+          "value": 4296000000,
+          "prev": 3936000000
+        },
+        "assets": {
+          "value": 34366000000,
+          "prev": 32402000000
+        },
+        "equity": {
+          "value": 11968000000,
+          "prev": 11405000000
+        }
       }
     }
+  },
+  "fundamentals": {
+    "quality": "截至 2026 年 9 月 30 日的单季,营收同比增长 7.8%,净利润同比增长 7.6%,稀释每股收益同比增长 9.7%,收入与利润同步增长,显示经营稳定。固废收运业务需求刚性、具备一定定价能力,这是一般性的行业认识,不是来自当日数据。",
+    "catalysts": "潜在催化因素包括下一份季度或年度财报能否延续营收与每股收益的同比增长,以及市场对防御型、股息成长型板块的持续关注;后者在近期新闻标题中有所体现。",
+    "verdict": "最近一季的基本面数据稳健,收入和利润均保持温和增长,与偏强的技术面相互印证;由于缺乏估值和同业对比数据,无法判断当前价格是否已经充分反映这些基本面。"
   }
 }

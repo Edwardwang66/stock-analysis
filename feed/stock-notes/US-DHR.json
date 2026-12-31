@@ -1,65 +1,136 @@
 {
   "symbol": "US:DHR",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "看多",
-  "thesis": "看多的一面在于趋势结构完整。最新价 237.23 高于 20 日均线 231.6735、50 日均线 230.7594 和 200 日均线 204.2516,呈多头排列。近 20 日收益 3.6%,近 60 日收益 10.82%,技术评分 80,RS 为 68。SuperTrend 处于多头,约 92 个交易日前翻转,趋势已持续较久;缠论近似为上行笔,暂未见明显 MACD 面积背驰。52 周位置距高点 -2.3%,处于 93 分位,接近区间顶部。需要谨慎的一面是 TD9 当前为上行 9,已到 Setup 段的衰竭区,短线可能出现休整或横盘,但这不代表趋势反转。缠论笔也已接近中枢上沿,叠加股价贴近 52 周高位,上方空间短期可能受到压制。RSI14 为 56.8,并未过热,说明更像是节奏上的衰竭提示,而非超买。",
-  "earnings": "最近一期 SEC 10-Q(期末 2026-09-25)显示,营收 187.70 亿美元,净利润 31.34 亿美元,EPS 4.42。事实包没有给出同比数据或前期对比,因此无法判断增速方向。另外,10-Q 中的数字可能是单季,也可能是年初至今累计,本次数据无法区分,解读时应保留这一不确定性。仅从绝对量看,净利润与营收的规模说明公司盈利能力仍然可观。",
-  "news": "近端标题中,Simply Wall St. 的文章讨论丹纳赫在上调指引和现金流改善之后估值是否合理,这暗示公司近期可能上调过业绩指引,但具体幅度事实包未提供,有待核实。另外两条分别讨论 Nordson 医疗与流体业务的持续性,以及 Agilent 估值更多依赖预期而非现金,属于同业或相邻行业的线索。它们反映市场正在审视诊断与研究板块的估值是否有现金流支撑,与丹纳赫的直接关联有限。",
-  "risks": "首先是短线衰竭风险。TD9 上行 9,股价距 52 周高点仅 -2.3%,缠论笔接近中枢上沿,技术面在高位钝化或回撤的概率上升。其次,新闻已在讨论上调指引后估值是否合理,意味着利好可能已部分计入价格;如果后续生物工艺或诊断需求不及上调后的指引,预期修正的压力会较大。第三,同业标题显示市场对诊断与研究板块偏高的估值较为敏感,板块情绪转向可能连带影响丹纳赫。最后,本次缺少估值倍数和增速数据,无法量化当前定价是否偏高。 本文仅信息参考,非投资建议。",
-  "view": "看多,中期趋势(多头均线排列、SuperTrend 多头、上行笔)保持完好,但 TD9 已计到上行 9 且股价逼近 52 周高位与中枢上沿,短线宜警惕休整而不宜追高。",
+  "thesis": "看多一面,截至 12 月 31 日收盘,丹纳赫收于 236.33,站上 20 日均线 232.68、50 日均线 231.26 和 200 日均线 204.69,均线呈多头排列。近 20 日涨 3.35%,近 60 日涨 9.61%。十因子技术评分为 80,属强烈看多区间,并进入当日高分选股清单。SuperTrend 为多头,已持续 111 根,52 周位置距高点 -2.7%,处于 92 分位,缠论最近一笔为上行笔且无显著背驰,TD9 仅为下行 1,没有短线衰竭信号。基本面上,截至 2026 年 9 月 25 日的单季营收与利润同比均增长,稀释每股收益同比增 37.8%。看空一面,股价已贴近 52 周高位,缠论显示收盘价仍在最近一个中枢内部,尚未向上突破,短期可能在区间内反复。收盘价与 200 日均线距离较大,一旦回调,空间也不小。RSI14 为 55.4,动能偏中性,并不强劲。",
+  "view": "看多:截至 12 月 31 日收盘,丹纳赫技术面趋势完整(评分 80、SuperTrend 多头 111 根、上行笔无背驰),最近一季利润增长强劲,但股价逼近 52 周高位且仍在中枢内部,需留意高位震荡。",
+  "methodology": {
+    "td9": "下行1",
+    "week52": "距高 -2.7% · 92分位",
+    "supertrend": "多头·已 111 根",
+    "chan": "上行笔，位于中枢内部，无显著背驰",
+    "data": {
+      "td9": {
+        "dir": "down",
+        "count": 1
+      },
+      "week52": {
+        "from_high_pct": -2.7,
+        "percentile": 92
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 111
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "inside",
+        "divergence": false
+      }
+    },
+    "rs": 71
+  },
   "sources": [
     {
-      "title": "Yahoo Finance chart: DHR",
-      "url": "https://finance.yahoo.com/quote/DHR/chart/"
+      "title": "Yahoo Finance: DHR",
+      "url": "https://finance.yahoo.com/quote/DHR/"
     },
     {
-      "title": "Yahoo Finance search/news: DHR",
-      "url": "https://finance.yahoo.com/quote/DHR/news/"
+      "title": "SEC 10-Q(2026-09-25)",
+      "url": "https://www.sec.gov/Archives/edgar/data/313616/000031361626000199/"
     },
     {
-      "title": "SEC companyfacts CIK0000313616",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000313616.json"
+      "title": "Abbott Stock Turned $100,000 Into $87,000 In Five Years",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/abbott-stock-turned-100-000-163004679.html"
+    },
+    {
+      "title": "These healthcare stocks are Wall Street’s top consensus buys for 2027",
+      "url": "https://finance.yahoo.com/healthcare/articles/healthcare-stocks-wall-street-top-123455437.html"
     },
     {
       "title": "Does Danaher (DHR) Look Reasonable After Raised Guidance And Cash Flow?",
       "url": "https://finance.yahoo.com/markets/stocks/articles/does-danaher-dhr-look-reasonable-180556797.html"
-    },
-    {
-      "title": "Nordson Gains From Strength in Medical & Fluid Solutions: Can It Sustain?",
-      "url": "https://finance.yahoo.com/healthcare/articles/nordson-gains-strength-medical-fluid-123600623.html"
     }
   ],
-  "methodology": {
-    "td9": "上行9(防衰竭)",
-    "week52": "距高 -2.3% · 93分位",
-    "supertrend": "多头·约 92 个交易日前翻转",
-    "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "rs": 68,
-    "data": {
-      "td9": {
-        "dir": "up",
-        "count": 9
-      },
-      "week52": {
-        "from_high_pct": -2.3,
-        "percentile": 93
-      },
-      "supertrend": {
-        "dir": "up",
-        "flip_bars": 92
-      },
-      "chan": {
-        "stroke": "up",
-        "zone": "upper",
-        "divergence": false
+  "earnings": "最近一期为 2026 年 10 月 21 日提交的 10-Q,报告期为 2026 年 6 月 27 日至 9 月 25 日的单季,币种为美元。该季营收 65.54 亿,上年同期 60.53 亿,同比增 8.3%。毛利 38.37 亿,上年同期 35.23 亿,同比增 8.9%。净利润 12.35 亿,上年同期 9.08 亿,同比增 36.0%。稀释每股收益 1.75,上年同期 1.27,同比增 37.8%。利润增速明显快于收入增速,说明该季盈利端改善突出。不过,这种差距可能来自经营杠杆、费用控制或非经常性项目,仅凭这几项数字无法区分,持续性有待后续季度验证。",
+  "news": "12 月 29 日 Simply Wall St. 的一篇文章以「上调指引与现金流之后估值是否合理」为题讨论丹纳赫,暗示公司此前可能上调过业绩指引,但具体内容未经核实。12 月 31 日 Investing.com 有一篇关于华尔街 2027 年一致看好的医疗保健股的文章,从标题无法确认丹纳赫是否在列。同日 Trefis 一篇文章称雅培五年内让 10 万美元变成 8.7 万美元,反映部分大型医疗器械与诊断同业长期表现不佳。这几条只是事件线索,只能作为行业情绪的参考。",
+  "risks": "第一,股价处于 52 周 92 分位、距高点仅 -2.7%,收盘价又在缠论中枢内部,若无法放量突破前高,容易出现区间震荡或回落。第二,上一季净利润与每股收益增速远高于营收的 8.3%,若利润改善含有一次性因素,后续季度可能出现增速回落的落差。第三,有标题提到上调指引,市场预期可能已被抬高,下一份财报若不及预期,对高位股价的冲击会被放大。第四,一般性认识上,公司业务与生物制药客户的资本开支和诊断需求周期相关,行业需求波动会直接影响其收入,这一点并非来自当日数据。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0000313616",
+    "entity": "DANAHER CORPORATION",
+    "latest": {
+      "form": "10-Q",
+      "filed": "2026-10-21",
+      "accession": "0000313616-26-000199",
+      "period_start": "2026-06-27",
+      "period_end": "2026-09-25",
+      "months": 3,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 6554000000,
+          "prev": 6053000000
+        },
+        "net_income": {
+          "value": 1235000000,
+          "prev": 908000000
+        },
+        "eps_diluted": {
+          "value": 1.75,
+          "prev": 1.27
+        },
+        "gross_profit": {
+          "value": 3837000000,
+          "prev": 3523000000
+        }
+      }
+    },
+    "annual": {
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "accession": "0000313616-26-000062",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "USD",
+      "values": {
+        "revenue": {
+          "value": 24568000000,
+          "prev": 23875000000
+        },
+        "net_income": {
+          "value": 3614000000,
+          "prev": 3899000000
+        },
+        "eps_diluted": {
+          "value": 5.05,
+          "prev": 5.29
+        },
+        "gross_profit": {
+          "value": 14523000000,
+          "prev": 14206000000
+        },
+        "operating_cash_flow": {
+          "value": 6416000000,
+          "prev": 6688000000
+        },
+        "assets": {
+          "value": 83464000000,
+          "prev": 77542000000
+        },
+        "equity": {
+          "value": 52534000000,
+          "prev": 49543000000
+        }
       }
     }
   },
   "fundamentals": {
-    "quality": "最近一期 10-Q 显示营收 187.70 亿美元、净利润 31.34 亿美元、EPS 4.42,盈利规模可观。不过事实包没有给出现金流、负债和历史对比,质量判断仅限于盈利体量层面。",
-    "catalysts": "新闻标题提到上调指引与现金流改善,这可能是近期的基本面催化,具体内容尚待核实。",
-    "verdict": "现有财报数字显示盈利能力稳健,标题线索也偏正面,但由于缺少增速和估值数据,基本面结论只能是偏正面且有待补充验证。"
+    "quality": "截至 2026 年 9 月 25 日的单季,营收同比增 8.3%,毛利同比增 8.9%,毛利增速略快于收入。净利润同比增 36.0%,稀释每股收益同比增 37.8%,盈利质量与经营效率在该季明显改善。",
+    "catalysts": "有新闻标题提及公司上调指引和现金流表现(12 月 29 日),此外 2027 年医疗保健板块受到关注,后续季度财报能否延续利润增长是主要观察点。",
+    "verdict": "仅就最近一季数据看,收入稳健增长、利润加速改善,基本面对技术面的强势形成支撑。但缺少估值与同业可比数据,无法判断当前股价是否已充分反映这些改善。"
   }
 }

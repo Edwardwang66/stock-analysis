@@ -1,37 +1,17 @@
 {
   "symbol": "KR:000660",
   "date": "2026-12-31",
+  "session": "2026-12-30",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "看空",
-  "thesis": "空方逻辑占主导:最新价 1124000 低于 20 日均线 1210850、50 日均线 1228120 和 200 日均线 1567125,均线呈空头排列。近 20 日收益 -10.79%,近 60 日收益 -38.95%。SuperTrend(10,3) 处于空头,约 38 个交易日前翻转。52 周位置为距高点 -62.4%、区间 21 分位,说明股价已深度回撤,但还没有止跌的确认信号。多方能抓住的线索有两条:一是缠论近似显示当前为下行笔,已接近中枢下沿并出现背驰迹象,下跌动能可能在减弱;二是近端新闻标题指向存储涨价和存储景气,行业层面可能存在支撑。TD9 目前为下行 5,尚未进入 7 及以上的衰竭区间,短线下行序列还没有给出衰竭提示。本次事实包没有提供技术评分,无法据此做横向排序。",
-  "earnings": "本次没有取得财报数字。该股为韩国市场标的,事实包里没有 SEC 财报数据,因此无法摘录营收、利润等数字,也无法评估最近一期的经营表现。",
-  "news": "近端有三条标题,均为 2026-12-30。第一条称苹果据报接受三星约 30% 的存储涨价,若属实,反映存储芯片议价能力较强,对同为存储厂商的该股所在行业是正面线索。第二条称 Wedbush 点名 2 只股票为存储景气中的长期赢家,标题没有说明是否包含本股。第三条是当日市场整体下滑、网络安全板块逆势走强的盘面综述,提示大盘情绪偏弱。以上都只是标题线索,内容未经核实。",
-  "risks": "第一,趋势风险:股价 60 日跌幅 -38.95%,SuperTrend 空头已延续约 38 个交易日,且仍远低于 200 日均线 1567125,反弹在 20 日、50 日均线一带可能受压。第二,背驰信号的可靠性有限:缠论背驰只是由 MACD 与分型近似得出,若后续跌破中枢下沿,下行可能延续。第三,行业预期落空的风险:存储涨价新闻只是标题,若涨价持续性或需求不及市场想象,行业利好可能无法传导到股价。第四,本次缺少财报数字,基本面无法通过数据交叉验证。 本文仅信息参考,非投资建议。",
-  "view": "看空:均线空头排列、SuperTrend 空头、52 周仅 21 分位,趋势仍偏弱;但缠论下行笔已近中枢下沿并带背驰迹象,加上存储景气相关的新闻线索,需观察是否出现止跌与趋势翻转的确认,TD9 下行 5 暂未提示衰竭。",
-  "sources": [
-    {
-      "title": "Yahoo Finance chart: 000660.KS",
-      "url": "https://finance.yahoo.com/quote/000660.KS/chart/"
-    },
-    {
-      "title": "Yahoo Finance search/news: 000660.KS",
-      "url": "https://finance.yahoo.com/quote/000660.KS/news/"
-    },
-    {
-      "title": "Report: Apple Accepts Stunning 30% Samsung Memory Price Hike",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/report-apple-accepts-stunning-30-231131001.html?.tsrc=rss"
-    },
-    {
-      "title": "Wedbush Flags 2 Stocks as Long-Term Winners in the Memory Boom",
-      "url": "https://finance.yahoo.com/technology/articles/wedbush-flags-2-stocks-long-230855790.html?.tsrc=rss"
-    }
-  ],
+  "thesis": "空方逻辑占主导。截至 2026 年 12 月 30 日收盘,SK hynix 收于 1124000,低于 20 日均线 1210850、50 日均线 1228120,也远低于 200 日均线 1567125,均线呈空头排列。近 20 日下跌 10.79%,近 60 日下跌 38.95%。技术评分为 -75,处于强烈看空区间。SuperTrend 为空头,且已持续 38 根日线。52 周位置距高点回撤 62.4%,处于区间 21 分位,说明自高位的调整幅度很深。多方的依据主要有三点:缠论最近一笔为上行笔,收盘价位于中枢内部,无显著背驰,显示日线级别在下跌后出现了反弹结构;RSI14 为 42.3,并未处于极端超卖;TD9 为下行计数 5,尚未进入 7 以上的衰竭区间。综合来看,反弹尚处于中枢震荡之内,不足以扭转中期空头趋势。",
+  "view": "看空:截至 2026 年 12 月 30 日收盘,该股技术评分为 -75,SuperTrend 空头已持续 38 根,距 52 周高点回撤 62.4%;缠论上行笔仅在中枢内运行,且 TD9 下行计数 5 尚未达到衰竭区间,中期偏弱格局未改,卖方看好与扩产新闻值得跟踪,但尚不足以扭转趋势。",
   "methodology": {
     "td9": "下行5",
     "week52": "距高 -62.4% · 21分位",
-    "supertrend": "空头·约 38 个交易日前翻转",
-    "chan": "下行笔，接近中枢下沿，有背驰迹象",
+    "supertrend": "空头·已 38 根",
+    "chan": "上行笔，位于中枢内部，无显著背驰",
     "data": {
       "td9": {
         "dir": "down",
@@ -46,10 +26,31 @@
         "flip_bars": 38
       },
       "chan": {
-        "stroke": "down",
-        "zone": "lower",
-        "divergence": true
+        "stroke": "up",
+        "zone": "inside",
+        "divergence": false
       }
     }
-  }
+  },
+  "sources": [
+    {
+      "title": "Yahoo Finance: 000660.KS",
+      "url": "https://finance.yahoo.com/quote/000660.KS/"
+    },
+    {
+      "title": "Gary Gensler on IPO Market Outlook for 2027",
+      "url": "https://finance.yahoo.com/video/gary-gensler-ipo-market-outlook-205319926.html?.tsrc=rss"
+    },
+    {
+      "title": "SK Hynix Orders Another $7 Billion of ASML Machines, $15 Billion This Year. Micron’s Tight-Supply Story Just Got Harder",
+      "url": "https://www.tikr.com/blog/sk-hynix-orders-another-7-billion-of-asml-machines-15-billion-this-year-microns-tight-supply-story-just-got-harder?ref=yahoofinance&tlnk=yf-261231-q498j9hg&.tsrc=rss"
+    },
+    {
+      "title": "94% Upside for SK hynix? Bank of America Thinks So, and Here’s How",
+      "url": "https://www.tikr.com/blog/94-upside-for-sk-hynix-bank-of-america-thinks-so-and-heres-how?ref=yahoofinance&tlnk=yf-261231-qw6jr84g&.tsrc=rss"
+    }
+  ],
+  "earnings": "本次没有取得最近一期财报数字。该公司在韩国上市,不向 SEC 申报定期财报,因此无法摘录营收、利润等数据,也无法据此判断基本面变化。",
+  "news": "近期新闻标题均为 2026 年 12 月 31 日,晚于本次数据截止日。其一称 SK hynix 再向 ASML 订购约 70.00 亿美元设备,年内累计约 150.00 亿美元,并认为这会让美光的供给偏紧逻辑更难成立。这条线索可能意味着公司在扩张产能、加大资本开支:一方面反映其对存储需求的信心,另一方面可能引发市场对未来行业供给增加、价格承压的担忧。其二称美国银行认为 SK hynix 有约 94% 的上行空间,属于卖方看好后市的观点,与当前深度回调的走势形成反差。其三是 Gary Gensler 谈 2027 年 IPO 市场前景,与该股关联较弱。以上均为标题线索,未经核实。",
+  "risks": "对看空判断而言,主要风险来自两方面。一是卖方机构的看好观点与深度回撤叠加,可能触发较强的估值修复反弹。二是缠论上行笔若突破中枢上沿,日线结构可能转强。对持有者而言,风险也有两方面。一是大规模采购 ASML 设备意味着资本开支高企,若存储周期下行,产能扩张可能加剧供过于求并压缩盈利。二是 SuperTrend 空头已持续 38 根,股价仍远低于 200 日均线,趋势惯性下可能继续承压。此外,本次缺少财报数据,无法从基本面验证或否定上述判断。 本文仅信息参考,非投资建议。"
 }

@@ -1,55 +1,56 @@
 {
   "symbol": "IDX:^DJI",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
-  "stance": "中性",
-  "thesis": "这是道琼斯工业平均指数(^DJI)的指数行情,不是个股。偏多的一面:最新价 49962.51 已站上 20 日均线 49850.8488,SuperTrend 约 4 个交易日前翻为多头,短线趋势出现修复迹象;TD9 当前为下行1,远未到 7 及以上的衰竭区,暂无短线衰竭信号。偏空的一面:价格仍低于 50 日均线 50852.1738 和 200 日均线 50931.5594,且 50 日线低于 200 日线,中期结构偏弱;近 20 日收益 -1.91%、近 60 日收益 -2.55%。52 周位置为距高 -8.7%、51分位,处在年内区间中部。缠论近似显示为震荡笔、位于中枢内部,暂未见明显的 MACD 面积背驰,方向尚未选择。本次事实包没有提供技术评分。",
-  "earnings": "本次没有取得财报数字。^DJI 是由多家成分股组成的指数,本身没有 SEC 财报,事实包中也没有成分股的汇总盈利数据,因此无法从业绩角度做判断。",
-  "news": "近端标题主要是大盘层面的线索:Stocktwits 的标题称标普 500 与纳斯达克连续第三个交易日下跌,科技股普遍走弱,同时美联储会议纪要显示通胀仍有粘性;Motley Fool 的标题称市场下滑但网络安全板块逆势走强;Zacks 的标题提到道指成分外的公用事业股 Dominion Energy 跌幅大于大盘。这些标题只是事件线索,未经核实,综合来看指向的是风险偏好偏弱、利率预期仍受通胀牵制的市场环境,对道指更多是情绪层面的压力,而非直接利好。",
-  "risks": "一是均线压制:价格位于 50 日与 200 日均线下方,两条均线又相互接近,若反弹在这一区域受阻,刚翻多的 SuperTrend 有再度翻空的可能,形成假突破。二是宏观利率风险:标题提示的会议纪要通胀粘性若推迟降息预期,会压制对利率敏感的成分股和整体估值。三是科技股走弱的外溢:纳指与标普连续下跌,若科技板块抛压蔓延,道指中的大型科技与工业成分也难独善其身。四是缠论中枢内震荡意味着方向未定,短期上下波动都可能放大。 本文仅信息参考,非投资建议。",
-  "view": "中性:道指短线站上 20 日线且 SuperTrend 刚翻多,但仍受 50 日与 200 日均线压制,52 周位置居中、缠论处于中枢震荡、TD9 仅下行1,叠加大盘层面的通胀与科技股走弱线索,方向尚待确认,适合观察能否有效收复 50 日与 200 日均线。",
-  "sources": [
-    {
-      "title": "Yahoo Finance chart: ^DJI",
-      "url": "https://finance.yahoo.com/quote/^DJI/chart/"
-    },
-    {
-      "title": "Yahoo Finance search/news: ^DJI",
-      "url": "https://finance.yahoo.com/quote/^DJI/news/"
-    },
-    {
-      "title": "S&P 500, Nasdaq Drop For Third Session Amid Broader Tech Weakness, While Fed Minutes Reveal Lingering Inflation —  ANT, UBER, INTC, NVDA, SPCX In Focus",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-nasdaq-drop-third-235120943.html"
-    },
-    {
-      "title": "Stock Market Today, Dec. 30: Markets Slide, but Cybersecurity Stocks Gain",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-30-223528878.html"
-    }
-  ],
+  "stance": "看空",
+  "thesis": "偏空的一面:截至 2026 年 12 月 31 日收盘,道琼斯工业平均指数收于 49520.78,低于 20 日均线 49764.02、50 日均线 50792.67 和 200 日均线 50944.2,近 20 日下跌 3.39%,近 60 日下跌 3.88%。十因子技术评分为 -40,落在看空区间,RSI14 为 44.8,动能偏弱。52 周位置距高点回撤 9.5%,处于区间 46 分位,位置居中,没有超跌带来的明显支撑。偏多的一面:SuperTrend 已转为多头,持续 5 根日线;缠论最近一笔为上行笔,收盘位于最近中枢内部,与前一同向笔之间无显著背驰,说明短线存在反弹结构。TD9 为下行计数 2,尚未进入 7 至 9 的衰竭区间,短线衰竭信号不明显。总体上,中期均线结构和综合评分偏空,短期趋势指标偏多,多空信号存在分歧。",
+  "view": "看空:截至 2026 年 12 月 31 日收盘,道指技术评分 -40,收盘位于三条均线下方,年末新闻情绪偏弱,但 SuperTrend 转多 5 根且缠论为中枢内上行笔,短线有反弹结构,偏空看法需留意这一分歧。",
   "methodology": {
-    "td9": "下行1",
-    "week52": "距高 -8.7% · 51分位",
-    "supertrend": "多头·约 4 个交易日前翻转",
-    "chan": "震荡笔，位于中枢内部，暂未见明显 MACD 面积背驰",
+    "td9": "下行2",
+    "week52": "距高 -9.5% · 46分位",
+    "supertrend": "多头·已 5 根",
+    "chan": "上行笔，位于中枢内部，无显著背驰",
     "data": {
       "td9": {
         "dir": "down",
-        "count": 1
+        "count": 2
       },
       "week52": {
-        "from_high_pct": -8.7,
-        "percentile": 51
+        "from_high_pct": -9.5,
+        "percentile": 46
       },
       "supertrend": {
         "dir": "up",
-        "flip_bars": 4
+        "flip_bars": 5
       },
       "chan": {
-        "stroke": "range",
+        "stroke": "up",
         "zone": "inside",
         "divergence": false
       }
     }
-  }
+  },
+  "sources": [
+    {
+      "title": "Yahoo Finance: ^DJI",
+      "url": "https://finance.yahoo.com/quote/%5EDJI/"
+    },
+    {
+      "title": "How major US stock indexes fared Thursday 12/31/2026",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-220624000.html"
+    },
+    {
+      "title": "Update: Equities Fall on Last Day of 2026 as Oil Jumps",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/equities-fall-last-day-2026-215643824.html"
+    },
+    {
+      "title": "Stocks slide to end a bumpy 2026 — as S&P 500 marks worst return in three years",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/stocks-slide-end-bumpy-2026-215406862.html"
+    }
+  ],
+  "earnings": "本标的是股票指数,不是单一公司,本次没有取得对应的 SEC 财报数字,因此无法做财报层面的摘录与分析。",
+  "news": "近期新闻都集中在 2026 年 12 月 31 日。美联社发布了当日主要美股指数表现的例行汇总。MT Newswires 的标题称,2026 年最后一个交易日股市下跌,同时油价走高,可能反映油价上行对市场情绪的压制。NY Post 的标题称,股市在波动的 2026 年末以下跌收尾,标普 500 录得三年来最差的年度回报。这些都只是标题层面的线索,具体幅度与原因有待核实,但方向都指向年末风险偏好走弱。",
+  "risks": "第一,指数收在 20 日、50 日和 200 日三条均线下方,如果短期反弹不能收复 20 日均线,中期偏弱的格局可能延续。第二,新闻线索提到油价走高,能源成本上行可能压制道指中工业和消费类成分股的盈利预期。第三,SuperTrend 刚转多仅 5 根,缠论上行笔仍处在中枢内部,反弹基础尚浅,容易再度翻转。反过来看,如果上行笔顺势突破中枢上沿并站回长期均线,偏空判断也会失效。 本文仅信息参考,非投资建议。"
 }

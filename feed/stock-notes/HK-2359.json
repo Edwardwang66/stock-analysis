@@ -1,22 +1,41 @@
 {
   "symbol": "HK:2359",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
-  "stance": "中性",
-  "thesis": "偏多的一面是价格结构转强。最新价 203.4 站上 20 日均线 193.995、50 日均线 192.106 和 200 日均线 166.2255，近 20 日上涨 4.68%。52 周位置处于 87 分位，距高点仅 -7.2%。缠论近似显示当前为上行笔，暂未见明显 MACD 面积背驰。TD9 为上行2，计数较低，没有短线衰竭信号。偏空的一面是中期动能还没有确认。SuperTrend(10,3) 仍为空头，约 49 个交易日前翻转后至今未翻多；近 60 日收益为 -4.24%，说明近期反弹尚未修复中期跌幅。缠论上行笔已接近中枢上沿，面临能否有效突破的考验。本次事实包没有提供技术评分，无法用它做排序参考。",
-  "earnings": "本次没有取得最近一期财报数字。该股为港股，事实包不含 SEC 财报数据，因此无法摘录营收、利润等指标，也无法评估盈利趋势。",
-  "news": "近端有三条新闻线索，均来自药明康德（WuXi AppTec）相关标题，偏公司形象与合规类信息。第一条称监管机构在 2025 年完成对其站点的 56 次检查，零关键缺陷，若属实，有助于强化客户对其质量体系的信任。第二条提到公司与药企合作 26 年、合作伙伴覆盖超过 30 个国家，属于业务广度的宣传性表述。第三条称连续第二年获得 CDP 气候变化与水安全「双A」评级，偏 ESG 层面的正面信息。这些标题均未直接涉及订单、业绩或政策变化，对基本面的增量信息有限，且内容尚未经核实。",
-  "risks": "其一，SuperTrend 仍处空头且已持续约 49 个交易日，均线上方的反弹若无法推动其翻多，存在再度回落的可能。其二，缠论上行笔已接近中枢上沿，价格又处于 52 周 87 分位、距高点 -7.2% 的位置，上方存在前高压力区，突破失败可能回到中枢内震荡。其三，以下为一般性认识，并非来自当日数据：作为面向海外客户的医药外包服务企业，该公司受美国相关立法与地缘政策影响较大，政策消息往往引发股价大幅波动。其四，本次缺少财报数据，无法从基本面验证技术面的转强。 本文仅信息参考,非投资建议。",
-  "view": "中性：价格已站上全部主要均线，处于上行笔，TD9 仅为上行2，短线结构偏强；但 SuperTrend 仍为空头、近 60 日收益为负，且价格逼近中枢上沿与 52 周高位区，需观察能否有效突破并带动趋势指标翻多，再判断方向。",
+  "stance": "看多",
+  "thesis": "多方逻辑：截至 2026 年 12 月 31 日收盘，股价收于 209.0，站上 20 日均线 194.78、50 日均线 192.37 和 200 日均线 166.73，均线呈多头排列。近 20 日上涨 8.12%，技术评分为 80，属于强烈看多区间。52 周位置距高点 -4.7%，处于 92 分位，接近年内高位。缠论最近一笔为上行笔，收盘价在最近中枢上方，没有显著背驰。TD9 为上行 3，尚未进入 7 及以上的短线衰竭区。空方逻辑：近 60 日仍下跌 4.39%，说明此前有过一段明显回调，本轮反弹是在修复跌幅。SuperTrend 刚翻多，仅持续 1 根，趋势确认度不高，若很快回落，翻多信号可能失效。RSI14 为 63.9，尚未超买，但向上空间已不算宽裕。",
+  "view": "看多：截至 2026 年 12 月 31 日收盘，技术评分 80，股价站上全部主要均线，缠论上行笔位于中枢上方且无背驰，TD9 仅上行 3，结构偏强；但 SuperTrend 刚翻多 1 根，股价又接近 52 周高位，需要观察能否站稳。",
+  "methodology": {
+    "td9": "上行3",
+    "week52": "距高 -4.7% · 92分位",
+    "supertrend": "多头·已 1 根",
+    "chan": "上行笔，在最近中枢上方，无显著背驰",
+    "data": {
+      "td9": {
+        "dir": "up",
+        "count": 3
+      },
+      "week52": {
+        "from_high_pct": -4.7,
+        "percentile": 92
+      },
+      "supertrend": {
+        "dir": "up",
+        "flip_bars": 1
+      },
+      "chan": {
+        "stroke": "up",
+        "zone": "above",
+        "divergence": false
+      }
+    }
+  },
   "sources": [
     {
-      "title": "Yahoo Finance chart: 2359.HK",
-      "url": "https://finance.yahoo.com/quote/2359.HK/chart/"
-    },
-    {
-      "title": "Yahoo Finance search/news: 2359.HK",
-      "url": "https://finance.yahoo.com/quote/2359.HK/news/"
+      "title": "Yahoo Finance: 2359.HK",
+      "url": "https://finance.yahoo.com/quote/2359.HK/"
     },
     {
       "title": "Regulators Completed 56 Inspections of WuXi AppTec Sites in 2025 With Zero Critical Findings",
@@ -25,31 +44,13 @@
     {
       "title": "WuXi AppTec Has Worked With Drug Developers for 26 Years, With Partners in More Than 30 Countries",
       "url": "https://finance.yahoo.com/healthcare/articles/wuxi-apptec-worked-drug-developers-120000859.html?.tsrc=rss"
+    },
+    {
+      "title": "Preclinical CRO Market Forecast to Grow from $6.3 Billion (2026) to $10.9 Billion by 2033, Profiling Charles River Laboratories, Eurofins Scientific, WuXi AppTec & 7 Other Key Players",
+      "url": "https://finance.yahoo.com/healthcare/articles/preclinical-cro-market-forecast-grow-203800219.html?.tsrc=rss"
     }
   ],
-  "methodology": {
-    "td9": "上行2",
-    "week52": "距高 -7.2% · 87分位",
-    "supertrend": "空头·约 49 个交易日前翻转",
-    "chan": "上行笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
-    "data": {
-      "td9": {
-        "dir": "up",
-        "count": 2
-      },
-      "week52": {
-        "from_high_pct": -7.2,
-        "percentile": 87
-      },
-      "supertrend": {
-        "dir": "down",
-        "flip_bars": 49
-      },
-      "chan": {
-        "stroke": "up",
-        "zone": "upper",
-        "divergence": false
-      }
-    }
-  }
+  "earnings": "本次没有取得该公司的财报数字。公司在港股上市，并不向 SEC 申报，因此无法摘录营收、利润等最近一期数据，也无法评估同比变化。",
+  "news": "近期有三条新闻线索，均为标题层面的信息，未经核实。12 月 29 日的标题称，监管机构在 2025 年对药明康德各站点完成 56 次检查，没有关键缺陷，这可能有助于缓解市场对其合规与质量体系的疑虑。12 月 22 日的标题强调公司与药物研发方合作 26 年、合作伙伴分布在 30 多个国家，偏品牌宣传性质。12 月 21 日的行业报告标题预计临床前 CRO 市场将从 2026 年的 63 亿美元增长到 2033 年的 109 亿美元，并把药明康德与 Charles River Laboratories、Eurofins Scientific 等并列为主要参与者，反映行业需求前景被看好。整体上，这些新闻偏正面，但都不是业绩或订单层面的硬信息。",
+  "risks": "一是作为面向海外客户的中国 CRO/CDMO 龙头，公司长期受美国相关立法与地缘政治政策影响，这一点属于一般性认识，并非来自当日数据；相关消息一旦反复，股价容易大幅波动，近 60 日下跌 4.39% 也显示波动并不小。二是 SuperTrend 刚翻多仅 1 根，股价又接近 52 周高点（距高 -4.7%），若在前高附近受阻，新形成的多头趋势可能很快被否定。三是本次缺少财报数据，难以从基本面验证这轮反弹的支撑力度。 本文仅信息参考,非投资建议。"
 }

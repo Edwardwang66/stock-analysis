@@ -1,54 +1,102 @@
 {
   "symbol": "US:HOLOW",
   "date": "2026-12-31",
+  "session": "2026-12-31",
   "model": "claude-opus-5-5",
   "producer": "model-notes",
   "stance": "中性",
-  "thesis": "偏多的一面是近端新闻显示 MicroCloud Hologram 在 2026-04-10 至 2026-04-16 间连续发布量子密钥分发、量子卷积神经网络和基于 Grover 算法的身份认证等技术进展。这类题材容易吸引短线关注,不过标题本身未经核实。偏空的一面是 HOLOW 现价仅 0.0176,52 周位置为距高 -12.0%、0 分位,处在区间最底部。最近一期 SEC 数字显示公司仍在亏损,而且数据已明显陈旧。方法论层面几乎无法给出结论:TD9 显示样本不足,当前计数不可用,也就无从判断是否出现短线衰竭;SuperTrend 方向为样本不足、n/a;缠论近似同样因样本不足,无法稳定判断笔方向或背驰。此外,事实包没有均线、近期收益和技术评分。按一般认识,代码以 W 结尾的品种通常是认股权证而非普通股,其价格行为与正股差异很大,这一点并非来自当日数据。",
-  "earnings": "事实包中的 SEC 数字来自较早期间。截至 2023-03-31 的 10-Q 显示营收约 657.97 万,净利润约 -361.46 万,即该季度处于亏损。EPS 字段取自 2021-12-31 的 10-K,记录值为 145.40 万,明显不像合理的每股收益,很可能是字段映射或口径错误,不宜作为参考。整体来看,本次没有取得近期财报,现有数字距今已久,只能说明公司当时营收规模较小且处于亏损。",
-  "news": "近端三条标题都来自 MicroCloud Hologram:2026-04-10 称开发了基于量子密钥分发协议与量子随机数生成、融合量子与全息技术的认证系统;2026-04-14 称发布用于多通道量子卷积神经网络的混合量子-经典三维物体技术;2026-04-16 称开发了基于 Grover 算法的实用量子身份认证方案。这些标题在短时间内密集出现,都围绕量子概念,可能反映公司在主动强化题材叙事。它们能否转化为收入并无依据,应只视为事件线索。",
-  "risks": "第一,标的本身的风险:按一般认识 HOLOW 应是认股权证,存在到期作废、行权条件苛刻、流动性极差和价差过大等问题,价格 0.0176 意味着很小的绝对变动就对应极大的百分比波动。第二,数据风险:技术指标普遍样本不足,财报数字停留在 2023 年,EPS 字段明显异常,无法据此评估当前经营状况。第三,题材风险:公司密集发布量子相关技术新闻,与此前披露的小营收、亏损状态反差明显,题材炒作退潮后价格可能继续承压。第四,52 周 0 分位说明价格位于区间底部,缺乏趋势支撑。 本文仅信息参考,非投资建议。",
-  "view": "中性:HOLOW 处于 52 周 0 分位,TD9、SuperTrend 与缠论均因样本不足无法判断,财报数据陈旧且部分异常,量子题材新闻只是未经核实的线索,现有信息不足以形成方向性判断。",
-  "sources": [
-    {
-      "title": "Yahoo Finance chart: HOLOW",
-      "url": "https://finance.yahoo.com/quote/HOLOW/chart/"
-    },
-    {
-      "title": "Yahoo Finance search/news: HOLOW",
-      "url": "https://finance.yahoo.com/quote/HOLOW/news/"
-    },
-    {
-      "title": "SEC companyfacts CIK0001841209",
-      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001841209.json"
-    },
-    {
-      "title": "MicroCloud Hologram Inc. Develops Technology Based on Quantum Key Distribution Protocol and Quantum Random Number Generation Technology, Constructs Authentication System Integrating Quantum and Holographic Technologies",
-      "url": "https://finance.yahoo.com/sectors/technology/articles/microcloud-hologram-inc-develops-technology-144000600.html?.tsrc=rss"
-    },
-    {
-      "title": "MicroCloud Hologram Inc. Releases Hybrid Quantum-Classical Three-Dimensional Object Technology for Multi-Channel Quantum Convolutional Neural Networks",
-      "url": "https://finance.yahoo.com/sectors/technology/articles/microcloud-hologram-inc-releases-hybrid-143000618.html?.tsrc=rss"
-    }
-  ],
+  "thesis": "偏多的一面是公司 2025 年全年营收与毛利都在增长,营收同比增长 39.1%,毛利同比增长 31.2%,全年净亏损也比上年收窄。偏空的一面是公司仍未盈利,毛利增速低于营收增速,说明毛利率有所下滑。截至 2026 年 12 月 31 日收盘,该证券收于 0.0175 美元,价格极低。按一般认识,代码末尾的 W 通常代表认股权证而非普通股,其价值高度依赖正股价格与行权条款,这一点并非来自当日数据。本次没有取得技术评分、TD9 计数、52 周位置、SuperTrend 或缠论结构等信息,无法给出方法论层面的判断。",
+  "view": "中性:2025 年全年营收增长 39.1%、亏损收窄,基本面有所改善,但公司仍未盈利,且缺少技术面与新闻信息,加上该证券价格极低、很可能属于认股权证,数据不足以形成明确的方向判断。",
   "methodology": {
-    "td9": "样本不足0",
-    "week52": "距高 -12.0% · 0分位",
-    "supertrend": "样本不足·n/a",
-    "chan": "缠论近似: 样本不足，无法稳定判断笔/背驰",
     "data": {
       "td9": null,
-      "week52": {
-        "from_high_pct": -12.0,
-        "percentile": 0
-      },
+      "week52": null,
       "supertrend": null,
       "chan": null
     }
   },
+  "sources": [
+    {
+      "title": "Yahoo Finance: HOLOW",
+      "url": "https://finance.yahoo.com/quote/HOLOW/"
+    },
+    {
+      "title": "SEC 20-F(2025-12-31)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1841209/000182912626002773/"
+    }
+  ],
+  "earnings": "最近一期财报是 2026 年 3 月 27 日提交的 20-F 年报,覆盖 2025 年 1 月 1 日至 2025 年 12 月 31 日全年,币种为人民币。全年营收 4.04 亿元,上年同期为 2.90 亿元,同比增长 39.1%。毛利 8587.67 万元,上年同期为 6544.63 万元,同比增长 31.2%。净利润为亏损 5017.36 万元,上年同期亏损 6423.22 万元,亏损有所收窄,但仍为负值。整体看,收入端扩张较快,盈利能力在改善,但尚未扭亏,而且毛利增速落后于营收增速。",
+  "news": "本次没有取得该股的近期新闻,无法提供事件线索。",
+  "risks": "第一,该证券收盘价仅 0.0175 美元,若确为认股权证,存在到期作废、价值归零的风险,其价格对正股波动高度敏感,流动性通常也较差。第二,公司 2025 年全年仍亏损 5017.36 万元,持续亏损可能带来再融资需求,进而稀释股东权益。第三,财报以人民币计价,公司作为申报 20-F 的境外发行人,还面临汇率波动和跨境监管方面的不确定性。第四,毛利增速低于营收增速,如果毛利率继续下滑,收入增长未必能转化为盈利。 本文仅信息参考,非投资建议。",
+  "financials": {
+    "cik": "0001841209",
+    "entity": "MicroCloud Hologram Inc.",
+    "latest": {
+      "form": "20-F",
+      "filed": "2026-03-27",
+      "accession": "0001829126-26-002773",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "CNY",
+      "values": {
+        "revenue": {
+          "value": 403686223,
+          "prev": 290297984
+        },
+        "net_income": {
+          "value": -50173603,
+          "prev": -64232235
+        },
+        "gross_profit": {
+          "value": 85876711,
+          "prev": 65446323
+        }
+      }
+    },
+    "annual": {
+      "form": "20-F",
+      "filed": "2026-03-27",
+      "accession": "0001829126-26-002773",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "months": 12,
+      "currency": "CNY",
+      "values": {
+        "revenue": {
+          "value": 403686223,
+          "prev": 290297984
+        },
+        "net_income": {
+          "value": -50173603,
+          "prev": -64232235
+        },
+        "gross_profit": {
+          "value": 85876711,
+          "prev": 65446323
+        },
+        "operating_cash_flow": {
+          "value": 56371190,
+          "prev": -98619387
+        },
+        "assets": {
+          "value": 2778698938,
+          "prev": 1614897211
+        },
+        "liabilities": {
+          "value": 82767392,
+          "prev": 31908797
+        },
+        "equity": {
+          "value": 2690757695,
+          "prev": 1583811665
+        }
+      }
+    }
+  },
   "fundamentals": {
-    "quality": "仅有的 SEC 数字显示,截至 2023-03-31 的季度营收约 657.97 万,净利润约 -361.46 万,盈利能力偏弱。2021-12-31 的 EPS 记录值 145.40 万明显异常,不可采信。由于缺少近期数据,当前的经营质量无法评估。",
-    "catalysts": "潜在催化来自 2026 年 4 月中旬连续发布的量子认证与量子神经网络相关技术新闻,能否落地为收入尚无数据支撑。",
-    "verdict": "财报数据陈旧且存在异常字段,只能说明公司早期规模小且亏损,不足以支撑基本面层面的方向判断。"
+    "quality": "2025 年全年营收 4.04 亿元,同比增长 39.1%;毛利 8587.67 万元,同比增长 31.2%;净亏损 5017.36 万元,上年同期亏损 6423.22 万元。收入在扩张、亏损在收窄,但毛利增速落后于营收增速,盈利质量仍偏弱。",
+    "catalysts": "如果营收保持较快增长,同时亏损继续收窄,有望成为基本面改善的线索。本次没有取得新闻或指引信息,无法确认具体催化事件。",
+    "verdict": "基本面呈现增长但仍亏损的状态,改善方向明确,但尚未扭亏。由于该证券很可能是认股权证,其价值还取决于正股表现和行权条款,综合判断为中性。"
   }
 }
