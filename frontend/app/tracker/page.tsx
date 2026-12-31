@@ -2,9 +2,14 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { getQuotes, type Quote } from "@/lib/datasource";
-import { getChanStats, getRsRanks, getScreenerHistory, getWinrate, type ChanStatsDoc, type RsTable, type TrackedDay, type WinrateCell, type WinrateDoc } from "@/lib/feed";
+import {
+  getChanActive, getChanStats, getRsRanks, getScreenerHistory, getWinrate,
+  type ChanActiveDoc, type ChanStatsDoc, type RsTable, type TrackedDay, type WinrateCell, type WinrateDoc,
+} from "@/lib/feed";
 import { useT, type Key } from "@/lib/i18n";
 import { agoShort, fmtTime, useNow, useTz } from "@/lib/timefmt";
+import { dayReturns, summarizeReturns, trackedDays } from "@/lib/tracker";
+import Disclosure from "@/components/ui/Disclosure";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/State";
 
 const AUTO_DAYS = 2;    // 最近 N 个交易日自动实时估值;更早的按需点击估值(控代理压力)
@@ -35,6 +40,8 @@ export default function TrackerPage() {
   useEffect(() => { getRsRanks().then(setRsT).catch(() => {}); }, []);
   const [cs, setCs] = useState<ChanStatsDoc | null>(null);
   useEffect(() => { getChanStats().then(setCs).catch(() => {}); }, []);
+  const [active, setActive] = useState<ChanActiveDoc | null>(null);
+  useEffect(() => { getChanActive().then(setActive).catch(() => {}); }, []);
   const tzKey = useTz(); // 时区切换时间戳联动
   const nowTick = useNow(1000);
 
@@ -42,7 +49,8 @@ export default function TrackerPage() {
     setLoadingDays((prev) => new Set(prev).add(d.date));
     const syms = d.items.map((x) => x.symbol);
     getQuotes(syms, (q) => setLive((prev) => ({ ...prev, [q.symbol]: q })))
-      .then(() => {
+      .then((got) => {
+        if (!Object.keys(got).length) return;   // 一个报价都没取到:不算估过值,按钮留着可以重试
         setValuedDays((prev) => new Set(prev).add(d.date));
         setUpdatedAt(new Date());
       })
@@ -55,7 +63,7 @@ export default function TrackerPage() {
     setLoading(true); setFailed(false);
     getScreenerHistory().then((h) => {
       if (!alive) return;
-      const days = (h ?? []).slice().sort((a, b) => b.date.localeCompare(a.date));
+      const days = trackedDays(h ?? []);
       setHist(days);
       setLoading(false);
       setFailed(h == null);  // 取不到文件(远端与本地快照都失败)和「还没有记录」要分开说
@@ -68,23 +76,11 @@ export default function TrackerPage() {
   // 每个「当日持仓」的统计(只对已估值的天计算)
   const dayStats = useMemo(() => hist.map((d) => {
     const valued = valuedDays.has(d.date);
-    const rows = d.items.map((it) => {
-      const q = live[it.symbol];
-      const ret = valued && q?.price != null && it.pick_price ? (q.price / it.pick_price - 1) * 100 : null;
-      return { ...it, price: valued ? (q?.price ?? null) : null, ret };
-    });
-    const withRet = rows.filter((r) => r.ret != null) as (typeof rows[number] & { ret: number })[];
-    const wins = withRet.filter((r) => r.ret > 0).length;
-    const avg = withRet.length ? withRet.reduce((s, r) => s + r.ret, 0) / withRet.length : null;
-    return { ...d, rows, wins, n: withRet.length, avg, valued };
-  }), [hist, live, valuedDays]);
+    return { ...d, ...dayReturns(d, valued ? live : {}, wr?.splits), valued };
+  }), [hist, live, valuedDays, wr]);
 
-  const overall = useMemo(() => {
-    const all = dayStats.flatMap((d) => d.rows.filter((r) => r.ret != null) as { ret: number }[]);
-    if (!all.length) return null;
-    const wins = all.filter((r) => r.ret > 0).length;
-    return { n: all.length, wins, avg: all.reduce((s, r) => s + r.ret, 0) / all.length };
-  }, [dayStats]);
+  const overall = useMemo(() => summarizeReturns(dayStats.flatMap((d) => d.rows.flatMap((r) => r.ret ?? []))), [dayStats]);
+  const waiting = dayStats.reduce((n, d) => n + d.waiting, 0);
 
   return (
     <div className="container">
@@ -94,12 +90,17 @@ export default function TrackerPage() {
         {updatedAt && <span className="src">{t("tracker.header.valuedAt", { time: fmtTime(updatedAt, tzKey), ago: agoShort(updatedAt, nowTick) })}</span>}
       </div>
 
-      {overall && (
+      {(overall.avg != null || waiting > 0) && (
         <div className="toolbar">
           <div className="stat">
-            <span>{t("tracker.overall.samples", { n: overall.n })}</span>
-            <span className="up">{t("tracker.overall.winRate", { pct: (overall.wins / overall.n * 100).toFixed(0) })}</span>
-            <span className={overall.avg >= 0 ? "up" : "down"}>{t("tracker.overall.avg", { ret: `${overall.avg >= 0 ? "+" : ""}${overall.avg.toFixed(2)}` })}</span>
+            {overall.avg != null && (
+              <>
+                <span>{t("tracker.overall.samples", { n: overall.n })}</span>
+                <span className="up">{t("tracker.overall.winRate", { pct: (overall.wins / overall.n * 100).toFixed(0) })}</span>
+                <span className={overall.avg >= 0 ? "up" : "down"}>{t("tracker.overall.avg", { ret: `${overall.avg >= 0 ? "+" : ""}${overall.avg.toFixed(2)}` })}</span>
+              </>
+            )}
+            {waiting > 0 && <span className="muted">{t("tracker.overall.waiting", { n: waiting })}</span>}
             <span className="src">{t("tracker.overall.note", { n: AUTO_DAYS })}</span>
           </div>
         </div>
@@ -115,7 +116,7 @@ export default function TrackerPage() {
           <h2>🏆 {t("tracker.winrate.title")}
             <span className="src ml-3">
               {wr.holding === "trading_days"
-                ? t("tracker.winrate.captionHolding", { n: wr.picks_total ?? "", date: String(wr.generated_at ?? "").slice(0, 10) })
+                ? t("tracker.winrate.captionHolding", { n: wr.picks_total ?? "", priced: wr.priced ?? "", date: String(wr.generated_at ?? "").slice(0, 10) })
                 : t("tracker.winrate.captionLegacy", { date: String(wr.generated_at ?? "").slice(0, 10) })}
             </span>
           </h2>
@@ -186,17 +187,33 @@ export default function TrackerPage() {
               </tbody>
             </table>
           </div>
-          {!!cs.active?.length && (
-            <div className="chips link-chips">
-              <span className="src">{t("tracker.chan.active")}</span>
-              {cs.active.slice(0, 15).map((a, i) => (
-                <Link key={i} href={`/symbol/?s=${encodeURIComponent("US:" + a.symbol)}`} className="badge"
-                  style={{ color: a.kind.endsWith("B") ? "var(--up)" : "var(--down)" }}>
-                  {a.symbol} {a.kind}
-                </Link>
-              ))}
-            </div>
-          )}
+        </div>
+      )}
+
+      {!!active?.signals.length && (
+        <div className="section">
+          <h2>☯ {t("tracker.live.title")}
+            <span className="src ml-3">
+              {t("tracker.live.caption", { n: active.signals.length, bars: active.window, date: active.date, universe: active.universe })}
+            </span>
+          </h2>
+          {CHAN_KINDS.map((k) => {
+            const rows = active.signals.filter((s) => s.kind === k);
+            if (!rows.length) return null;
+            return (
+              // 数量少的直接展开,多的(卖点常有几十个)先收起,手机上不必一直往下翻
+              <Disclosure key={k} defaultOpen={rows.length <= 12}
+                summary={<span className={k.endsWith("B") ? "up" : "down"}>{t(CHAN_KIND_KEYS[k])} · {rows.length}</span>}>
+                <div className="chips link-chips">
+                  {rows.map((s, i) => (
+                    <Link key={i} href={`/symbol/?s=${encodeURIComponent(s.symbol)}`} className="badge">
+                      {s.symbol.replace(/^US:/, "")} <span className="src ml-1">{s.signal_date.slice(5)}</span>
+                    </Link>
+                  ))}
+                </div>
+              </Disclosure>
+            );
+          })}
         </div>
       )}
 
@@ -211,11 +228,12 @@ export default function TrackerPage() {
           <h2>
             {d.date} <span className="src">{t("tracker.days.subtitle", { n: d.items.length })}</span>
             {di === 0 && <span className="badge ml-2 text-xs">{t("tracker.days.latest")}</span>}
-            {d.valued && d.n > 0 && (
+            {d.avg != null && (
               <span className="src ml-3">
-                {t("tracker.days.hits", { wins: d.wins, n: d.n })} <span className={d.avg! >= 0 ? "up" : "down"}>{d.avg! >= 0 ? "+" : ""}{d.avg!.toFixed(2)}%</span>
+                {t("tracker.days.hits", { wins: d.wins, n: d.n })} <span className={d.avg >= 0 ? "up" : "down"}>{d.avg >= 0 ? "+" : ""}{d.avg.toFixed(2)}%</span>
               </span>
             )}
+            {d.waiting > 0 && <span className="src ml-3">{t("tracker.days.waitingCount", { n: d.waiting })}</span>}
             {!d.valued && (
               <button className="btn subtle ml-3 text-sm" style={{ padding: "3px 12px" }}
                 disabled={loadingDays.has(d.date)} onClick={() => valueDay(d)}>
@@ -225,7 +243,7 @@ export default function TrackerPage() {
           </h2>
           <div className="scroll-x">
             <table>
-              <thead><tr><th>#</th><th>{t("tracker.days.cols.code")}</th><th>{t("tracker.days.cols.name")}</th><th>{t("tracker.days.cols.score")}</th><th>RS</th><th>{t("tracker.days.cols.pick")}</th><th>{t("tracker.days.cols.now")}</th><th>{t("tracker.days.cols.ret")}</th></tr></thead>
+              <thead><tr><th>#</th><th>{t("tracker.days.cols.code")}</th><th>{t("tracker.days.cols.name")}</th><th>{t("tracker.days.cols.score")}</th><th>{t("tracker.days.cols.rs")}</th><th>{t("tracker.days.cols.pick")}</th><th>{t("tracker.days.cols.now")}</th><th>{t("tracker.days.cols.ret")}</th></tr></thead>
               <tbody>
                 {d.rows.slice().sort((a, b) => (b.ret ?? -999) - (a.ret ?? -999)).map((r, i) => (
                   <tr key={r.symbol}>
@@ -234,10 +252,10 @@ export default function TrackerPage() {
                     <td>{r.name ?? ""}</td>
                     <td>{r.score ?? "—"}</td>
                     <td>{(() => { const v = rsT?.ranks?.[r.symbol.replace(/^US:/, "")]?.rs; return v == null ? "—" : <span className={v >= 80 ? "up" : v < 40 ? "down" : undefined}>{v}</span>; })()}</td>
-                    <td>{fmt(r.pick_price)}</td>
+                    <td>{fmt(r.pick)}{r.split && <span className="src ml-1">{t("tracker.days.split")}</span>}</td>
                     <td>{fmt(r.price)}</td>
                     <td className={r.ret == null ? "muted" : r.ret >= 0 ? "up" : "down"}>
-                      {r.ret == null ? (d.valued ? "—" : t("tracker.days.pending")) : `${r.ret >= 0 ? "+" : ""}${r.ret.toFixed(2)}%`}
+                      {r.ret != null ? `${r.ret >= 0 ? "+" : ""}${r.ret.toFixed(2)}%` : r.waiting ? t("tracker.days.waiting") : d.valued ? "—" : t("tracker.days.pending")}
                     </td>
                   </tr>
                 ))}
