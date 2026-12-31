@@ -16,6 +16,9 @@ export default function Chips({ bars, price }: { bars: Bar[]; price: number | nu
 
   const maxV = Math.max(...chips.levels.map((l) => l.volume)) || 1;
   const rows = [...chips.levels].reverse(); // 高价在上
+  const label = (p: number) => p.toFixed(priceDecimals(price));
+  // 价格列按最长的标签留宽(末尾留给 ◄),低价币有十来位
+  const labelWidth = `max(56px, ${label(rows[0].price).length + 2}ch)`;
 
   return (
     <div className="section">
@@ -46,8 +49,8 @@ export default function Chips({ bars, price }: { bars: Bar[]; price: number | nu
           const here = Math.abs(l.price - price) <= (chips.levels[1].price - chips.levels[0].price) / 2;
           return (
             <div key={i} className="row items-center gap-2 text-xs" style={{ height: 9 }}>
-              <span style={{ width: 56, textAlign: "right", color: here ? "var(--text)" : "var(--muted)" }}>
-                {l.price.toFixed(priceDecimals(price))}{here ? " ◄" : ""}
+              <span style={{ width: labelWidth, flex: "none", textAlign: "right", color: here ? "var(--text)" : "var(--muted)" }}>
+                {label(l.price)}{here ? " ◄" : ""}
               </span>
               <div className="grow">
                 <div style={{ height: 7, width: `${(l.volume / maxV) * 100}%`, background: l.profit ? UP : DOWN, opacity: 0.85, borderRadius: 2 }} />

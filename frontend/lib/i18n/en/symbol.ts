@@ -25,7 +25,7 @@ const symbol = {
   alert: {
     title: "Price alert",
     target: "Target price",
-    targetNow: "Target price (now {price})",
+    targetNow: "Target (now {price})",
     set: "Set",
     triggered: "{target} (triggered)",
     remove: "Remove alert",
