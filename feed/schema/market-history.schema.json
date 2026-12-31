@@ -31,7 +31,8 @@
                   "number",
                   "null"
                 ]
-              }
+              },
+              "session": {"type": "string", "description": "收盘价所属的交易日;早于 date 说明该市场当天休市或尚未开盘"}
             },
             "additionalProperties": true
           }

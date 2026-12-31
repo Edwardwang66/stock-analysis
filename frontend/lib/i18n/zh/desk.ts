@@ -60,6 +60,7 @@ const zh: Shape<typeof desk> = {
     reportsLink: "报告中心 →",
     futures: "盘前要素:{list}",
     asia: "亚洲 {list}",
+    closed: "休市",
     intraSummary: "盘中事件解读滚动(最新在下,点开看全部)",
     preSummary: "盘前简报(点开)",
   },

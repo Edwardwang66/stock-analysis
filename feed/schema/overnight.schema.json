@@ -34,6 +34,15 @@
         "additionalProperties": true
       }
     },
+    "movers_source": {
+      "type": "object",
+      "description": "yesterday_movers 取自哪份盘中快照",
+      "required": ["at", "quoted"],
+      "properties": {
+        "at": {"type": ["string", "null"]},
+        "quoted": {"type": "number"}
+      }
+    },
     "perp_movers": {
       "type": "array",
       "items": {
@@ -59,7 +68,8 @@
       "properties": {
         "name": {"type": "string"},
         "price": {"type": "number"},
-        "pct": {"type": "number"}
+        "pct": {"type": "number"},
+        "session": {"type": "string", "description": "报价所属的交易日;早于 date 说明该市场当天休市"}
       },
       "additionalProperties": true
     }

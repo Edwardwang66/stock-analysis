@@ -16,12 +16,12 @@ export function installFetch(rules) {
   return calls;
 }
 
-/** Yahoo chart 接口的最小应答。 */
+/** Yahoo chart 接口的最小应答:两根日线。chartPreviousClose 故意给错,用到它的代码会算错涨跌。 */
 export function yahooChart(price, prevClose = price) {
   return { chart: { result: [{
-    meta: { regularMarketPrice: price, regularMarketPreviousClose: prevClose, currency: "USD" },
+    meta: { regularMarketPrice: price, regularMarketTime: 1765411200, chartPreviousClose: prevClose / 2, currency: "USD" },
     timestamp: [1765324800, 1765411200],
-    indicators: { quote: [{ open: [1, 2], high: [2, 3], low: [0.5, 1.5], close: [1.5, price], volume: [10, 20] }] },
+    indicators: { quote: [{ open: [1, 2], high: [2, 3], low: [0.5, 1.5], close: [prevClose, price], volume: [10, 20] }] },
   }] } };
 }
 

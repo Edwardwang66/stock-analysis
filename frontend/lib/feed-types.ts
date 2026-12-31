@@ -296,6 +296,8 @@ export interface MarketSnapshot {
   indices: Record<string, {
     close: number | null;
     change_pct: number | null;
+    /** 收盘价所属的交易日;早于 date 说明该市场当天休市或尚未开盘 */
+    session?: string;
   }>;
   fng: {
     value: number | null;
@@ -416,6 +418,8 @@ export interface OvernightBlock {
   name: string;
   price: number;
   pct: number;
+  /** 报价所属的交易日;早于 date 说明该市场当天休市 */
+  session?: string;
 }
 
 /** 盘前隔夜要素包(premarket_pack.py)。 */
@@ -434,6 +438,11 @@ export interface OvernightDoc {
     pct: number;
     price?: number;
   }[];
+  /** yesterday_movers 取自哪份盘中快照 */
+  movers_source?: {
+    at: string | null;
+    quoted: number;
+  };
   perp_movers?: ({
     symbol: string;
     chg24h: number;

@@ -58,6 +58,7 @@ const desk = {
     reportsLink: "Reports →",
     futures: "Pre-market inputs: {list}",
     asia: "Asia {list}",
+    closed: "closed",
     intraSummary: "Rolling intraday commentary (newest at the bottom, expand for all)",
     preSummary: "Pre-market brief (expand)",
   },

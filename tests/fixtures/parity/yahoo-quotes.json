@@ -1,0 +1,303 @@
+[
+ {
+  "name": "恒指当天已收盘:基准是 12-30,不是 chartPreviousClose 给的 12-29",
+  "chart": {
+   "meta": {
+    "symbol": "^HSI",
+    "instrumentType": "INDEX",
+    "gmtoffset": 28800,
+    "regularMarketTime": 1798690132,
+    "regularMarketPrice": 22773.48,
+    "chartPreviousClose": 22902.43,
+    "regularMarketDayHigh": 22773.48,
+    "regularMarketDayLow": 22564.56,
+    "currency": "HKD"
+   },
+   "timestamp": [
+    1798421400,
+    1798507800,
+    1798594200,
+    1798680600
+   ],
+   "indicators": {
+    "quote": [
+     {
+      "close": [
+       22383.55078125,
+       22496.08984375,
+       22723.810546875,
+       22773.48046875
+      ]
+     }
+    ]
+   }
+  },
+  "expected": {
+   "price": 22773.48,
+   "prev_close": 22723.810546875,
+   "pct": 0.21857889117029572,
+   "session": "2026-12-31"
+  }
+ },
+ {
+  "name": "美股开盘前:现价属于 12-30,基准是 12-29",
+  "chart": {
+   "meta": {
+    "symbol": "AAPL",
+    "instrumentType": "EQUITY",
+    "gmtoffset": -18000,
+    "regularMarketTime": 1798664401,
+    "regularMarketPrice": 339.98,
+    "chartPreviousClose": 358.54,
+    "regularMarketDayHigh": 343.18,
+    "regularMarketDayLow": 338.12,
+    "currency": "USD"
+   },
+   "timestamp": [
+    1798122600,
+    1798468200,
+    1798554600,
+    1798641000
+   ],
+   "indicators": {
+    "quote": [
+     {
+      "close": [
+       345.6700134277344,
+       343.760009765625,
+       343.3999938964844,
+       339.9800109863281
+      ]
+     }
+    ]
+   }
+  },
+  "expected": {
+   "price": 339.98,
+   "prev_close": 343.3999938964844,
+   "pct": -0.9959213620473473,
+   "session": "2026-12-30"
+  }
+ },
+ {
+  "name": "期货白天:交易日 12-31,基准是 12-30",
+  "chart": {
+   "meta": {
+    "symbol": "ES=F",
+    "instrumentType": "FUTURE",
+    "gmtoffset": -18000,
+    "regularMarketTime": 1798718691,
+    "regularMarketPrice": 7357.5,
+    "chartPreviousClose": 7351.0,
+    "regularMarketDayHigh": null,
+    "regularMarketDayLow": null,
+    "currency": "USD"
+   },
+   "timestamp": [
+    1798434000,
+    1798520400,
+    1798606800,
+    1798693200
+   ],
+   "indicators": {
+    "quote": [
+     {
+      "close": [
+       7480.25,
+       7455.0,
+       7391.5,
+       7357.5
+      ]
+     }
+    ]
+   }
+  },
+  "expected": {
+   "price": 7357.5,
+   "prev_close": 7391.5,
+   "pct": -0.4599878238517263,
+   "session": "2026-12-31"
+  }
+ },
+ {
+  "name": "日经休市:现价与涨跌都属于 12-30",
+  "chart": {
+   "meta": {
+    "symbol": "^N225",
+    "instrumentType": "INDEX",
+    "gmtoffset": 32400,
+    "regularMarketTime": 1798613103,
+    "regularMarketPrice": 61060.46,
+    "chartPreviousClose": 60070.75,
+    "regularMarketDayHigh": 61155.06,
+    "regularMarketDayLow": 60507.19,
+    "currency": "JPY"
+   },
+   "timestamp": [
+    1798156800,
+    1798416000,
+    1798502400,
+    1798588800
+   ],
+   "indicators": {
+    "quote": [
+     {
+      "close": [
+       60245.0390625,
+       59947.26953125,
+       60755.80859375,
+       61060.4609375
+      ]
+     }
+    ]
+   }
+  },
+  "expected": {
+   "price": 61060.46,
+   "prev_close": 60755.80859375,
+   "pct": 0.5014358516517881,
+   "session": "2026-12-30"
+  }
+ },
+ {
+  "name": "期货晚间:美东 12-30 19:00 已属于 12-31 交易日,基准是日历上同一天的那根",
+  "chart": {
+   "meta": {
+    "instrumentType": "FUTURE",
+    "gmtoffset": -18000,
+    "currency": "USD",
+    "symbol": "ES=F",
+    "regularMarketTime": 1798675200,
+    "regularMarketPrice": 7400,
+    "chartPreviousClose": 7455
+   },
+   "timestamp": [
+    1798520400,
+    1798606800,
+    1798675200
+   ],
+   "indicators": {
+    "quote": [
+     {
+      "close": [
+       7455,
+       7391.5,
+       7400
+      ]
+     }
+    ]
+   }
+  },
+  "expected": {
+   "price": 7400,
+   "prev_close": 7391.5,
+   "pct": 0.11499695596293158,
+   "session": "2026-12-31"
+  }
+ },
+ {
+  "name": "刚上市只有一根:没有基准",
+  "chart": {
+   "meta": {
+    "symbol": "NEW",
+    "instrumentType": "EQUITY",
+    "gmtoffset": -18000,
+    "regularMarketTime": 1798664400,
+    "regularMarketPrice": 12,
+    "chartPreviousClose": 10
+   },
+   "timestamp": [
+    1798641000
+   ],
+   "indicators": {
+    "quote": [
+     {
+      "close": [
+       12
+      ]
+     }
+    ]
+   }
+  },
+  "expected": {
+   "price": 12,
+   "prev_close": null,
+   "pct": null,
+   "session": "2026-12-30"
+  }
+ },
+ {
+  "name": "上一交易日收盘缺失:不拿更早的收盘顶替",
+  "chart": {
+   "meta": {
+    "symbol": "GAP",
+    "instrumentType": "EQUITY",
+    "gmtoffset": -18000,
+    "regularMarketTime": 1798664400,
+    "regularMarketPrice": 12,
+    "chartPreviousClose": 10
+   },
+   "timestamp": [
+    1798468200,
+    1798554600,
+    1798641000
+   ],
+   "indicators": {
+    "quote": [
+     {
+      "close": [
+       9,
+       null,
+       12
+      ]
+     }
+    ]
+   }
+  },
+  "expected": {
+   "price": 12,
+   "prev_close": null,
+   "pct": null,
+   "session": "2026-12-30"
+  }
+ },
+ {
+  "name": "没有现价",
+  "chart": {
+   "meta": {
+    "symbol": "DEAD",
+    "instrumentType": "EQUITY",
+    "gmtoffset": -18000
+   }
+  },
+  "expected": null
+ },
+ {
+  "name": "破产退市标的现价为 0:没有报价,不能算成 -100%",
+  "chart": {
+   "meta": {
+    "symbol": "MMATQ",
+    "instrumentType": "EQUITY",
+    "gmtoffset": -18000,
+    "regularMarketTime": 1798664400,
+    "regularMarketPrice": 0.0,
+    "chartPreviousClose": 0.0
+   },
+   "timestamp": [
+    1798554600,
+    1798641000
+   ],
+   "indicators": {
+    "quote": [
+     {
+      "close": [
+       9.999999747378752e-06,
+       9.999999747378752e-06
+      ]
+     }
+    ]
+   }
+  },
+  "expected": null
+ }
+]

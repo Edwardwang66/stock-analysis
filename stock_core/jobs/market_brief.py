@@ -2,9 +2,9 @@
 """盘前与收盘前简报 → feed/screener/analysis-<premarket|close>-<日期>.md。
 
 事实部分由代码整理,总是发布:
-  盘前    隔夜期货与亚欧指数、加密、夜盘永续与昨日异动、看多清单、相对强度、缠论进行中信号
+  盘前    隔夜期货与亚欧指数、加密、夜盘永续与上一时段异动、看多清单、相对强度、缠论进行中信号
   收盘前  盘中涨跌家数与领涨领跌、当日盘中事件、看多清单内的拥挤与广度、对大盘的残差偏离
-涉及的个股附上最近一份个股解读里的方法论字段(TD9、52 周位置、SuperTrend)。
+两份都附上 market-state 任务算出的市场状态,以及涉及个股最近一份解读里的方法论字段(TD9、52 周位置、SuperTrend)。
 配置了模型凭据时,再由模型根据同一份事实写一段解读放在最前面(stock_core/model/briefs.py);
 模型不可用或输出没通过校验时,只发布事实部分。
 
@@ -27,8 +27,11 @@ from stock_core.model import briefs
 from stock_core.model import client as model_client
 
 from . import stock_notes as sn
+from .market_snapshot import INDICES
 
 TITLES = briefs.KINDS
+US_INDICES = ("^GSPC", "^IXIC", "^DJI")
+STATE_FIELDS = ("asof_data", "regime", "spy_above_200dma", "breadth_pct_above_50dma", "crowding_proxy", "crowding_alert")
 LIVE_BASE = "https://raw.githubusercontent.com/{repo}/live/feed/intraday/{name}"
 STALE_SNAPSHOT_MIN = 30      # 盘中快照超过这么多分钟就在简报里标明
 RISK_TOP = 30                # 风险面指标取看多清单前这么多只
@@ -83,6 +86,17 @@ def rs_leaders(symbols: list[str], limit: int = 8) -> dict:
     return {"date": table.get("date"), "strongest": rows[:limit], "weakest": rows[-limit:][::-1] if len(rows) > limit else []}
 
 
+def market_state() -> dict:
+    """market-state 任务算出的市场状态;asof_data 是数据截至的交易日。"""
+    state = _feed("market/state.json", {}) or {}
+    return {k: state[k] for k in STATE_FIELDS if state.get(k) is not None}
+
+
+def with_closed(block: dict | None, date: str | None) -> dict:
+    """给每个报价标出 closed:所属交易日早于要素包日期,说明该市场当天休市。"""
+    return {code: {**v, "closed": bool(date and v.get("session") and v["session"] < date)} for code, v in (block or {}).items()}
+
+
 def premarket_facts(today: str) -> dict:
     ovn = _feed("intraday/overnight.json", {}) or {}
     history = _feed("market/history.json", []) or []
@@ -95,12 +109,15 @@ def premarket_facts(today: str) -> dict:
     return {
         "date": today,
         "overnight": {"pack_date": ovn.get("date"), "generated_at": ovn.get("generated_at"),
-                      "is_today": ovn.get("date") == today,
-                      "futures": ovn.get("futures") or {}, "asia": ovn.get("asia") or {},
-                      "europe": ovn.get("europe") or {}, "crypto": ovn.get("crypto") or {}},
+                      "is_today": ovn.get("date") == today, "crypto": ovn.get("crypto") or {},
+                      **{k: with_closed(ovn.get(k), ovn.get("date")) for k in ("futures", "asia", "europe")}},
         "perp_movers": perps,
         "yesterday_movers": movers,
-        "last_close": {"date": last.get("date"), "indices": last.get("indices") or {}, "fng": last.get("fng") or {}},
+        "movers_source": ovn.get("movers_source") or {},
+        "last_close": {code: {"name": INDICES[code], **v} for code, v in (last.get("indices") or {}).items()
+                       if code in US_INDICES and v.get("close") is not None},
+        "crypto_fear_greed": {**(last.get("fng") or {}), "date": last.get("date")},
+        "market_state": market_state(),
         "screener": screener_summary(),
         "relative_strength": rs_leaders(watch),
         "chan_active": {"generated_at": chan.get("generated_at"), "signals": (chan.get("active") or [])[:10]},
@@ -161,8 +178,6 @@ def close_facts(today: str, now: datetime | None = None) -> dict:
     def pick(row):
         return {"symbol": row[0], "pct": row[1], "price": row[2]}
     leaders, laggards = [pick(r) for r in rows[:8]], [pick(r) for r in rows[-8:][::-1]]
-    screener = screener_summary()
-    state = _feed("market/state.json", {}) or {}
     return {
         "date": today,
         "intraday": {"at": live.get("at"), "age_minutes": age_min,
@@ -171,9 +186,8 @@ def close_facts(today: str, now: datetime | None = None) -> dict:
                      "summary": {k: (live.get("summary") or {}).get(k) for k in ("up", "down", "median_pct")},
                      "leaders": leaders, "laggards": laggards},
         "events_today": busiest,
-        "market_state": {k: state.get(k) for k in ("asof_data", "regime", "spy_above_200dma", "breadth_pct_above_50dma",
-                                                   "crowding_proxy", "crowding_alert") if state.get(k) is not None},
-        "screener": screener,
+        "market_state": market_state(),
+        "screener": screener_summary(),
         "risk": risk_context([it["symbol"] for it in ((_feed("screener/latest.json", {}) or {}).get("items") or [])[:RISK_TOP]]),
         "methodology": methodology_for([r["symbol"] for r in leaders + laggards] + [r["symbol"] for r in busiest]),
     }
@@ -188,8 +202,29 @@ def _pct(value, digits: int = 2) -> str:
 def _quotes_line(label: str, block: dict) -> str | None:
     if not block:
         return None
-    parts = [f"{v.get('name') or code} {v.get('price')}({_pct(v.get('pct'))})" for code, v in block.items()]
+    parts = [f"{v.get('name') or code} {v.get('price')}({'今日休市,' + v['session'][5:] + ' ' if v.get('closed') else ''}{_pct(v.get('pct'))})"
+             for code, v in block.items()]
     return f"- {label}:" + "、".join(parts)
+
+
+def _last_close_line(block: dict) -> str | None:
+    if not block:
+        return None
+    sessions = sorted({v["session"] for v in block.values() if v.get("session")})
+    parts = [f"{v['name']} {v['close']:.2f}({_pct(v.get('change_pct'))})" for v in block.values()]
+    return f"- 美股上一交易日({'、'.join(sessions) or '日期不详'}):" + "、".join(parts)
+
+
+def _state_line(state: dict) -> str | None:
+    if not state:
+        return None
+    parts = [f"regime={state.get('regime', '—')}"]
+    if "spy_above_200dma" in state:
+        parts.append(f"SPY 在 200 日均线{'上' if state['spy_above_200dma'] else '下'}方")
+    if "breadth_pct_above_50dma" in state:
+        parts.append(f"{state['breadth_pct_above_50dma'] * 100:.1f}% 的股票在 50 日均线上方")
+    parts.append(f"拥挤告警{'已触发' if state.get('crowding_alert') else '未触发'}")
+    return f"- 市场状态(截至 {state.get('asof_data', '—')} 收盘):" + ",".join(parts) + "。"
 
 
 def _method_cells(sym: str, methodology: dict) -> str:
@@ -233,10 +268,10 @@ def render(kind: str, facts: dict, brief: dict | None, model: str | None) -> str
                               _quotes_line("欧洲", ovn["europe"])) if x]
         if ovn["crypto"]:
             lines.append("- 加密:" + "、".join(f"{k.replace('USDT', '')} {v.get('price')}({_pct(v.get('pct'))})" for k, v in ovn["crypto"].items()))
-        last = facts["last_close"]
-        if last.get("date"):
-            fng = last.get("fng") or {}
-            lines.append(f"- 上一交易日({last['date']})恐惧贪婪指数:{fng.get('value', '—')}({fng.get('label') or '—'})。")
+        lines += [x for x in (_last_close_line(facts["last_close"]), _state_line(facts["market_state"])) if x]
+        fng = facts["crypto_fear_greed"]
+        if fng.get("value") is not None:
+            lines.append(f"- 加密恐惧贪婪指数({fng.get('date') or '—'}):{fng['value']}({fng.get('label') or '—'})。")
         lines.append("")
         if facts["perp_movers"]:
             lines += ["## 夜盘永续异动(Hyperliquid,24 小时涨跌 ≥ 4%)", "| 标的 | 24 小时 | 资金费年化 | 立场 | TD9 | 52 周位置 | SuperTrend |", "|---|---|---|---|---|---|---|"]
@@ -244,8 +279,12 @@ def render(kind: str, facts: dict, brief: dict | None, model: str | None) -> str
                 funding = "—" if p.get("funding_apr") is None else f"{p['funding_apr']:.2f}"
                 lines.append(f"| {p['symbol']} | {_pct(p.get('chg24h'))} | {funding} | {_method_cells('US:' + str(p['symbol']), m)} |")
             lines.append("")
+        lines.append("## 上一时段池内异动(涨跌 ≥ 3%)")
         if facts["yesterday_movers"]:
-            lines += ["## 上一时段池内异动(涨跌 ≥ 3%)", *_movers_table(facts["yesterday_movers"], m), ""]
+            lines += _movers_table(facts["yesterday_movers"], m)
+        else:
+            lines.append("- 池内没有标的达到 3%。" if facts["movers_source"].get("quoted") else "- 没有取到盘中快照。")
+        lines.append("")
         lines += ["## 看多清单与相对强度", *_screener_lines(facts["screener"])]
         rs = facts["relative_strength"]
         if rs["strongest"]:
@@ -281,10 +320,7 @@ def render(kind: str, facts: dict, brief: dict | None, model: str | None) -> str
             if risk["residual_outliers"]:
                 lines.append("- 对 SPY 的残差偏离最大(60 日 z 分数):"
                              + "、".join(f"{r['symbol'].split(':')[1]}({r['residual_z']:+.2f})" for r in risk["residual_outliers"]) + "。")
-        state = facts["market_state"]
-        if state:
-            lines.append(f"- 例行报告的市场状态({state.get('asof_data', '—')}):regime={state.get('regime', '—')},"
-                         f"拥挤告警 {'是' if state.get('crowding_alert') else '否'}。")
+        lines += [x for x in (_state_line(facts["market_state"]),) if x]
     return "\n".join(lines).rstrip() + "\n"
 
 

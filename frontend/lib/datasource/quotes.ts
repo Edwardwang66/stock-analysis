@@ -181,7 +181,7 @@ export async function getExtendedQuote(symbol: string): Promise<ExtendedQuote | 
     base = m.regularMarketPrice ?? null;
   } else if (ctp.pre && t < ctp.regular.start) {
     session = "盘前"; // i18n-ignore: 标识词
-    base = m.regularMarketPreviousClose ?? m.chartPreviousClose ?? m.previousClose ?? null;
+    base = m.regularMarketPrice ?? null; // 开盘前它就是昨收;chartPreviousClose 此时是前天的收盘
   } else {
     return null; // 常规时段内无需扩展报价
   }

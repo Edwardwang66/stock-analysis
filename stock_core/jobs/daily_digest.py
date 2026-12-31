@@ -19,10 +19,11 @@ import os
 import sys
 import time
 import urllib.error
-import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+
+from stock_core import yahoo
 
 ROOT = REPO_ROOT
 SCREENER_LATEST = ROOT / "feed" / "screener" / "latest.json"
@@ -43,23 +44,6 @@ def jload(p: Path, default):
         return default
 
 
-def yahoo_code(symbol: str) -> str:
-    market, code = symbol.split(":", 1)
-    if market in ("US", "IDX"):
-        return code
-    if market == "HK":
-        return f"{code.zfill(4)}.HK"
-    if market == "CN":
-        return f"{code}.SS" if code.startswith("6") else f"{code}.SZ"
-    if market == "JP":
-        return f"{code}.T"
-    if market == "KR":
-        return f"{code}.KS"
-    if market == "DE":
-        return f"{code}.DE"
-    return code
-
-
 def quote(symbol: str):
     """实时价 + 较昨收涨跌%(失败回 None)。加密走 Binance,其余 Yahoo。"""
     try:
@@ -70,15 +54,8 @@ def quote(symbol: str):
             with urllib.request.urlopen(req, timeout=15) as r:
                 d = json.loads(r.read().decode())
             return {"price": float(d["lastPrice"]), "pct": float(d["priceChangePercent"])}
-        u = ("https://query1.finance.yahoo.com/v8/finance/chart/"
-             f"{urllib.parse.quote(yahoo_code(symbol))}?range=1d&interval=1d")
-        req = urllib.request.Request(u, headers=UA)
-        with urllib.request.urlopen(req, timeout=15) as r:
-            m = json.loads(r.read().decode())["chart"]["result"][0]["meta"]
-        price = m.get("regularMarketPrice")
-        prev = m.get("regularMarketPreviousClose") or m.get("chartPreviousClose") or m.get("previousClose")
-        pct = (price - prev) / prev * 100.0 if (price is not None and prev) else None
-        return {"price": price, "pct": round(pct, 2) if pct is not None else None}
+        q = yahoo.fetch_quote(yahoo.chart_code(symbol))
+        return {"price": q["price"], "pct": None if q["pct"] is None else round(q["pct"], 2)} if q else None
     except Exception as e:  # noqa: BLE001
         print(f"  ! quote {symbol}: {e}", file=sys.stderr)
         return None
@@ -254,7 +231,8 @@ def main() -> int:
         idx = m.get("indices", {})
         def ip(c):
             v = idx.get(c, {})
-            return f"{v.get('close', '—')}({fmt_pct(v.get('change_pct'))})"
+            earlier = v.get("session") and v["session"] < m.get("date", "")   # 当天休市或还没开盘
+            return f"{v.get('close', '—')}({v['session'][5:] + ' 收盘,' if earlier else ''}{fmt_pct(v.get('change_pct'))})"
         lines.append("## 🌐 市场快照\n")
         lines.append(f"- 标普500 {ip('^GSPC')} · 纳指 {ip('^IXIC')} · 上证 {ip('000001.SS')} · 恒指 {ip('^HSI')}")
         fng = m.get("fng", {})

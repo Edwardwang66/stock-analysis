@@ -1,6 +1,6 @@
 // 总览页各区块共用的常量、类型与纯函数。
 import type { Quote } from "@/lib/datasource";
-import type { FundHoldings, RsTable, ScoreTable, ScreenerList } from "@/lib/feed";
+import type { FundHoldings, OvernightBlock, RsTable, ScoreTable, ScreenerList } from "@/lib/feed";
 import type { Key, T } from "@/lib/i18n";
 import { sectorOf } from "@/lib/sectors";
 
@@ -8,6 +8,8 @@ export const UP = "var(--up)", DOWN = "var(--down)", MUT = "var(--muted)";
 export const fmt = (n: number | null | undefined, d = 2) =>
   n == null || !isFinite(n as number) ? "—" : (n as number).toLocaleString(undefined, { maximumFractionDigits: d });
 export const today = () => new Date().toISOString().slice(0, 10);
+/** 要素包里的报价所属交易日早于要素包日期:该市场当天休市,涨跌是上一个交易日的。 */
+export const isClosed = (block: OvernightBlock, date: string | undefined) => !!block.session && !!date && block.session < date;
 
 export type PoolKey = "watch" | "salp" | "s90" | "s80" | "s70";
 // tag 是默认顺序(自选 → SA LP → 评分档);其余由点表头得到:列名 + 方向
