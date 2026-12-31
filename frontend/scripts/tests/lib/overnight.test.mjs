@@ -20,6 +20,10 @@ test("旧要素包没有 gap_pct:整块没有内容,不退回 24 小时涨跌", 
   assert.deepEqual(gapMovers({}), []);
 });
 
+test("标记价在生成要素包时已经停了 3 小时以上(perp_at):不当成盘前的跳空", () => {
+  assert.deepEqual(gapMovers({ perp_at: "2026-12-30T19:12:00+00:00", perp_movers: [soxl] }), []);
+});
+
 const repair = (m, quote) => openRepairs({ perp_movers: [m] }, quote ? { [m.listing]: quote } : {})
   .map((r) => [r.nowPct.toFixed(2), (r.repaired * 100).toFixed(0)]);
 const at = (price, session = "2026-12-31") => ({ price, session });

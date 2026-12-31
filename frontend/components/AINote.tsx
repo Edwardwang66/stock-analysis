@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { getNotesIndex, getRepoWatchlist, getStanceHistory, getStockNote, type StanceDay, type StockNote } from "@/lib/feed";
 import { methodText } from "@/lib/feedText";
 import { term, useT } from "@/lib/i18n";
-import { currentNotes, stanceTrail } from "@/lib/notes";
+import { isCurrent, stanceTrail } from "@/lib/notes";
 
 const STANCE: Record<string, string> = { "看多": "var(--up)", "看空": "var(--down)", "中性": "var(--warn)" }; // i18n-ignore: feed 里的态度标识
 const TRAIL_GLYPH: Record<string, string> = { "看多": "▲", "看空": "▼", "中性": "●" }; // i18n-ignore: feed 里的态度标识
@@ -24,7 +24,7 @@ export default function AINote({ symbol }: { symbol: string }) {
     setLoaded(false); setNote(null); setInPool(false);
     Promise.all([getStockNote(symbol), getNotesIndex()]).then(([n, index]) => {
       if (!alive) return;
-      setNote(n); setCurrent(!!index && currentNotes(index).symbols.has(symbol)); setLoaded(true);
+      setNote(n); setCurrent(!!n && isCurrent(index, symbol, n.date)); setLoaded(true);
     });
     getRepoWatchlist().then((w) => { if (alive) setInPool((w?.symbols ?? []).includes(symbol)); }).catch(() => {});
     getStanceHistory().then((h) => { if (alive) setHistory(h ?? []); }).catch(() => {});

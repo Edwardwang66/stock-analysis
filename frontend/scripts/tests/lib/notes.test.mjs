@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { currentNotes, stanceTrail } from "../../../lib/notes.ts";
+import { currentNotes, isCurrent, stanceTrail } from "../../../lib/notes.ts";
 
 const entry = (symbol, date, batch, session) => ({ symbol, date, stance: "看多", view: "", ...(batch ? { batch, session } : {}) });
 
@@ -30,6 +30,15 @@ test("有 batch:只认 batch,休市日那一轮沿用正文也算当前", () => 
 
 test("空索引没有当前解读", () => {
   assert.deepEqual(currentNotes({ updated_at: "", symbols: [] }), { batch: "", symbols: new Set() });
+});
+
+test("索引没取到时按正文日期判断:当天的不说成旧解读,几个月前的也不当成现在的", () => {
+  const now = new Date("2027-01-04T15:00:00Z");            // 周一;上一轮在 12-31,中间是元旦和周末
+  assert.equal(isCurrent(null, "US:NVDA", "2026-12-31", now), true);
+  assert.equal(isCurrent(null, "US:ARM", "2026-06-23", now), false);
+  const index = { updated_at: "", batch: "2027-01-01", symbols: [entry("US:NVDA", "2026-12-31", "2027-01-01"), entry("US:RTX", "2026-12-31", "2026-12-31")] };
+  assert.equal(isCurrent(index, "US:NVDA", "2026-12-31", now), true);
+  assert.equal(isCurrent(index, "US:RTX", "2026-12-31", now), false);   // 有索引时只认这一轮有没有覆盖到
 });
 
 const history = [

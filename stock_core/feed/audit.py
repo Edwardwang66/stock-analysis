@@ -25,8 +25,6 @@ from datetime import datetime, timezone
 
 from . import lib as fl  # noqa: E402
 
-ROOT = fl.REPO_ROOT
-
 SLA = {  # 超过就报:(warn, critical)。fl.SESSION_SOURCES 里的是落后的美股交易日数,其余是天数
     "market_state": (1, 3), "screener": (1, 3), "rs_ranks": (1, 3), "stock_notes": (1, 3),
     "crypto_state": (0.5, 2), "market_history": (3, 7), "funds_13f": (135, 200),
@@ -38,10 +36,6 @@ issues: list[dict] = []
 
 def flag(level: str, code: str, msg: str):
     issues.append({"level": level, "code": code, "message": msg})
-
-
-def _age_days(s) -> float | None:
-    return fl._days_since(str(s)) if s else None
 
 
 def _j(path):

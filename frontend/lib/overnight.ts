@@ -4,8 +4,10 @@ import type { OvernightDoc } from "./feed";
 type Mover = NonNullable<OvernightDoc["perp_movers"]>[number];
 export type GapMover = Mover & Required<Pick<Mover, "listing" | "prev_close" | "prev_session" | "gap_pct">>;
 
-/** 有美股正股的隔夜异动,幅度大的在前。没有 gap_pct 的不取:chg24h 含上一个正式盘,不能当隔夜涨跌。 */
+/** 有美股正股的隔夜异动,幅度大的在前。没有 gap_pct 的不取:chg24h 含上一个正式盘,不能当隔夜涨跌。
+ *  有 perp_at 说明生成要素包时标记价已经停了 3 小时以上,不是盘前的价格,整份不取。 */
 export function gapMovers(doc: OvernightDoc | null): GapMover[] {
+  if (doc?.perp_at) return [];
   return (doc?.perp_movers ?? [])
     .filter((x): x is GapMover => x.listing != null && x.prev_close != null && x.prev_session != null && x.gap_pct != null)
     .sort((a, b) => Math.abs(b.gap_pct) - Math.abs(a.gap_pct));
