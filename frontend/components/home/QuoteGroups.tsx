@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import QuoteCard from "@/components/QuoteCard";
-import { useLang, useT } from "@/lib/i18n";
+import { useLang, useT, type Key } from "@/lib/i18n";
 import { marketStatus } from "@/lib/marketstatus";
 import { marketLabel } from "@/lib/names";
 import { useNow } from "@/lib/timefmt";
@@ -23,7 +23,7 @@ interface Props {
   onRetry: (symbol: string) => void;
 }
 
-const NIGHT_INDICES = ["SP500", "USTECH", "MAG7"];
+const NIGHT_INDICES: Record<string, Key> = { SP500: "home.night.sp500", XYZ100: "home.night.nasdaq100" };
 const COLLAPSED = 8;       // 单一市场视图默认展开的卡片数
 const COLLAPSED_ALL = 4;   // 「全部」视图每个市场默认展开的卡片数
 
@@ -60,9 +60,6 @@ export default function QuoteGroups({ tab, symbols, groups, quotes, errors, load
     );
   };
 
-  const nightLabel = (symbol: string) =>
-    symbol === "SP500" ? t("home.night.sp500") : symbol === "USTECH" ? t("home.night.ustech") : "MAG7";
-
   if (!groups) {
     return (
       <>
@@ -97,8 +94,8 @@ export default function QuoteGroups({ tab, symbols, groups, quotes, errors, load
             {g.mkt === "US" && night.usClosed && night.indices.length > 0 && (
               <p className="src" style={{ margin: "2px 0 8px" }}>
                 🌙 {t("home.night.perps", {
-                  items: night.indices.filter((x) => NIGHT_INDICES.includes(x.symbol))
-                    .map((x) => `${nightLabel(x.symbol)} ${x.chg24h != null ? signedPct(x.chg24h * 100) : "—"}`)
+                  items: night.indices.filter((x) => NIGHT_INDICES[x.symbol])
+                    .map((x) => `${t(NIGHT_INDICES[x.symbol])} ${x.chg24h != null ? signedPct(x.chg24h * 100) : "—"}`)
                     .join(" · "),
                 })}
               </p>
