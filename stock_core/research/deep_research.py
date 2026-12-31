@@ -63,11 +63,16 @@ def _spearman(xs: list[float], ys: list[float]) -> float | None:
 # 每个函数返回 {claim, evidence, sample?} 或 {open: 缺什么}。
 
 def q_factory_gates() -> dict:
-    """因子候选账本里有没有过门控的候选,被放行的候选有没有对得上的 t 值证据。"""
+    """因子工厂最近一轮有没有过门控的候选,被放行的候选有没有对得上的 t 值证据。
+
+    账本保留约 15 轮,同一条公式每轮各记一次;只看最近一轮,否则旧的 |t| 会一直留在结论里。
+    """
     store = _feed("factory/candidates.json")
-    cands = (store or {}).get("candidates") or []
-    if not cands:
+    ledger = (store or {}).get("candidates") or []
+    if not ledger:
         return {"open": "factory/candidates.json 缺失或为空"}
+    newest = max(c.get("_at") or "" for c in ledger)
+    cands = list({c.get("expr"): c for c in ledger if (c.get("_at") or "") == newest}.values())
     decisions = {d: sum(1 for c in cands if c.get("decision") == d) for d in ("accept", "shadow", "reject")}
     passed = sum(1 for c in cands if c.get("passed_gates"))
     ts = [abs(c["t_stat"]) for c in cands if c.get("t_stat") is not None]
@@ -75,12 +80,12 @@ def q_factory_gates() -> dict:
     unsupported = [c.get("expr") for c in cands if c.get("decision") in ("accept", "shadow")
                    and (c.get("t_stat") is None or abs(c["t_stat"]) < 3)]
     no_breadth = sum(1 for c in cands if "广度门未实现" in (c.get("note") or ""))
-    claim = (f"账本 {len(cands)} 条候选:accept {decisions['accept']}、shadow {decisions['shadow']}、reject {decisions['reject']},"
+    claim = (f"最近一轮{f'({newest[:10]})' if newest else ''}的 {len(cands)} 条候选:accept {decisions['accept']}、shadow {decisions['shadow']}、reject {decisions['reject']},"
              f"passed_gates 为真 {passed} 条。"
              + (f"|t| 最大 {max(ts):.2f},门槛是相依 FDR 加 |t|≥3。" if ts else "")
              + (f"被放行但 t 值不足的有 {len(unsupported)} 条:{unsupported[:5]}。" if unsupported else "")
              + (f"{no_breadth} 条的备注写明广度门控尚未实现。" if no_breadth else ""))
-    return {"claim": claim, "sample": len(cands), "asof": (store or {}).get("updated_at"), "alert": bool(unsupported),
+    return {"claim": claim, "asof": (store or {}).get("updated_at"), "alert": bool(unsupported),
             "evidence": [ev("factory/candidates.json", "candidates[].decision", decisions, (store or {}).get("updated_at")),
                          ev("factory/candidates.json", "candidates[].t_stat", f"{len(ts)}/{len(cands)} 有值", (store or {}).get("updated_at"))]}
 
@@ -109,30 +114,34 @@ def q_score_vs_rs() -> dict:
 
 
 def q_notes_coverage() -> dict:
-    """自选池里的标的今天都有解读吗;由谁撰写;索引里还有多少已不在自选池的旧解读。"""
-    idx = _feed("stock-notes/index.json")
-    syms = (idx or {}).get("symbols") or []
-    watch = set((_feed("watchlist.json", {}) or {}).get("symbols") or [])
-    if not syms or not watch:
+    """最近一轮解读有没有覆盖自选池;由谁撰写;索引里还有多少已不在自选池的旧解读。"""
+    idx, pool = _feed("stock-notes/index.json", {}) or {}, _feed("watchlist.json", {}) or {}
+    batch, current = fl.current_notes(idx)
+    watch = set(pool.get("symbols") or [])
+    if not current or not watch:
         return {"open": "stock-notes/index.json 或 watchlist.json 缺失或为空"}
-    newest = max(s.get("date") or "" for s in syms)
-    by_symbol = {s.get("symbol"): s for s in syms}
-    covered = [sym for sym in watch if (by_symbol.get(sym) or {}).get("date") == newest]
-    behind = sorted(sym for sym in watch if sym not in covered)
-    orphans = [s for s in syms if s.get("symbol") not in watch]
+    covered = watch & current.keys()
+    # 选股任务每晚轮换 screener 档;名单比这一轮解读新时,其中没覆盖的是刚换进来的,下一轮才轮到,不算漏
+    waiting = set()
+    if (pool.get("updated_at") or "") > (idx.get("updated_at") or ""):
+        waiting = (watch & set((pool.get("tiers") or {}).get("screener") or [])) - covered
+    due = len(watch) - len(waiting)
+    behind = sorted(watch - covered - waiting)
+    orphans = [s for s in idx["symbols"] if s.get("symbol") not in watch]
     producers = {}
     for sym in covered:
         note = fl.load_json(os.path.join(fl.FEED, "stock-notes", sym.replace(":", "-") + ".json"), {})
         name = note.get("producer", "?") if isinstance(note, dict) else "?"
         producers[name] = producers.get(name, 0) + 1
-    claim = (f"自选池 {len(watch)} 只里 {len(covered)} 只有最新日 {newest} 的解读({len(covered) / len(watch):.0%})"
+    claim = (f"自选池 {due} 只里 {len(covered)} 只有最近一轮({batch})的解读({len(covered) / due:.0%})"
              + (f",没跟上的:{behind[:10]}{'…' if len(behind) > 10 else ''}" if behind else "")
+             + (f";另有 {len(waiting)} 只是这一轮之后才换进名单的,等下一轮:{sorted(waiting)[:10]}{'…' if len(waiting) > 10 else ''}" if waiting else "")
              + f"。最新解读的来源:{producers or '无法读取'}。"
              + (f"索引里另有 {len(orphans)} 份解读的标的已不在自选池,最早停在 {min(o.get('date') or '' for o in orphans)},"
                 "个股页仍会显示这些旧解读。" if orphans else ""))
-    return {"claim": claim, "asof": newest, "alert": len(covered) / len(watch) < 0.9,
+    return {"claim": claim, "asof": batch, "alert": len(covered) / due < 0.9,
             "evidence": [ev("watchlist.json", "symbols", f"{len(watch)} 只", None),
-                         ev("stock-notes/index.json", "symbols[].date", f"{len(covered)} 只为 {newest}", idx.get("updated_at"))]}
+                         ev("stock-notes/index.json", "symbols[].batch", f"{len(covered)} 只为 {batch}", idx.get("updated_at"))]}
 
 
 def q_freshness() -> dict:

@@ -8,8 +8,7 @@ import { useT } from "@/lib/i18n";
 import { clearErrors, readErrors } from "@/components/ErrorCollector";
 import { LoadingState } from "@/components/ui/State";
 
-const UP = "var(--up)", DOWN = "var(--down)";
-const STATUS_C: Record<SourceStatus, string> = { live: UP, available: "var(--warn)", unavailable: DOWN };
+const STATUS_C: Record<SourceStatus, string> = { live: "var(--green)", available: "var(--warn)", unavailable: "var(--red)" };
 
 export default function SourcesPage() {
   const t = useT();
@@ -32,7 +31,7 @@ export default function SourcesPage() {
       <div className="header">
         <h1>{t("sources.header.title")}</h1>
         <span className="tag">
-          {t("sources.status.live")} <b style={{ color: UP }}>{counts.live || 0}</b> · {t("sources.status.available")} <b className="c-warn">{counts.available || 0}</b> · {t("sources.status.unavailable")} <b style={{ color: DOWN }}>{counts.unavailable || 0}</b>{t("sources.header.tested")}
+          {t("sources.status.live")} <b className="c-green">{counts.live || 0}</b> · {t("sources.status.available")} <b className="c-warn">{counts.available || 0}</b> · {t("sources.status.unavailable")} <b className="c-red">{counts.unavailable || 0}</b>{t("sources.header.tested")}
         </span>
       </div>
 
@@ -85,7 +84,7 @@ export default function SourcesPage() {
           <tbody>
             {SOURCES.map((s) => (
               <tr key={s.id}>
-                <td><span className="badge text-xs" style={{ color: STATUS_C[s.status], borderColor: STATUS_C[s.status] }}>{t(`sources.status.${s.status}`)}</span></td>
+                <td><span className="badge text-xs nowrap" style={{ color: STATUS_C[s.status], borderColor: STATUS_C[s.status] }}>{t(`sources.status.${s.status}`)}</span></td>
                 <td className="fw-600">{s.name}</td>
                 <td>{t(`sources.catalog.${s.id}.provides`)}</td>
                 <td className="muted">{s.market === "—" ? "—" : t(`sources.market.${s.market}`)}</td>

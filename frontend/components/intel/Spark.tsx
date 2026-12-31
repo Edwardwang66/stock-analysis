@@ -1,5 +1,4 @@
 "use client";
-import { DOWN, UP } from "./helpers";
 
 /** 迷你走势卡:标题 + 折线 + 最新值(可带涨跌幅)。 */
 export default function Spark({ label, values, last, lastText }: {
@@ -23,12 +22,12 @@ export default function Spark({ label, values, last, lastText }: {
     <div className="card">
       <div className="src">{label}</div>
       <svg viewBox={`0 0 ${w} ${h}`} width="100%" height={h} preserveAspectRatio="none">
-        {path && <path d={path} fill="none" stroke={up ? UP : DOWN} strokeWidth="1.8" />}
+        {path && <path d={path} fill="none" stroke={up ? "var(--up)" : "var(--down)"} strokeWidth="1.8" />}
       </svg>
       <div className="text-md fw-600">
         {lastText ?? (last?.close != null ? last.close.toLocaleString(undefined, { maximumFractionDigits: 2 }) : "—")}
         {last?.change_pct != null && (
-          <span style={{ color: last.change_pct >= 0 ? UP : DOWN, marginLeft: 6, fontWeight: 400 }}>
+          <span className={last.change_pct >= 0 ? "up" : "down"} style={{ marginLeft: 6, fontWeight: 400 }}>
             {last.change_pct >= 0 ? "+" : ""}{last.change_pct.toFixed(2)}%
           </span>
         )}

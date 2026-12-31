@@ -18,18 +18,23 @@
         "crowding_flag"
       ],
       "properties": {
-        "n_perps": {"type": "number"},
-        "n_liquid": {"type": "number"},
-        "pct_positive_funding": {"type": "number"},
+        "at": {"type": "string", "description": "这一块的取数时间;取数失败沿用旧快照时早于 updated_at"},
+        "n_perps": {"type": "number", "description": "在交易的永续数,不含已下架的"},
+        "n_liquid": {"type": "number", "description": "24 小时成交额超过 500 万美元的永续数,下面的占比与未平仓量只统计它们"},
+        "pct_positive_funding": {"type": "number", "description": "资金费为正的占比(小数);多数币没有溢价时也收默认费率,不能当成看多"},
+        "pct_above_default_funding": {"type": "number", "description": "资金费高于默认值(每小时 0.00125%)的占比(小数),即有人付费做多"},
+        "pct_negative_funding": {"type": "number", "description": "资金费为负的占比(小数),即有人付费做空"},
         "total_oi_usd": {"type": "number"},
+        "oi_by_coin": {"type": "object", "additionalProperties": {"type": "number"}, "description": "各币未平仓金额(美元),供下一次快照比较"},
         "funding_extremes": {
           "type": "array",
           "items": {"$ref": "#/$defs/HlCoinBrief"}
         },
-        "crowding_flag": {"type": "boolean"},
+        "crowding_flag": {"type": "boolean", "description": "付费做多或付费做空的占比超过 85%,或未平仓量变化超过 15%"},
         "btc": {"$ref": "#/$defs/HlCoinBrief"},
         "eth": {"$ref": "#/$defs/HlCoinBrief"},
-        "oi_change_since_last": {"type": ["number", "null"]}
+        "oi_change_since_last": {"type": ["number", "null"], "description": "两次快照都在榜的币的未平仓金额变化(小数)"},
+        "oi_change_since": {"type": ["string", "null"], "description": "oi_change_since_last 与哪个时刻的快照比较"}
       },
       "additionalProperties": true
     },
@@ -37,7 +42,8 @@
       "type": ["object", "null"],
       "required": ["n_compared", "n_dislocated", "threshold_apr", "top"],
       "properties": {
-        "n_compared": {"type": "number"},
+        "at": {"type": "string", "description": "这一块的取数时间"},
+        "n_compared": {"type": "number", "description": "在交易、且 Hyperliquid 与 Binance 都有报价的币数"},
         "n_dislocated": {"type": "number"},
         "threshold_apr": {"type": "number"},
         "top": {
@@ -52,7 +58,7 @@
             ],
             "properties": {
               "coin": {"type": "string"},
-              "hl_apr": {"type": "number"},
+              "hl_apr": {"type": "number", "description": "年化资金费(小数),按各自的结算间隔换算,下同"},
               "binance_apr": {"type": "number"},
               "spread_apr": {"type": "number"}
             },
@@ -65,7 +71,6 @@
     "equity_perps": {
       "type": ["object", "null"],
       "required": [
-        "dexes_alive",
         "n_assets",
         "indices",
         "stocks",
@@ -74,7 +79,7 @@
         "note"
       ],
       "properties": {
-        "dexes_alive": {"type": "array", "items": {"type": "string"}},
+        "at": {"type": "string", "description": "这一块的取数时间;取数失败沿用旧快照时早于 updated_at"},
         "n_assets": {"type": "number"},
         "indices": {"type": "array", "items": {"$ref": "#/$defs/HlAsset"}},
         "stocks": {"type": "array", "items": {"$ref": "#/$defs/HlAsset"}},
@@ -97,11 +102,13 @@
       "properties": {
         "symbol": {"type": "string"},
         "mark": {"type": "number"},
+        "unit": {"enum": ["usd_bn"], "description": "mark 以十亿美元计的公司估值;没有这一项的按美元或指数点位"},
+        "listing": {"type": "string", "description": "对应的真实上市代码,如 US:SOXL、KR:005930;没有这一项的没有对应正股,不能按同名链接"},
         "vol24h_usd": {"type": "number"},
         "dex": {"type": "string"},
         "kind": {"type": "string"},
-        "chg24h": {"type": ["number", "null"]},
-        "funding_apr": {"type": "number"}
+        "chg24h": {"type": ["number", "null"], "description": "24 小时涨跌(小数),包含上一个正式盘"},
+        "funding_apr": {"type": "number", "description": "年化资金费(小数)"}
       },
       "additionalProperties": true
     },

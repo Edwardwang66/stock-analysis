@@ -51,6 +51,34 @@ def test_notes_coverage_is_measured_against_the_watchlist(feed):
     assert "{'rule-notes': 1}" in out["claim"] and "另有 1 份" in out["claim"] and "2026-07-01" in out["claim"]
 
 
+def test_factory_question_reads_only_the_latest_round(feed):
+    """账本留着约 15 轮:旧的一轮里 |t| 3.25 不能一直挂在结论里,同一条公式也只数一次。"""
+    def cand(expr, t, at):
+        return {"expr": expr, "hypothesis": "h", "decision": "reject", "t_stat": t, "_at": at}
+    old, new = "2026-12-24T22:31:40Z", "2026-12-30T22:31:29Z"
+    feed("factory/candidates.json", {"updated_at": new, "candidates": [
+        cand("a", -1.87, new), cand("b", 1.82, new), cand("a", -1.87, new), cand("a", -1.9, old), cand("z(vol63) - z(r21)", 3.25, old)]})
+    fac = dr.q_factory_gates()
+    assert "最近一轮(2026-12-30)的 2 条候选" in fac["claim"] and "|t| 最大 1.87" in fac["claim"] and dr.refute(fac, NOW) is None
+
+
+def test_notes_coverage_uses_the_batch_and_waits_for_names_added_later(feed):
+    """12-30 的真实情形:名单在这一轮解读之后又轮换过,刚换进来的不算漏;正文日期不同但同属一轮的算已覆盖。"""
+    pool = {"version": 1, "symbols": ["US:A", "US:B", "US:NEW"], "tiers": {"core": ["US:A", "US:B"], "screener": ["US:NEW"]}}
+    notes = [{"symbol": "US:A", "date": "2026-12-30", "batch": "2026-12-30"}, {"symbol": "US:B", "date": "2026-12-29", "batch": "2026-12-30"}]
+    feed("stock-notes/index.json", {"updated_at": "2026-12-30T10:20:00Z", "batch": "2026-12-30", "symbols": notes})
+    feed("watchlist.json", {**pool, "updated_at": "2026-12-30T22:40:00Z"})
+    out = dr.q_notes_coverage()
+    assert "2 只里 2 只" in out["claim"] and "等下一轮:['US:NEW']" in out["claim"] and "没跟上" not in out["claim"] and not out["alert"]
+    # 名单早于这一轮解读:NEW 本该覆盖却没有,是真的漏了
+    feed("watchlist.json", {**pool, "updated_at": "2026-12-30T10:00:00Z"})
+    out = dr.q_notes_coverage()
+    assert "3 只里 2 只" in out["claim"] and "没跟上的:['US:NEW']" in out["claim"] and out["alert"]
+    # 常驻档不会每晚轮换,名单再新也不能用「等下一轮」解释
+    feed("watchlist.json", {**pool, "updated_at": "2026-12-30T22:40:00Z", "tiers": {"core": ["US:A", "US:B", "US:NEW"], "screener": []}})
+    assert "没跟上的:['US:NEW']" in dr.q_notes_coverage()["claim"]
+
+
 def test_missing_inputs_become_open_questions(feed):
     doc = dr.run(now=NOW)
     assert doc["counts"] == {"confirmed": 0, "refuted": 0, "open": len(dr.QUESTIONS)}

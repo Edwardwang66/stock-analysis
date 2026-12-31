@@ -5,7 +5,7 @@ const sources = {
   status: { live: "Live", available: "Available", unavailable: "Unavailable" },
   method: {
     title: "How data is fetched",
-    body: "No backend: all quotes are fetched in the browser. Stocks and indices try our own Edge proxy, then the intraday snapshot (every 5 min), then public CORS proxies; crypto goes straight to the exchanges.",
+    body: "No backend: all quotes are fetched in the browser. Stocks and indices try our own Edge proxy, then the intraday snapshot (every 5 min), then public CORS proxies; crypto goes straight to the exchanges. US financials are taken from SEC companyfacts by the daily notes job and stored in the feed with each stock note (the financials field); fund holdings come from SEC through the 13F job. The browser never calls SEC.",
   },
   crypto: {
     title: "Live demo · BTC quotes across exchanges (fetched in parallel)",
@@ -46,11 +46,11 @@ const sources = {
     },
     yahooChart: {
       provides: "US / HK / A-share quotes + candles (incl. minute bars)",
-      note: "No CORS; goes through a public proxy (allorigins first)",
+      note: "No CORS: the browser tries our own Edge proxy, then public proxies (allorigins first); scheduled jobs read it directly",
     },
     secEdgar: {
-      provides: "US fundamentals from filings (revenue / net income / assets…)",
-      note: "Official SEC company facts, collected by the daily notes job",
+      provides: "US financials from filings (revenue / net income / assets…), fund 13F holdings",
+      note: "Official companyfacts and 13F filings; only scheduled jobs fetch them and write them to the feed",
     },
     frankfurter: { provides: "FX rates", note: "ECB reference rates; falls back to open.er-api" },
     okx: { provides: "Crypto cross-exchange quotes", note: "Cross-exchange check" },
@@ -61,9 +61,9 @@ const sources = {
       provides: "Crypto prices / market cap / history / global",
       note: "Rate limit ~10-30/min; has /global and /trending",
     },
-    yahooSearch: { provides: "Ticker suggestions / search", note: "Via proxy; for search-box autocomplete" },
+    yahooSearch: { provides: "Ticker suggestions / industry / news", note: "Search-box suggestions go through public proxies; the notes job reads industry and news directly" },
     yahooSpark: { provides: "Mini charts for many tickers", note: "Lightweight batch sparklines" },
-    kraken: { provides: "Crypto quotes / OHLC", note: "Works server-side; the browser needs a proxy" },
+    kraken: { provides: "Crypto quotes / OHLC", note: "The browser can call it directly (tested 2026-12-31); not used yet" },
     alphaVantage: {
       provides: "US stocks / FX / fundamentals",
       note: "Free tier 25/day; the demo key only covers IBM and a few others",
