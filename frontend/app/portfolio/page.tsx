@@ -2,9 +2,10 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { getQuotes, type Quote } from "@/lib/datasource";
-import { getForex, type Forex } from "@/lib/forex";
+import { getForex, marketCurrency, type Forex } from "@/lib/forex";
 import { nameOf } from "@/lib/markets";
-import { addHolding, getHoldings, removeHolding, restoreHolding, type Holding } from "@/lib/portfolio";
+import { addHolding, getHoldings, removeHolding, restoreHolding, usdTotal, type Holding } from "@/lib/portfolio";
+import { fmtPrice } from "@/lib/price";
 import { normalizeSymbol } from "@/lib/symbols";
 import { toast } from "@/lib/toast";
 import { EmptyState } from "@/components/ui/State";
@@ -16,7 +17,7 @@ import { NAME_DB } from "@/lib/names";
 import { marketStatus } from "@/lib/marketstatus";
 
 const fmt = (n: number | null | undefined, d = 2) =>
-  n == null || !isFinite(n) ? "—" : n.toLocaleString(undefined, { maximumFractionDigits: d });
+  n == null || !isFinite(n) ? "—" : (Number(n.toFixed(d)) || 0).toLocaleString(undefined, { maximumFractionDigits: d });
 
 export default function PortfolioPage() {
   const lang = useLang();
@@ -34,13 +35,6 @@ export default function PortfolioPage() {
   const [toUSD, setToUSD] = useState(false);
 
   useEffect(() => { getForex("USD").then(setFx).catch(() => {}); }, []);
-
-  // 货币 → USD 系数(fx.rates 为 USD→C;USDT 视为 ≈USD)
-  const usdRate = (cur: string): number | null => {
-    if (cur === "USD" || cur === "USDT") return 1;
-    const r = fx?.rates?.[cur];
-    return r ? 1 / r : null;
-  };
 
   useEffect(() => {
     const sync = () => setList(getHoldings());
@@ -69,7 +63,7 @@ export default function PortfolioPage() {
     const costTotal = h.cost * h.qty;
     const pnl = mv != null ? mv - costTotal : null;
     const pnlPct = pnl != null && costTotal !== 0 ? (pnl / costTotal) * 100 : null;
-    return { ...h, q, price, mv, costTotal, pnl, pnlPct, currency: q?.currency || "" };
+    return { ...h, q, price, mv, costTotal, pnl, pnlPct, currency: q?.currency || marketCurrency(h.symbol) };
   }), [list, quotes]);
 
   // 按币种分桶合计(避免 USD/HKD/CNY/USDT 直接相加的错误口径)
@@ -83,6 +77,9 @@ export default function PortfolioPage() {
     }
     return Array.from(m.entries());
   }, [rows]);
+  const usd = toUSD && fx ? usdTotal(rows, fx) : null;
+  // 合计里少算了哪几笔必须写明,否则看不出合计偏小
+  const uncounted = usd ? usd.excluded : rows.filter((r) => r.mv == null || !r.currency);
 
   const resolved = normalizeSymbol(sym);
   const canAdd = resolved != null && Number(qty) > 0 && Number(cost) >= 0;
@@ -163,8 +160,8 @@ export default function PortfolioPage() {
                   <tr key={r.id}>
                     <td><Link href={`/symbol/?s=${encodeURIComponent(r.symbol)}`} className="c-accent">{nameOf(r.symbol, lang)}</Link> <span className="src">{r.symbol}</span></td>
                     <td>{fmt(r.qty, 6)}</td>
-                    <td>{fmt(r.cost)}</td>
-                    <td>{fmt(r.price)}</td>
+                    <td>{fmtPrice(r.cost)}</td>
+                    <td>{fmtPrice(r.price)}</td>
                     <td>{fmt(r.mv)}
                       {(() => {
                         const nq = night.map[r.symbol];
@@ -210,26 +207,23 @@ export default function PortfolioPage() {
                     <td className={sum.pnl >= 0 ? "up" : "down"}>{sum.cost ? `${sum.pnl >= 0 ? "+" : ""}${((sum.pnl / sum.cost) * 100).toFixed(2)}%` : "—"}</td>
                   </tr>
                 ))}
-                {toUSD && fx && (() => {
-                  let mv = 0, cost = 0, skipped: string[] = [];
-                  for (const [cur, sum] of totals) {
-                    const r = usdRate(cur);
-                    if (r == null) { skipped.push(cur); continue; }
-                    mv += sum.mv * r; cost += sum.cost * r;
-                  }
-                  const pnl = mv - cost;
+                {usd && (() => {
+                  const pnl = usd.mv - usd.cost;
                   return (
                     <tr style={{ borderTop: "2px solid var(--border)" }}>
-                      <td><strong>{t("portfolio.totals.usdTotal")}</strong>{skipped.length > 0 && <span className="src">{t("portfolio.totals.excluded", { list: skipped.join("/") })}</span>}</td>
-                      <td><strong>{fmt(mv)}</strong></td>
-                      <td>{fmt(cost)}</td>
+                      <td><strong>{t("portfolio.totals.usdTotal")}</strong></td>
+                      <td><strong>{fmt(usd.mv)}</strong></td>
+                      <td>{fmt(usd.cost)}</td>
                       <td className={pnl >= 0 ? "up" : "down"}><strong>{pnl >= 0 ? "+" : ""}{fmt(pnl)}</strong></td>
-                      <td className={pnl >= 0 ? "up" : "down"}>{cost ? `${pnl >= 0 ? "+" : ""}${((pnl / cost) * 100).toFixed(2)}%` : "—"}</td>
+                      <td className={pnl >= 0 ? "up" : "down"}>{usd.cost ? `${pnl >= 0 ? "+" : ""}${((pnl / usd.cost) * 100).toFixed(2)}%` : "—"}</td>
                     </tr>
                   );
                 })()}
               </tbody>
             </table>
+            {updatedAt && uncounted.length > 0 && (
+              <p className="text-sm c-warn mt-2">{t("portfolio.totals.uncounted", { n: uncounted.length, list: uncounted.map((r) => r.symbol).join(", ") })}</p>
+            )}
             <p className="src mt-2">
               {toUSD && fx
                 ? t("portfolio.totals.noteConverted", { source: fx.source, date: fx.date })
