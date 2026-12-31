@@ -92,6 +92,18 @@ def check_freshness():
             flag("warn", "aging", f"{key} 已 {age:.1f} 天未更新(SLA {lim[0]}d)")
 
 
+def check_intraday():
+    """盘中快照有新时间戳却没有报价时,只看新鲜度发现不了(2026-12-14 至 12-31 就是这样)。"""
+    doc = _j("intraday/latest.json")
+    if not doc:
+        return
+    pool, quoted = doc.get("pool_size") or 0, doc.get("quoted") or 0
+    if not quoted:
+        flag("critical", "intraday-empty", f"盘中快照没有任何报价(候选池 {pool} 只,快照时间 {doc.get('at')})")
+    elif quoted < pool * 0.7:
+        flag("warn", "intraday-partial", f"盘中快照只有 {quoted}/{pool} 只有报价(快照时间 {doc.get('at')})")
+
+
 def check_screener_coherence():
     latest, scores = _j("screener/latest.json"), _j("screener/scores.json")
     rs = _j("signals/rs-ranks.json")
@@ -152,6 +164,7 @@ def main():
 
     check_report_coherence()
     check_freshness()
+    check_intraday()
     check_screener_coherence()
     check_stock_notes()
     check_contracts()

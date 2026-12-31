@@ -35,6 +35,10 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version-file: .python-version
+      # 候选池(watchlist.json)和选股清单在 data 分支上,main 里没有。取不到时只影响快照,不能拖住任务时钟
+      - name: 读取 data 分支最新数据
+        continue-on-error: true
+        run: python -m stock_core.feed.publish checkout
       - name: 准备 live 工作树
         run: |
           git fetch origin live:live 2>/dev/null || git branch live
@@ -60,7 +64,7 @@ jobs:
             echo "第 ${i} 轮:live 数据年龄 ${AGE}s"
             if [ "$AGE" -ge 290 ]; then
               mkdir -p /tmp/live/feed/intraday
-              INTRADAY_OUT=/tmp/live/feed/intraday/latest.json INTRADAY_PRODUCER=actions-backup python -m stock_core.jobs.intraday_report || true
+              INTRADAY_OUT=/tmp/live/feed/intraday/latest.json INTRADAY_PRODUCER=actions-backup python -m stock_core.jobs.intraday_report || echo "::warning::第 ${i} 轮没有写出盘中快照"
               cd /tmp/live
               # -f:live 分支基点的 .gitignore 拦 feed/intraday/,文件未跟踪时裸 add 退出码 1(首跑实测)
               git add -f feed/intraday

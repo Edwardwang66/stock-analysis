@@ -68,5 +68,33 @@ class EventFieldTests(unittest.TestCase):
         self.assertEqual(events["low"]["value"], 98.5)
 
 
+class EmptySnapshotTests(unittest.TestCase):
+    def test_empty_snapshot_keeps_the_previous_file(self) -> None:
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+        cases = {"候选池为空": ({}, None), "全部取不到报价": ({"symbols": ["US:A"]}, None)}
+        for name, (watchlist, quote) in cases.items():
+            with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
+                out, heat = Path(tmp) / "latest.json", Path(tmp) / "event-heat.json"
+                out.write_text('{"at": "旧的"}')
+                with mock.patch.object(ir, "OUT", out), mock.patch.object(ir, "HEAT_OUT", heat), \
+                        mock.patch.object(ir, "jload", side_effect=lambda p, d: watchlist if "watchlist" in str(p) else d), \
+                        mock.patch.object(ir, "quote", return_value=quote), mock.patch.object(ir.time, "sleep"):
+                    self.assertEqual(ir.main(), 1)
+                self.assertEqual(out.read_text(), '{"at": "旧的"}')
+                self.assertFalse(heat.exists())
+
+    def test_audit_flags_a_fresh_snapshot_without_quotes(self) -> None:
+        from unittest import mock
+        from stock_core.feed import audit
+        for doc, codes in (({"at": "2026-12-31T12:42:10+00:00", "pool_size": 0, "quoted": 0}, ["critical"]),
+                           ({"pool_size": 137, "quoted": 40}, ["warn"]),
+                           ({"pool_size": 137, "quoted": 132}, []), (None, [])):
+            with self.subTest(doc=doc), mock.patch.object(audit, "issues", []), mock.patch.object(audit, "_j", return_value=doc):
+                audit.check_intraday()
+                self.assertEqual([i["level"] for i in audit.issues], codes)
+
+
 if __name__ == "__main__":
     unittest.main()
