@@ -1,8 +1,9 @@
-// Vercel Edge Function:K线代理。GET /api/ohlcv?symbol=US:AAPL&range=1y&interval=1d
+// Vercel Edge Function:K线代理。GET /api/ohlcv/?symbol=US:AAPL&range=1y&interval=1d
 // 边缘缓存:日/周线 60s,分钟线 30s。
 export const runtime = "edge";
 
 const UA = { "User-Agent": "Mozilla/5.0 (compatible; stock-dashboard-edge/1.0)" };
+const HEADERS = { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }; // 出错时也要带,否则浏览器读不到原因
 const RANGES = new Set(["1d", "5d", "1mo", "3mo", "6mo", "1y", "2y", "5y"]);
 const INTERVALS: Record<string, string> = {
   "1m": "1m", "5m": "5m", "15m": "15m", "30m": "30m", "1h": "60m", "1d": "1d", "1wk": "1wk",
@@ -40,13 +41,13 @@ export async function GET(req: Request) {
       return ok(bars, 30);
     }
     const yc = yahooCode(market, code);
-    if (!yc) return new Response(JSON.stringify({ error: `unsupported market ${market}` }), { status: 400 });
+    if (!yc) return new Response(JSON.stringify({ error: `unsupported market ${market}` }), { status: 400, headers: HEADERS });
     const r = await fetch(
       `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yc)}?range=${range}&interval=${INTERVALS[interval]}`,
       { headers: UA },
     );
     const res = (await r.json())?.chart?.result?.[0];
-    if (!res) return new Response(JSON.stringify({ error: "no data" }), { status: 404 });
+    if (!res) return new Response(JSON.stringify({ error: "no data" }), { status: 404, headers: HEADERS });
     const ts: number[] = res.timestamp ?? [];
     const q = res.indicators.quote[0];
     const bars: any[] = [];
@@ -56,16 +57,12 @@ export async function GET(req: Request) {
     }
     return ok(bars, ["1d", "1wk"].includes(interval) ? 60 : 30);
   } catch (e: any) {
-    return new Response(JSON.stringify({ error: String(e?.message ?? e) }), { status: 502 });
+    return new Response(JSON.stringify({ error: String(e?.message ?? e) }), { status: 502, headers: HEADERS });
   }
 }
 
 function ok(bars: any[], maxage: number) {
   return new Response(JSON.stringify({ bars }), {
-    headers: {
-      "Content-Type": "application/json",
-      "Access-Control-Allow-Origin": "*",
-      "Cache-Control": `public, s-maxage=${maxage}, stale-while-revalidate=${maxage * 3}`,
-    },
+    headers: { ...HEADERS, "Cache-Control": `public, s-maxage=${maxage}, stale-while-revalidate=${maxage * 3}` },
   });
 }

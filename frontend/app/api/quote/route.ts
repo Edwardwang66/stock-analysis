@@ -1,11 +1,12 @@
 // Vercel Edge Function:自有报价代理(替代不可靠的公共 CORS 代理)。
-// GET /api/quote?symbols=US:AAPL,HK:0700,IDX:^GSPC
+// GET /api/quote/?symbols=US:AAPL,HK:0700,IDX:^GSPC(末尾斜杠见 lib/datasource/http.ts)
 // 边缘缓存 s-maxage=10 + SWR 30:同一标的的并发用户共享一次上游请求。
 import { parseYahooQuote, QUOTE_RANGE } from "@/lib/datasource/yahooQuote";
 
 export const runtime = "edge";
 
 const UA = { "User-Agent": "Mozilla/5.0 (compatible; stock-dashboard-edge/1.0)" };
+const HEADERS = { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }; // 出错时也要带,否则浏览器读不到原因
 
 function yahooCode(market: string, code: string): string | null {
   switch (market) {
@@ -54,14 +55,10 @@ export async function GET(req: Request) {
   const symbols = (url.searchParams.get("symbols") ?? "")
     .split(",").map((s) => s.trim().toUpperCase()).filter((s) => s.includes(":")).slice(0, 60);
   if (!symbols.length) {
-    return new Response(JSON.stringify({ error: "symbols required" }), { status: 400 });
+    return new Response(JSON.stringify({ error: "symbols required" }), { status: 400, headers: HEADERS });
   }
   const rows = await Promise.all(symbols.map(one));
   return new Response(JSON.stringify(rows), {
-    headers: {
-      "Content-Type": "application/json",
-      "Access-Control-Allow-Origin": "*",
-      "Cache-Control": "public, s-maxage=10, stale-while-revalidate=30",
-    },
+    headers: { ...HEADERS, "Cache-Control": "public, s-maxage=10, stale-while-revalidate=30" },
   });
 }

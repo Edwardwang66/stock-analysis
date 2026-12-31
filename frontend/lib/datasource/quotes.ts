@@ -3,7 +3,7 @@ import {
   QUOTE_STALE_MAX_MS, getStoredQuotes, persistQuotes, quoteCache, quoteInflight, quoteTtl,
 } from "./cache";
 import { getLang, translate, type Lang } from "../i18n";
-import { CORS_PROXIES, edgeBase, fetchT } from "./http";
+import { CORS_PROXIES, EDGE_QUOTE, edgeBase, fetchT } from "./http";
 import { fetchQuoteDirect, getLiveSnapshot } from "./providers";
 import { parseSymbol, type Quote } from "./types";
 
@@ -65,7 +65,8 @@ export async function getQuotes(
       for (let i = 0; i < edgeable.length; i += 40) chunks.push(edgeable.slice(i, i + 40));
       try {
         const results = await Promise.all(chunks.map((c) =>
-          fetchT(`${eb}/api/quote?symbols=${encodeURIComponent(c.join(","))}`, 8000).then((r) => (r.ok ? r.json() : null)),
+          // 每批各自容错:一批超时不应让其他批的结果作废
+          fetchT(`${eb}${EDGE_QUOTE}?symbols=${encodeURIComponent(c.join(","))}`, 8000).then((r) => (r.ok ? r.json() : null)).catch(() => null),
         ));
         for (const rows of results) {
           for (const d of Array.isArray(rows) ? rows : []) {

@@ -12,9 +12,10 @@ const routes = [
   "/", "/alerts/", "/desk/", "/help/", "/intel/", "/portfolio/",
   "/reports/", "/screener/", "/sources/", "/symbol/", "/tracker/",
 ];
+// 静态站点跨域调用这两个接口:必须直接应答(跳转响应没有 CORS 头,浏览器会拦下),并允许任意来源。
 const apiChecks = [
-  ["/api/quote", "symbols required"],
-  ["/api/ohlcv?symbol=BAD:X", "unsupported market BAD"],
+  ["/api/quote/", "symbols required"],
+  ["/api/ohlcv/?symbol=BAD:X", "unsupported market BAD"],
 ];
 
 // How long a failed probe waits for the child's exit event before assuming the child is still alive.
@@ -123,10 +124,10 @@ export async function runSmoke({
     }
   }
 
-  async function request(url) {
+  async function request(url, init) {
     const controller = new AbortController();
     const response = await withTimeout(
-      fetchImpl(url, { signal: controller.signal }), timeoutMs, `request timed out: ${url}`, controller, childFailure,
+      fetchImpl(url, { ...init, signal: controller.signal }), timeoutMs, `request timed out: ${url}`, controller, childFailure,
     );
     return { response, controller };
   }
@@ -200,8 +201,9 @@ export async function runSmoke({
     }
     for (const [route, expectedError] of checks) {
       const url = `${origin}${route}`;
-      const { response, controller } = await request(url);
+      const { response, controller } = await request(url, { redirect: "manual" });
       assert.equal(response.status, 400, `${route} status`);
+      assert.equal(response.headers.get("access-control-allow-origin"), "*", `${route} CORS`);
       const body = JSON.parse(await readBody(response, controller, url));
       assert.equal(body.error, expectedError, `${route} error`);
       console.log(`PASS server ${route}`);
