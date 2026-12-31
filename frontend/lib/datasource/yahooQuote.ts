@@ -7,7 +7,7 @@
 import { previousSession } from "../nyse";
 
 /** 日线窗口。1d 和 5d 窗口下期货没有日线,节后也可能凑不出上一个交易日。 */
-export const QUOTE_RANGE = "1mo";
+const QUOTE_RANGE = "1mo";
 
 // 期货的交易日从美东 18:00 起算,加 6 小时后才能按日期切分
 const FUTURES_ROLL_S = 6 * 3600;
