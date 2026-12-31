@@ -8,6 +8,7 @@ process.env.NEXT_PUBLIC_EDGE_BASE = "https://edge.example.test/";
 const { getQuotes, getOHLCV, lastTradedOn } = await import("../../../lib/datasource/index.ts");
 const quoteRoute = await import("../../../app/api/quote/route.ts");
 const { marketStatus } = await import("../../../lib/marketstatus.ts");
+const { breadth } = await import("../../../components/home/helpers.ts");
 
 test("报价:Edge 一次批量请求,缺的那只再经代理补上", async (t) => {
   t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2025-12-11T20:00:00Z") });
@@ -75,7 +76,7 @@ test("报价的成交时刻决定市场状态,休市日缓存 5 分钟", async (
   assert.equal(await refetched("2027-01-01T15:00:00Z", "US:SPY"), false);   // 元旦
 });
 
-test("早就停止成交的标的:价格照给,涨跌不当成今天的", async (t) => {
+test("早就停止成交的标的:价格照给,涨跌不当成今天的,也不按 0 摊进平均", async (t) => {
   t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-11-20T15:00:00Z") });
   installFetch([[/edge\.example\.test\/api\/quote/, [
     { symbol: "US:ROKU", price: 160.52, change: 1.2, change_pct: 0.75, high: 162.27, low: 158.82, currency: "USD", session: "2026-11-06", at: 1793998802 },
@@ -84,6 +85,7 @@ test("早就停止成交的标的:价格照给,涨跌不当成今天的", async 
   const quotes = await getQuotes(["US:ROKU", "US:NFLX"]);
   assert.deepEqual([quotes["US:ROKU"].price, quotes["US:ROKU"].change, quotes["US:ROKU"].changePct], [160.52, null, null]);
   assert.equal(quotes["US:NFLX"].changePct, 1.01);
+  assert.deepEqual(breadth(quotes, ["US:ROKU", "US:NFLX"]), { rows: 2, up: 1, down: 0, avg: 1.01 });
 });
 
 test("最后成交日:美股落后 5 天以上、其他市场隔 11 天以上才写", () => {
