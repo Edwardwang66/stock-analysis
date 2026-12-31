@@ -32,7 +32,7 @@ function downloadCsv(view: Row[], quotes: Quotes, rs: RsTable | null, noteMap: N
     const k = rs?.ranks?.[r.symbol.replace(/^US:/, "")];
     const n = noteMap.get(r.symbol);
     lines.push([r.symbol, JSON.stringify(nameOf(r.symbol, lang)), r.tags.join("|"), JSON.stringify(r.sector),
-      r.score ?? "", k?.rs ?? "", q?.price ?? "", q?.changePct?.toFixed(2) ?? "", n?.stance ?? ""].join(","));
+      r.score ?? "", k?.rs ?? "", q?.price ?? "", q?.changePct?.toFixed(2) ?? "", n?.current ? n.stance : ""].join(","));
   }
   const blob = new Blob(["﻿" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
   const a = document.createElement("a");

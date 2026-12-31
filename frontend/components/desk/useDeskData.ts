@@ -7,6 +7,7 @@ import {
   getFundHoldings, getIndex, getMarketHistory, getNotesIndex, getRepoWatchlist, getRsRanks, getScores, getScreener,
   type FeedIndex, type FundHoldings, type MarketSnapshot, type NotesIndex, type RsTable, type ScoreTable, type ScreenerList,
 } from "@/lib/feed";
+import { currentNotes } from "@/lib/notes";
 import { inWatchlist } from "@/lib/watchlist";
 
 import { buildRows, type NoteMap, type Quotes, type Row } from "./helpers";
@@ -59,11 +60,12 @@ export function useDeskData() {
     return () => window.removeEventListener("watchlist-changed", sync);
   }, [rows]);
 
+  const latestNotes = useMemo(() => currentNotes(notes ?? { updated_at: "", symbols: [] }), [notes]);
   const noteMap = useMemo<NoteMap>(() => {
     const m: NoteMap = new Map();
-    for (const n of notes?.symbols ?? []) m.set(n.symbol, { date: n.date, stance: n.stance });
+    for (const n of notes?.symbols ?? []) m.set(n.symbol, { date: n.date, stance: n.stance, current: latestNotes.symbols.has(n.symbol) });
     return m;
-  }, [notes]);
+  }, [notes, latestNotes]);
 
-  return { wl, localWl, scr, rs, notes, idx, mh, quotes, loading, rows, noteMap };
+  return { wl, localWl, scr, rs, notes, latestNotes, idx, mh, quotes, loading, rows, noteMap };
 }
