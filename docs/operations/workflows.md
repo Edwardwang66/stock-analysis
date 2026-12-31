@@ -41,7 +41,7 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 
 | 任务 | 作用 | 时钟（UTC） | 写入 | 权限 |
 |---|---|---|---|---|
-| `premarket-pack` | 盘前要素包，并把 `live` 盘中快照存一份每日副本 | `40 12 * * 1-5` | `data`（`intraday/overnight.json`、`intraday/latest.json`） | `contents: write` |
+| `premarket-pack` | 盘前要素包（永续异动按标记价相对正股上一收盘计算），并把 `live` 盘中快照存一份每日副本 | `40 12 * * 1-5` | `data`（`intraday/overnight.json`、`intraday/latest.json`） | `contents: write` |
 | `brief-premarket`、`brief-close` | 盘前与收盘前简报：代码整理数据，模型写解读（可缺）；美股休市日不发 | `55 12 * * 1-5`、`45 19 * * 1-5` | `data`（`screener/analysis-premarket-*.md`、`analysis-close-*.md`） | `contents: write`；Secret `ANTHROPIC_API_KEY`（可缺） |
 | `market-state` | 收盘后的市场状态，再跑一轮公式因子工厂（[市场状态与因子工厂](market-state.md)） | `30 22 * * 1-5` | `data`（报告、市场状态、因子候选、索引） | `contents: write` |
 | `daily-screener` | 技术评分选股、RS 排名、当日 Issue；输入 `threshold` | `30 22 * * 1-5` | `data`（`screener/`、`watchlist.json`、RS 文件）；Issue | `contents: write`、`issues: write` |

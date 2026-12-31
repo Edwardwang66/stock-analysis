@@ -504,6 +504,8 @@ export interface OvernightDoc {
     at: string | null;
     quoted: number;
   };
+  /** 永续标记价的时间,只在超过 3 小时没更新时写;有这一项就不能把 mark 当成现价 */
+  perp_at?: string;
   /** 有美股正股的按 gap_pct 入选,其余按 24 小时涨跌入选 */
   perp_movers?: ({
     symbol: string;
@@ -519,6 +521,9 @@ export interface OvernightDoc {
     gap_pct?: number;
     kind?: string;
     mark?: number;
+    /** mark 以十亿美元计的公司估值;没有这一项的按美元或指数点位 */
+    unit?: "usd_bn";
+    /** 年化资金费(小数,0.05 即 5%) */
     funding_apr?: number | null;
   })[];
   note?: string;
