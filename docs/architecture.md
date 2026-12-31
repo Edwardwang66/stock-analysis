@@ -52,7 +52,7 @@ K 线：
 3. 直连 Binance，或经公共 CORS 代理访问 Yahoo。
 4. 请求抛错时，才使用不超过 24 小时的旧序列；成功但为空的结果保持为空。
 
-Edge 与直连共用 `frontend/lib/datasource/yahooBars.ts` 解析 Yahoo 的 K 线：最近一个交易日那根日线缺收盘价时用同一应答里的现价补，规则与 `stock_core/yahoo.py` 的 `daily_bars` 相同（共用样例 `tests/fixtures/parity/yahoo-bars.json`），只是盘中没走完的那根前端保留；周线与分钟线末尾附带的最新报价并回上一根，成交量保留上一根的。
+Edge 与直连共用 `frontend/lib/datasource/yahooBars.ts` 解析 Yahoo 的 K 线：最近一个交易日那根日线缺收盘价时用同一应答里的现价补，规则与 `stock_core/yahoo.py` 的 `daily_bars` 相同（共用样例 `tests/fixtures/parity/yahoo-bars.json`），只是盘中没走完的那根前端保留；周线与分钟线末尾附带的最新报价并回上一根，成交量保留上一根的；指数期货当天那根只有最新价，开高低用最新价顶上。
 
 个股页日线与周线的末根跟随实时报价。报价的 `session` 晚于末根（页面开着跨过了开盘）时不改那一根，重新拉取 K 线，直到新的一根出现；加密按 UTC 日期换日。
 

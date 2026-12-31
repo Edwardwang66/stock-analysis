@@ -49,6 +49,15 @@ test("周线:没有附带的那根时不合并,换夏令时那周只差 7 天少
   assert.equal(parseYahooBars(chartOf(spring), "1wk").length, 2);
 });
 
+// 2026-12-31 18:56 UTC 的 ES=F,当天 14:00 起几次抓取都是这样。Python 只对股票取日线,所以不放进共用样例
+test("指数期货:当天那根开高低是 0,用最新价顶上;并进周线后本周最低也不会是 0", () => {
+  const meta = { instrumentType: "FUTURE", gmtoffset: -18000, regularMarketTime: 1798740240, regularMarketPrice: 7285 };
+  const days = [[1798606800, 7450, 7472, 7359, 7391.5, 878963], [1798693200, 0, 0, 0, 7285, 0]];
+  assert.deepEqual(parseYahooBars(chartOf(days, meta), "1d")[1], { time: 1798693200, open: 7285, high: 7285, low: 7285, close: 7285, volume: 0 });
+  const weeks = [[1798434000, 7488.5, 7498, 7359, 7391.5, 2714517], [1798740240, 0, 0, 0, 7285, 0]];
+  assert.deepEqual(parseYahooBars(chartOf(weeks, meta), "1wk"), [{ time: 1798434000, open: 7488.5, high: 7498, low: 7285, close: 7285, volume: 2714517 }]);
+});
+
 test("小时线:收盘那笔报价并回最后一小时,收盘价取新、成交量保留", () => {
   const rows = [[1798606800, 3628, 3630, 3607, 3619, 1448500], [1798610400, 3618, 3623, 3614, 3616, 573500], [1798612200, 3627, 3627, 3627, 3627, 0]];
   const bars = parseYahooBars(chartOf(rows), "1h");

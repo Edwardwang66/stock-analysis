@@ -1,7 +1,8 @@
-// Yahoo chart 接口的一个 result → K 线。Edge 路由与前端直连共用,处理原始数据的两种毛病:
+// Yahoo chart 接口的一个 result → K 线。Edge 路由与前端直连共用,处理原始数据的三种毛病:
 //   · 收盘后几小时内,当天那根日线的收盘价是空值,直接去掉就少一天。用 meta 里的现价、当日高低点与成交量补,
 //     规则与 stock_core/yahoo.py 的 daily_bars 相同;差别是盘中没走完的那根这里保留,图表要显示它。
 //   · 周线与分钟线的末尾会多附一根「最新报价」,离上一根不足一个周期。并回上一根,否则最近一周(小时)算了两遍。
+//   · 指数期货当天那根只有最新价,开高低都是 0。用最新价顶上,否则 52 周低、ATR、KDJ 都按 0 算。
 import type { Bar } from "./types";
 import { sessionDate } from "./yahooQuote";
 
@@ -17,7 +18,7 @@ export function parseYahooBars(chart: any, interval: string): Bar[] {
     const m = latest != null && sessionDate(time, meta) === latest ? meta : {};
     const open = q.open?.[i], high = q.high?.[i] ?? m.regularMarketDayHigh, low = q.low?.[i] ?? m.regularMarketDayLow;
     const close = q.close?.[i] ?? m.regularMarketPrice, volume = q.volume?.[i] ?? m.regularMarketVolume ?? 0;
-    if ([open, high, low, close].every((x) => x != null)) bars.push({ time, open, high, low, close, volume });
+    if ([open, high, low, close].every((x) => x != null)) bars.push({ time, open: open || close, high: high || close, low: low || close, close, volume });
   });
   const [prev, last] = bars.slice(-2);
   if (last && last.time - prev.time < (MIN_GAP_S[interval] ?? 0)) {
