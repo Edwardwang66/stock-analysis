@@ -5,6 +5,10 @@ export interface SourceFreshness {
   exists: boolean;
   asof?: string | null;
   age_days?: number | null;
+  /** 数据日期之后已经收盘的美股交易日个数,0 就是最新;只有每个交易日更新一次的来源才有 */
+  sessions_behind?: number;
+  /** 审计结论,只写在 health.json;不设期限的来源没有 */
+  level?: "ok" | "warn" | "critical";
 }
 
 export interface FeedFreshness {

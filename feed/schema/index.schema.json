@@ -53,7 +53,9 @@
       "properties": {
         "exists": {"type": "boolean"},
         "asof": {"type": ["string", "null"]},
-        "age_days": {"type": ["number", "null"]}
+        "age_days": {"type": ["number", "null"]},
+        "sessions_behind": {"type": "number", "description": "数据日期之后已经收盘的美股交易日个数,0 就是最新;只有每个交易日更新一次的来源才有"},
+        "level": {"enum": ["ok", "warn", "critical"], "description": "审计结论,只写在 health.json;不设期限的来源没有"}
       },
       "additionalProperties": true
     },

@@ -9,7 +9,7 @@
 """
 from __future__ import annotations
 
-from stock_core import paths as _paths
+from stock_core import nyse, paths as _paths
 import hashlib
 import hmac
 import json
@@ -236,20 +236,28 @@ def _report_summary(report: dict) -> dict:
     }
 
 
-def _days_since(date_str: str | None) -> float | None:
+def _days_since(date_str: str | None, now: datetime | None = None) -> float | None:
     if not date_str:
         return None
     try:
         d = datetime.fromisoformat(date_str.replace("Z", "+00:00"))
         if d.tzinfo is None:
             d = d.replace(tzinfo=timezone.utc)
-        return (datetime.now(timezone.utc) - d).total_seconds() / 86400.0
+        return ((now or datetime.now(timezone.utc)) - d).total_seconds() / 86400.0
     except ValueError:
         return None
 
 
-def _artifact_freshness() -> dict:
-    """逐数据面板的实际新鲜度(直接读文件,不信报告自报)——看板①区与审计共用。"""
+# 每个美股交易日更新一次的面板。它们的日期不含时刻,按天算的话周五的数据到周一就「3 天没更新」,所以按交易日算
+SESSION_SOURCES = {"market_state", "screener", "rs_ranks", "stock_notes"}
+
+
+def _artifact_freshness(now: datetime | None = None) -> dict:
+    """逐数据面板的实际新鲜度(直接读文件,不信报告自报)——看板①区与审计共用。
+
+    SESSION_SOURCES 另给 sessions_behind:数据日期之后已经收盘的美股交易日个数,0 就是最新。
+    """
+    now = now or datetime.now(timezone.utc)
     out = {}
     def _put(key, path, *fields):
         d = load_json(os.path.join(FEED, path))
@@ -260,11 +268,13 @@ def _artifact_freshness() -> dict:
             d = d[-1] if d else {}
         val = next((d.get(f) for f in fields if isinstance(d, dict) and d.get(f)), None)
         out[key] = {"exists": True, "asof": val,
-                    "age_days": round(_days_since(str(val)), 2) if val else None}
+                    "age_days": round(_days_since(str(val), now), 2) if val else None}
+        if val and key in SESSION_SOURCES:
+            out[key]["sessions_behind"] = nyse.sessions_after(str(val)[:10], until=nyse.last_closed(now))
     _put("market_state", "market/state.json", "asof_data", "updated_at")
     _put("screener", "screener/latest.json", "date")
     _put("rs_ranks", "signals/rs-ranks.json", "date")
-    _put("stock_notes", "stock-notes/index.json", "updated_at")
+    _put("stock_notes", "stock-notes/index.json", "batch", "updated_at")   # batch:最近一轮解读的日期
     _put("intraday", "intraday/latest.json", "at")
     _put("market_history", "market/history.json", "at", "date")
     _put("funds_13f", "funds/situational-awareness.json", "filed")
