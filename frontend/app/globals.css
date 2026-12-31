@@ -470,6 +470,8 @@ th { color: var(--muted); font-weight: 500; }
 .chart-exit { position: fixed; top: 12px; right: 12px; z-index: 62; background: var(--panel); }
 .chart-legend-full { position: fixed; z-index: 61; top: 12px; left: 12px; max-width: calc(100vw - 190px); }
 
+/* 单元格里是整段文字的表:窄屏上照常折行,不套用数字表的 nowrap */
+.table-prose td { white-space: normal; }
 .link-chips { margin: 8px 2px; }
 .link-chips .badge { font-size: 12px; padding: 4px 10px; }
 
@@ -502,6 +504,7 @@ th { color: var(--muted); font-weight: 500; }
   .brand-compact { min-height: 44px; justify-content: center; }
   /* 胶囊样式的链接 */
   a.badge, .mover, .index-pill { display: inline-flex; align-items: center; min-height: 44px; }
+  a.badge { gap: 4px; } /* 变成 flex 后,文字与其中 <span> 之间的空格会被吃掉,用间距补上 */
   /* 文字样式的按钮、标题里的链接 */
   .linklike, h2 a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
   /* 卡片上的星标、提醒标签上的删除 */

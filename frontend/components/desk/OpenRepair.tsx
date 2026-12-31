@@ -1,44 +1,33 @@
 "use client";
-// 🌗 夜盘→开盘修复表(美股开盘后显示;Cycle8 结论的每日活体验证)。
+// 🌗 夜盘→开盘修复表(美股开盘后显示):盘前的隔夜跳空,开盘后收回了多少。
 import Link from "next/link";
 
-import type { OvernightDoc } from "@/lib/feed";
 import { useLang, useT } from "@/lib/i18n";
 import { nameOf } from "@/lib/markets";
+import type { RepairRow } from "@/lib/overnight";
 
-import { perpLocal, type Quotes } from "./helpers";
+const signed = (pct: number) => `${pct >= 0 ? "+" : ""}${pct.toFixed(1)}`;
 
-export default function OpenRepair({ ovn, quotes }: { ovn: OvernightDoc; quotes: Quotes }) {
+export default function OpenRepair({ rows }: { rows: RepairRow[] }) {
   const t = useT();
   const lang = useLang();
-  const rows2 = (ovn.perp_movers ?? [])
-    .filter((x) => x.kind === "stock" && Math.abs(x.chg24h) >= 4)
-    .map((x) => {
-      const local = perpLocal(x.symbol);
-      const q = quotes[local];
-      const open_ = q?.changePct ?? null;
-      const repair = open_ != null && x.chg24h !== 0 ? Math.max(0, Math.min(2, 1 - open_ / x.chg24h)) : null;
-      return { sym: x.symbol, local, nightPct: x.chg24h, openPct: open_, repair };
-    })
-    .filter((r) => r.openPct != null);
-  if (!rows2.length) return null;
   return (
     <div className="section mt-1">
       <h2>🌗 {t("desk.repair.title")}
         <span className="src ml-3">
-          {t("desk.repair.sub")}
+          {t("desk.repair.sub", { date: rows[0].prev_session.slice(5) })}
         </span>
       </h2>
       <div className="row gap-2 wrap">
-        {rows2.map((r) => (
-          <Link key={r.sym} href={`/symbol/?s=${encodeURIComponent(r.local)}`} className="badge text-sm"
+        {rows.map((r) => (
+          <Link key={r.symbol} href={`/symbol/?s=${encodeURIComponent(r.listing)}`} className="badge text-sm"
  style={{ padding: "5px 10px" }}>
-            {nameOf(r.local, lang)}
-            <span className="down"> {t("desk.repair.night", { pct: r.nightPct.toFixed(1) })}</span>
-            <span className={r.openPct! >= 0 ? "up" : "down"}> → {t("desk.repair.open", { pct: `${r.openPct! >= 0 ? "+" : ""}${r.openPct!.toFixed(1)}` })}</span>
-            {r.repair != null && r.nightPct < 0 && (
-              <span style={{ marginLeft: 4, color: r.repair >= 0.7 ? "var(--up)" : r.repair >= 0.3 ? "var(--warn)" : "var(--down)" }}>
-                {t("desk.repair.repaired", { pct: (r.repair * 100).toFixed(0) })}
+            {nameOf(r.listing, lang)}
+            <span className={r.gap_pct >= 0 ? "up" : "down"}> {t("desk.repair.night", { pct: signed(r.gap_pct) })}</span>
+            <span className={r.nowPct >= 0 ? "up" : "down"}> → {t("desk.repair.now", { pct: signed(r.nowPct) })}</span>
+            {r.gap_pct < 0 && (
+              <span className={`ml-1 ${r.repaired >= 0.7 ? "c-green" : r.repaired >= 0.3 ? "c-warn" : "c-red"}`}>
+                {r.repaired < 0 ? t("desk.repair.widened") : t("desk.repair.repaired", { pct: (r.repaired * 100).toFixed(0) })}
               </span>
             )}
           </Link>

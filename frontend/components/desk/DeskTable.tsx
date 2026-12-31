@@ -13,7 +13,7 @@ import { toggleWatchlist } from "@/lib/watchlist";
 
 import SortHeader from "@/components/ui/SortHeader";
 
-import { DOWN, MUT, TAG_STYLE, UP, fmt, nextSort, poolLabel, today, type NoteMap, type Quotes, type Row, type SortColumn, type SortKey } from "./helpers";
+import { DOWN, MUT, TAG_STYLE, UP, fmt, nextSort, poolLabel, type NoteMap, type Quotes, type Row, type SortColumn, type SortKey } from "./helpers";
 import type { RsHistDay } from "./useDeskFeeds";
 
 const ROW_LIMIT = 30;
@@ -26,7 +26,6 @@ interface Props {
   night: NightBoard;
   localWl: Set<string>;
   noteMap: NoteMap;
-  scrDate?: string;
   sort: SortKey;
   setSort: (s: SortKey) => void;
 }
@@ -70,14 +69,13 @@ function nightCell(nq: NightQuote | undefined, price: number | null | undefined,
   );
 }
 
-// AI 解读状态:✅ 当日 / 🕓 旧 / ❌ 缺。
-function noteCell(n: { date: string; stance: string } | undefined, scrDate: string | undefined, t: T): ReactNode {
-  if (!n) return <span className="down">❌</span>;
-  const fresh = n.date === today() || n.date === scrDate;
-  return <span className={fresh ? "up" : "muted"} title={n.date}>{fresh ? "✅" : "🕓"} {term(t, n.stance)}</span>;
+// AI 解读状态:✅ 最近一轮 / 🕓 旧 / ❌ 缺。
+function noteCell(n: { date: string; stance: string; current: boolean } | undefined, t: T): ReactNode {
+  if (!n) return <span className="c-red">❌</span>;
+  return <span className={n.current ? "c-green" : "muted"} title={n.date}>{n.current ? "✅" : "🕓"} {term(t, n.stance)}</span>;
 }
 
-export default function DeskTable({ view, quotes, rs, rsHist, night, localWl, noteMap, scrDate, sort, setSort }: Props) {
+export default function DeskTable({ view, quotes, rs, rsHist, night, localWl, noteMap, sort, setSort }: Props) {
   // 排序状态是 "列名 + 方向" 的组合键;拆出来交给表头显示
   const sortColumn: SortColumn | null = sort === "tag" ? null : (sort.replace(/(Asc|Desc)$/, "") as SortColumn);
   const sortDir = sort.endsWith("Asc") ? "asc" : "desc";
@@ -139,7 +137,7 @@ export default function DeskTable({ view, quotes, rs, rsHist, night, localWl, no
                   {lt ? <span className="ml-1 text-xs c-warn">{term(t, lt)}</span> : null}
                 </td>
                 {showNight && nightCell(night.map[r.symbol], q?.price, t)}
-                <td>{noteCell(noteMap.get(r.symbol), scrDate, t)}</td>
+                <td>{noteCell(noteMap.get(r.symbol), t)}</td>
               </tr>
             );
           })}

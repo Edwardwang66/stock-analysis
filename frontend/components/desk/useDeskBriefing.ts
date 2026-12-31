@@ -2,12 +2,13 @@
 // 📌 今日要点(纯前端聚合现有 feed)。
 import { useMemo } from "react";
 
-import type { EventHeatDoc, OvernightDoc, RsTable } from "@/lib/feed";
+import type { ChanActiveDoc, EventHeatDoc, OvernightDoc, RsTable } from "@/lib/feed";
 import { useLang, useT } from "@/lib/i18n";
 import { nameOf } from "@/lib/markets";
+import { gapMovers } from "@/lib/overnight";
 
-import { chanLabel, isClosed, perpLocal, today, type Quotes, type Row } from "./helpers";
-import type { ChanActive, ScreenerDay } from "./useDeskFeeds";
+import { briefMark, chanLabel, isClosed, rankChan, today, type Quotes, type Row } from "./helpers";
+import type { Brief, ScreenerDay } from "./useDeskFeeds";
 
 export interface BriefItem { icon: string; text: string; href?: string }
 
@@ -16,18 +17,18 @@ export interface BriefingInput {
   wl: string[];
   rows: Row[];
   quotes: Quotes;
-  chanA: ChanActive[];
+  chan: ChanActiveDoc | null;
   scrHist: ScreenerDay[];
   heat: EventHeatDoc | null;
   rs: RsTable | null;
-  mdPre: string | null;
-  mdClose: string | null;
+  mdPre: Brief | null;
+  mdClose: Brief | null;
 }
 
 export function useDeskBriefing(input: BriefingInput): BriefItem[] {
   const t = useT();
   const lang = useLang();
-  const { ovn, wl, rows, quotes, chanA, scrHist, heat, rs, mdPre, mdClose } = input;
+  const { ovn, wl, rows, quotes, chan, scrHist, heat, rs, mdPre, mdClose } = input;
   return useMemo(() => {
     const out: BriefItem[] = [];
     // 1) 宏观:期货 + 亚洲最大异动
@@ -39,12 +40,11 @@ export function useDeskBriefing(input: BriefingInput): BriefItem[] {
       const parts = [f && t("desk.briefing.futures", { list: f }), asiaText].filter(Boolean);
       if (parts.length) out.push({ icon: "🌐", text: parts.join(" · ") });
     }
-    // 2) 夜盘预警:perp_movers ∩ 自选池
-    const wlCodes = new Set(wl.filter((x) => x.startsWith("US:")).map((x) => x.slice(3)).concat(wl.includes("KR:000660") ? ["SKHX"] : []));
-    const pm = (ovn?.perp_movers ?? []).filter((x) => wlCodes.has(x.symbol)).slice(0, 4);
+    // 2) 隔夜跳空 ∩ 自选池:永续相对正股上一收盘,只看当天的要素包
+    const pm = ovn?.date === today() ? gapMovers(ovn).filter((x) => wl.includes(x.listing)).slice(0, 4) : [];
     if (pm.length) {
-      const list = pm.map((x) => `${nameOf(perpLocal(x.symbol), lang)} ${x.chg24h >= 0 ? "+" : ""}${x.chg24h}%`).join(" · ");
-      out.push({ icon: "🌙", text: t("desk.briefing.nightMovers", { list }) });
+      const list = pm.map((x) => `${nameOf(x.listing, lang)} ${x.gap_pct >= 0 ? "+" : ""}${x.gap_pct.toFixed(1)}%`).join(" · ");
+      out.push({ icon: "🌙", text: t("desk.briefing.nightMovers", { date: pm[0].prev_session.slice(5), list }) });
     }
     // 2.5) 盘中自选大动(任意市场 |当日|≥4%)
     const big = rows.filter((r) => r.tags.includes("watch"))
@@ -56,11 +56,11 @@ export function useDeskBriefing(input: BriefingInput): BriefItem[] {
       const list = big.map((x) => `${nameOf(x.r.symbol, lang)} ${x.pc >= 0 ? "+" : ""}${x.pc.toFixed(1)}%`).join(" · ");
       out.push({ icon: "⚡", text: t("desk.briefing.bigMovers", { list }) });
     }
-    // 3) 缠论信号 ∩ 自选池
-    const ca = chanA.filter((a) => wlCodes.has(a.symbol)).slice(0, 5);
+    // 3) 缠论信号 ∩ 自选池:列最近的 5 个,并给出总数
+    const ca = rankChan(chan?.signals ?? [], wl).filter((a) => wl.includes(a.symbol));
     if (ca.length) {
-      const list = ca.map((a) => `${nameOf(`US:${a.symbol}`, lang)} ${chanLabel(t, a.kind)}`).join(" · ");
-      out.push({ icon: "☯", text: t("desk.briefing.chanSignals", { list }), href: "/tracker/" });
+      const list = ca.slice(0, 5).map((a) => `${nameOf(a.symbol, lang)} ${chanLabel(t, a.kind)} ${a.signal_date.slice(5)}`).join(" · ");
+      out.push({ icon: "☯", text: t("desk.briefing.chanSignals", { n: ca.length, list }), href: "/tracker/" });
     }
     // 4) 选股名单变动(今日 vs 上一交易日)
     if (scrHist.length >= 2) {
@@ -93,12 +93,11 @@ export function useDeskBriefing(input: BriefingInput): BriefItem[] {
       out.push({ icon: "🔥", text: t(key, { name: nameOf(h0.symbol, lang), n: h0.total }) });
     }
     // 6) 盘前简报的模型解读标题(只有数据部分时不显示)
-    const headline = mdPre?.split("\n").find((x) => x.startsWith("## ") && /[:：]/.test(x));
+    const headline = mdPre?.text.split("\n").find((x) => x.startsWith("## ") && /[:：]/.test(x));
     const gist = headline?.replace(/^##\s*[^:：]*[:：]\s*/, "").trim().slice(0, 120);
-    if (gist) out.push({ icon: "🌅", text: t("desk.briefing.preView", { gist }), href: "/reports/" });
-    // 7) 当日简报状态
-    const mark = (md: string | null) => (md ? "✅" : "⏳");
-    out.push({ icon: "🤖", text: t("desk.briefing.reports", { pre: mark(mdPre), close: mark(mdClose) }), href: "/reports/" });
+    if (mdPre && gist) out.push({ icon: "🌅", text: t("desk.briefing.preView", { date: mdPre.date.slice(5), gist }), href: "/reports/" });
+    // 7) 简报状态
+    out.push({ icon: "🤖", text: t("desk.briefing.reports", { pre: briefMark(mdPre), close: briefMark(mdClose) }), href: "/reports/" });
     return out;
-  }, [ovn, wl, rows, quotes, chanA, scrHist, heat, rs, mdPre, mdClose, lang, t]);
+  }, [ovn, wl, rows, quotes, chan, scrHist, heat, rs, mdPre, mdClose, lang, t]);
 }
