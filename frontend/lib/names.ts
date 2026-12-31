@@ -53,6 +53,7 @@ export const NAME_DB: Record<string, Pair> = {
   "US:NBIS": ["Nebius", "Nebius"], "US:SHAZ": ["SharonAI", "SharonAI"], "US:FRMI": ["Fermi", "Fermi"],
   "US:WYFI": ["WhiteFiber", "WhiteFiber"], "US:SPCX": ["SpaceX", "SpaceX"],
   "US:DRAM": ["存储ETF DRAM", "Memory ETF DRAM"], "US:EWY": ["韩国ETF EWY", "Korea ETF EWY"],
+  "US:ANT": ["Anthropic", "Anthropic"], "US:SOXL": ["半导体3x多", "SOXL 3x Semis"], "US:KORU": ["韩国3x多", "KORU 3x Korea"],
   "US:SNDK": ["闪迪", "Sandisk"], "US:INFY": ["印孚瑟斯", "Infosys"],
   "US:MARPS": ["Marine石油信托", "Marine Petroleum Tr"], "US:IMPP": ["Imperial石油", "Imperial Petroleum"],
   "US:MMATQ": ["Meta Materials", "Meta Materials"], "US:NESR": ["NESR能源服务", "NESR"],

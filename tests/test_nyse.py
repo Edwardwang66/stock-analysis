@@ -1,9 +1,11 @@
 """美股交易日历:与真实休市日核对,并覆盖周末顺延、提前收盘与跨年。"""
+import json
 from datetime import date, datetime, timedelta, timezone
 
 import pytest
 
 from stock_core import nyse
+from tests.fixtures.parity import make_nyse
 
 # SPY 日线里 2020-01-01 至 2026-12-30 没有成交的工作日
 CLOSED = """2020-01-01 2020-01-20 2020-02-17 2020-04-10 2020-05-25 2020-07-03 2020-09-07 2020-11-26 2020-12-25
@@ -54,3 +56,8 @@ def test_last_closed(now, session):
 def test_early_closes():
     year = [(date(2026, 1, 1) + timedelta(days=i)).isoformat() for i in range(365)]
     assert [d for d in year if nyse.is_early_close(d)] == ["2026-11-27", "2026-12-24"]   # 7 月 3 日当年全天休市
+
+
+def test_shared_calendar_is_up_to_date():
+    """前端(frontend/lib/nyse.ts)按同一份样例比对;改了规则却没有重新生成,这里先失败。"""
+    assert json.loads(make_nyse.PATH.read_text(encoding="utf-8")) == make_nyse.calendar()

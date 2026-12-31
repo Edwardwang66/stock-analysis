@@ -4,6 +4,7 @@ import { useMemo } from "react";
 
 import Chart from "@/components/Chart";
 import SignalRadar from "@/components/SignalRadar";
+import { yearBars } from "@/lib/analysis";
 import type { Bar } from "@/lib/datasource";
 import { useLang, useT } from "@/lib/i18n";
 import { LOCAL_SYMBOLS, nameOf } from "@/lib/markets";
@@ -32,6 +33,7 @@ export default function ChartSection(props: Props) {
   const lang = useLang();
   const t = useT();
   const levels = useMemo(() => pivotLevels(bars, interval, t), [bars, interval, t]);
+  const yearStart = yearBars(bars, { interval, range })?.bars[0].time ?? null;
 
   return (
     <div className="section anchor mt-3" id="chart">
@@ -58,9 +60,9 @@ export default function ChartSection(props: Props) {
       {compareErr && <p className="src down">{compareErr.message || t("symbol.error.compare")}</p>}
       {loading ? <LoadingState rows={6} /> : (
         <>
-          <Chart bars={bars} levels={levels}
+          <Chart bars={bars} levels={levels} yearStart={yearStart}
             compare={compareBars.length ? { name: nameOf(compareSym, lang), bars: compareBars } : null} />
-          <SignalRadar symbol={symbol} bars={bars} />
+          <SignalRadar symbol={symbol} bars={bars} yearStart={yearStart} />
         </>
       )}
     </div>

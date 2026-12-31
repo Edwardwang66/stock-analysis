@@ -15,7 +15,8 @@ const UP = "var(--up)", DOWN = "var(--down)", WARN = "var(--warn)", MUT = "var(-
 
 interface Chip { label: string; tone: "up" | "down" | "warn" | "mut"; title: string; vote: -1 | 0 | 1 }
 
-export default function SignalRadar({ symbol, bars }: { symbol: string; bars: Bar[] }) {
+/** yearStart 是最近 52 周第一根 K 线的时间;取来的数据盖不住一年时为空。 */
+export default function SignalRadar({ symbol, bars, yearStart }: { symbol: string; bars: Bar[]; yearStart: number | null }) {
   const [rs, setRs] = useState<RsTable | null>(null);
   useEffect(() => { getRsRanks().then(setRs).catch(() => {}); }, []);
   const night = useNightQuotes();
@@ -85,12 +86,11 @@ export default function SignalRadar({ symbol, bars }: { symbol: string; bars: Ba
       const up2 = (sq.mom[n1] ?? 0) >= 0;
       out.push({ label: t("widgets.radar.sqzFired", { arrow: up2 ? "↑" : "↓" }), tone: up2 ? "up" : "down", title: t("widgets.radar.sqzFiredTip"), vote: up2 ? 1 : -1 });
     }
-    // 6) AVWAP(52周低锚)
-    const lb = Math.min(bars.length, 252);
-    const seg = bars.slice(-lb);
+    // 6) AVWAP(52周低锚;数据盖不住一年就找不到这个低点,不显示)
+    const seg = yearStart == null ? [] : bars.filter((b) => b.time >= yearStart);
     let loI = 0;
     seg.forEach((b, i) => { if (b.low < seg[loI].low) loI = i; });
-    const av = anchoredVwap(bars, bars.length - lb + loI);
+    const av = anchoredVwap(seg, loI);
     const a = av[av.length - 1];
     if (a != null) {
       out.push({ label: t(price >= a ? "widgets.radar.avwapAbove" : "widgets.radar.avwapBelow"), tone: price >= a ? "up" : "down",
@@ -111,7 +111,7 @@ export default function SignalRadar({ symbol, bars }: { symbol: string; bars: Ba
                  title: t("widgets.radar.nightTip"), vote: 0 });
     }
     return out;
-  }, [bars, rs, night, symbol, lang, t]);
+  }, [bars, yearStart, rs, night, symbol, lang, t]);
 
   if (!chips.length) return null;
   const bulls = chips.filter((c) => c.vote > 0).length;

@@ -67,9 +67,9 @@ const desk = {
     sub: "Hyperliquid perps · round-the-clock pricing · measured on 6 pairs (prior close to pre-market vs the opening gap): average corr 0.965, direction right 84–96%, 91% on average · {ago}",
     oil: "Crude oil", silver: "Silver", gold: "Gold",
     sp500: "S&P perp", xyz100: "Nasdaq 100 perp", h24: "24h",
-    colPerp: "Stock perp", colPrice: "24/7 price", colVsStock: "vs stock",
+    colPerp: "Stock perp", colPrice: "24/7 price", colVsStock: "vs last close",
     colFunding: "Funding (APR)", fundingDefault: "default", colVol: "24h vol",
-    gapTitle: "Perp price vs latest stock price. With the market closed this is the implied gap; near 0 during the session is normal.",
+    gapTitle: "Perp mark against the stock's last close: the implied gap.",
     footer: "These keep ticking while the US market is closed (on-chain perps trade 24/7); after the open, the stock price is the reference. Funding above the default (about 5.5% APR) = longs pay extra (crowded long), below it = leaning short, negative = shorts pay. Not investment advice.",
   },
   preipo: {

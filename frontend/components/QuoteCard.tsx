@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { type Quote } from "@/lib/datasource";
+import { lastTradedOn, type Quote } from "@/lib/datasource";
 import { term, useLang, useT } from "@/lib/i18n";
 import { cnLimitTag, marketOf, nameOf } from "@/lib/markets";
 import { nightGap, useNightQuotes } from "@/lib/nightquotes";
@@ -32,6 +32,7 @@ export default function QuoteCard({
   const q = quote;
   const isCrypto = marketOf(symbol) === "CRYPTO";
   const dir = q && q.changePct != null ? (q.changePct >= 0 ? "up" : "down") : "muted";
+  const lastTraded = q && lastTradedOn(q);
   const [starred, setStarred] = useState(false);
   // 价格跳动闪烁:比上一次渲染高→绿闪,低→红闪
   const prevPrice = useRef<number | null>(null);
@@ -79,6 +80,7 @@ export default function QuoteCard({
               {q.changePct != null ? `${q.changePct >= 0 ? "+" : ""}${q.changePct.toFixed(2)}%` : "—"}
               {q.changePct != null && <span className="muted text-xs">{isCrypto ? " 24h" : ` ${t("widgets.quote.today")}`}</span>}
               <span className="muted"> {q.currency}</span>
+              {lastTraded && <span className="c-warn"> · {t("analysis.marketStatus.lastTraded", { date: lastTraded.slice(5) })}</span>}
             </div>
             {(q.high != null || q.low != null) && (
               <div className="src mt-1">

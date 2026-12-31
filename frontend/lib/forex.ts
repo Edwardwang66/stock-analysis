@@ -24,9 +24,9 @@ export const marketCurrency = (symbol: string): string => MARKET_CURRENCY[symbol
 
 /** 1 单位该币种折多少美元(fx 以 USD 为基准);不知道币种或没有汇率时返回 null。
  *  英股报价的单位是便士(GBp),100 便士 = 1 英镑;USDT 视为 ≈1 美元。 */
-export function usdPer(fx: Forex, currency: string): number | null {
+export function usdPer(fx: Forex | null, currency: string): number | null {
   if (currency === "USD" || currency === "USDT") return 1;
-  const rate = fx.rates[currency === "GBp" ? "GBP" : currency];
+  const rate = fx?.rates[currency === "GBp" ? "GBP" : currency];
   if (!rate) return null;
   return currency === "GBp" ? 1 / rate / 100 : 1 / rate;
 }

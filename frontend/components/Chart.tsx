@@ -42,8 +42,11 @@ export default function Chart({
   bars,
   compare = null,
   levels = null,
+  yearStart = null,
 }: {
   bars: Bar[];
+  /** 最近 52 周第一根 K 线的时间;为空(数据盖不住一年)时 AVWAP 的锚点在全部 K 线里找 */
+  yearStart?: number | null;
   /** 对比叠加:右轴切百分比模式,两边都按首值归一(TradingView 同款体验) */
   compare?: { name: string; bars: Bar[] } | null;
   /** 支撑压力水平线组(如 周Pivot),由「支撑压力」开关控制显示 */
@@ -123,9 +126,8 @@ export default function Chart({
 
     // 锚定 VWAP:52周低点锚(青)+ 52周高点锚(紫);机构成本线
     if (showAv && !compare && bars.length >= 30) {
-      const lookback = Math.min(bars.length, 252);
-      const seg = bars.slice(-lookback);
-      const off = bars.length - lookback;
+      const seg = yearStart == null ? bars : bars.filter((b) => b.time >= yearStart);
+      const off = bars.length - seg.length;
       let loI = 0, hiI = 0;
       seg.forEach((b, i) => {
         if (b.low < seg[loI].low) loI = i;
@@ -292,22 +294,23 @@ export default function Chart({
 
     // 十字光标 tooltip:日期 + OHLC + 涨跌% + 量
     const volByTime = new Map(bars.map((b) => [b.time, b.volume]));
+    const baseByTime = new Map(bars.map((b, i) => [b.time, bars[i - 1]?.close ?? b.open]));
+    const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 2 });
     const L = {
       open: t("widgets.chart.legend.open"), high: t("widgets.chart.legend.high"), low: t("widgets.chart.legend.low"),
       close: t("widgets.chart.legend.close"), volume: t("widgets.chart.legend.volume"),
     };
     // 日线与更长周期只写日期:免费源给的时间是开盘时刻,没有意义
-    const daily = (bars[bars.length - 1].time - bars[0].time) / (bars.length - 1) > 20 * 3600;
+    const daily = bars.length < 2 || (bars[bars.length - 1].time - bars[0].time) / (bars.length - 1) > 20 * 3600;
     const renderLegend = (b: { time: number; open: number; high: number; low: number; close: number }) => {
       if (!legendRef.current) return;
-      const chg = ((b.close - b.open) / b.open) * 100;
-      const cls = b.close >= b.open ? "up" : "down";
-      const v = volByTime.get(b.time) ?? 0;
+      const chg = (b.close / (baseByTime.get(b.time) ?? b.open) - 1) * 100; // 相对上一根收盘
+      const cls = chg >= 0 ? "up" : "down";
       const price = (n: number) => n.toFixed(priceDecimals(b.close));
       legendRef.current.innerHTML =
         `<b>${fmtDate(b.time, daily)}</b> &nbsp; ${L.open} ${price(b.open)} ${L.high} ${price(b.high)} ${L.low} ${price(b.low)} ` +
         `<span class="${cls}">${L.close} ${price(b.close)} (${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%)</span> ` +
-        `&nbsp; ${L.volume} ${v >= 1e6 ? (v / 1e6).toFixed(2) + "M" : v.toFixed(0)}`;
+        `&nbsp; ${L.volume} ${compact.format(volByTime.get(b.time) ?? 0)}`;
     };
     const lastBar = bars[bars.length - 1];
     renderLegend(lastBar);
@@ -319,7 +322,7 @@ export default function Chart({
 
     chart.timeScale().fitContent();
     return () => { chart.remove(); chartRef.current = null; };
-  }, [bars, showChan, showTd, showSt, showLv, showAv, showSq, showFib, showIchi, showVsa, full, levels, compare, t, theme, updown]);
+  }, [bars, showChan, showTd, showSt, showLv, showAv, showSq, showFib, showIchi, showVsa, full, levels, compare, yearStart, t, theme, updown]);
 
 
   return (

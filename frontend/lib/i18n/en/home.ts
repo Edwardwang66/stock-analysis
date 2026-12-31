@@ -63,7 +63,7 @@ const home = {
     count: "{n} symbols",
     showAll: "Show all {n}",
     collapse: "Show fewer",
-    status: "Market status: {status} (local estimate, holidays not included)",
+    status: "Market status: {status} (estimated from trading hours, the US holiday calendar and the latest trades)",
     noData: "No data right now",
     stillNoData: "Still no data, try again later",
   },

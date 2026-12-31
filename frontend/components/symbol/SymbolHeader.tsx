@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { Icon } from "@/components/shell/icons";
 import { canGoBack } from "@/lib/navHistory";
 
-import type { Quote } from "@/lib/datasource";
+import { lastTradedOn, type Quote } from "@/lib/datasource";
 import { useLang, useT } from "@/lib/i18n";
 import { nameOf } from "@/lib/markets";
 import { marketStatus } from "@/lib/marketstatus";
@@ -40,6 +40,7 @@ export default function SymbolHeader({ symbol, quote }: { symbol: string; quote:
 
   const crypto = symbol.startsWith("CRYPTO:");
   const dir = quote && quote.changePct != null ? (quote.changePct >= 0 ? "up" : "down") : "muted";
+  const lastTraded = quote && lastTradedOn(quote);
 
   // 从哪来回哪去:站内点进来的就后退(上一页的筛选和滚动位置都在),直接打开链接进来的回首页
   const back = () => {
@@ -75,6 +76,7 @@ export default function SymbolHeader({ symbol, quote }: { symbol: string; quote:
         <NightBadge symbol={symbol} lastClose={quote?.price ?? null} />
         {quote && (
           <>
+            {lastTraded && <span className="badge c-warn">{t("analysis.marketStatus.lastTraded", { date: lastTraded.slice(5) })}</span>}
             <span className="muted">
               {t(crypto ? "symbol.header.h24Range" : "symbol.header.dayRange", { high: fmtPrice(quote.high), low: fmtPrice(quote.low) })}
               {!crypto && quote.change != null && quote.price != null && ` · ${t("symbol.header.prevClose", { price: fmtPrice(quote.price - quote.change) })}`}

@@ -51,7 +51,8 @@
     "chartPreviousClose": 358.54,
     "regularMarketDayHigh": 343.18,
     "regularMarketDayLow": 338.12,
-    "currency": "USD"
+    "currency": "USD",
+    "exchangeTimezoneName": "America/New_York"
    },
    "timestamp": [
     1798122600,
@@ -227,15 +228,19 @@
   }
  },
  {
-  "name": "上一交易日收盘缺失:不拿更早的收盘顶替",
+  "name": "上一根日线没有收盘价:另取 1 天窗口的昨收",
   "chart": {
    "meta": {
-    "symbol": "GAP",
+    "symbol": "OKTA",
     "instrumentType": "EQUITY",
     "gmtoffset": -18000,
+    "exchangeTimezoneName": "America/New_York",
     "regularMarketTime": 1798664400,
-    "regularMarketPrice": 12,
-    "chartPreviousClose": 10
+    "regularMarketPrice": 254.05,
+    "chartPreviousClose": 207.46,
+    "regularMarketDayHigh": 264.0,
+    "regularMarketDayLow": 247.99,
+    "currency": "USD"
    },
    "timestamp": [
     1798468200,
@@ -246,19 +251,243 @@
     "quote": [
      {
       "close": [
-       9,
+       230.97000122070312,
        null,
-       12
+       254.0500030517578
+      ]
+     }
+    ]
+   }
+  },
+  "day": {
+   "meta": {
+    "symbol": "OKTA",
+    "instrumentType": "EQUITY",
+    "gmtoffset": -18000,
+    "exchangeTimezoneName": "America/New_York",
+    "regularMarketTime": 1798664400,
+    "regularMarketPrice": 254.05,
+    "chartPreviousClose": 242.5
+   }
+  },
+  "expected": {
+   "price": 254.05,
+   "prev_close": 242.5,
+   "pct": 4.762886597938154,
+   "session": "2026-12-30"
+  }
+ },
+ {
+  "name": "上一根日线整根缺失:另取昨收,不算成两天的涨跌",
+  "chart": {
+   "meta": {
+    "symbol": "OKTA",
+    "instrumentType": "EQUITY",
+    "gmtoffset": -18000,
+    "exchangeTimezoneName": "America/New_York",
+    "regularMarketTime": 1798664400,
+    "regularMarketPrice": 254.05,
+    "chartPreviousClose": 207.46,
+    "regularMarketDayHigh": 264.0,
+    "regularMarketDayLow": 247.99,
+    "currency": "USD"
+   },
+   "timestamp": [
+    1798468200,
+    1798641000
+   ],
+   "indicators": {
+    "quote": [
+     {
+      "close": [
+       230.97000122070312,
+       254.0500030517578
+      ]
+     }
+    ]
+   }
+  },
+  "day": {
+   "meta": {
+    "symbol": "OKTA",
+    "instrumentType": "EQUITY",
+    "gmtoffset": -18000,
+    "exchangeTimezoneName": "America/New_York",
+    "regularMarketTime": 1798664400,
+    "regularMarketPrice": 254.05,
+    "chartPreviousClose": 242.5
+   }
+  },
+  "expected": {
+   "price": 254.05,
+   "prev_close": 242.5,
+   "pct": 4.762886597938154,
+   "session": "2026-12-30"
+  }
+ },
+ {
+  "name": "另取失败:没有基准,不拿更早的收盘顶替",
+  "chart": {
+   "meta": {
+    "symbol": "OKTA",
+    "instrumentType": "EQUITY",
+    "gmtoffset": -18000,
+    "exchangeTimezoneName": "America/New_York",
+    "regularMarketTime": 1798664400,
+    "regularMarketPrice": 254.05,
+    "chartPreviousClose": 207.46,
+    "regularMarketDayHigh": 264.0,
+    "regularMarketDayLow": 247.99,
+    "currency": "USD"
+   },
+   "timestamp": [
+    1798468200,
+    1798554600,
+    1798641000
+   ],
+   "indicators": {
+    "quote": [
+     {
+      "close": [
+       230.97000122070312,
+       null,
+       254.0500030517578
+      ]
+     }
+    ]
+   }
+  },
+  "day": null,
+  "expected": {
+   "price": 254.05,
+   "prev_close": null,
+   "pct": null,
+   "session": "2026-12-30"
+  }
+ },
+ {
+  "name": "另取时已经换了交易日:昨收对不上,不用",
+  "chart": {
+   "meta": {
+    "symbol": "OKTA",
+    "instrumentType": "EQUITY",
+    "gmtoffset": -18000,
+    "exchangeTimezoneName": "America/New_York",
+    "regularMarketTime": 1798664400,
+    "regularMarketPrice": 254.05,
+    "chartPreviousClose": 207.46,
+    "regularMarketDayHigh": 264.0,
+    "regularMarketDayLow": 247.99,
+    "currency": "USD"
+   },
+   "timestamp": [
+    1798468200,
+    1798554600,
+    1798641000
+   ],
+   "indicators": {
+    "quote": [
+     {
+      "close": [
+       230.97000122070312,
+       null,
+       254.0500030517578
+      ]
+     }
+    ]
+   }
+  },
+  "day": {
+   "meta": {
+    "symbol": "OKTA",
+    "instrumentType": "EQUITY",
+    "gmtoffset": -18000,
+    "exchangeTimezoneName": "America/New_York",
+    "regularMarketTime": 1798727460,
+    "regularMarketPrice": 254.05,
+    "chartPreviousClose": 254.05
+   }
+  },
+  "expected": {
+   "price": 254.05,
+   "prev_close": null,
+   "pct": null,
+   "session": "2026-12-30"
+  }
+ },
+ {
+  "name": "长周末后的第一天:上一根隔了几天也是上一交易日,不另取",
+  "chart": {
+   "meta": {
+    "symbol": "OKTA",
+    "instrumentType": "EQUITY",
+    "gmtoffset": -18000,
+    "exchangeTimezoneName": "America/New_York",
+    "regularMarketTime": 1798491600,
+    "regularMarketPrice": 230.97,
+    "chartPreviousClose": 225.95,
+    "regularMarketDayHigh": 233.5,
+    "regularMarketDayLow": 229.1,
+    "currency": "USD"
+   },
+   "timestamp": [
+    1798036200,
+    1798122600,
+    1798468200
+   ],
+   "indicators": {
+    "quote": [
+     {
+      "close": [
+       231.07000732421875,
+       230.47000122070312,
+       230.97000122070312
       ]
      }
     ]
    }
   },
   "expected": {
-   "price": 12,
+   "price": 230.97,
+   "prev_close": 230.47000122070312,
+   "pct": 0.21694744506814967,
+   "session": "2026-12-28"
+  }
+ },
+ {
+  "name": "指数的上一根收盘缺失:照旧没有基准,不另取",
+  "chart": {
+   "meta": {
+    "symbol": "^HSI",
+    "instrumentType": "INDEX",
+    "gmtoffset": 28800,
+    "regularMarketTime": 1798690132,
+    "regularMarketPrice": 22773.48,
+    "chartPreviousClose": 22902.43,
+    "currency": "HKD"
+   },
+   "timestamp": [
+    1798507800,
+    1798594200,
+    1798680600
+   ],
+   "indicators": {
+    "quote": [
+     {
+      "close": [
+       22496.08984375,
+       null,
+       22773.48046875
+      ]
+     }
+    ]
+   }
+  },
+  "expected": {
+   "price": 22773.48,
    "prev_close": null,
    "pct": null,
-   "session": "2026-12-30"
+   "session": "2026-12-31"
   }
  },
  {

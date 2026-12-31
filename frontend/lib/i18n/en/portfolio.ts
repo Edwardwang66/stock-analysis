@@ -15,7 +15,7 @@ const portfolio = {
   },
   allocation: {
     title: "Allocation",
-    caption: "By market value · currencies not converted",
+    caption: "By market value, in USD",
   },
   holdings: {
     title: "Holdings",

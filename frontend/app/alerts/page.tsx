@@ -78,9 +78,10 @@ export default function AlertsPage() {
 
   const row = (a: PriceAlert) => {
     const q = quotes[a.symbol];
-    const nq = night.map[a.symbol];
+    const nq = night.usClosed ? night.map[a.symbol] : undefined;
     const cur = q?.price ?? null;
-    const dist = cur ? ((a.target / cur - 1) * 100) : null;
+    const checked = nq?.mark ?? cur;   // 闭市时有夜盘价的按夜盘价检查
+    const dist = checked ? ((a.target / checked - 1) * 100) : null;
     return (
       <tr key={a.id}>
         <td><Link href={`/symbol/?s=${encodeURIComponent(a.symbol)}`} className="c-accent">{nameOf(a.symbol, lang)}</Link>
@@ -94,7 +95,7 @@ export default function AlertsPage() {
         <td className="muted text-sm">
           {a.triggeredAt
             ? t("alerts.list.fired", { price: String(a.triggeredPrice), time: fmtDateTime(a.triggeredAt, tz) })
-            : t("alerts.list.watching")}
+            : t(nq ? "alerts.list.watchingNight" : "alerts.list.watching")}
         </td>
         <td><button type="button" className="linklike c-red" onClick={() => remove(a)}
           aria-label={`${t("alerts.list.remove")} ${a.symbol} ${a.target}`}>{t("alerts.list.remove")}</button></td>

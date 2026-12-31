@@ -48,6 +48,15 @@ export function updateHolding(id: string, patch: Partial<Pick<Holding, "qty" | "
   write(read().map((h) => (h.id === id ? { ...h, ...patch } : h)));
 }
 
+/** 持仓占比(0–1,从大到小):折成美元再比。还没报价的不算;有报价却折算不了的只要有一笔就返回 null,不给残缺的占比。 */
+export function allocation<R extends { currency: string; mv: number | null }>(rows: R[], fx: Forex | null): { row: R; share: number }[] | null {
+  const priced = rows.filter((r) => r.mv);
+  const usd = priced.map((r) => (r.mv as number) * (usdPer(fx, r.currency) ?? NaN));
+  const total = usd.reduce((a, b) => a + b, 0);
+  if (Number.isNaN(total)) return null;
+  return priced.map((row, i) => ({ row, share: usd[i] / total })).sort((a, b) => b.share - a.share);
+}
+
 /** 折成美元的合计。没有报价、不知道币种或没有汇率的算不进去,放在 excluded 里由界面写明。 */
 export function usdTotal<R extends { currency: string; mv: number | null; costTotal: number }>(rows: R[], fx: Forex) {
   let mv = 0, cost = 0;

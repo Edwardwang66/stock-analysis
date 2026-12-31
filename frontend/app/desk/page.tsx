@@ -100,7 +100,7 @@ export default function DeskPage() {
           </div>
           {(hasNight || repairs.length > 0) && (
             <div id="overnight" className="anchor">
-              {hasNight && hl && <NightProxy hl={hl} quotes={quotes} pipo={pipo} nowTick={nowTick} />}
+              {hasNight && hl && <NightProxy hl={hl} closed={night.usClosed} pipo={pipo} nowTick={nowTick} />}
               {repairs.length > 0 && <OpenRepair rows={repairs} />}
             </div>
           )}

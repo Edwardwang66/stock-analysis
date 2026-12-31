@@ -8,12 +8,26 @@ import pytest
 from stock_core import yahoo
 from stock_core.jobs import market_snapshot
 
-CASES = json.loads((pathlib.Path(__file__).parent / "fixtures" / "parity" / "yahoo-quotes.json").read_text(encoding="utf-8"))
+PARITY = pathlib.Path(__file__).parent / "fixtures" / "parity"
+CASES = json.loads((PARITY / "yahoo-quotes.json").read_text(encoding="utf-8"))
+BAR_CASES = json.loads((PARITY / "yahoo-bars.json").read_text(encoding="utf-8"))
 
 
 @pytest.mark.parametrize("case", CASES, ids=lambda c: c["name"])
-def test_quote_uses_the_previous_session_close(case):
-    quote, expected = yahoo.parse_quote(case["chart"]), case["expected"]
+def test_quote_uses_the_previous_session_close(case, monkeypatch):
+    """样例里的 day 是 1 天窗口的应答(null 表示请求失败);没有这一项的样例不许请求第二次。"""
+    asked = []
+
+    def fetch_chart(code, range_="1mo", timeout=15):
+        asked.append(range_)
+        if range_ == "1mo":
+            return case["chart"]
+        if not case["day"]:
+            raise OSError("timeout")
+        return case["day"]
+    monkeypatch.setattr(yahoo, "fetch_chart", fetch_chart)
+    quote, expected = yahoo.fetch_quote("X"), case["expected"]
+    assert asked == (["1mo", "1d"] if "day" in case else ["1mo"])
     if expected is None:
         assert quote is None
         return
@@ -68,6 +82,12 @@ def at_utc(ts):
 
 
 CLOSE_30 = OPEN + 2 * DAY + int(6.5 * HOUR)        # 2026-12-30 21:00 UTC
+
+
+@pytest.mark.parametrize("case", BAR_CASES, ids=lambda c: c["name"])
+def test_daily_bars_match_the_shared_cases(case):
+    """样例与前端共用(frontend/scripts/tests/lib/yahoo-bars.test.mjs)。"""
+    assert yahoo.daily_bars(case["chart"], at_utc(case["now"])) == case["expected"]
 
 
 def test_daily_bars_fill_an_empty_close_from_the_session_quote():

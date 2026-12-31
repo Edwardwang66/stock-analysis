@@ -40,11 +40,21 @@
 4. 加密标的直连 Binance；其余经公共 CORS 代理访问 Yahoo。
 5. 单个标的请求抛错时，才使用不超过 10 分钟的旧报价。
 
+除加密外，每条报价都带所属交易日 `session`（交易所当地日期）；Edge 与直连的报价还带最后成交时刻 `at`。涨跌以日线里上一交易日的收盘为基准；股票与 ETF 的那根日线没有收盘价或整根缺失时，另取一次 `range=1d` 的 `chartPreviousClose`。这套规则与 `stock_core/yahoo.py` 的 `fetch_quote` 相同，共用样例 `tests/fixtures/parity/yahoo-quotes.json`。
+
+停牌或退市的标的，免费源会一直返回最后那笔报价。`session` 比最近的美股交易日早 5 天以上（其他市场没有日历，最后成交在 11 天以前）时，涨跌置空，行情卡和个股页头写明最后成交日期。
+
+开闭市状态（`frontend/lib/marketstatus.ts`）：美股按交易日历，含提前收盘（`frontend/lib/nyse.ts` 移植自 `stock_core/nyse.py`，两边与 `tests/fixtures/parity/nyse.json` 比对）；其他市场没有日历，当天的交易时段走过 45 分钟仍没有新成交，就显示休市。报价的缓存时长、夜盘报价、首页的期货条和价格提醒都用这个状态。
+
 K 线：
 1. `localStorage` 中新鲜的序列。
 2. Edge K 线路由（所有市场；没有配置 Edge 时跳过）。
 3. 直连 Binance，或经公共 CORS 代理访问 Yahoo。
 4. 请求抛错时，才使用不超过 24 小时的旧序列；成功但为空的结果保持为空。
+
+Edge 与直连共用 `frontend/lib/datasource/yahooBars.ts` 解析 Yahoo 的 K 线：最近一个交易日那根日线缺收盘价时用同一应答里的现价补，规则与 `stock_core/yahoo.py` 的 `daily_bars` 相同（共用样例 `tests/fixtures/parity/yahoo-bars.json`），只是盘中没走完的那根前端保留；周线与分钟线末尾附带的最新报价并回上一根，成交量保留上一根的；指数期货当天那根只有最新价，开高低用最新价顶上。
+
+个股页日线与周线的末根跟随实时报价。报价的 `session` 晚于末根（页面开着跨过了开盘）时不改那一根，重新拉取 K 线，直到新的一根出现；加密按 UTC 日期换日。
 
 Edge 的地址来自构建时的 `NEXT_PUBLIC_EDGE_BASE`；页面在 `*.vercel.app` 上时用同源；两者都没有就不用 Edge。库代码里不再写死部署地址，GitHub Pages 用的地址写在 `deploy-pages.yml` 里。
 

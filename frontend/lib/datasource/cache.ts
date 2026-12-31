@@ -1,5 +1,5 @@
 // 报价与 K 线的缓存:内存(按开市状态分级的新鲜期)+ localStorage(刷新后秒开、断网降级)。
-import { marketStatus } from "../marketstatus";
+import { marketStatus, noteTrade } from "../marketstatus";
 import type { Bar, Quote } from "./types";
 
 // 开市感知分级新鲜期:加密 8s;开市中的市场 15s;休市 5min(价格不动,
@@ -21,6 +21,11 @@ export function quoteTtl(symbol: string): number {
   }
 }
 export const quoteCache = new Map<string, { quote: Quote; expires: number }>();
+/** 报价进内存缓存。先记成交时刻再算新鲜期:新鲜期看市场状态,而这笔报价可能正说明市场今天休市。 */
+export function cacheQuote(quote: Quote, fetchedAt = Date.now()): void {
+  noteTrade(quote.symbol, quote.at);
+  quoteCache.set(quote.symbol, { quote, expires: fetchedAt + quoteTtl(quote.symbol) });
+}
 export const quoteInflight = new Map<string, Promise<Quote>>();
 
 // ---- localStorage 持久缓存:刷新/重开页面先用上次数据渲染(秒开),再后台更新 ----

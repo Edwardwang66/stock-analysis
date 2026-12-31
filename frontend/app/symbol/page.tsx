@@ -81,7 +81,7 @@ function SymbolView() {
         <div id="verdict" className="anchor">
           <AnalysisVerdict an={an} />
           {ind.high_52w != null && ind.low_52w != null && quote?.price != null && (
-            <Range52 high={ind.high_52w} low={ind.low_52w} price={quote.price} />
+            <Range52 high={ind.high_52w} low={ind.low_52w} price={quote.price} newlyListed={an.newlyListed} />
           )}
         </div>
       )}

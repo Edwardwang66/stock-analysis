@@ -62,12 +62,13 @@ function loadedRows(quotes: Quotes, symbols: string[]): Quote[] {
   return symbols.map((s) => quotes[s]).filter((x): x is Quote => Boolean(x));
 }
 
-/** 一组标的的涨跌家数与平均涨跌幅。 */
+/** 一组标的的涨跌家数与平均涨跌幅;没有涨跌的(停牌、缺昨收)不按 0 摊进平均。 */
 export function breadth(quotes: Quotes, symbols: string[]): { rows: number; up: number; down: number; avg: number | null } {
   const rows = loadedRows(quotes, symbols);
-  const up = rows.filter((x) => (x.changePct ?? 0) > 0).length;
-  const down = rows.filter((x) => (x.changePct ?? 0) < 0).length;
-  const avg = rows.length ? rows.reduce((sum, x) => sum + (x.changePct ?? 0), 0) / rows.length : null;
+  const pcts = rows.map((x) => x.changePct).filter((x): x is number => x != null);
+  const up = pcts.filter((x) => x > 0).length;
+  const down = pcts.filter((x) => x < 0).length;
+  const avg = pcts.length ? pcts.reduce((sum, x) => sum + x, 0) / pcts.length : null;
   return { rows: rows.length, up, down, avg };
 }
 

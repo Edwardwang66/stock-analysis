@@ -69,9 +69,9 @@ const zh: Shape<typeof desk> = {
     sub: "Hyperliquid 永续 · 全天候定价 · 6 组实证(昨收到盘前 vs 开盘跳空):平均相关 0.965,方向命中 84%–96%、平均 91% · {ago}",
     oil: "原油", silver: "白银", gold: "黄金",
     sp500: "标普永续", xyz100: "纳指100永续", h24: "24 小时",
-    colPerp: "个股永续", colPrice: "24/7 价", colVsStock: "vs 正股",
+    colPerp: "个股永续", colPrice: "24/7 价", colVsStock: "较上一收盘",
     colFunding: "资金费率(年化)", fundingDefault: "默认费率", colVol: "24h 量",
-    gapTitle: "永续价 vs 正股最新价;闭市时=隐含跳空,盘中≈0 为正常",
+    gapTitle: "永续标记价相对正股上一收盘,即隐含跳空",
     footer: "美股闭市时这里仍在跳动(链上永续 24/7);开盘后以正股实价为准。资金费率高于默认(年化约 5.5%)=多头额外付费(看多拥挤),低于默认=偏空,负=空头付费。非投资建议。",
   },
   preipo: {

@@ -4,11 +4,12 @@
 import { getLang, translate, type Lang } from "../i18n";
 import { CORS_PROXIES, fetchT } from "./http";
 import { parseSymbol, type Bar, type Quote } from "./types";
-import { parseYahooQuote, QUOTE_RANGE } from "./yahooQuote";
+import { parseYahooBars } from "./yahooBars";
+import { fetchYahooQuote } from "./yahooQuote";
 
 // ---- 盘中机器快照(live 分支)作为免代理报价缓存 ----
 // 心跳工作流每 5 分钟产出全池快照;6 分钟内视为可用。模块级 60s 记忆防重复拉取。
-interface LiveSnap { data: Record<string, { price: number; pct: number | null; high: number | null; low: number | null }>; ageMin: number }
+interface LiveSnap { data: Record<string, { price: number; pct: number | null; high: number | null; low: number | null; session?: string }>; ageMin: number }
 let liveSnapCache: { snap: LiveSnap | null; at: number } | null = null;
 let liveSnapInflight: Promise<LiveSnap | null> | null = null;
 
@@ -107,23 +108,15 @@ async function yahooChart(ycode: string, range: string, interval: string, lang: 
   throw new Error(translate(lang, "analysis.datasource.yahooProxiesFailed", { reason: String(lastErr?.message || lastErr) }));
 }
 async function yahooQuote(market: string, code: string, lang: Lang): Promise<Quote> {
-  const q = parseYahooQuote(await yahooChart(yahooCode(market, code), QUOTE_RANGE, "1d", lang));
+  const q = await fetchYahooQuote((range) => yahooChart(yahooCode(market, code), range, "1d", lang));
   if (!q) throw new Error(translate(lang, "analysis.datasource.noQuote", { symbol: `${market}:${code}` }));
   return {
     symbol: `${market}:${code}`, price: q.price, change: q.change, changePct: q.changePct,
-    high: q.high, low: q.low, currency: q.currency, source: "Yahoo",
+    high: q.high, low: q.low, currency: q.currency, session: q.session, at: q.at, source: "Yahoo",
   };
 }
 async function yahooOHLCV(market: string, code: string, range: string, interval: string, lang: Lang): Promise<Bar[]> {
-  const res = await yahooChart(yahooCode(market, code), range, interval, lang);
-  const ts: number[] = res.timestamp ?? [];
-  const q = res.indicators.quote[0];
-  const bars: Bar[] = [];
-  for (let i = 0; i < ts.length; i++) {
-    if ([q.open[i], q.high[i], q.low[i], q.close[i]].some((x) => x == null)) continue;
-    bars.push({ time: ts[i], open: q.open[i], high: q.high[i], low: q.low[i], close: q.close[i], volume: q.volume?.[i] ?? 0 });
-  }
-  return bars;
+  return parseYahooBars(await yahooChart(yahooCode(market, code), range, interval, lang), interval);
 }
 
 /** 逐只直连:加密走 Binance,其余走 Yahoo。lang 只决定出错信息的语言。 */

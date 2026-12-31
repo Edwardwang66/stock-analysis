@@ -29,8 +29,7 @@ def analyze(symbol: str, bars: list[Bar], source: str = "") -> AnalysisResult:
     ret_1m = ind.pct_return(closes, 21)
     ret_3m = ind.pct_return(closes, 63)
     vol = ind.volatility(closes, 20)
-    hi52 = max(closes[-252:]) if closes else None
-    lo52 = min(closes[-252:]) if closes else None
+    top_close = max(closes[-252:]) if closes else None   # 评分用最高收盘价;输出的 52 周高低用盘中价
 
     signals: list[dict] = []
     score = 0
@@ -113,8 +112,8 @@ def analyze(symbol: str, bars: list[Bar], source: str = "") -> AnalysisResult:
             signals.append({"name": "布林带", "verdict": "中性", "detail": "在通道内"})
 
     # 8) 52周接近度(George-Hwang;需 ≥200 根)
-    if price is not None and hi52 is not None and len(closes) >= 200 and hi52 > 0:
-        near = price / hi52
+    if price is not None and top_close is not None and len(closes) >= 200 and top_close > 0:
+        near = price / top_close
         if near >= 0.95:
             signals.append({"name": "52周位置", "verdict": "看多", "detail": f"距 52 周高 {((near - 1) * 100):.1f}%,接近新高(动量偏强)"})
             score += 10
@@ -180,7 +179,7 @@ def analyze(symbol: str, bars: list[Bar], source: str = "") -> AnalysisResult:
             "rsi14": rsi14, "macd": macd_v, "macd_signal": macd_s, "macd_hist": macd_h,
             "bb_upper": bb_up_v, "bb_lower": bb_low_v, "atr14": atr14,
             "return_1m_pct": ret_1m, "return_3m_pct": ret_3m, "volatility_pct": vol,
-            "high_52w": hi52, "low_52w": lo52,
+            "high_52w": max(highs[-252:], default=None), "low_52w": min(lows[-252:], default=None),
         },
         signals=signals,
         score=score,

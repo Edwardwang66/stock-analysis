@@ -1,16 +1,15 @@
 "use client";
 // 首页的三条异动条:盘中事件、夜盘异动、今日强弱。
 import Link from "next/link";
-import { useEffect, useState } from "react";
 
-import { getQuotes, type Quote } from "@/lib/datasource";
+import type { Quote } from "@/lib/datasource";
 import type { IntradayDoc } from "@/lib/feed";
 import { eventText } from "@/lib/feedText";
 import { useLang, useT, type Key } from "@/lib/i18n";
 import { nameOf } from "@/lib/markets";
-import { nightGap, type NightBoard } from "@/lib/nightquotes";
+import { nightGap, useStockQuotes, type NightBoard } from "@/lib/nightquotes";
 
-import { signedPct, type Movers, type Quotes } from "./helpers";
+import { signedPct, type Movers } from "./helpers";
 
 const symbolHref = (symbol: string) => `/symbol/?s=${encodeURIComponent(symbol)}`;
 
@@ -38,14 +37,7 @@ export function LiveTicker({ events }: { events: IntradayDoc["events"] }) {
 export function NightMovers({ night }: { night: NightBoard }) {
   const t = useT();
   const lang = useLang();
-  // 有永续的标的不一定在页面上(如杠杆 ETF),正股收盘价在这里单独取
-  const [quotes, setQuotes] = useState<Quotes>({});
-  const symbols = Object.keys(night.map).join();
-  useEffect(() => {
-    let alive = true;
-    getQuotes(symbols.split(",")).then((q) => { if (alive) setQuotes(q); }).catch(() => {});
-    return () => { alive = false; };
-  }, [symbols]);
+  const quotes = useStockQuotes(Object.keys(night.map));
   const movers = Object.entries(night.map)
     .map(([sym, nq]) => ({ sym, gap: nightGap(nq, quotes[sym]?.price) ?? 0 }))
     .filter((m) => Math.abs(m.gap) >= 0.03)

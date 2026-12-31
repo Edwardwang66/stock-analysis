@@ -4,6 +4,7 @@
 // 口径:chg24h 为 24 小时滚动涨跌(非「相对昨收」);「隐含跳空」= mark/正股最新价 − 1。
 // 映射原则:正股以 feed 里的 listing 为准(对照表只有 hyperliquid_monitor.py 里那一份);指数点位口径不同,只在专门 UI 展示,不冒充正股价。
 import { useEffect, useState } from "react";
+import { getQuotes, type Quote } from "./datasource";
 import { getCryptoState, type CryptoState, type HlAsset } from "./feed";
 import { marketStatus } from "./marketstatus";
 
@@ -59,6 +60,19 @@ export function build(d: CryptoState | null, now = Date.now()): Omit<NightBoard,
 export function nightGap(nq: { mark: number }, lastClose: number | null | undefined): number | null {
   const ratio = nq.mark / (lastClose || NaN);
   return ratio > 0.6 && ratio < 1.6 ? ratio - 1 : null;
+}
+
+/** 有永续的正股不一定在页面的标的池里(如杠杆 ETF),收盘价在这里单独取。 */
+export function useStockQuotes(symbols: string[]): Record<string, Quote> {
+  const [quotes, setQuotes] = useState<Record<string, Quote>>({});
+  const key = symbols.join();
+  useEffect(() => {
+    if (!key) return;
+    let alive = true;
+    getQuotes(key.split(",")).then((q) => { if (alive) setQuotes(q); }).catch(() => {});
+    return () => { alive = false; };
+  }, [key]);
+  return quotes;
 }
 
 /** 当前的夜盘板:美股闭市时 map 才有意义;开市时各处应展示正股实价。 */
