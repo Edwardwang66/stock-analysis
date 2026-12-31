@@ -52,6 +52,8 @@ K 线：
 
 Edge 与直连共用 `frontend/lib/datasource/yahooBars.ts` 解析 Yahoo 的 K 线：最近一个交易日那根日线缺收盘价时用同一应答里的现价补，规则与 `stock_core/yahoo.py` 的 `daily_bars` 相同（共用样例 `tests/fixtures/parity/yahoo-bars.json`），只是盘中没走完的那根前端保留；周线与分钟线末尾附带的最新报价并回上一根，成交量保留上一根的。
 
+个股页日线与周线的末根跟随实时报价。报价的 `session` 晚于末根（页面开着跨过了开盘）时不改那一根，重新拉取 K 线，直到新的一根出现；加密按 UTC 日期换日。
+
 Edge 的地址来自构建时的 `NEXT_PUBLIC_EDGE_BASE`；页面在 `*.vercel.app` 上时用同源；两者都没有就不用 Edge。库代码里不再写死部署地址，GitHub Pages 用的地址写在 `deploy-pages.yml` 里。
 
 情报数据（`frontend/lib/feed.ts`）：先读 raw GitHub 的 `data/feed`（可用 `NEXT_PUBLIC_FEED_BASE` 替换），失败再读同源 `public/feed`。盘中快照读 `live` 分支。各文件独立读取，一次页面加载可能混合不同时间生成的数据。

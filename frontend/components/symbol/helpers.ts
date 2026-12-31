@@ -1,5 +1,5 @@
 // 个股页的纯函数与常量:数字格式、CSV 导出、末根 K 线跟价、Pivot 支撑压力位。
-import type { Bar } from "@/lib/datasource";
+import type { Bar, Quote } from "@/lib/datasource";
 import type { Key, T } from "@/lib/i18n";
 import { pivotPoints, prevMonthHLC, prevWeekHLC } from "@/lib/indicators";
 
@@ -38,18 +38,28 @@ export function followsLivePrice(interval: string): boolean {
 }
 
 /** 用实时价修正一根 bar:收盘取实时价,最高最低随之扩展。 */
-export function withLivePrice(bar: Bar, price: number): Bar {
+function withLivePrice(bar: Bar, price: number): Bar {
   return { ...bar, close: price, high: Math.max(bar.high, price), low: Math.min(bar.low, price) };
 }
 
-/** 末根 bar 跟价(价格、K线、指标保持同源);价格没变时返回原数组,避免无谓重渲染。 */
-export function patchLastBar(prev: Bar[], price: number): Bar[] {
-  if (!prev.length) return prev;
+const utcDay = (t: number) => new Date(t * 1000).toISOString().slice(0, 10);
+
+/**
+ * 报价的交易日与末根 bar 相比:0 就是这一根,1 新的一天(周线:新的一周)已经开始,-1 报价是更早的缓存。
+ * 各市场日线时间戳的 UTC 日期都等于交易日;周线的时间戳是当地周一零点,亚洲市场落在 UTC 周日。
+ */
+export function quoteVsBar(last: Bar, q: Quote, interval: string): number {
+  const session = q.symbol.startsWith("CRYPTO:") ? utcDay(Date.now() / 1000) : q.session;
+  if (!session) return 0;
+  if (session < utcDay(last.time)) return -1;
+  return session > utcDay(last.time + (interval === "1wk" ? 6 * 86400 : 0)) ? 1 : 0;
+}
+
+/** 末根 bar 跟价(价格、K线、指标保持同源);报价不属于这一根或价格没变时返回原数组,避免无谓重渲染。 */
+export function patchLastBar(prev: Bar[], q: Quote, interval: string): Bar[] {
   const last = prev[prev.length - 1];
-  if (last.close === price) return prev;
-  const next = [...prev];
-  next[next.length - 1] = withLivePrice(last, price);
-  return next;
+  if (!last || !followsLivePrice(interval) || last.close === q.price || quoteVsBar(last, q, interval) !== 0) return prev;
+  return [...prev.slice(0, -1), withLivePrice(last, q.price)];
 }
 
 /** tone 是 components/Chart.tsx 调色板里的键:图表画在 canvas 上,只能在那里换成当前主题的具体色值。 */
