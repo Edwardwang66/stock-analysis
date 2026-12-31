@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-30T23:32:06+00:00",
+  "generated_at": "2026-12-31T23:36:32+00:00",
   "method": "deterministic",
   "counts": {
     "confirmed": 4,
@@ -13,7 +13,7 @@
       "id": "factory-gates",
       "question": "因子账本里有没有过门控的候选,证据可不可查",
       "status": "confirmed",
-      "claim": "账本 120 条候选:accept 0、shadow 0、reject 120,passed_gates 为真 0 条。|t| 最大 3.25,门槛是相依 FDR 加 |t|≥3。120 条的备注写明广度门控尚未实现。",
+      "claim": "最近一轮(2026-12-31)的 8 条候选:accept 0、shadow 0、reject 8,passed_gates 为真 0 条。|t| 最大 1.87,门槛是相依 FDR 加 |t|≥3。8 条的备注写明广度门控尚未实现。",
       "evidence": [
         {
           "artifact": "factory/candidates.json",
@@ -21,59 +21,59 @@
           "value": {
             "accept": 0,
             "shadow": 0,
-            "reject": 120
+            "reject": 8
           },
-          "asof": "2026-12-30T22:31:29Z"
+          "asof": "2026-12-31T22:36:03Z"
         },
         {
           "artifact": "factory/candidates.json",
           "field": "candidates[].t_stat",
-          "value": "120/120 有值",
-          "asof": "2026-12-30T22:31:29Z"
+          "value": "8/8 有值",
+          "asof": "2026-12-31T22:36:03Z"
         }
       ],
-      "sample": 120,
+      "sample": null,
       "alert": false
     },
     {
       "id": "score-vs-rs",
       "question": "技术评分与相对强度是否同向",
       "status": "confirmed",
-      "claim": "510 只可配对标的(覆盖评分表的 99%)上,Spearman(技术评分, RS)=+0.748。两者同向:评分高的标的相对强度也高。",
+      "claim": "513 只可配对标的(覆盖评分表的 99%)上,Spearman(技术评分, RS)=+0.757。两者同向:评分高的标的相对强度也高。",
       "evidence": [
         {
           "artifact": "screener/scores.json",
           "field": "scores",
-          "value": "513 只",
-          "asof": "2026-12-30"
+          "value": "517 只",
+          "asof": "2026-12-31"
         },
         {
           "artifact": "signals/rs-ranks.json",
           "field": "ranks[].rs",
-          "value": "510 只",
-          "asof": "2026-12-30"
+          "value": "513 只",
+          "asof": "2026-12-31"
         }
       ],
-      "sample": 510,
+      "sample": 513,
       "alert": false
     },
     {
       "id": "notes-coverage",
       "question": "个股解读覆盖到哪天,由谁撰写",
       "status": "confirmed",
-      "claim": "自选池 137 只里 131 只有最新日 2026-12-30 的解读(96%),没跟上的:['US:CAH', 'US:CTAS', 'US:DPZ', 'US:IQV', 'US:MSI', 'US:OMC']。最新解读的来源:{'model-notes': 127, 'rule-notes': 4}。索引里另有 313 份解读的标的已不在自选池,最早停在 2026-06-16,个股页仍会显示这些旧解读。",
+      "claim": "自选池 120 只里 120 只有最近一轮(2026-12-31)的解读(100%)。最新解读的来源:{'model-notes': 118, 'halted-notes': 1, 'rule-notes': 1}。索引里另有 332 份解读的标的已不在自选池,最早停在 2026-06-16,个股页仍会显示这些旧解读。",
       "evidence": [
         {
           "artifact": "watchlist.json",
           "field": "symbols",
-          "value": "137 只",
+          "value": "120 只",
           "asof": null
         },
         {
           "artifact": "stock-notes/index.json",
-          "field": "symbols[].date",
-          "value": "131 只为 2026-12-30",
-          "asof": "2026-12-30T01:18:14Z"
+          "field": "symbols[].batch",
+          "value": "120 只为 2026-12-31",
+          "asof": "2026-12-31T23:04:43Z"
         }
       ],
       "sample": null,
@@ -83,61 +83,61 @@
       "id": "freshness",
       "question": "各数据面板实际有多旧",
       "status": "confirmed",
-      "claim": "9 个可判断日期的面板里 1 个超过 4 天(已留出周末):{'funds_13f': 44.98}。13F 按季度披露,不按这条线判断。",
+      "claim": "9 个可判断日期的面板里 1 个超过 4 天(已留出周末):{'funds_13f': 45.98}。13F 按季度披露,不按这条线判断。",
       "evidence": [
         {
           "artifact": "(面板 crypto_state)",
           "field": "age_days",
-          "value": 0.05,
-          "asof": "2026-12-30T22:15:23Z"
+          "value": 0.06,
+          "asof": "2026-12-31T22:14:11Z"
         },
         {
           "artifact": "(面板 funds_13f)",
           "field": "age_days",
-          "value": 44.98,
+          "value": 45.98,
           "asof": "2026-11-16"
         },
         {
           "artifact": "(面板 intraday)",
           "field": "age_days",
-          "value": 0.45,
-          "asof": "2026-12-30T12:44:30+00:00"
+          "value": 0.43,
+          "asof": "2026-12-31T13:20:49+00:00"
         },
         {
           "artifact": "(面板 market_history)",
           "field": "age_days",
           "value": 0.03,
-          "asof": "2026-12-30T22:47:16+00:00"
+          "asof": "2026-12-31T22:46:11+00:00"
         },
         {
           "artifact": "(面板 market_state)",
           "field": "age_days",
           "value": 0.98,
-          "asof": "2026-12-30"
+          "asof": "2026-12-31"
         },
         {
           "artifact": "(面板 research)",
           "field": "age_days",
           "value": 1.0,
-          "asof": "2026-12-29T23:36:28+00:00"
+          "asof": "2026-12-30T23:32:06+00:00"
         },
         {
           "artifact": "(面板 rs_ranks)",
           "field": "age_days",
           "value": 0.98,
-          "asof": "2026-12-30"
+          "asof": "2026-12-31"
         },
         {
           "artifact": "(面板 screener)",
           "field": "age_days",
           "value": 0.98,
-          "asof": "2026-12-30"
+          "asof": "2026-12-31"
         },
         {
           "artifact": "(面板 stock_notes)",
           "field": "age_days",
-          "value": 0.93,
-          "asof": "2026-12-30T01:18:14Z"
+          "value": 0.98,
+          "asof": "2026-12-31"
         }
       ],
       "sample": null,
