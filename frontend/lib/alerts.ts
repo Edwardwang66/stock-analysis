@@ -15,6 +15,7 @@ export interface PriceAlert {
   createdAt: number;
   triggeredAt: number | null;
   triggeredPrice?: number;
+  night?: boolean;          // 方向是按夜盘价定的
 }
 
 const KEY = "alerts:v1";
@@ -35,26 +36,26 @@ export function getAlerts(symbol?: string): PriceAlert[] {
 
 /** 取一批标的的现价,拿到一只就回调一只,取不到的不回调。闭市且有永续映射的用夜盘价(夜里突破也能报)。
  *  新建和检查必须用同一个价:按收盘价定的方向,拿夜盘价去查可能一存下就触发。 */
-async function eachPrice(symbols: string[], onPrice: (symbol: string, price: number) => void): Promise<void> {
+async function eachPrice(symbols: string[], onPrice: (symbol: string, price: number, night: boolean) => void): Promise<void> {
   const night = await getNightBoard();
   const byQuote: string[] = [];
   for (const symbol of symbols) {
     const nq = night.map[symbol];
-    if (nq && !marketStatus(symbol.split(":")[0]).open) onPrice(symbol, nq.mark);
+    if (nq && !marketStatus(symbol.split(":")[0]).open) onPrice(symbol, nq.mark, true);
     else byQuote.push(symbol);
   }
-  await getQuotes(byQuote, (q) => onPrice(q.symbol, q.price));
+  await getQuotes(byQuote, (q) => onPrice(q.symbol, q.price, false));
 }
 
 /** 新建提醒:目标低于现价是「跌到」,否则是「涨到」。取不到现价就定不了方向,不保存,返回 null。 */
 export async function createAlert(symbol: string, target: number): Promise<PriceAlert | null> {
-  let price = null as number | null;
-  await eachPrice([symbol], (_, p) => { price = p; });
-  if (price == null) return null;
+  let now = null as { price: number; night: boolean } | null;
+  await eachPrice([symbol], (_, price, night) => { now = { price, night }; });
+  if (!now) return null;
   const a: PriceAlert = {
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-    symbol, dir: target < price ? "below" : "above", target,
-    createdAt: Date.now(), triggeredAt: null,
+    symbol, dir: target < now.price ? "below" : "above", target,
+    createdAt: Date.now(), triggeredAt: null, ...(now.night && { night: true }),
   };
   write([...read(), a]);
   return a;
@@ -78,14 +79,14 @@ export function restoreAlerts(items: PriceAlert[]): void {
   write([...current, ...items.filter((a) => !ids.has(a.id))].sort((a, b) => a.createdAt - b.createdAt));
 }
 
-/** 用最新报价检查所有未触发提醒;返回本轮新触发的。 */
-function checkAlerts(prices: Record<string, number | null | undefined>): PriceAlert[] {
+/** 用某只标的的最新价检查它未触发的提醒;返回本轮新触发的。 */
+function checkAlerts(symbol: string, p: number, night: boolean): PriceAlert[] {
   const list = read();
   const fired: PriceAlert[] = [];
+  // 闭市时夜盘价取不到,手里的是收盘价:按夜盘价定的目标可能早就在它的另一侧,等有夜盘价或开市再查
+  const closeOnly = !night && !marketStatus(symbol.split(":")[0]).open;
   for (const a of list) {
-    if (a.triggeredAt) continue;
-    const p = prices[a.symbol];
-    if (p == null) continue;
+    if (a.triggeredAt || a.symbol !== symbol || (a.night && closeOnly)) continue;
     if ((a.dir === "above" && p >= a.target) || (a.dir === "below" && p <= a.target)) {
       a.triggeredAt = Date.now();
       a.triggeredPrice = p;
@@ -101,8 +102,8 @@ function checkAlerts(prices: Record<string, number | null | undefined>): PriceAl
 export async function pollAlerts(onFired?: (fired: PriceAlert[]) => void): Promise<void> {
   const symbols = Array.from(new Set(read().filter((a) => !a.triggeredAt).map((a) => a.symbol)));
   if (!symbols.length) return;
-  await eachPrice(symbols, (symbol, price) => {
-    const fired = checkAlerts({ [symbol]: price });
+  await eachPrice(symbols, (symbol, price, night) => {
+    const fired = checkAlerts(symbol, price, night);
     if (!fired.length) return;
     notify(fired);
     onFired?.(fired);

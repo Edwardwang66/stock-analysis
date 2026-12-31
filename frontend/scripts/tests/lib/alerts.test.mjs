@@ -56,6 +56,23 @@ test("闭市时按夜盘价定方向,也按夜盘价检查:价在收盘价与夜
   mock.timers.setTime(OPEN);
 });
 
+test("按夜盘价定的提醒,闭市时夜盘价取不到就先不查:收盘价本来就在目标的另一侧", async () => {
+  mock.timers.setTime(CLOSED + 600_000);
+  installFetch(market({ "US:MU": 100 }));             // 收盘 100,夜盘 105
+  assert.equal((await createAlert("US:MU", 103)).dir, "below");
+
+  mock.timers.setTime(CLOSED + 900_000);
+  installFetch(market({ "US:MU": 100 }).slice(1));    // 夜盘数据整份取不到
+  await pollAlerts(assert.fail);
+
+  mock.timers.setTime(OPEN + 86400_000);              // 下一个交易日开市后照常按实价查
+  installFetch(market({ "US:MU": 102 }));
+  const fired = [];
+  await pollAlerts((x) => fired.push(...x));
+  assert.deepEqual(fired.map((a) => [a.target, a.triggeredPrice]), [[103, 102]]);
+  mock.timers.setTime(OPEN);
+});
+
 test("一只迟迟取不到时,其余提醒照常触发,且只触发一次", async () => {
   mock.timers.setTime(OPEN + 3600_000);
   installFetch(market({ "US:NVDA": 134, "US:GONE": 9 }));

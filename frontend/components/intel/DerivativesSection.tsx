@@ -1,9 +1,10 @@
 "use client";
 import type { CryptoState, HlAsset, HlCoinBrief } from "@/lib/feed";
 import { useT } from "@/lib/i18n";
+import { fmtValuation } from "@/lib/price";
 import { fmtDateTime, type TzKey } from "@/lib/timefmt";
 
-import { DOWN, pct, valuation } from "./helpers";
+import { DOWN, pct } from "./helpers";
 
 // 没有溢价时也照收的默认费率:每小时 0.00125%,即年化 10.95%。只有更高才说明有人付费做多
 const DEFAULT_FUNDING_APR = 0.1095;
@@ -43,7 +44,7 @@ export default function DerivativesSection({ hl, tzKey }: { hl: CryptoState; tzK
                 ...(hl.equity_perps?.private ?? []).slice(0, 3)].map((a) => (
                 <tr key={a.symbol}>
                   <td className="fw-600">{a.symbol}<span className="src ml-1">{about(a)}</span></td>
-                  <td>{a.unit === "usd_bn" ? valuation(a.mark) : a.mark.toLocaleString(undefined, { maximumFractionDigits: 2 })}</td>
+                  <td>{a.unit === "usd_bn" ? fmtValuation(a.mark) : a.mark.toLocaleString(undefined, { maximumFractionDigits: 2 })}</td>
                   <td className={a.chg24h == null ? "" : a.chg24h >= 0 ? "up" : "down"}>{pct(a.chg24h, 2)}</td>
                   <td className="src">${(a.vol24h_usd / 1e6).toFixed(a.vol24h_usd < 1e7 ? 1 : 0)}M</td>
                 </tr>

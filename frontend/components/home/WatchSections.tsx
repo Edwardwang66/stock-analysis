@@ -41,7 +41,7 @@ export function WatchlistEmpty() {
   return (
     <>
       <h2 className="block-title">{t("home.watchlist.title")}</h2>
-      <EmptyState title={t("home.watchlist.emptyTitle")}>{t("home.watchlist.emptyHint")}</EmptyState>
+      <div className="mb-4"><EmptyState title={t("home.watchlist.emptyTitle")}>{t("home.watchlist.emptyHint")}</EmptyState></div>
     </>
   );
 }

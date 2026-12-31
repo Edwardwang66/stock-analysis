@@ -394,12 +394,6 @@ export interface ChanStatsDoc {
     d5: ChanStatCell;
     d20: ChanStatCell;
   }>;
-  /** 已停用:2026 年底以前的旧文件里还有,进行中的信号改看 chan-active.json */
-  active?: {
-    symbol: string;
-    kind: string;
-    price: number;
-  }[];
   note?: string;
 }
 

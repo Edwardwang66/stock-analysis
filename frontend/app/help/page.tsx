@@ -61,7 +61,7 @@ export default function HelpPage() {
         <div className="section" key={sec.title}>
           <h2><Link href={sec.href} className="c-text">{t(sec.title)}</Link>
             <Link href={sec.href} className="src ml-3 c-accent">{t("help.page.open")}</Link></h2>
-          <table>
+          <table className="table-prose">
             <tbody>
               {sec.items.map((item) => (
                 <tr key={item}>

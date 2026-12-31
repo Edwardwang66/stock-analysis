@@ -69,7 +69,6 @@ const desk = {
     sp500: "S&P perp", xyz100: "Nasdaq 100 perp", h24: "24h",
     colPerp: "Stock perp", colPrice: "24/7 price", colVsStock: "vs stock",
     colFunding: "Funding (APR)", fundingDefault: "default", colVol: "24h vol",
-    spcx: "SpaceX", dram: "Memory ETF DRAM", ewy: "Korea ETF EWY",
     gapTitle: "Perp price vs latest stock price. With the market closed this is the implied gap; near 0 during the session is normal.",
     footer: "These keep ticking while the US market is closed (on-chain perps trade 24/7); after the open, the stock price is the reference. Funding above the default (about 5.5% APR) = longs pay extra (crowded long), below it = leaning short, negative = shorts pay. Not investment advice.",
   },
@@ -79,7 +78,7 @@ const desk = {
     note: "(on-chain contracts pricing private companies 24/7; 🔥 = funding > 30% = longs euphoric)",
   },
   crypto: {
-    summary: "Crypto sentiment: BTC funding {btc}% · ETH {eth}% · positive funding {pos}% · total OI ${oi}B",
+    summary: "Crypto sentiment: BTC funding {btc}% · ETH {eth}% · coins paying to be long {long}, short {short} · total OI ${oi}B",
     crowded: "Crowded",
     extremes: "extreme funding: {list}",
     dislocated: "{n} cross-venue dislocations",

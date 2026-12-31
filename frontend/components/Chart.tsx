@@ -31,11 +31,11 @@ function chartPalette() {
   };
 }
 
-function fmtDate(t: number): string {
+function fmtDate(t: number, daily: boolean): string {
   const d = new Date(t * 1000);
   const p = (n: number) => String(n).padStart(2, "0");
   const base = `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())}`;
-  return d.getUTCHours() || d.getUTCMinutes() ? `${base} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())} UTC` : base;
+  return !daily && (d.getUTCHours() || d.getUTCMinutes()) ? `${base} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())} UTC` : base;
 }
 
 export default function Chart({
@@ -296,6 +296,8 @@ export default function Chart({
       open: t("widgets.chart.legend.open"), high: t("widgets.chart.legend.high"), low: t("widgets.chart.legend.low"),
       close: t("widgets.chart.legend.close"), volume: t("widgets.chart.legend.volume"),
     };
+    // 日线与更长周期只写日期:免费源给的时间是开盘时刻,没有意义
+    const daily = (bars[bars.length - 1].time - bars[0].time) / (bars.length - 1) > 20 * 3600;
     const renderLegend = (b: { time: number; open: number; high: number; low: number; close: number }) => {
       if (!legendRef.current) return;
       const chg = ((b.close - b.open) / b.open) * 100;
@@ -303,7 +305,7 @@ export default function Chart({
       const v = volByTime.get(b.time) ?? 0;
       const price = (n: number) => n.toFixed(priceDecimals(b.close));
       legendRef.current.innerHTML =
-        `<b>${fmtDate(b.time)}</b> &nbsp; ${L.open} ${price(b.open)} ${L.high} ${price(b.high)} ${L.low} ${price(b.low)} ` +
+        `<b>${fmtDate(b.time, daily)}</b> &nbsp; ${L.open} ${price(b.open)} ${L.high} ${price(b.high)} ${L.low} ${price(b.low)} ` +
         `<span class="${cls}">${L.close} ${price(b.close)} (${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%)</span> ` +
         `&nbsp; ${L.volume} ${v >= 1e6 ? (v / 1e6).toFixed(2) + "M" : v.toFixed(0)}`;
     };

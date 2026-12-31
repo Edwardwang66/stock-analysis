@@ -43,7 +43,7 @@ const zh: Shape<typeof sources> = {
   catalog: {
     binance: {
       provides: "加密 行情 / K线 / 逐笔 / 盘口",
-      note: "真实逐笔(aggTrades)+ 盘口(depth)→ 真·主力资金/买卖盘",
+      note: "真实逐笔(aggTrades,最近 1000 笔)+ 盘口(depth)→ 按单子大小分的资金流、买卖盘",
     },
     yahooChart: {
       provides: "美/港/A股 行情 + K线(含分钟)",

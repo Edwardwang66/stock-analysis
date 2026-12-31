@@ -1,5 +1,5 @@
 "use client";
-// 📜 报告中心:盘前与收盘前简报、当日个股汇总(以及 6 月以前的盘中滚动报告)站内阅读。
+// 📜 报告中心:盘前与收盘前简报、当日个股汇总站内阅读。
 // 数据 = feed/screener/analysis-*.md(raw GitHub 即时可见);最近 N 个交易日探测存在性。
 import { useEffect, useState } from "react";
 import { etDate, recentWeekdays } from "@/lib/etDate";
@@ -10,9 +10,8 @@ import Markdown from "@/components/ui/Markdown";
 import { EmptyState, LoadingState } from "@/components/ui/State";
 
 const DAYS = 5;
-const KINDS: { k: "premarket" | "intraday" | "close" | ""; label: Key; icon: string }[] = [
+const KINDS: { k: "premarket" | "close" | ""; label: Key; icon: string }[] = [
   { k: "premarket", label: "terms.preMarket", icon: "🌅" },
-  { k: "intraday", label: "reports.kinds.intraday", icon: "⚡" },
   { k: "close", label: "reports.kinds.close", icon: "🔔" },
   { k: "", label: "reports.kinds.summary", icon: "📋" },
 ];

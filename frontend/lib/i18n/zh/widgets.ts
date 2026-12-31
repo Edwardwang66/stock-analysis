@@ -197,7 +197,7 @@ const zh: Shape<typeof widgets> = {
     showExtremes: "只显示最强与最弱",
     modePct: "涨跌",
     modeRs: "RS 强弱",
-    tagNight: "(🌙夜盘24h)",
+    tagNight: "(🌙 上一交易日 + 夜盘)",
     tagToday: "(当日)",
   },
   feedText: {

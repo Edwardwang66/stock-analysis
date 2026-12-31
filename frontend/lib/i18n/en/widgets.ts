@@ -196,7 +196,7 @@ const widgets = {
     showExtremes: "Show strongest and weakest only",
     modePct: "Change",
     modeRs: "RS strength",
-    tagNight: "(🌙overnight 24h)",
+    tagNight: "(🌙 last session + overnight)",
     tagToday: "(today)",
   },
   feedText: {

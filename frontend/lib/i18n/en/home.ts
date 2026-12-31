@@ -9,8 +9,8 @@ const home = {
   },
   live: { title: "Intraday", all: "All", move: "Unusual move", high: "New high", low: "New low" },
   night: {
-    movers: "Perp movers",
-    source: "24h change, includes the last session · HIP-3 perps",
+    movers: "Overnight movers",
+    source: "vs last close · HIP-3 perps",
     sp500: "S&P 500",
     nasdaq100: "Nasdaq 100",
     perps: "Overnight perps: {items} (24h · Hyperliquid) · stock cards show a 🌙 overnight row",

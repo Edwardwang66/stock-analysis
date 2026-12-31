@@ -21,7 +21,7 @@ function NightBadge({ symbol, lastClose }: { symbol: string; lastClose: number |
   const nq = night.map[symbol];
   if (!nq || marketStatus(symbol.split(":")[0]).open) return null;
   const funding = nq.fundingApr != null ? (nq.fundingApr * 100).toFixed(0) + "%" : "—";
-  const gap = lastClose ? nightGap(nq, lastClose) : null;
+  const gap = nightGap(nq, lastClose);
   return (
     <span className="badge" title={t("symbol.header.nightTitle", { symbol: nq.hlSymbol, funding })}
       style={{ marginLeft: 10, fontSize: 12, color: gap == null ? undefined : gap >= 0 ? "var(--up)" : "var(--down)" }}>

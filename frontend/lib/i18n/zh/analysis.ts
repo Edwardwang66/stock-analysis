@@ -39,8 +39,8 @@ const zh: Shape<typeof analysis> = {
     bucket: { xl: "特大单", large: "大单", medium: "中单", small: "小单" },
     note: {
       empty: "数据不足,无法估算资金流向。",
-      tradesIn: "主力资金净流入,主动买盘(外盘)占优,资金在进场。",
-      tradesOut: "主力资金净流出,主动卖盘(内盘)占优,资金在撤离。",
+      tradesIn: "这批成交里,大单以主动买入为主。",
+      tradesOut: "这批成交里,大单以主动卖出为主。",
       barsIn: "主力资金净流入,{bucket}主导,资金在「进场」。",
       barsOut: "主力资金净流出,{bucket}主导,资金在「撤离」。",
       balanced: "主力资金基本均衡。",

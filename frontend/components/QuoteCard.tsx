@@ -91,12 +91,12 @@ export default function QuoteCard({
             {(() => {
               const nq = night.map[symbol] && !marketStatus(marketOf(symbol)).open ? night.map[symbol] : null;
               if (!nq) return null;
-              const gap = q.price ? nightGap(nq, q.price) * 100 : null;
+              const gap = nightGap(nq, q.price);
               return (
                 <div className="src mt-1">
                   🌙 {t("widgets.quote.night")} <span className="c-text">{fmtPrice(nq.mark)}</span>
                   {nq.chg24h != null && <span className={nq.chg24h >= 0 ? "up" : "down"}> {nq.chg24h >= 0 ? "+" : ""}{(nq.chg24h * 100).toFixed(2)}%<span className="muted text-xs">24h</span></span>}
-                  {gap != null && Math.abs(gap) >= 0.3 && <span className={gap >= 0 ? "up" : "down"}> · {t(gap >= 0 ? "widgets.quote.gapUp" : "widgets.quote.gapDown", { pct: Math.abs(gap).toFixed(1) })}</span>}
+                  {gap != null && Math.abs(gap) >= 0.003 && <span className={gap >= 0 ? "up" : "down"}> · {t(gap >= 0 ? "widgets.quote.gapUp" : "widgets.quote.gapDown", { pct: Math.abs(gap * 100).toFixed(1) })}</span>}
                 </div>
               );
             })()}

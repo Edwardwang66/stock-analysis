@@ -20,20 +20,6 @@
         "additionalProperties": true
       }
     },
-    "active": {
-      "description": "已停用:2026 年底以前的旧文件里还有,进行中的信号改看 chan-active.json",
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["symbol", "kind", "price"],
-        "properties": {
-          "symbol": {"type": "string"},
-          "kind": {"type": "string"},
-          "price": {"type": "number"}
-        },
-        "additionalProperties": true
-      }
-    },
     "note": {"type": "string"}
   },
   "additionalProperties": true,

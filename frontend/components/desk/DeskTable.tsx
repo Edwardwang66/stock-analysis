@@ -8,7 +8,7 @@ import type { RsTable } from "@/lib/feed";
 import { term, useLang, useT, type T } from "@/lib/i18n";
 import { cnLimitTag, nameOf } from "@/lib/markets";
 import { sectorLabel } from "@/lib/names";
-import type { NightBoard, NightQuote } from "@/lib/nightquotes";
+import { nightGap, type NightBoard, type NightQuote } from "@/lib/nightquotes";
 import { toggleWatchlist } from "@/lib/watchlist";
 
 import SortHeader from "@/components/ui/SortHeader";
@@ -51,7 +51,7 @@ function rsCell(symbol: string, rs: RsTable | null, rsHist: RsHistDay[], t: T): 
 // 夜盘永续价,与正股价差 ≥0.3% 时显示隐含跳空。
 function nightCell(nq: NightQuote | undefined, price: number | null | undefined, t: T): ReactNode {
   if (!nq) return <td className="muted">—</td>;
-  const gap = price ? (nq.mark / price - 1) * 100 : null;
+  const gap = nightGap(nq, price);
   const title = t("desk.table.nightTitle", {
     symbol: nq.hlSymbol,
     chg: nq.chg24h != null ? (nq.chg24h * 100).toFixed(2) + "%" : "—",
@@ -60,9 +60,9 @@ function nightCell(nq: NightQuote | undefined, price: number | null | undefined,
   return (
     <td title={title}>
       <span>{fmt(nq.mark)}</span>
-      {gap != null && Math.abs(gap) >= 0.3 && (
+      {gap != null && Math.abs(gap) >= 0.003 && (
         <span className={gap >= 0 ? "up" : "down"} style={{ marginLeft: 4, fontSize: 12 }}>
-          {gap >= 0 ? "+" : ""}{gap.toFixed(1)}%
+          {gap >= 0 ? "+" : ""}{(gap * 100).toFixed(1)}%
         </span>
       )}
     </td>

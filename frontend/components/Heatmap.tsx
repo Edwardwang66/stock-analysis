@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { type Quote } from "@/lib/datasource";
 import { useLang, useT } from "@/lib/i18n";
 import { cnLimitTag, marketOf, nameOf } from "@/lib/markets";
-import { useNightQuotes } from "@/lib/nightquotes";
+import { nightGap, useNightQuotes } from "@/lib/nightquotes";
 import { getRsRanks, type RsTable } from "@/lib/feed";
 import { marketStatus } from "@/lib/marketstatus";
 import { fmtPrice } from "@/lib/price";
@@ -49,12 +49,12 @@ function Tiles({ symbols, quotes, mode, limit }: { symbols: string[]; quotes: Re
   }, [mode]);
   const tiles = useMemo<(Tile & { night?: boolean })[]>(
     () => symbols.map((s) => {
-      // 🌙 闭市 + 有 HIP-3 映射 → 用永续 24h 上色(瓦片角标区分口径)
-      const nq = night.map[s];
-      if (nq && nq.chg24h != null && !marketStatus(marketOf(s)).open) {
-        return { symbol: s, pct: nq.chg24h * 100, price: nq.mark, night: true };
+      // 🌙 闭市 + 有 HIP-3 映射 → 从前收算到夜盘价(上一交易日 + 夜盘),与其他瓦片同一个起点
+      const q = quotes[s], nq = night.map[s];
+      if (q && nq && nightGap(nq, q.price) != null && !marketStatus(marketOf(s)).open) {
+        return { symbol: s, pct: (nq.mark / (q.price - (q.change ?? 0)) - 1) * 100, price: nq.mark, night: true };
       }
-      return { symbol: s, pct: quotes[s]?.changePct ?? null, price: quotes[s]?.price ?? null };
+      return { symbol: s, pct: q?.changePct ?? null, price: q?.price ?? null };
     }).sort((a, b) => (b.pct ?? -99) - (a.pct ?? -99)),
     [quotes, symbols, night],
   );

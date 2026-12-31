@@ -12,3 +12,6 @@ export function fmtPrice(n: number | null | undefined, level: number | null | un
   const digits = priceDecimals(level ?? n);
   return (Number(n.toFixed(digits)) || 0).toLocaleString(undefined, { maximumFractionDigits: digits });
 }
+
+/** 以十亿美元计的公司估值:1485.1 → $1.485T。 */
+export const fmtValuation = (bn: number): string => (bn >= 1000 ? `$${(bn / 1000).toFixed(3)}T` : `$${bn.toFixed(1)}B`);

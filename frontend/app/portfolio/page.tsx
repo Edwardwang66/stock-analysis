@@ -12,7 +12,7 @@ import { EmptyState } from "@/components/ui/State";
 import SymbolHint from "@/components/ui/SymbolHint";
 import { agoShort, fmtTime, useNow, useTz } from "@/lib/timefmt";
 import { useLang, useT } from "@/lib/i18n";
-import { useNightQuotes } from "@/lib/nightquotes";
+import { nightGap, useNightQuotes } from "@/lib/nightquotes";
 import { NAME_DB } from "@/lib/names";
 import { marketStatus } from "@/lib/marketstatus";
 
@@ -166,12 +166,12 @@ export default function PortfolioPage() {
                       {(() => {
                         const nq = night.map[r.symbol];
                         if (!nq || marketStatus(r.symbol.split(":")[0]).open || r.qty == null) return null;
-                        const nmv = nq.mark * r.qty;
-                        const d = r.mv ? (nmv / r.mv - 1) * 100 : null;
+                        const gap = nightGap(nq, r.price);
+                        if (gap == null) return null;
                         return (
                           <div className="src text-xs">
-                            🌙 {fmt(nmv)}{d != null && Math.abs(d) >= 0.3 && (
-                              <span className={d >= 0 ? "up" : "down"}> {d >= 0 ? "+" : ""}{d.toFixed(1)}%</span>
+                            🌙 {fmt(nq.mark * r.qty)}{Math.abs(gap) >= 0.003 && (
+                              <span className={gap >= 0 ? "up" : "down"}> {gap >= 0 ? "+" : ""}{(gap * 100).toFixed(1)}%</span>
                             )}
                           </div>
                         );

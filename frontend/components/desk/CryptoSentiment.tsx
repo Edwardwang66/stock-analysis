@@ -8,6 +8,8 @@ interface Props {
   venues: CryptoState["venues"];
 }
 
+const share = (x: number | undefined) => (x == null ? "—" : `${(x * 100).toFixed(0)}%`);
+
 export default function CryptoSentiment({ crypto, venues }: Props) {
   const t = useT();
   return (
@@ -15,7 +17,7 @@ export default function CryptoSentiment({ crypto, venues }: Props) {
       ₿ {t("desk.crypto.summary", {
         btc: ((crypto.btc?.funding_apr ?? 0) * 100).toFixed(1),
         eth: ((crypto.eth?.funding_apr ?? 0) * 100).toFixed(1),
-        pos: ((crypto.pct_positive_funding ?? 0) * 100).toFixed(0),
+        long: share(crypto.pct_above_default_funding), short: share(crypto.pct_negative_funding),
         oi: ((crypto.total_oi_usd ?? 0) / 1e9).toFixed(1),
       })}
       {crypto.crowding_flag && <span className="c-warn"> · ⚠ {t("desk.crypto.crowded")}</span>}

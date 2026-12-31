@@ -5,7 +5,6 @@ import Link from "next/link";
 import type { CryptoState, HlAsset } from "@/lib/feed";
 import { useLang, useT, type Key } from "@/lib/i18n";
 import { nameOf } from "@/lib/markets";
-import type { NightBoard } from "@/lib/nightquotes";
 import { agoShort } from "@/lib/timefmt";
 
 import CryptoSentiment from "./CryptoSentiment";
@@ -16,26 +15,21 @@ import type { PreipoMarks } from "./useDeskFeeds";
 // 徽章里展示的商品、指数永续,以及名称库里没有的标的。
 const COMMODITY_KEYS: Record<string, Key> = { CL: "desk.night.oil", SILVER: "desk.night.silver", GOLD: "desk.night.gold" };
 const INDEX_KEYS: Record<string, Key> = { SP500: "desk.night.sp500", XYZ100: "desk.night.xyz100" };
-const NAME_KEYS: Record<string, Key> = { SPCX: "desk.night.spcx", DRAM: "desk.night.dram", EWY: "desk.night.ewy" };
-// 正股在韩国的永续:可以链到个股页,但标记价是美元、正股是韩元,不能相除算跳空
-const KR_STOCK: Record<string, string> = { SKHX: "KR:000660", SMSN: "KR:005930" };
 // 永续与正股没有价差时的资金费(年化)。约四成的行正好停在这个值,不代表看多,偏离它才上色
 const DEFAULT_FUNDING = 0.0548;
 
 interface Props {
   hl: CryptoState;
-  night: NightBoard;
   quotes: Quotes;
   pipo: PreipoMarks[];
   nowTick: number;
 }
 
-export default function NightProxy({ hl, night, quotes, pipo, nowTick }: Props) {
+export default function NightProxy({ hl, quotes, pipo, nowTick }: Props) {
   const t = useT();
   const lang = useLang();
   const perps = hl.equity_perps;
   if (!perps?.stocks) return null;
-  const usStock = Object.fromEntries(Object.entries(night.map).map(([local, q]) => [q.hlSymbol, local]));
   const badges = (items: HlAsset[] | undefined, keys: Record<string, Key>) => (items ?? []).filter((x) => keys[x.symbol]).map((x) => (
     <span key={x.symbol} className="badge" style={{ fontSize: 12, padding: "5px 10px", color: (x.chg24h ?? 0) >= 0 ? UP : DOWN }}>
       {t(keys[x.symbol])} {fmt(x.mark)} {x.chg24h != null ? `${t("desk.night.h24")} ${(x.chg24h * 100).toFixed(2)}%` : ""}
@@ -45,7 +39,7 @@ export default function NightProxy({ hl, night, quotes, pipo, nowTick }: Props) 
     <div className="section mt-1">
       <h2>🌙 {t("desk.night.title")}
         <span className="src ml-3">
-          {t("desk.night.sub", { ago: agoShort(hl.updated_at ?? "", nowTick) })}
+          {t("desk.night.sub", { ago: agoShort(perps.at ?? hl.updated_at, nowTick) })}
         </span>
       </h2>
       <div className="row gap-2 wrap mb-2">
@@ -57,10 +51,10 @@ export default function NightProxy({ hl, night, quotes, pipo, nowTick }: Props) 
           <thead><tr><th>{t("desk.night.colPerp")}</th><th>{t("desk.night.colPrice")}</th><th>{t("desk.night.h24")}</th><th>{t("desk.night.colVsStock")}</th><th>{t("desk.night.colFunding")}</th><th>{t("desk.night.colVol")}</th></tr></thead>
           <tbody>
             {perps.stocks.slice(0, 10).map((x) => {
-              const us = KR_STOCK[x.symbol] ? undefined : usStock[x.symbol];
-              const local = KR_STOCK[x.symbol] ?? us;
-              const label = NAME_KEYS[x.symbol] ? t(NAME_KEYS[x.symbol]) : local ? nameOf(local, lang) : x.symbol;
-              const price = us && quotes[us]?.price;
+              const local = x.listing;
+              const label = local ? nameOf(local, lang) : x.symbol;
+              // 标记价是美元,只和美股正股相除算跳空
+              const price = local?.startsWith("US:") && quotes[local]?.price;
               const gap = price ? (x.mark / price - 1) * 100 : null;
               const funding = x.funding_apr;
               const atDefault = funding === DEFAULT_FUNDING;
