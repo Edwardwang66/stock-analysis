@@ -14,7 +14,7 @@ const OPEN = Date.parse("2026-12-30T15:00:00Z");     // 周三,美东 10:00
 const CLOSED = Date.parse("2026-12-31T02:00:00Z");   // 美东 21:00
 mock.timers.enable({ apis: ["Date"], now: OPEN });
 
-const NIGHT = [/\/crypto\/state\.json/, { equity_perps: { stocks: [{ symbol: "MU", mark: 105, chg24h: 0.01 }], indices: [] } }];
+const NIGHT = [/\/crypto\/state\.json/, { equity_perps: { stocks: [{ symbol: "MU", listing: "US:MU", mark: 105, chg24h: 0.01 }], indices: [] } }];
 /** prices 里没有的标的,Edge 与公共代理都取不到。 */
 const market = (prices) => [
   NIGHT,
@@ -49,7 +49,7 @@ test("闭市时按夜盘价定方向,也按夜盘价检查:价在收盘价与夜
   await createAlert("US:MU", 110);
 
   mock.timers.setTime(CLOSED + 200_000);              // 夜盘板的缓存过期,换成新的标记价
-  installFetch([[NIGHT[0], { equity_perps: { stocks: [{ symbol: "MU", mark: 111 }], indices: [] } }]]);
+  installFetch([[NIGHT[0], { equity_perps: { stocks: [{ symbol: "MU", listing: "US:MU", mark: 111 }], indices: [] } }]]);
   const fired = [];
   await pollAlerts((x) => fired.push(...x));
   assert.deepEqual(fired.map((a) => [a.target, a.triggeredPrice]), [[110, 111]]);
