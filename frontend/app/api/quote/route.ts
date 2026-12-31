@@ -35,14 +35,18 @@ async function one(symbol: string): Promise<any> {
     }
     const yc = yahooCode(market, code);
     if (!yc) return { symbol, error: `unsupported market ${market}` };
+    let missing = false; // 雅虎明确答没有:代码不存在,或有记录但没有任何价格(都是退市)。前端据此不再去别处找
     const q = await fetchYahooQuote(async (range) => {
       const r = await fetch(
         `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yc)}?range=${range}&interval=1d`,
         { headers: UA },
       );
-      return (await r.json())?.chart?.result?.[0];
+      const chart = (await r.json())?.chart;
+      const found = chart?.result?.[0];
+      missing = chart?.error?.code === "Not Found" || (found != null && found.meta?.regularMarketPrice == null);
+      return found;
     });
-    if (!q) return { symbol, error: "no data" };
+    if (!q) return { symbol, error: missing ? "not found" : "no data" };
     return {
       symbol, price: q.price, change: q.change, change_pct: q.changePct,
       high: q.high, low: q.low, currency: q.currency, session: q.session, at: q.at, source: "Yahoo·edge",

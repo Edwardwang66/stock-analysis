@@ -39,7 +39,7 @@ const home = {
     refresh: "Refresh quotes",
     updated: "Updated {time} ({ago})",
   },
-  movers: { title: "Today's movers" },
+  movers: { title: "Top movers" },
   cloud: {
     title: "Cloud Pool ({n})",
     collapse: "Collapse",

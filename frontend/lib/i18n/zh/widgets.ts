@@ -198,7 +198,7 @@ const zh: Shape<typeof widgets> = {
     modePct: "涨跌",
     modeRs: "RS 强弱",
     tagNight: "(🌙 上一交易日 + 夜盘)",
-    tagToday: "(当日)",
+    tagSession: "(最近交易日)",
   },
   feedText: {
     sep: "，",

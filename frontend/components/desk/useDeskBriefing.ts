@@ -5,6 +5,7 @@ import { useMemo } from "react";
 import type { ChanActiveDoc, EventHeatDoc, OvernightDoc, RsTable } from "@/lib/feed";
 import { useLang, useT } from "@/lib/i18n";
 import { nameOf } from "@/lib/markets";
+import { pastSession } from "@/lib/marketstatus";
 import { gapMovers } from "@/lib/overnight";
 
 import { briefMark, chanLabel, isClosed, rankChan, today, type Quotes, type Row } from "./helpers";
@@ -46,14 +47,17 @@ export function useDeskBriefing(input: BriefingInput): BriefItem[] {
       const list = pm.map((x) => `${nameOf(x.listing, lang)} ${x.gap_pct >= 0 ? "+" : ""}${x.gap_pct.toFixed(1)}%`).join(" · ");
       out.push({ icon: "🌙", text: t("desk.briefing.nightMovers", { date: pm[0].prev_session.slice(5), list }) });
     }
-    // 2.5) 盘中自选大动(任意市场 |当日|≥4%)
+    // 2.5) 自选大动(任意市场 |当日|≥4%);休市、开盘前给的是上一交易日的涨跌,写明日期
     const big = rows.filter((r) => r.tags.includes("watch"))
       .map((r) => ({ r, pc: quotes[r.symbol]?.changePct }))
       .filter((x): x is { r: typeof rows[number]; pc: number } => x.pc != null && Math.abs(x.pc) >= 4)
       .sort((a, b) => Math.abs(b.pc) - Math.abs(a.pc))
       .slice(0, 4);
     if (big.length) {
-      const list = big.map((x) => `${nameOf(x.r.symbol, lang)} ${x.pc >= 0 ? "+" : ""}${x.pc.toFixed(1)}%`).join(" · ");
+      const list = big.map((x) => {
+        const day = pastSession(x.r.symbol, quotes[x.r.symbol]?.session);
+        return `${nameOf(x.r.symbol, lang)} ${x.pc >= 0 ? "+" : ""}${x.pc.toFixed(1)}%${day ? ` (${day})` : ""}`;
+      }).join(" · ");
       out.push({ icon: "⚡", text: t("desk.briefing.bigMovers", { list }) });
     }
     // 3) 缠论信号 ∩ 自选池:列最近的 5 个,并给出总数

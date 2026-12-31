@@ -56,6 +56,7 @@ export async function getQuotes(
   // 首次拉取后永远缓存命中、真实请求永不再发,开市中的股票价格永久冻结。
   const freshFromNetwork = new Set<string>();
   const missing: string[] = [];
+  const unknown = new Set<string>(); // Edge 明确答没有的(退市、代码写错),再逐个试公共代理只会让页面多等十几秒
 
   const persisted = getStoredQuotes();
   for (const symbol of unique) {
@@ -86,6 +87,7 @@ export async function getQuotes(
         ));
         for (const rows of results) {
           for (const d of Array.isArray(rows) ? rows : []) {
+            if (d.error === "not found") unknown.add(d.symbol);
             if (d.error || d.price == null) continue;
             const quote = dropOldChange({
               symbol: d.symbol, price: d.price, change: d.change, changePct: d.change_pct,
@@ -129,12 +131,13 @@ export async function getQuotes(
 
   // 前面没拿到的逐个直连:加密走 Binance,股票经公共代理取 Yahoo
   await Promise.all(missing.filter((s) => !out[s]).map(async (symbol) => {
-    let req = quoteInflight.get(symbol);
-    if (!req) {
-      req = fetchQuoteDirect(symbol, lang).finally(() => quoteInflight.delete(symbol));
-      quoteInflight.set(symbol, req);
-    }
     try {
+      if (unknown.has(symbol)) throw new Error("not found");
+      let req = quoteInflight.get(symbol);
+      if (!req) {
+        req = fetchQuoteDirect(symbol, lang).finally(() => quoteInflight.delete(symbol));
+        quoteInflight.set(symbol, req);
+      }
       const quote = dropOldChange(await req);
       cacheQuote(quote);
       out[symbol] = quote;

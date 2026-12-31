@@ -35,6 +35,13 @@ function localParts(tz: string, ms: number): { day: string; minutes: number } {
   return { day: `${p.year}-${p.month}-${p.day}`, minutes: H(+p.hour, +p.minute) };
 }
 
+/** 报价属于哪个交易日:就是今天(交易所当地日期)时为空;休市、周末和开盘前给的是更早的交易日,返回 MM-DD。 */
+export function pastSession(symbol: string, session?: string, now = Date.now()): string | null {
+  const market = symbol.split(":")[0];
+  const tz = market === "US" ? "America/New_York" : HOURS[market]?.tz;
+  return session && tz && session !== localParts(tz, now).day ? session.slice(5) : null;
+}
+
 /**
  * 股票市场在 now(毫秒)所处的时段;不认识的市场返回 null。
  * lastTrade 是这个市场已加载的报价里最新一笔成交的时刻(秒);报价还没加载时为空,只按钟点判断。

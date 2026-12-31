@@ -38,7 +38,7 @@ on:
         description: "stock-notes:用模型撰写的只数上限(0 = 全池;留空用仓库变量 NOTES_MODEL_LIMIT,再没有就是全池)"
         default: ""
       force:
-        description: "stock-notes:全部重写,不沿用同一交易日的原文"
+        description: "stock-notes:全部重写,不沿用同一交易日的原文;daily-screener:当日清单已发布也重做"
         type: boolean
         default: false
 
@@ -158,6 +158,7 @@ jobs:
         env:
           THRESH: ${{ inputs.threshold || '80' }}
           ASOF: ${{ inputs.asof }}
+          SCREENER_FORCE: ${{ inputs.force }}
         run: python -m stock_core.jobs.daily_screener --threshold "$THRESH" --asof "$ASOF" --concurrency 10
 
       - name: 发布到 data 分支

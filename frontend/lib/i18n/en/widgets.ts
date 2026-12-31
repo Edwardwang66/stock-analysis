@@ -197,7 +197,7 @@ const widgets = {
     modePct: "Change",
     modeRs: "RS strength",
     tagNight: "(🌙 last session + overnight)",
-    tagToday: "(today)",
+    tagSession: "(latest session)",
   },
   feedText: {
     sep: ", ",
