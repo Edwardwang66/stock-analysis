@@ -6,9 +6,9 @@
   "properties": {
     "generated_at": {"type": "string"},
     "holding": {"description": "trading_days = 固定持有期口径;缺失表示 2026-06 的旧口径(选中价→现价)", "type": "string"},
-    "picks_total": {"type": "number"},
+    "picks_total": {"type": "number", "description": "入选历史里的全部记录"},
     "total_picks": {"type": "number"},
-    "priced": {"type": "number"},
+    "priced": {"type": "number", "description": "参与统计的记录:去掉重复存档与取不到日线的"},
     "source": {"type": "string"},
     "method": {"type": "string"},
     "windows": {
@@ -16,7 +16,23 @@
       "type": "object",
       "additionalProperties": {"$ref": "#/$defs/WinrateCell"}
     },
-    "by_score_band": {"type": "object", "additionalProperties": {"$ref": "#/$defs/WinrateCell"}}
+    "by_score_band": {"type": "object", "additionalProperties": {"$ref": "#/$defs/WinrateCell"}},
+    "splits": {
+      "description": "入选之后拆过股的标的(带市场前缀)→ 拆股记录,按日期升序。早于 date 的入选价除以 ratio,才能与现价比较",
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["date", "ratio"],
+          "properties": {
+            "date": {"type": "string"},
+            "ratio": {"type": "number", "description": "1 股拆成几股;合股小于 1"}
+          },
+          "additionalProperties": true
+        }
+      }
+    }
   },
   "additionalProperties": true,
   "$defs": {

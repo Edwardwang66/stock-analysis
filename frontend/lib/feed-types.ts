@@ -159,7 +159,7 @@ export interface TrackedDay {
   threshold?: number;
 }
 
-/** 选股追踪:每个交易日的入选记录,保留 60 个交易日(daily_digest.py)。date 是入库任务运行的日期。 */
+/** 选股追踪:每个交易日的入选记录,保留 60 个交易日(daily_digest.py)。date 是入选价所在的交易日;2026-12-09 以前的记录是任务运行的日期,可能比交易日晚 1–4 天。 */
 export type TrackedDays = TrackedDay[];
 
 export interface WinratePick {
@@ -186,14 +186,22 @@ export interface WinrateDoc {
   generated_at?: string;
   /** trading_days = 固定持有期口径;缺失表示 2026-06 的旧口径(选中价→现价) */
   holding?: string;
+  /** 入选历史里的全部记录 */
   picks_total?: number;
   total_picks?: number;
+  /** 参与统计的记录:去掉重复存档与取不到日线的 */
   priced?: number;
   source?: string;
   method?: string;
   /** d1 / d5 / d20 */
   windows?: Record<string, WinrateCell>;
   by_score_band?: Record<string, WinrateCell>;
+  /** 入选之后拆过股的标的(带市场前缀)→ 拆股记录,按日期升序。早于 date 的入选价除以 ratio,才能与现价比较 */
+  splits?: Record<string, {
+    date: string;
+    /** 1 股拆成几股;合股小于 1 */
+    ratio: number;
+  }[]>;
 }
 
 /** 一份申报文件里的一个报告期;months 为 3 是单季,12 是全年,6 或 9 是年初至今累计 */

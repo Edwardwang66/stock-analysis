@@ -4,7 +4,8 @@
 数据来自 feed/screener/history.json(每日 ≥阈值 的入选记录,含入选价)和 Yahoo 日线收盘价。
 对每条入选记录,找到入选当日的日线,再取其后第 N 根日线的收盘价,
 收益 = 该收盘价 / 入选价 - 1;还没走满 N 个交易日的记录不计入该窗口。
-输出 feed/screener/winrate.json,由 daily-digest 工作流在日报之前运行。
+入选价是当时的价格,Yahoo 的历史收盘价按后来的拆股调整过,两者比较前先按拆股比例换算。
+输出 feed/screener/winrate.json(含受影响标的的拆股记录,供追踪页换算),由 daily-digest 工作流在日报之前运行。
 
 只用标准库;单只取价失败就跳过该只,全部失败时保留旧文件并返回非零。
 """
@@ -12,14 +13,15 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
+from stock_core import yahoo
 from stock_core.feed import lib as fl
-from stock_core.yahoo import chart_code
 from stock_core.paths import REPO_ROOT
 
 HISTORY = REPO_ROOT / "feed" / "screener" / "history.json"
@@ -27,34 +29,35 @@ OUT = REPO_ROOT / "feed" / "screener" / "winrate.json"
 WINDOWS = {"d1": 1, "d5": 5, "d20": 20}
 BANDS = (("80-84", 80, 85), ("85-89", 85, 90), ("90+", 90, 10**9))
 LOOKBACK_DAYS = 6        # 入库日期最多比入选价所在交易日晚这么多天(长周末 + 任务迟到)
-PRICE_MATCH = 0.002      # 收盘价与入选价相差不超过 0.2% 视为同一根日线
 UA = {"User-Agent": "Mozilla/5.0 (compatible; stock-dashboard-winrate/0.1)"}
 
 
-def fetch_daily_closes(symbol: str, range_: str = "6mo") -> list[tuple[str, float]]:
-    """[(交易所当地日期, 收盘价)],按时间升序;没有收盘价的日线丢弃。"""
+def fetch_daily_closes(symbol: str, range_: str = "6mo") -> tuple[list[tuple[str, float]], list[dict]]:
+    """([(交易日, 收盘价)], [{date, ratio}]):已收盘的日线与同一区间里的拆股,都按时间升序。"""
     url = ("https://query1.finance.yahoo.com/v8/finance/chart/"
-           f"{urllib.parse.quote(chart_code(symbol))}?range={range_}&interval=1d")
+           f"{urllib.parse.quote(yahoo.chart_code(symbol))}?range={range_}&interval=1d&events=split")
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=20) as r:
-        res = json.loads(r.read().decode())["chart"]["result"][0]
-    offset = timedelta(seconds=int((res.get("meta") or {}).get("gmtoffset") or 0))
-    closes = ((res.get("indicators") or {}).get("quote") or [{}])[0].get("close") or []
-    out = []
-    for ts, close in zip(res.get("timestamp") or [], closes):
-        if close is None:
-            continue
-        day = (datetime.fromtimestamp(ts, timezone.utc) + offset).date().isoformat()
-        out.append((day, float(close)))
-    return out
+        return parse_closes(json.loads(r.read().decode())["chart"]["result"][0])
 
 
-def entry_index(series: list[tuple[str, float]], date: str, pick_price: float | None) -> int | None:
+def parse_closes(chart: dict, now: datetime | None = None) -> tuple[list[tuple[str, float]], list[dict]]:
+    events = ((chart.get("events") or {}).get("splits") or {}).values()
+    splits = [{"date": yahoo.session_date(e["date"], chart["meta"]), "ratio": e["numerator"] / e["denominator"]} for e in events]
+    return [(b["session"], b["close"]) for b in yahoo.daily_bars(chart, now)], sorted(splits, key=lambda s: s["date"])
+
+
+def split_factor(splits: list[dict], day: str) -> float:
+    """day 收盘时的 1 股等于现在的多少股:之后各次拆股比例的乘积。"""
+    return math.prod(s["ratio"] for s in splits if s["date"] > day)
+
+
+def entry_index(series: list[tuple[str, float]], date: str, pick_price: float | None, splits: list[dict] = ()) -> int | None:
     """入选记录对应的日线下标。
 
-    history.json 的 date 是入库任务运行时的日期,任务迟到时会比入选价所在的交易日晚 1–4 天
-    (2026-12 之前的记录大多如此)。所以先在 date 往前 LOOKBACK_DAYS 天内找收盘价与入选价
-    吻合的最近一根日线;找不到再退回 date 当天或之前最近的一根。
+    2026-12-09 之前,history.json 的 date 是入库任务运行时的日期,比入选价所在的交易日晚 1–4 天。所以在 date
+    往前 LOOKBACK_DAYS 天内找收盘价与入选价分毫不差的日线,有几根就取离 date 最近的;只是接近的不算,那多半是
+    相邻的另一天。找不到(12-02 有一批存的是盘中价)就用 date 当天或之前最近的一根。
     """
     last = datetime.fromisoformat(date).date()
     first = (last - timedelta(days=LOOKBACK_DAYS)).isoformat()
@@ -63,24 +66,30 @@ def entry_index(series: list[tuple[str, float]], date: str, pick_price: float | 
         return None
     if pick_price:
         for i in reversed(window):
-            if abs(series[i][1] / pick_price - 1) <= PRICE_MATCH:
+            day, close = series[i]
+            if round(close * split_factor(splits, day), 2) == round(pick_price, 2):
                 return i
     return window[-1]
 
 
-def forward_returns(history: list[dict], bars: dict[str, list[tuple[str, float]]]) -> list[dict]:
-    """每条入选记录在各窗口的收益;取不到入选日日线或入选价的记录不返回。"""
-    picks = []
+def forward_returns(history: list[dict], bars: dict[str, list[tuple[str, float]]], splits: dict[str, list[dict]]) -> list[dict]:
+    """每条入选记录在各窗口的收益;取不到入选日日线或入选价的记录不返回。
+
+    同一只股票同一个收盘日只算一次:2026-12-09 之前有几天把同一份收盘存了两遍,日期却不同。
+    """
+    picks, seen = [], set()
     for day in history:
         date = day.get("date")
         for item in day.get("items") or []:
             symbol, series = item.get("symbol"), bars.get(item.get("symbol")) or []
-            idx = entry_index(series, date, item.get("pick_price")) if date else None
-            if idx is None:
+            adjust = splits.get(symbol) or []
+            idx = entry_index(series, date, item.get("pick_price"), adjust) if date else None
+            if idx is None or (symbol, series[idx][0]) in seen:
                 continue
-            entry = item.get("pick_price") or series[idx][1]
+            entry = item["pick_price"] / split_factor(adjust, series[idx][0]) if item.get("pick_price") else series[idx][1]
             if not entry or entry <= 0:
                 continue
+            seen.add((symbol, series[idx][0]))
             rets = {}
             for key, n in WINDOWS.items():
                 if idx + n < len(series):
@@ -110,6 +119,16 @@ def _cell(rows: list[tuple[dict, dict]]) -> dict:
     }
 
 
+def splits_since_pick(history: list[dict], splits: dict[str, list[dict]]) -> dict[str, list[dict]]:
+    """入选之后拆过股的标的 → 拆股记录。追踪页用它把更早的入选价换算成现在的股数口径。"""
+    first: dict[str, str] = {}
+    for day in history:
+        for item in day.get("items") or []:
+            first.setdefault(item["symbol"], day["date"])   # history 按日期升序
+    kept = {sym: [s for s in rows if s["date"] > first[sym]] for sym, rows in splits.items()}
+    return {sym: rows for sym, rows in kept.items() if rows}
+
+
 def summarize(picks: list[dict], picks_total: int, now: datetime | None = None) -> dict:
     windows = {}
     for key in WINDOWS:
@@ -122,7 +141,7 @@ def summarize(picks: list[dict], picks_total: int, now: datetime | None = None) 
     return {
         "generated_at": (now or datetime.now(timezone.utc)).isoformat(timespec="seconds"),
         "source": "feed/screener/history.json 入选记录 + Yahoo 日线收盘价",
-        "method": "持有 N 个交易日:入选价所在日线之后第 N 根日线的收盘价 / 入选价 - 1;未走满 N 个交易日的记录不计入。同一只股票连续多日入选按多条记录计,样本之间不独立。",
+        "method": "持有 N 个交易日:入选价所在日线之后第 N 根日线的收盘价 / 入选价 - 1;未走满 N 个交易日的记录不计入。同一只股票同一个收盘日只计一次,连续多日入选按多条记录计,样本之间不独立;入选后拆股的,入选价按拆股比例换算。",
         "holding": "trading_days",
         "picks_total": picks_total,
         "priced": len(picks),
@@ -143,10 +162,10 @@ def main() -> int:
     symbols = list(dict.fromkeys(it["symbol"] for day in history for it in day.get("items") or [] if it.get("symbol")))
     if args.limit:
         symbols = symbols[:args.limit]
-    bars, failed = {}, []
+    bars, splits, failed = {}, {}, []
     for sym in symbols:
         try:
-            bars[sym] = fetch_daily_closes(sym)
+            bars[sym], splits[sym] = fetch_daily_closes(sym)
         except Exception as e:  # noqa: BLE001
             failed.append(sym)
             print(f"[winrate] {sym} 取价失败: {e}")
@@ -155,7 +174,7 @@ def main() -> int:
         print("[winrate] 全部取价失败,保留旧文件", file=sys.stderr)
         return 1
     picks_total = sum(len(day.get("items") or []) for day in history)
-    doc = summarize(forward_returns(history, bars), picks_total)
+    doc = summarize(forward_returns(history, bars, splits), picks_total) | {"splits": splits_since_pick(history, splits)}
     fl.save_json(str(OUT), doc)
     line = " · ".join(
         f"{k}: n={c['n']}" + (f" 胜率 {c['win_rate']*100:.0f}% 平均 {c['avg_ret']*100:+.2f}%" if c["n"] else "")
