@@ -3,8 +3,9 @@
 
 从 feed/crypto/state.json 摘取关键标的 mark 价,追加进
 feed/crypto/preipo-history.json(保留 1200 点 ≈ 100 天 @2h)。
-积累后可画:AI 私有公司(SpaceX/Anthropic/OpenAI)估值曲线、
-存储链美股永续的夜盘轨迹。幂等:同一 updated_at 不重复追加。
+积累后可画未上市公司的估值曲线、存储链美股永续的夜盘轨迹。
+OPENAI 的 mark 是以十亿美元计的公司估值(state.json 里 unit 为 usd_bn),其余是美元价格或指数点位。
+幂等:同一次取数不重复追加。
 """
 from __future__ import annotations
 
@@ -48,7 +49,7 @@ def main() -> int:
         )
     except Exception:  # noqa: BLE001
         pass
-    at = st.get("updated_at")
+    at = ep.get("at") or st.get("updated_at")   # 永续这一块取数失败时沿用旧快照,不能记成新的一点
     if hist and hist[-1].get("at") == at:
         print("同一快照,跳过")
         return 0
