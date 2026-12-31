@@ -10,15 +10,16 @@ const zh: Shape<typeof screener> = {
   newHigh: "新高",
   rsMoves: {
     title: "RS 迁移榜",
-    caption: "{n} 天窗口 · 分位变化 ≥8(↗变强 ↘变弱)",
+    caption: "近 {n} 个交易日(对比 {date})· 分位变化 ≥8(↗变强 ↘变弱)",
   },
   near52: {
     title: "52周新高接近榜",
-    caption: "距 52 周高 ≤3%(George-Hwang 动量区)· 全宇宙扫描 · RS 同显",
+    caption: "距 52 周盘中最高 ≤3%(George-Hwang 动量区)· 全宇宙扫描 · RS 同显",
   },
   report: {
     label: "当日个股解读汇总:",
     note: "(同步嵌入每日 Issue 日报;盘前/收盘前版本同目录)",
+    pending: "生成中",
   },
   error: { title: "今日选股清单加载失败" },
   empty: {
@@ -41,7 +42,7 @@ const zh: Shape<typeof screener> = {
   disclaimer: {
     scoresLead: "评分为",
     scoresStrong: "规则化技术指标",
-    scoresRange: "(均线/RSI/MACD/布林,范围 -100..100),",
+    scoresRange: "(均线/RSI/MACD/布林/52 周位置/21 日动量/量比,范围 -100..100),",
     adviceStrong: "仅供信息参考,不构成投资建议",
     tail: "(Not financial advice)。每日清单同时通过 GitHub Issue 推送(已指派给仓库所有者,GitHub 邮件通知)。数据源 Yahoo Finance · 生成 {time}。",
   },

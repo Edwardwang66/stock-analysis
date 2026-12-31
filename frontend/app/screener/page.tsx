@@ -2,8 +2,9 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { getQuotes, type Quote } from "@/lib/datasource";
-import { getScreener, type ScreenerList } from "@/lib/feed";
+import { getNotesIndex, getScreener, type NotesIndex, type ScreenerList } from "@/lib/feed";
 import { getRsHistory, getRsRanks, type RsHistoryDay, type RsTable } from "@/lib/feed";
+import { changePct, highRank, nearHighs, notesReady, rsMoves, sortItems, type SortKey as SK } from "@/lib/screener";
 import { fmtDateTime, fmtTime, useTz } from "@/lib/timefmt";
 import { term, useT, type Key } from "@/lib/i18n";
 import { useUrlState } from "@/lib/urlState";
@@ -15,7 +16,6 @@ import { EmptyState, ErrorState, LoadingState } from "@/components/ui/State";
 const IDX_KEYS: Record<string, Key> = { SP500: "screener.index.sp500", NDX100: "screener.index.ndx100" };
 type Filter = "ALL" | "SP500" | "NDX100";
 const FILTERS: readonly Filter[] = ["ALL", "SP500", "NDX100"];
-type SK = "score" | "rs" | "w52" | "pct" | "rsi";
 const SORT_KEYS: readonly SK[] = ["score", "rs", "w52", "pct", "rsi"];
 const SORT_DIRS: readonly SortDir[] = ["asc", "desc"];
 const LIVE_MAX = 60; // 控制公共代理压力上限
@@ -26,12 +26,10 @@ export default function ScreenerPage() {
   useEffect(() => { getRsRanks().then(setRsT).catch(() => {}); }, []);
   const [rsH, setRsH] = useState<RsHistoryDay[]>([]);
   useEffect(() => { getRsHistory().then((h) => setRsH(h ?? [])).catch(() => {}); }, []);
-  const near52 = (() => {
-    if (!rsT?.ranks) return [] as { sym: string; dd: number; rs: number | null }[];
-    return Object.entries(rsT.ranks)
-      .flatMap(([sym, v]) => (v.w52dd != null && v.w52dd >= -3 ? [{ sym, dd: v.w52dd, rs: v.rs }] : []))
-      .sort((a, b) => b.dd - a.dd).slice(0, 24);
-  })();
+  const [notes, setNotes] = useState<NotesIndex | null>(null);
+  useEffect(() => { getNotesIndex().then(setNotes).catch(() => {}); }, []);
+  const near52 = nearHighs(rsT?.ranks ?? {}).slice(0, 24);
+  const moved = rsMoves(rsH);
   const [data, setData] = useState<ScreenerList | null>(null);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
@@ -52,7 +50,7 @@ export default function ScreenerPage() {
       if (syms.length) {
         getQuotes(syms, (q) => {
           if (alive) setLive((prev) => ({ ...prev, [q.symbol.replace(/^US:/, "")]: q }));
-        }).then(() => { if (alive) setLiveAt(new Date()); }).catch(() => {});
+        }).then((got) => { if (alive && Object.keys(got).length) setLiveAt(new Date()); }).catch(() => {});
       }
     }).catch(() => { if (alive) { setLoading(false); setFailed(true); } });
     return () => { alive = false; };
@@ -69,18 +67,8 @@ export default function ScreenerPage() {
   const items = useMemo(() => {
     const all = data?.items ?? [];
     const base = filter === "ALL" ? all : all.filter((x) => x.indices.includes(filter));
-    const val = (x: typeof all[number]): number => {
-      const k = rsT?.ranks?.[x.symbol];
-      switch (sortK) {
-        case "rs": return k?.rs ?? -1;
-        case "w52": return k?.w52dd ?? -999;
-        case "pct": return x.change_pct;
-        case "rsi": return x.rsi14;
-        default: return x.score;
-      }
-    };
-    return [...base].sort((a, b) => (sortAsc ? val(a) - val(b) : val(b) - val(a)));
-  }, [data, filter, sortK, sortAsc, rsT]);
+    return sortItems(base, sortK, sortAsc, rsT?.ranks ?? {}, live);
+  }, [data, filter, sortK, sortAsc, rsT, live]);
 
   return (
     <div className="container">
@@ -89,33 +77,25 @@ export default function ScreenerPage() {
         <span className="tag">{t("screener.header.tag")}</span>
       </div>
 
-      {rsH.length >= 3 && (() => {
-        const a0 = rsH[Math.max(0, rsH.length - 8)].rs, b0 = rsH[rsH.length - 1].rs;
-        const moves = Object.keys(b0)
-          .flatMap((k) => (a0[k] != null ? [{ sym: k, d: b0[k] - a0[k], rs: b0[k] }] : []))
-          .filter((x) => Math.abs(x.d) >= 8)
-          .sort((x, y) => y.d - x.d);
-        if (!moves.length) return null;
-        return (
-          <div className="section mt-2">
-            <h2>🧲 {t("screener.rsMoves.title")}<span className="src ml-3">{t("screener.rsMoves.caption", { n: rsH.length })}</span></h2>
-            <div className="row gap-2 wrap">
-              {moves.slice(0, 10).map((x) => (
-                <Link key={x.sym} href={`/symbol/?s=US:${x.sym}`} className="badge"
-                  style={{ fontSize: 12, padding: "5px 10px", color: x.d > 0 ? "var(--up)" : "var(--down)" }}>
-                  {x.sym} {x.d > 0 ? "↗" : "↘"}{Math.abs(x.d)} → RS{x.rs}
-                </Link>
-              ))}
-              {moves.length > 10 && moves.slice(-4).map((x) => (
-                <Link key={x.sym} href={`/symbol/?s=US:${x.sym}`} className="badge text-sm down"
+      {!!moved?.moves.length && (
+        <div className="section mt-2">
+          <h2>🧲 {t("screener.rsMoves.title")}<span className="src ml-3">{t("screener.rsMoves.caption", { n: moved.sessions, date: moved.since })}</span></h2>
+          <div className="row gap-2 wrap">
+            {moved.moves.slice(0, 10).map((x) => (
+              <Link key={x.sym} href={`/symbol/?s=US:${x.sym}`} className="badge"
+                style={{ fontSize: 12, padding: "5px 10px", color: x.d > 0 ? "var(--up)" : "var(--down)" }}>
+                {x.sym} {x.d > 0 ? "↗" : "↘"}{Math.abs(x.d)} → RS{x.rs}
+              </Link>
+            ))}
+            {moved.moves.length > 10 && moved.moves.slice(-4).map((x) => (
+              <Link key={x.sym} href={`/symbol/?s=US:${x.sym}`} className="badge text-sm down"
  style={{ padding: "5px 10px" }}>
-                  {x.sym} ↘{Math.abs(x.d)} → RS{x.rs}
-                </Link>
-              ))}
-            </div>
+                {x.sym} ↘{Math.abs(x.d)} → RS{x.rs}
+              </Link>
+            ))}
           </div>
-        );
-      })()}
+        </div>
+      )}
 
       {near52.length > 0 && (
         <div className="section mt-2">
@@ -125,22 +105,26 @@ export default function ScreenerPage() {
           <div className="row gap-2 wrap">
             {near52.map((x) => (
               <Link key={x.sym} href={`/symbol/?s=${encodeURIComponent("US:" + x.sym)}`} className="badge"
-                style={{ fontSize: 12, padding: "5px 10px", color: x.dd >= 0 ? "var(--up)" : "var(--text)" }}>
-                {x.sym} {x.dd >= 0 ? t("screener.newHigh") : `${x.dd}%`}{x.rs != null && <span style={{ color: x.rs >= 80 ? "var(--up)" : "var(--muted)" }}> RS{x.rs}</span>}
+                style={{ fontSize: 12, padding: "5px 10px", color: x.isNew ? "var(--up)" : "var(--text)" }}>
+                {x.sym} {x.isNew ? t("screener.newHigh") : `${x.dd}%`}{x.rs != null && <span className="ml-1" style={{ color: x.rs >= 80 ? "var(--up)" : "var(--muted)" }}>RS{x.rs}</span>}
               </Link>
             ))}
           </div>
         </div>
       )}
 
-      {data?.date && (
-        <div className="hint" style={{ background: "var(--accent-soft)", borderColor: "color-mix(in srgb, var(--accent) 35%, transparent)" }}>
+      {data?.date && notes && (
+        <div className="hint mb-4" style={{ background: "var(--accent-soft)", borderColor: "color-mix(in srgb, var(--accent) 35%, transparent)" }}>
           🤖 {t("screener.report.label")}
-          <a href={`https://github.com/Edwardwang66/stock-analysis/blob/data/feed/screener/analysis-${data.date}.md`}
-            target="_blank" rel="noreferrer" className="c-accent ml-2">
-            analysis-{data.date}.md →
-          </a>
-          <span className="src ml-2">{t("screener.report.note")}</span>
+          {notesReady(notes, data.date) ? (
+            <>
+              <a href={`https://github.com/Edwardwang66/stock-analysis/blob/data/feed/screener/analysis-${data.date}.md`}
+                target="_blank" rel="noreferrer" className="c-accent ml-2">
+                analysis-{data.date}.md →
+              </a>
+              <span className="src ml-2">{t("screener.report.note")}</span>
+            </>
+          ) : <span className="muted ml-2">{t("screener.report.pending")}</span>}
         </div>
       )}
 
@@ -179,7 +163,7 @@ export default function ScreenerPage() {
                 {items.map((r, i) => {
                   const lq = live[r.symbol];
                   const price = lq?.price ?? r.price;
-                  const pct = lq?.changePct ?? r.change_pct;
+                  const pct = changePct(r, live);
                   return (
                     <tr key={r.symbol}>
                       <td className="muted">{i + 1}</td>
@@ -191,8 +175,8 @@ export default function ScreenerPage() {
                         return (
                           <>
                             <td className={k?.rs != null && k.rs >= 80 ? "up" : undefined}>{k?.rs ?? "—"}</td>
-                            <td className={k?.w52dd != null && k.w52dd >= -3 ? "up" : undefined}>
-                              {k?.w52dd == null ? "—" : k.w52dd >= 0 ? t("screener.newHigh") : `${k.w52dd}%`}
+                            <td className={highRank(k) >= -3 ? "up" : undefined}>
+                              {k?.w52dd == null ? "—" : k.w52new ? t("screener.newHigh") : `${k.w52dd}%`}
                             </td>
                           </>
                         );

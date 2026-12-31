@@ -24,7 +24,7 @@ feed 数据契约：存放位置、数据家族与生产者/消费者、写入�
 | `health.json` | 审计结果与各数据源新鲜度（设了期限的来源带结论 `level`，`/intel` 直接用它定颜色） | feed watchdog 的 `stock_core.feed.audit --write` | intel 与运维；`ok` 只表示没有 critical |
 | `watchlist.json` | 自选池分层 | 维护者；daily screener 轮换其中的 screener 层 | 界面、个股解读、日报 |
 | `reports/` | 例行、研究、外部接入的报告 | market-state（市场状态与因子工厂）、Hyperliquid、外部接入；研究报告只剩历史存量 | 报告与 intel 页面；`schema/report.schema.json` 加上 `validate.py` 的语义校验 |
-| `signals/` | RS 排名与历史、缠论统计 | daily screener、chan-stats | 信号与个股页；各自约定 |
+| `signals/` | RS 排名与历史、进行中的缠论信号（`chan-active.json`）、缠论统计 | daily screener、chan-stats | 信号与个股页、追踪页、工作台；各自约定 |
 | `market/` | 报告派生的市场状态与市场历史 | 报告发布、market-snapshot | 首页、desk、intel |
 | `factory/` | 因子候选与来源 | 报告发布 | intel；不检查六门控语义 |
 | `screener/` | 评分、历史、胜率、当日汇总与盘前、收盘前简报 Markdown | daily screener、daily digest、stock-notes、market-brief | screener、tracker、reports、watchdog |

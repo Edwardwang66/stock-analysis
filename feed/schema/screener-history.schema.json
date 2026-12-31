@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "TrackedDays",
-  "description": "选股追踪:每个交易日的入选记录,保留 60 个交易日(daily_digest.py)。date 是入库任务运行的日期。",
+  "description": "选股追踪:每个交易日的入选记录,保留 60 个交易日(daily_digest.py)。date 是入选价所在的交易日;2026-12-09 以前的记录是任务运行的日期,可能比交易日晚 1–4 天。",
   "type": "array",
   "items": {"$ref": "#/$defs/TrackedDay"},
   "$defs": {

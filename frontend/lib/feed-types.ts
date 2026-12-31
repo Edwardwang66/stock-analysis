@@ -129,11 +129,14 @@ export interface ScreenerItem {
 
 /** 每日 ≥阈值 的看多清单(stock_core/jobs/daily_screener.py);按日期命名的文件是同一结构的历史副本。 */
 export interface ScreenerList {
+  /** 最后一个已收盘的交易日 */
   date: string;
   generated_at: string;
   threshold: number;
   universe_size: number;
   scanned: number;
+  /** 缺近期日线、没有参与评分的成分 */
+  missing?: string[];
   count: number;
   items: ScreenerItem[];
   note: string;
@@ -163,7 +166,7 @@ export interface TrackedDay {
   threshold?: number;
 }
 
-/** 选股追踪:每个交易日的入选记录,保留 60 个交易日(daily_digest.py)。date 是入库任务运行的日期。 */
+/** 选股追踪:每个交易日的入选记录,保留 60 个交易日(daily_digest.py)。date 是入选价所在的交易日;2026-12-09 以前的记录是任务运行的日期,可能比交易日晚 1–4 天。 */
 export type TrackedDays = TrackedDay[];
 
 export interface WinratePick {
@@ -190,14 +193,22 @@ export interface WinrateDoc {
   generated_at?: string;
   /** trading_days = 固定持有期口径;缺失表示 2026-06 的旧口径(选中价→现价) */
   holding?: string;
+  /** 入选历史里的全部记录 */
   picks_total?: number;
   total_picks?: number;
+  /** 参与统计的记录:去掉重复存档与取不到日线的 */
   priced?: number;
   source?: string;
   method?: string;
   /** d1 / d5 / d20 */
   windows?: Record<string, WinrateCell>;
   by_score_band?: Record<string, WinrateCell>;
+  /** 入选之后拆过股的标的(带市场前缀)→ 拆股记录,按日期升序。早于 date 的入选价除以 ratio,才能与现价比较 */
+  splits?: Record<string, {
+    date: string;
+    /** 1 股拆成几股;合股小于 1 */
+    ratio: number;
+  }[]>;
 }
 
 /** 一份申报文件里的一个报告期;months 为 3 是单季,12 是全年,6 或 9 是年初至今累计 */
@@ -383,6 +394,7 @@ export interface ChanStatsDoc {
     d5: ChanStatCell;
     d20: ChanStatCell;
   }>;
+  /** 已停用:2026 年底以前的旧文件里还有,进行中的信号改看 chan-active.json */
   active?: {
     symbol: string;
     kind: string;
@@ -419,14 +431,21 @@ export interface RsEntry {
   r63: number | null;
   r252: number | null;
   r126?: number | null;
+  /** 收盘价距最近 252 根日线盘中最高价的回撤 % */
   w52dd?: number | null;
+  /** 收盘价在最近 252 根日线盘中最低与最高之间的位置,0–100 */
   w52pos?: number | null;
+  /** 最后一天的盘中最高价就是 252 根里的最高 */
+  w52new?: boolean;
+  /** 自选池里不属于标普 500 与纳指 100 的标的:按成分的分布取百分位,不参与排名 */
+  extra?: boolean;
 }
 
 /** 相对强度排名(1–99 百分位)与 52 周位置。 */
 export interface RsTable {
   date: string;
   generated_at: string;
+  /** 参与排名的成分数,不含 extra */
   universe: number;
   ranks: Record<string, RsEntry>;
   note?: string;

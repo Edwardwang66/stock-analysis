@@ -87,7 +87,7 @@ class EventFieldTests(unittest.TestCase):
             quote = {"price": 102.0, "pct": 2.0, "high": 102.5, "low": 98.5, "session": "2026-12-10"}
             with mock.patch.object(ir, "OUT", __import__("pathlib").Path(out)), \
                     mock.patch.object(ir, "HEAT_OUT", __import__("pathlib").Path(tmp) / "heat.json"), \
-                    mock.patch.object(ir, "jload", side_effect=lambda p, d: json.load(open(p)) if os.path.exists(p) else ({"symbols": ["US:A"]} if "watchlist" in str(p) else d)), \
+                    mock.patch.object(ir, "jload", side_effect=lambda p, d: {"symbols": ["US:A"]} if "watchlist" in str(p) else json.load(open(p)) if str(p).startswith(tmp) and os.path.exists(p) else d), \
                     mock.patch.object(ir, "quote", return_value=quote), mock.patch.object(ir.time, "sleep"):
                 ir.main()
             events = {e["kind"]: e for e in json.load(open(out))["events"]}
