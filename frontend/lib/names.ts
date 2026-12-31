@@ -96,7 +96,7 @@ export const NAME_DB: Record<string, Pair> = {
   "CN:601658": ["邮储银行", "PSBC"], "CN:603288": ["海天味业", "Haitian"],
   "CN:600690": ["海尔智家", "Haier"], "CN:000568": ["泸州老窖", "Luzhou Laojiao"],
   "CN:600809": ["山西汾酒", "Fenjiu"], "CN:000001": ["平安银行", "Ping An Bank"],
-  "CN:688795": ["688795", "688795"],
+  "CN:688795": ["摩尔线程", "Moore Threads"],
   // ── 港股:代表50 ──
   "HK:0700": ["腾讯控股", "Tencent"], "HK:9988": ["阿里巴巴-W", "Alibaba-W"],
   "HK:3690": ["美团-W", "Meituan-W"], "HK:1810": ["小米集团-W", "Xiaomi-W"],
