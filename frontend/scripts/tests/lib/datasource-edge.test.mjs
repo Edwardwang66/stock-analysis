@@ -71,6 +71,35 @@ test("报价:一批超时不影响其他批的结果", async () => {
   assert.equal(Object.values(quotes).filter((q) => q.source === "Yahoo").length, 5);
 });
 
+test("报价:慢的那批不拖住已经回来的", async () => {
+  const symbols = Array.from({ length: 45 }, (_, i) => `US:S${i}`);   // 两批,第二批卡住
+  let release;
+  const stuck = new Promise((resolve) => { release = resolve; });
+  globalThis.fetch = async (url) => {
+    const list = new URL(url).searchParams.get("symbols").split(",");
+    if (list.includes("US:S44")) await stuck;
+    return { ok: true, json: async () => list.map((symbol) => ({ symbol, price: 1, change: 0, change_pct: 0 })) };
+  };
+  const seen = [];
+  const done = getQuotes(symbols, (q) => seen.push(q.symbol));
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  assert.equal(seen.length, 40);
+  release();
+  await done;
+  assert.equal(seen.length, 45);
+});
+
+test("Edge 接口:上游请求都带超时,没有回应就重来一次", async () => {
+  let n = 0;
+  globalThis.fetch = async (url, init) => {
+    assert.ok(init.signal instanceof AbortSignal);
+    if (++n === 1) throw new DOMException("timed out", "TimeoutError");
+    return { json: async () => yahooChart(22, 20) };
+  };
+  const [row] = await (await quoteRoute.GET(new Request("https://edge.example.test/api/quote/?symbols=US:AAA"))).json();
+  assert.deepEqual([row.price, n], [22, 2]);
+});
+
 test("报价的成交时刻决定市场状态,休市日缓存 5 分钟", async (t) => {
   const reply = (url) => decodeURIComponent(url).split("symbols=")[1].split(",").map((symbol) => ({ symbol, price: 1, at: Date.parse("2026-12-30T13:08:58Z") / 1000 }));
   const refetched = async (now, symbol) => {
