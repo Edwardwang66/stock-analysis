@@ -347,7 +347,7 @@ def main() -> int:
     ap.add_argument("--concurrency", type=int, default=8)
     ap.add_argument("--out", default=str(ROOT / "feed" / "screener"))
     ap.add_argument("--asof", type=closed_session, default="",
-                    help="补算这个交易日(YYYY-MM-DD):只替换当日存档、history.json 与 rs-history.json 里已有的那一天")
+                    help="补算这个交易日(YYYY-MM-DD),成分用现在的名单:只替换当日存档、history.json 与 rs-history.json 里已有的那一天")
     args = ap.parse_args()
     return run(args.threshold, args.limit, args.concurrency, Path(args.out), args.asof)
 
