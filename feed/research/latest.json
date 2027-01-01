@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-31T23:36:32+00:00",
+  "generated_at": "2027-01-01T23:34:29+00:00",
   "method": "deterministic",
   "counts": {
     "confirmed": 4,
@@ -61,7 +61,7 @@
       "id": "notes-coverage",
       "question": "个股解读覆盖到哪天,由谁撰写",
       "status": "confirmed",
-      "claim": "自选池 120 只里 120 只有最近一轮(2026-12-31)的解读(100%)。最新解读的来源:{'model-notes': 118, 'halted-notes': 1, 'rule-notes': 1}。索引里另有 332 份解读的标的已不在自选池,最早停在 2026-06-16,个股页仍会显示这些旧解读。",
+      "claim": "自选池 120 只里 120 只有最近一轮(2027-01-01)的解读(100%)。最新解读的来源:{'model-notes': 119, 'halted-notes': 1}。索引里另有 332 份解读的标的已不在自选池,最早停在 2026-06-16,个股页仍会显示这些旧解读。",
       "evidence": [
         {
           "artifact": "watchlist.json",
@@ -72,8 +72,8 @@
         {
           "artifact": "stock-notes/index.json",
           "field": "symbols[].batch",
-          "value": "120 只为 2026-12-31",
-          "asof": "2026-12-31T23:04:43Z"
+          "value": "120 只为 2027-01-01",
+          "asof": "2027-01-01T22:58:06Z"
         }
       ],
       "sample": null,
@@ -83,61 +83,61 @@
       "id": "freshness",
       "question": "各数据面板实际有多旧",
       "status": "confirmed",
-      "claim": "9 个可判断日期的面板里 1 个超过 4 天(已留出周末):{'funds_13f': 45.98}。13F 按季度披露,不按这条线判断。",
+      "claim": "9 个可判断日期的面板里 1 个超过 4 天(已留出周末):{'funds_13f': 46.98}。13F 按季度披露,不按这条线判断。",
       "evidence": [
         {
           "artifact": "(面板 crypto_state)",
           "field": "age_days",
           "value": 0.06,
-          "asof": "2026-12-31T22:14:11Z"
+          "asof": "2027-01-01T22:12:42Z"
         },
         {
           "artifact": "(面板 funds_13f)",
           "field": "age_days",
-          "value": 45.98,
+          "value": 46.98,
           "asof": "2026-11-16"
         },
         {
           "artifact": "(面板 intraday)",
           "field": "age_days",
-          "value": 0.43,
-          "asof": "2026-12-31T13:20:49+00:00"
+          "value": 0.45,
+          "asof": "2027-01-01T12:39:53+00:00"
         },
         {
           "artifact": "(面板 market_history)",
           "field": "age_days",
           "value": 0.03,
-          "asof": "2026-12-31T22:46:11+00:00"
+          "asof": "2027-01-01T22:49:44+00:00"
         },
         {
           "artifact": "(面板 market_state)",
           "field": "age_days",
-          "value": 0.98,
+          "value": 1.98,
           "asof": "2026-12-31"
         },
         {
           "artifact": "(面板 research)",
           "field": "age_days",
           "value": 1.0,
-          "asof": "2026-12-30T23:32:06+00:00"
+          "asof": "2026-12-31T23:36:32+00:00"
         },
         {
           "artifact": "(面板 rs_ranks)",
           "field": "age_days",
-          "value": 0.98,
+          "value": 1.98,
           "asof": "2026-12-31"
         },
         {
           "artifact": "(面板 screener)",
           "field": "age_days",
-          "value": 0.98,
+          "value": 1.98,
           "asof": "2026-12-31"
         },
         {
           "artifact": "(面板 stock_notes)",
           "field": "age_days",
           "value": 0.98,
-          "asof": "2026-12-31"
+          "asof": "2027-01-01"
         }
       ],
       "sample": null,
