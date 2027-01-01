@@ -4,7 +4,7 @@ import test from "node:test";
 
 import { marketCurrency, usdPer } from "../../../lib/forex.ts";
 import { DEFAULT_SYMBOLS } from "../../../lib/markets.ts";
-import { allocation, usdTotal } from "../../../lib/portfolio.ts";
+import { allocation, legend, usdTotal } from "../../../lib/portfolio.ts";
 
 // Frankfurter 2026-12-31 的中间价(1 美元兑多少)
 const FX = { base: "USD", date: "2026-12-31", source: "test", rates: { AUD: 1.5427, CNY: 6.6665, EUR: 0.94473, GBP: 0.78696, HKD: 7.8432, JPY: 162.6, KRW: 1328.35 } };
@@ -43,4 +43,13 @@ test("占比折成美元再比;有一笔折算不了就不给", () => {
   near(parts[0].share, 15446.78 / (15446.78 + 13400));   // 不折算会算成 99%
   assert.equal(allocation(rows, null), null);             // 没有汇率
   assert.equal(allocation(rows.slice(0, 1), null)[0].share, 1);
+});
+
+test("占比图例:列不下的合成一项,加起来仍是 100%;只多一笔就直接列出来", () => {
+  const parts = (n) => allocation(Array.from({ length: n }, (_, i) => row(`US:T${i}`, 10 + i, 10, 10)), FX);
+  for (const [n, shown, rest] of [[1, 1, 0], [8, 8, 0], [9, 9, 0], [10, 8, 2], [25, 8, 17]]) {
+    const out = legend(parts(n));
+    assert.deepEqual([out.shown.length, out.rest.length], [shown, rest], `${n} 笔`);
+    near(out.shown.reduce((sum, p) => sum + p.share, 0) + out.restShare, 1);
+  }
 });

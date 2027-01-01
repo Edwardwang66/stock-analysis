@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { changePct, nearHighs, notesReady, rsMoves, sortItems } from "../../../lib/screener.ts";
+import { changePct, ends, nearHighs, notesReady, rsMoves, sortItems } from "../../../lib/screener.ts";
 
 const item = (symbol, change_pct, more = {}) => ({ symbol, change_pct, score: 80, rsi14: 50, ...more });
 
@@ -56,4 +56,10 @@ test("解读汇总:最近一轮解读不早于清单日期才算写好", () => {
   assert.equal(notesReady({ batch: "2026-12-30", symbols }, "2026-12-31"), false);
   assert.equal(notesReady({ symbols }, "2026-12-30"), true);            // 没有 batch 的旧索引:12-31 的条目写的是 12-30 的清单
   assert.equal(notesReady({ symbols }, "2026-12-31"), false);
+});
+
+test("榜单只取两头时不重复,列得下就全列", () => {
+  const list = Array.from({ length: 15 }, (_, i) => i);
+  assert.deepEqual(ends(list, 10, 4), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14]);
+  assert.deepEqual(ends(list.slice(0, 12), 10, 4), list.slice(0, 12));
 });

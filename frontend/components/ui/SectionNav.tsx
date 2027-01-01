@@ -1,6 +1,6 @@
 "use client";
 // 页内目录(U8):长页面顶部的一排区块链接,随滚动固定在顶栏下面,并高亮当前所在的区块。
-// 只列出页面上实际存在的区块(有些区块没有数据时不渲染)。区块元素要带 id 和 className="anchor"。
+// 只列出页面上有内容的区块(没有数据时不渲染,或者容器是空的)。区块元素要带 id 和 className="anchor"。
 import { useEffect, useState } from "react";
 
 export interface SectionItem { id: string; label: string }
@@ -17,7 +17,7 @@ export default function SectionNav({ items, label }: { items: SectionItem[]; lab
       let current: string | null = null;
       for (const it of items) {
         const el = document.getElementById(it.id);
-        if (!el) continue;
+        if (!el?.offsetHeight) continue;
         found.push(it.id);
         if (el.getBoundingClientRect().top <= 150) current = it.id;  // 最后一个已经滚过顶部的区块
       }
@@ -25,16 +25,14 @@ export default function SectionNav({ items, label }: { items: SectionItem[]; lab
       setActive(current ?? found[0] ?? null);
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(measure); };
-    measure();
-    // 区块随数据加载陆续出现:头几秒多量几次
-    const timers = [400, 1500, 4000].map((ms) => window.setTimeout(measure, ms));
+    // 区块随数据加载陆续出现,内容高度一变就重新量
+    const resized = new ResizeObserver(schedule);
+    resized.observe(document.querySelector("main .container") ?? document.body);
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
     return () => {
-      timers.forEach(window.clearTimeout);
+      resized.disconnect();
       if (frame) cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
     };
   }, [items]);
 

@@ -1,6 +1,6 @@
 // 首页用到的纯函数:排序、分组、统计、迷你走势取数。不依赖 React。
 import type { Quote } from "@/lib/datasource";
-import type { MarketSnapshot } from "@/lib/feed";
+import type { IntradayDoc, MarketSnapshot } from "@/lib/feed";
 import type { Key } from "@/lib/i18n";
 import { GROUP_ORDER, marketOf } from "@/lib/markets";
 
@@ -86,6 +86,11 @@ export function pickMovers(quotes: Quotes, symbols: string[]): Movers | null {
   if (rows.length < 6) return null;
   const sorted = [...rows].sort((a, b) => (b.changePct ?? 0) - (a.changePct ?? 0));
   return { top: sorted.slice(0, 3), bottom: sorted.slice(-3).reverse() };
+}
+
+/** 盘中快照里的事件。快照每 5 分钟一份,超过 30 分钟没更新就是收盘后或周末留下的,不能当成正在发生的。 */
+export function freshEvents(live: IntradayDoc | null, now: number): IntradayDoc["events"] {
+  return live && now - Date.parse(live.at) <= 30 * 60_000 ? live.events : [];
 }
 
 /** 带正负号的涨跌幅,如 "+1.23%"。 */

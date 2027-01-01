@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import { INDEX_SYMBOLS } from "../../../lib/markets.ts";
 import { marketStatus, noteTrade, pastSession, phaseOf } from "../../../lib/marketstatus.ts";
 
 const ms = (iso) => Date.parse(iso);
@@ -92,5 +93,8 @@ test("涨跌不属于今天时给出日期:按交易所当地的日期比", () =
   assert.equal(at("KR:000660", "2026-12-30", "2026-12-30T15:30:00Z"), "12-30"); // 首尔已是 12-31
   assert.equal(at("HK:0700", "2026-12-31", "2026-12-31T01:00:00Z"), null);
   assert.equal(at("CRYPTO:BTCUSDT", undefined, "2027-01-01T15:00:00Z"), null);  // 加密全天交易,没有交易日
-  assert.equal(at("IDX:ES=F", "2026-12-31", "2027-01-01T15:00:00Z"), null);     // 不认识的市场不判断
+  assert.equal(at("IDX:ES=F", "2026-12-31", "2027-01-01T15:00:00Z"), null);     // 期货也没有
+  assert.equal(at("IDX:^N225", "2026-12-30", "2026-12-31T02:00:00Z"), "12-30"); // 指数按所在市场:东京 12-31 休市
+  assert.equal(at("IDX:^GSPC", "2026-12-31", "2027-01-01T01:00:00Z"), null);
+  for (const s of INDEX_SYMBOLS) assert.equal(at(s, "2026-12-30", "2027-01-01T12:00:00Z"), "12-30", s);
 });

@@ -16,6 +16,7 @@ const portfolio = {
   allocation: {
     title: "Allocation",
     caption: "By market value, in USD",
+    rest: "{n} others {pct}%",
   },
   holdings: {
     title: "Holdings",

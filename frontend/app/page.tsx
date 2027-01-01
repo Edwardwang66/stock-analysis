@@ -10,7 +10,7 @@ import { Disclaimer, FiredAlerts, FreeSourceHint, StaleNotice } from "@/componen
 import QuoteGroups from "@/components/home/QuoteGroups";
 import Toolbar from "@/components/home/Toolbar";
 import { CloudPool, Watchlist, WatchlistEmpty } from "@/components/home/WatchSections";
-import { buildGroups, computeStats, makeSortFn, pickMovers, sortSymbols } from "@/components/home/helpers";
+import { buildGroups, computeStats, freshEvents, makeSortFn, pickMovers, sortSymbols } from "@/components/home/helpers";
 import { useHomePrefs } from "@/components/home/useHomePrefs";
 import { useHomeQuotes, useRefreshTick } from "@/components/home/useHomeQuotes";
 import { useHomeIndices, useHomeNotices } from "@/components/home/useHomeSignals";
@@ -29,7 +29,8 @@ export default function Home() {
 
   const { tab, pickTab, phone, ready: prefsReady, sortMode, pickSort, cloudOpen, toggleCloud } = useHomePrefs();
   const { refreshId, refresh } = useRefreshTick();
-  const { liveEvents, firedAlerts, dismissAlerts, feedStale } = useHomeNotices(refreshId);
+  const { live, firedAlerts, dismissAlerts, feedStale } = useHomeNotices(refreshId);
+  const liveEvents = freshEvents(live, nowTick);
   const { history, fng, idxList, idxQuotes } = useHomeIndices(night.usClosed);
   const {
     watch, cloudWatch, baseSymbols, allVisibleSymbols, quotes, errors, loadingQuotes, lastUpdated, retryOne,
@@ -69,7 +70,7 @@ export default function Home() {
           loading={loadingQuotes} onRetry={onRetry} />
       ) : ready && <WatchlistEmpty />}
 
-      {liveEvents.length > 0 && <LiveTicker events={liveEvents} />}
+      {live && liveEvents.length > 0 && <LiveTicker events={liveEvents} at={live.at} />}
 
       {liveEvents.length === 0 && night.usClosed && Object.keys(night.map).length > 0 && <NightMovers night={night} />}
 

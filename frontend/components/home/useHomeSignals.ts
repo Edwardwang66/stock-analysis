@@ -11,11 +11,11 @@ import { getFearGreed, type FearGreed } from "@/lib/sentiment";
 import type { Quotes } from "./helpers";
 
 export function useHomeNotices(refreshId: number) {
-  // 盘中事件跑马灯(live 分支,交易时段才有;90s 轮询足够轻)
-  const [liveEvents, setLiveEvents] = useState<IntradayDoc["events"]>([]);
+  // 盘中快照(live 分支;90s 轮询足够轻)。周末和收盘后停在最后一份,要不要显示由 freshEvents 判断
+  const [live, setLive] = useState<IntradayDoc | null>(null);
   useEffect(() => {
     let alive = true;
-    const load = () => getIntradayLive().then((d) => { if (alive) setLiveEvents(d?.events ?? []); }).catch(() => {});
+    const load = () => getIntradayLive().then((d) => { if (alive) setLive(d); }).catch(() => {});
     load();
     const id = window.setInterval(() => { if (!document.hidden) load(); }, 90_000);
     return () => { alive = false; window.clearInterval(id); };
@@ -38,7 +38,7 @@ export function useHomeNotices(refreshId: number) {
     return () => { alive = false; };
   }, []);
 
-  return { liveEvents, firedAlerts, dismissAlerts, feedStale };
+  return { live, firedAlerts, dismissAlerts, feedStale };
 }
 
 export function useHomeIndices(usClosed: boolean) {

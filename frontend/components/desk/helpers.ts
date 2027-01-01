@@ -25,7 +25,8 @@ export function nextSort(current: SortKey, column: SortColumn): SortKey {
   if (current === `${column}Asc`) return "tag";
   return `${column}Desc`;
 }
-export type Quotes = Record<string, Quote>;
+/** 还没取到是 undefined,取过一轮仍没有是 null。 */
+export type Quotes = Record<string, Quote | null>;
 export type NoteMap = Map<string, { date: string; stance: string; current: boolean }>;
 
 export interface Row {
@@ -141,7 +142,7 @@ export function filterAndSort(
   const arr = [...v];
   if (sort === "pctDesc") arr.sort((a, b) => (pct(b) ?? -999) - (pct(a) ?? -999));
   else if (sort === "pctAsc") arr.sort((a, b) => (pct(a) ?? 999) - (pct(b) ?? 999));
-  else if (sort === "scoreDesc") arr.sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
+  else if (sort === "scoreDesc") arr.sort((a, b) => (b.score ?? -999) - (a.score ?? -999));  // 评分下限 -100,没有评分的排在最后
   else if (sort === "scoreAsc") arr.sort((a, b) => (a.score ?? 999) - (b.score ?? 999));
   else if (sort === "rsDesc" || sort === "rsAsc") {
     const missing = sort === "rsDesc" ? -1 : 999;  // 没有 RS 的排在最后
@@ -150,7 +151,7 @@ export function filterAndSort(
   }
   else arr.sort((a, b) => {
     const w = (r: Row) => (r.tags.includes("watch") ? 0 : r.tags.includes("salp") ? 1 : 2);
-    return w(a) - w(b) || (b.score ?? -1) - (a.score ?? -1) || a.symbol.localeCompare(b.symbol);
+    return w(a) - w(b) || (b.score ?? -999) - (a.score ?? -999) || a.symbol.localeCompare(b.symbol);
   });
   return arr;
 }

@@ -57,6 +57,13 @@ export function allocation<R extends { currency: string; mv: number | null }>(ro
   return priced.map((row, i) => ({ row, share: usd[i] / total })).sort((a, b) => b.share - a.share);
 }
 
+/** 占比图例:最大的几笔逐个列,其余合成一项。只多一笔时直接列出来。 */
+export function legend<P extends { share: number }>(parts: P[], max = 8): { shown: P[]; rest: P[]; restShare: number } {
+  const n = parts.length > max + 1 ? max : parts.length;
+  const rest = parts.slice(n);
+  return { shown: parts.slice(0, n), rest, restShare: rest.reduce((sum, p) => sum + p.share, 0) };
+}
+
 /** 折成美元的合计。没有报价、不知道币种或没有汇率的算不进去,放在 excluded 里由界面写明。 */
 export function usdTotal<R extends { currency: string; mv: number | null; costTotal: number }>(rows: R[], fx: Forex) {
   let mv = 0, cost = 0;

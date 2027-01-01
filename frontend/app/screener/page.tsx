@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { getQuotes, type Quote } from "@/lib/datasource";
 import { getNotesIndex, getScreener, type NotesIndex, type ScreenerList } from "@/lib/feed";
 import { getRsHistory, getRsRanks, type RsHistoryDay, type RsTable } from "@/lib/feed";
-import { changePct, highRank, nearHighs, notesReady, rsMoves, sortItems, type SortKey as SK } from "@/lib/screener";
+import { changePct, ends, highRank, nearHighs, notesReady, rsMoves, sortItems, type SortKey as SK } from "@/lib/screener";
 import { fmtDateTime, fmtTime, useTz } from "@/lib/timefmt";
 import { term, useT, type Key } from "@/lib/i18n";
 import { useUrlState } from "@/lib/urlState";
@@ -19,6 +19,7 @@ const FILTERS: readonly Filter[] = ["ALL", "SP500", "NDX100"];
 const SORT_KEYS: readonly SK[] = ["score", "rs", "w52", "pct", "rsi"];
 const SORT_DIRS: readonly SortDir[] = ["asc", "desc"];
 const LIVE_MAX = 60; // 控制公共代理压力上限
+const NEAR_MAX = 24, MOVES_UP = 10, MOVES_DOWN = 4; // 两个榜单各列多少只
 
 export default function ScreenerPage() {
   const t = useT();
@@ -28,8 +29,9 @@ export default function ScreenerPage() {
   useEffect(() => { getRsHistory().then((h) => setRsH(h ?? [])).catch(() => {}); }, []);
   const [notes, setNotes] = useState<NotesIndex | null>(null);
   useEffect(() => { getNotesIndex().then(setNotes).catch(() => {}); }, []);
-  const near52 = nearHighs(rsT?.ranks ?? {}).slice(0, 24);
+  const near52 = nearHighs(rsT?.ranks ?? {});
   const moved = rsMoves(rsH);
+  const shownMoves = ends(moved?.moves ?? [], MOVES_UP, MOVES_DOWN);
   const [data, setData] = useState<ScreenerList | null>(null);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
@@ -79,18 +81,13 @@ export default function ScreenerPage() {
 
       {!!moved?.moves.length && (
         <div className="section mt-2">
-          <h2>🧲 {t("screener.rsMoves.title")}<span className="src ml-3">{t("screener.rsMoves.caption", { n: moved.sessions, date: moved.since })}</span></h2>
+          <h2>🧲 {t("screener.rsMoves.title")}<span className="src ml-3">{t("screener.rsMoves.caption", { n: moved.sessions, date: moved.since })}
+            {shownMoves.length < moved.moves.length && ` · ${t("screener.rsMoves.partial", { total: moved.moves.length, up: MOVES_UP, down: MOVES_DOWN })}`}</span></h2>
           <div className="row gap-2 wrap">
-            {moved.moves.slice(0, 10).map((x) => (
+            {shownMoves.map((x) => (
               <Link key={x.sym} href={`/symbol/?s=US:${x.sym}`} className="badge"
                 style={{ fontSize: 12, padding: "5px 10px", color: x.d > 0 ? "var(--up)" : "var(--down)" }}>
                 {x.sym} {x.d > 0 ? "↗" : "↘"}{Math.abs(x.d)} → RS{x.rs}
-              </Link>
-            ))}
-            {moved.moves.length > 10 && moved.moves.slice(-4).map((x) => (
-              <Link key={x.sym} href={`/symbol/?s=US:${x.sym}`} className="badge text-sm down"
- style={{ padding: "5px 10px" }}>
-                {x.sym} ↘{Math.abs(x.d)} → RS{x.rs}
               </Link>
             ))}
           </div>
@@ -100,10 +97,11 @@ export default function ScreenerPage() {
       {near52.length > 0 && (
         <div className="section mt-2">
           <h2>🏔 {t("screener.near52.title")}
-            <span className="src ml-3">{t("screener.near52.caption")}</span>
+            <span className="src ml-3">{t("screener.near52.caption")}
+              {near52.length > NEAR_MAX && ` · ${t("screener.near52.partial", { total: near52.length, n: NEAR_MAX })}`}</span>
           </h2>
           <div className="row gap-2 wrap">
-            {near52.map((x) => (
+            {near52.slice(0, NEAR_MAX).map((x) => (
               <Link key={x.sym} href={`/symbol/?s=${encodeURIComponent("US:" + x.sym)}`} className="badge"
                 style={{ fontSize: 12, padding: "5px 10px", color: x.isNew ? "var(--up)" : "var(--text)" }}>
                 {x.sym} {x.isNew ? t("screener.newHigh") : `${x.dd}%`}{x.rs != null && <span className="ml-1" style={{ color: x.rs >= 80 ? "var(--up)" : "var(--muted)" }}>RS{x.rs}</span>}

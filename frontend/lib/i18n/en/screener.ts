@@ -9,10 +9,12 @@ const screener = {
   rsMoves: {
     title: "RS movers",
     caption: "Over {n} trading days (since {date}) · percentile change ≥8 (↗ stronger, ↘ weaker)",
+    partial: "{total} in total, showing the {up} biggest gains and {down} biggest drops",
   },
   near52: {
     title: "Near 52-week highs",
     caption: "Within 3% of the 52-week intraday high (George–Hwang momentum zone) · full-universe scan · RS shown alongside",
+    partial: "{total} in total, showing the closest {n}",
   },
   report: {
     label: "Today's stock-note summary:",

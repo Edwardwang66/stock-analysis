@@ -36,6 +36,10 @@ export function rsMoves(history: RsHistoryDay[]) {
   return { moves, sessions: history.length - 1 - from, since: history[from].date };
 }
 
+/** 列表太长时只取两头:最前面的 head 个与最后的 tail 个。 */
+export const ends = <T>(list: T[], head: number, tail: number): T[] =>
+  list.length > head + tail ? [...list.slice(0, head), ...list.slice(-tail)] : list;
+
 /** 收盘距 52 周最高价 3% 以内的成分。 */
 export function nearHighs(ranks: Ranks) {
   return Object.entries(ranks)

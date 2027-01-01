@@ -2,7 +2,7 @@
 // 总览页的辅助数据:首屏之后错峰加载或轮询的 feed。
 import { useEffect, useState } from "react";
 
-import { recentWeekdays } from "@/lib/etDate";
+import { recentSessions } from "@/lib/etDate";
 import {
   getAnalysisMd, getChanActive, getCryptoState, getEventHeat, getIntradayLive, getOvernight, getPreipoHistory,
   getRsHistory, getScreenerHistory,
@@ -14,9 +14,9 @@ export interface RsHistDay { date: string; rs: Record<string, number> }
 export interface ScreenerDay { date: string; items: { symbol: string }[] }
 export interface Brief { date: string; text: string }
 
-/** 近 5 个工作日里最新的一份。当天还没有(盘前、周末、休市日)时是之前的,界面要标出日期。 */
+/** 近 5 个交易日里最新的一份。当天还没有(盘前、周末、休市日)时是之前的,界面要标出日期。 */
 async function latestBrief(kind: "premarket" | "close"): Promise<Brief | null> {
-  for (const date of recentWeekdays(5)) {
+  for (const date of recentSessions(5)) {
     const text = await getAnalysisMd(kind, date);
     if (text) return { date, text };
   }

@@ -2,7 +2,7 @@
 // 📜 报告中心:盘前与收盘前简报、当日个股汇总站内阅读。
 // 数据 = feed/screener/analysis-*.md(raw GitHub 即时可见);最近 N 个交易日探测存在性。
 import { useEffect, useState } from "react";
-import { etDate, recentWeekdays } from "@/lib/etDate";
+import { etDate, recentSessions } from "@/lib/etDate";
 import { getAnalysisMd } from "@/lib/feed";
 import { useT, type Key } from "@/lib/i18n";
 import { useUrlState } from "@/lib/urlState";
@@ -28,7 +28,7 @@ export default function ReportsPage() {
   useEffect(() => {
     let alive = true;
     (async () => {
-      const days = recentWeekdays(DAYS);
+      const days = recentSessions(DAYS);
       const found: Item[] = [];
       // 逐日逐类探测(串行按天、并行按类,控请求峰值)
       for (const date of days) {

@@ -22,7 +22,7 @@ export interface RepairRow extends GapMover {
 
 /** 开盘后各只正股把隔夜跳空收回了多少。
  *  报价要属于 prev_session 之后的交易日:刚开盘还没成交或停牌时报价仍是昨收,不能当成「全部收回」。 */
-export function openRepairs(doc: OvernightDoc | null, quotes: Record<string, { price: number; session?: string }>): RepairRow[] {
+export function openRepairs(doc: OvernightDoc | null, quotes: Record<string, { price: number; session?: string } | null>): RepairRow[] {
   return gapMovers(doc).flatMap((m) => {
     const q = quotes[m.listing];
     if (!q?.session || q.session <= m.prev_session) return [];

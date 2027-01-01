@@ -35,9 +35,14 @@ function localParts(tz: string, ms: number): { day: string; minutes: number } {
   return { day: `${p.year}-${p.month}-${p.day}`, minutes: H(+p.hour, +p.minute) };
 }
 
-/** 报价属于哪个交易日:就是今天(交易所当地日期)时为空;休市、周末和开盘前给的是更早的交易日,返回 MM-DD。 */
+const INDEX_MARKETS: Record<string, string> = {
+  "IDX:^GSPC": "US", "IDX:^IXIC": "US", "IDX:^DJI": "US", "IDX:^HSI": "HK", "IDX:000001.SS": "CN",
+  "IDX:^N225": "JP", "IDX:^KS11": "KR", "IDX:^GDAXI": "DE", "IDX:^FTSE": "GB",
+};
+
+/** 报价属于哪个交易日:就是今天(交易所当地日期)时为空;休市、周末和开盘前给的是更早的交易日,返回 MM-DD。加密与期货没有这个概念。 */
 export function pastSession(symbol: string, session?: string, now = Date.now()): string | null {
-  const market = symbol.split(":")[0];
+  const market = INDEX_MARKETS[symbol] ?? symbol.split(":")[0];
   const tz = market === "US" ? "America/New_York" : HOURS[market]?.tz;
   return session && tz && session !== localParts(tz, now).day ? session.slice(5) : null;
 }
