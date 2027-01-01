@@ -95,17 +95,19 @@ function quantile(sorted: number[], p: number): number {
   return sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))];
 }
 
-const SPIKE = 8, NEIGHBOURS = 3;
+const SPIKE = 8, NEIGHBOURS = 3, LIVE_S = 1800;
 const utcDay = (t: number) => Math.floor(t / 86400);
 
 /**
  * 压掉分钟成交量里的毛刺。雅虎的分钟线常有一两根混进大宗成交的补报或重复计数,单根就超过全天的量
  * (2026-12-31 SPY 的 5 分钟量合计是日线的 2.8 倍,NVDA 当月 22 天里有 12 天超过日线)。
- * 分钟量合计超过当天日线的日子,把比前后各 3 根的中位数大 8 倍以上的那几根按中位数计;没有日线可对照的日子同样处理。
- * 合计不超的日子不动,大单可能是真的;每天首末两根含集合竞价,本来就大,也不动。
+ * 分钟量合计超过当天日线的日子,把比前后各 3 根的中位数大 8 倍以上的那几根按中位数计。合计不超的日子不动,大单可能是
+ * 真的;没有日线可对照的日子也不动:正常的日子里,六天就有一天出现这么大的真单。每天首末两根含集合竞价,本来就大,不动。
+ * 盘中的日线量与分钟合计几乎相等,又可能是几分钟前取的:最后一根在半小时之内时,超出一成才算。走完的日子留千分之一:
+ * 美股半日市的日线量就是分钟量的合计,只差几股。
  * 各市场交易时段的 UTC 日期都等于交易日,按它分天。
  */
-export function dampSpikes(bars: Bar[], daily: Bar[]): Bar[] {
+export function dampSpikes(bars: Bar[], daily: Bar[], now = Date.now()): Bar[] {
   const official = new Map(daily.map((b) => [utcDay(b.time), b.volume]));
   const days = new Map<number, number[]>();   // 交易日 → 有成交的那几根的下标
   bars.forEach((b, i) => {
@@ -113,7 +115,9 @@ export function dampSpikes(bars: Bar[], daily: Bar[]): Bar[] {
   });
   const out = [...bars];
   for (const [day, at] of days) {
-    if (at.reduce((sum, i) => sum + bars[i].volume, 0) <= (official.get(day) ?? 0)) continue;
+    const live = now / 1000 - bars[at[at.length - 1]].time < LIVE_S;
+    const limit = (official.get(day) ?? 0) * (live ? 1.1 : 1.001);
+    if (!limit || at.reduce((sum, i) => sum + bars[i].volume, 0) <= limit) continue;
     for (let k = 1; k < at.length - 1; k++) {
       const around = [...at.slice(Math.max(0, k - NEIGHBOURS), k), ...at.slice(k + 1, k + 1 + NEIGHBOURS)].map((i) => bars[i].volume).sort((a, b) => a - b);
       const mid = (around[(around.length - 1) >> 1] + around[around.length >> 1]) / 2;

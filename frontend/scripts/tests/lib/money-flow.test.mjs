@@ -19,10 +19,17 @@ test("分钟量合计超过日线的那天,突出的那根按前后的中位数�
   assert.ok(inflow < computeMoneyFlow(bars).inflow / 2);
 });
 
-test("合计不超过日线,大单可能是真的,不动;没有日线可对照时按异常处理", () => {
+test("合计不超过日线,大单可能是真的,不动;没有日线可对照时也不动", () => {
   const bars = minutes(DAY);
-  assert.deepEqual(volumes(dampSpikes(bars, daily(8000))), DAY);
-  assert.deepEqual(volumes(dampSpikes(bars, [])), [900, 100, 120, 105, 110, 90, 100, 0, 800]);
+  for (const reference of [daily(8000), daily(0), []]) assert.deepEqual(volumes(dampSpikes(bars, reference)), DAY);
+});
+
+test("盘中的日线量可能旧了几分钟:超出一成以内不算毛刺,走完的日子超出就算", () => {
+  // 2026-12-09 AVGO:18:00 取的日线,18:04 重取分钟线,合计变成日线的 1.002 倍,17:30 那笔真的大单被压掉,主力净额由负变正
+  const bars = minutes(DAY), live = (bars.at(-1).time + 240) * 1000, closed = live + 3600_000;   // 合计 7220
+  const changed = (volume, now) => dampSpikes(bars, daily(volume), now).some((b, i) => b !== bars[i]);
+  assert.deepEqual([changed(7000, live), changed(7000, closed), changed(6000, live)], [false, true, true]);
+  assert.equal(changed(7219, closed), false);   // 美股半日市的日线量就是分钟量的合计,只差几股
 });
 
 test("按天分开算:只压超出的那一天,前后几根不跨天取", () => {

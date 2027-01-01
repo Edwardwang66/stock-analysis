@@ -77,15 +77,25 @@ def us_trading(now: datetime) -> bool:
     return nyse.is_session(day) and 9 * 60 + 30 <= minute <= (13 if nyse.is_early_close(day) else 16) * 60 + CLOSE_GRACE_MIN
 
 
+def unchanged(a: float | None, b: float | None) -> bool:
+    return a == b or bool(a and b and abs(b - a) <= a * EXTREME_STEP)
+
+
 def compare(symbol: str, prev: dict | None, cur: dict, fresh: bool = True) -> list[dict]:
     """两份快照之间的事件。报价不属于同一交易日时不比较:开盘前的快照也很新,但价格和高低点还是上一交易日的。
 
     fresh 为假表示上一份太旧,不报「5 分钟异动」。cur 会补上 hi、lo:已经报到的高低点,一直沿用到换日。雅虎的当日
     高低点有两个版本来回跳,差一两分钱,只和上一份比会把同一个低点反复报成新低。加密是滚动 24 小时:旧的高低点移出
     窗口后跟着现在的走,上一份太旧就整份不比。
+    港股开盘前报价先换到当天,高低点还停在上一交易日:这时 hi、lo 为 None,等高低点换了再从那一份算起。
     """
     cur["hi"], cur["lo"], rolling = cur.get("high"), cur.get("low"), cur.get("session") == "24h"
-    if not prev or not cur.get("session") or prev.get("session") != cur["session"] or (rolling and not fresh):
+    if not prev or not cur.get("session") or (rolling and not fresh):
+        return []
+    same_day, waiting = prev.get("session") == cur["session"], "hi" in prev and prev["hi"] is None and prev.get("lo") is None
+    if (not same_day or waiting) and all(unchanged(prev.get(k), cur.get(k)) for k in ("high", "low")):
+        cur["hi"] = cur["lo"] = None
+    if not same_day:
         return []
     out, price = [], cur["price"]
     if fresh and prev.get("price") and price:
@@ -93,7 +103,7 @@ def compare(symbol: str, prev: dict | None, cur: dict, fresh: bool = True) -> li
         if abs(move) >= MOVE_THRESHOLD:
             out.append({"symbol": symbol, "type": "异动", "detail": f"5分钟 {move:+.2f}%", "price": price, "kind": "move", "value": round(move, 2)})
     for kind, mark, zh, sign in (("high", "hi", "高", 1), ("low", "lo", "低", -1)):
-        value, seen = cur.get(kind), prev.get(mark) or prev.get(kind)
+        value, seen = cur.get(kind), None if waiting else prev.get(mark) or prev.get(kind)
         beyond = (value - seen) * sign if value and seen else 0
         if seen and beyond > seen * EXTREME_STEP:
             out.append({"symbol": symbol, "type": f"新{zh}", "detail": f"刷新当日{zh}点 {value}", "price": price, "kind": kind, "value": value})

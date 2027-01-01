@@ -81,6 +81,16 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(self.rounds("CRYPTO:BTCUSDT", quotes), [(3, "high", 102.5)])
         self.assertEqual(self.rounds("CRYPTO:BTCUSDT", quotes, fresh=False), [])       # 隔了一个周末,窗口早换过了
 
+    def test_extremes_left_over_from_the_previous_session_are_not_a_baseline(self) -> None:
+        """2026-08-19 的阿里:开盘前报价已经换到当天,高低点还是前一天的 128.3 / 121.0,开盘后才换。"""
+        rounds = [("2026-08-18", 126.7, 128.3, 121.0), *(("2026-08-19", *r) for r in (
+            (126.1, 128.3, 121.05), (126.1, 128.3, 121.0), (124.6, 124.6, 124.6), (124.5, 125.9, 124.0), (123.8, 125.9, 123.5), (124.1, 126.0, 123.5)))]
+        quotes = [dict(zip(("session", "price", "high", "low"), r)) for r in rounds]
+        self.assertEqual([e for e in self.rounds("HK:9988", quotes) if e[1] != "move"],
+                         [(4, "high", 125.9), (4, "low", 124.0), (5, "low", 123.5), (6, "high", 126.0)])
+        one_sided = [{"high": None, "low": x} for x in (99.0, 99.0, 98.0, 97.0)]       # 只缺高点时,低点照常比
+        self.assertEqual(self.rounds("IDX:^HSI", one_sided), [(2, "low", 98.0), (3, "low", 97.0)])
+
     def test_after_a_gap_only_price_moves_are_dropped(self) -> None:
         quotes = [{}, {"price": 104.0, "high": 104.5}]
         self.assertEqual(self.rounds("US:COIN", quotes), [(1, "move", 4.0), (1, "high", 104.5)])
