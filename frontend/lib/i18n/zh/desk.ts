@@ -45,6 +45,7 @@ const zh: Shape<typeof desk> = {
   },
   live: {
     title: "盘中流(机器报告 · {time}({ago}) · 池 {quoted}/{size})",
+    session: "{date} 收盘:",
     filterLabel: "事件类型",
     producerHeartbeat: "心跳生成",
     producerWatchdog: "watchdog 补跑",

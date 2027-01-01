@@ -12,12 +12,10 @@
 from __future__ import annotations
 
 import argparse
-import json
 import math
 import sys
 import time
-import urllib.parse
-import urllib.request
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 
 from stock_core import yahoo
@@ -29,16 +27,11 @@ OUT = REPO_ROOT / "feed" / "screener" / "winrate.json"
 WINDOWS = {"d1": 1, "d5": 5, "d20": 20}
 BANDS = (("80-84", 80, 85), ("85-89", 85, 90), ("90+", 90, 10**9))
 LOOKBACK_DAYS = 6        # 入库日期最多比入选价所在交易日晚这么多天(长周末 + 任务迟到)
-UA = {"User-Agent": "Mozilla/5.0 (compatible; stock-dashboard-winrate/0.1)"}
 
 
 def fetch_daily_closes(symbol: str, range_: str = "6mo") -> tuple[list[tuple[str, float]], list[dict]]:
     """([(交易日, 收盘价)], [{date, ratio}]):已收盘的日线与同一区间里的拆股,都按时间升序。"""
-    url = ("https://query1.finance.yahoo.com/v8/finance/chart/"
-           f"{urllib.parse.quote(yahoo.chart_code(symbol))}?range={range_}&interval=1d&events=split")
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=20) as r:
-        return parse_closes(json.loads(r.read().decode())["chart"]["result"][0])
+    return parse_closes(yahoo.fetch_chart(yahoo.chart_code(symbol), range_, 20))
 
 
 def parse_closes(chart: dict, now: datetime | None = None) -> tuple[list[tuple[str, float]], list[dict]]:
@@ -52,24 +45,34 @@ def split_factor(splits: list[dict], day: str) -> float:
     return math.prod(s["ratio"] for s in splits if s["date"] > day)
 
 
-def entry_index(series: list[tuple[str, float]], date: str, pick_price: float | None, splits: list[dict] = ()) -> int | None:
+def entry_index(series: list[tuple[str, float]], date: str, pick_price: float | None, splits: list[dict] = (),
+                session: str | None = None) -> int | None:
     """入选记录对应的日线下标。
 
     2026-12-09 之前,history.json 的 date 是入库任务运行时的日期,比入选价所在的交易日晚 1–4 天。所以在 date
-    往前 LOOKBACK_DAYS 天内找收盘价与入选价分毫不差的日线,有几根就取离 date 最近的;只是接近的不算,那多半是
-    相邻的另一天。找不到(12-02 有一批存的是盘中价)就用 date 当天或之前最近的一根。
+    往前 LOOKBACK_DAYS 天内找收盘价与入选价分毫不差的日线;只是接近的不算,那多半是相邻的另一天。相邻两天收盘恰好
+    相同时,取这份清单所属的交易日 session(见 list_session),没有就取离 date 最近的。一根都找不到(12-02 有一批
+    存的是盘中价)就用 date 当天或之前最近的一根。
     """
     last = datetime.fromisoformat(date).date()
     first = (last - timedelta(days=LOOKBACK_DAYS)).isoformat()
     window = [i for i, (d, _) in enumerate(series) if first <= d <= date]
     if not window:
         return None
-    if pick_price:
-        for i in reversed(window):
-            day, close = series[i]
-            if round(close * split_factor(splits, day), 2) == round(pick_price, 2):
-                return i
-    return window[-1]
+    same = [i for i in window if pick_price
+            and round(series[i][1] * split_factor(splits, series[i][0]), 2) == round(pick_price, 2)]
+    return next((i for i in same if series[i][0] == session), (same or window)[-1])
+
+
+def list_session(day: dict, bars: dict[str, list[tuple[str, float]]], splits: dict[str, list[dict]]) -> str | None:
+    """一份清单的入选价属于哪个交易日:多数标的按价格找回的那一天。"""
+    found = Counter()
+    for item in day.get("items") or []:
+        series = bars.get(item.get("symbol")) or []
+        i = entry_index(series, day["date"], item.get("pick_price"), splits.get(item.get("symbol")) or [])
+        if i is not None:
+            found[series[i][0]] += 1
+    return found.most_common(1)[0][0] if found else None
 
 
 def forward_returns(history: list[dict], bars: dict[str, list[tuple[str, float]]], splits: dict[str, list[dict]]) -> list[dict]:
@@ -80,10 +83,11 @@ def forward_returns(history: list[dict], bars: dict[str, list[tuple[str, float]]
     picks, seen = [], set()
     for day in history:
         date = day.get("date")
+        session = list_session(day, bars, splits) if date else None
         for item in day.get("items") or []:
             symbol, series = item.get("symbol"), bars.get(item.get("symbol")) or []
             adjust = splits.get(symbol) or []
-            idx = entry_index(series, date, item.get("pick_price"), adjust) if date else None
+            idx = entry_index(series, date, item.get("pick_price"), adjust, session) if date else None
             if idx is None or (symbol, series[idx][0]) in seen:
                 continue
             entry = item["pick_price"] / split_factor(adjust, series[idx][0]) if item.get("pick_price") else series[idx][1]

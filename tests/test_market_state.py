@@ -1,7 +1,9 @@
 """收盘后的市场状态:计算、行情不全时不发布、发布后的索引与审计。"""
 import csv
+import io
 import json
 import os
+import pathlib
 from datetime import datetime, timedelta, timezone
 
 import numpy as np
@@ -136,6 +138,27 @@ def test_published_report_feeds_index_state_and_audit(bars, feed, monkeypatch):
     assert audit.issues == []
 
 
+def test_the_same_close_is_published_once(bars, feed, monkeypatch, capsys):
+    """美股休市日任务照常触发,行情还是前一个交易日的:不再发布一份一样的报告。"""
+    fake_download(monkeypatch, bars)
+    assert ms.main(datetime(2026, 12, 29, 22, 35, tzinfo=timezone.utc)) == 0
+    before = {p: p.read_bytes() for p in feed.rglob("*") if p.is_file()}
+    monkeypatch.setattr(ms.nyse, "last_closed", lambda now: "2026-12-29")
+    assert ms.main(datetime(2026, 12, 30, 22, 35, tzinfo=timezone.utc)) == 0 and "已经发布过" in capsys.readouterr().out
+    assert {p: p.read_bytes() for p in feed.rglob("*") if p.is_file()} == before
+
+    monkeypatch.setenv("MARKET_STATE_FORCE", "true")
+    assert ms.main(datetime(2026, 12, 30, 22, 36, tzinfo=timezone.utc)) == 0
+    assert read(feed, "index.json")["stats"]["total_reports"] == 2
+
+
+def test_prices_that_lag_behind_a_finished_session_fail_the_job(bars, feed, monkeypatch):
+    fake_download(monkeypatch, bars)
+    assert ms.main(datetime(2026, 12, 29, 22, 35, tzinfo=timezone.utc)) == 0
+    assert ms.main(datetime(2026, 12, 30, 22, 35, tzinfo=timezone.utc)) == 1          # 12-30 已收盘,行情却停在 12-29
+    assert read(feed, "market/state.json")["updated_at"].startswith("2026-12-29")
+
+
 def test_external_market_state_does_not_replace_our_own(bars, feed, monkeypatch):
     """外部投递可以带残缺的 market_state 和自报的日期:存进 reports/,但看板的当前状态不变。"""
     fake_download(monkeypatch, bars)
@@ -180,3 +203,28 @@ def test_old_reports_with_a_book_still_validate_but_no_longer_write_signals(feed
     assert set(index["latest"]) == {"report", "market", "factory"}
     assert "signals_book" not in index["freshness"]["sources"]
     assert {r["family"]: r for r in contracts.check_feed(str(feed))}["index"]["failed"] == []
+
+
+def test_daily_prices_keep_the_last_session_when_its_close_is_missing(monkeypatch, tmp_path):
+    """收盘后几小时内当天那根常常没有收盘价。整根丢掉就退回前一天:2026-12-28 晚上因此把 12-24 的行情当成当天发布。"""
+    cases = json.loads((pathlib.Path(__file__).parent / "fixtures" / "parity" / "yahoo-bars.json").read_text(encoding="utf-8"))
+    case = next(c for c in cases if c["name"].startswith("收盘后当天那根没有收盘价"))
+    full, last = case["chart"], case["expected"][-1]
+    monkeypatch.setattr(datamod, "CACHE", str(tmp_path))
+    served = {}
+    monkeypatch.setattr(datamod.urllib.request, "urlopen", lambda req, timeout: io.BytesIO(json.dumps(
+        {"chart": {"result": [served["tail" if "range=5d" in req.full_url else "full"]]}}).encode()))
+
+    served.update(full=full, tail=full)
+    assert datamod.fetch_one("X") == len(case["expected"])
+    assert (datamod.load("X")["ts"][-1], datamod.load("X")["close"][-1]) == (last["time"], last["close"])
+
+    # 长区间缺最后一天,用 5 天区间的尾部补;两次应答里同一天的时间戳不同,不能算成两天
+    def cut(chart, rows, shift=0):
+        quote = {k: [v[i] for i in rows] for k, v in chart["indicators"]["quote"][0].items()}
+        return {**chart, "timestamp": [chart["timestamp"][i] + shift for i in rows], "indicators": {"quote": [quote]}}
+    older = {**full, "meta": {**full["meta"], "regularMarketTime": full["timestamp"][-2] + 3600}}
+    served.update(full=cut(older, range(len(full["timestamp"]) - 1)), tail=cut(full, range(len(full["timestamp"])), shift=60))
+    datamod.fetch_one("X", force=True)
+    days = [datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%d") for t in datamod.load("X")["ts"]]
+    assert days == [b["session"] for b in case["expected"]]

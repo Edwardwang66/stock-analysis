@@ -140,7 +140,7 @@ const help = {
     title: "Automation (scheduled GitHub Actions, nothing for you to do; all times UTC)",
     intraday: {
       name: "5-minute intraday machine reports",
-      desc: "Weekdays 00:00-20:59 UTC: the heartbeat workflow builds a snapshot every 5 minutes, pushes it to the live branch and accumulates the event heat list; the watchdog fills gaps",
+      desc: "Weekdays 00:00-21:59 UTC: the heartbeat workflow builds a snapshot every 5 minutes, pushes it to the live branch and accumulates the event heat list; the watchdog fills gaps",
     },
     premarket: {
       name: "12:40 pre-market pack",

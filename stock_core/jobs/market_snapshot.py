@@ -62,14 +62,14 @@ def rebase_changes(rows: list[dict], code: str, chart: dict) -> None:
 
     2026-12-08 以前的行大多写成了多日累计涨跌,上证与恒指之后仍有错行。每次都重算,取数源偶尔出错也能自愈。
     """
-    bars = [(ts, close) for ts, close in yahoo.daily_closes(chart) if close]
+    bars = yahoo.daily_closes(chart)   # 收盘后当天那根常常还没有收盘价,要留着定位
     opens = [ts for ts, _ in bars]
     for row in rows:
         entry = (row.get("indices") or {}).get(code) or {}
         if entry.get("close") is None:
             continue
         i = bisect_right(opens, datetime.fromisoformat(row["at"]).timestamp()) - 1   # 当时最近一个已开盘的交易日
-        if i >= 1:
+        if i >= 1 and bars[i - 1][1]:
             entry["change_pct"] = round((entry["close"] / bars[i - 1][1] - 1) * 100, 4)
 
 

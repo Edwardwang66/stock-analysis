@@ -13,7 +13,7 @@ import AnalysisVerdict from "@/components/symbol/AnalysisVerdict";
 import ChanNote from "@/components/symbol/ChanNote";
 import ChartSection from "@/components/symbol/ChartSection";
 import ExtQuoteBar from "@/components/symbol/ExtQuoteBar";
-import { INTERVAL_KEYS, RANGES, splitSlot, type IntervalKey, type RangeKey } from "@/components/symbol/helpers";
+import { INTERVAL_KEYS, RANGES, splitSlot, usableRange, type IntervalKey, type RangeKey } from "@/components/symbol/helpers";
 import IndicatorTable from "@/components/symbol/IndicatorTable";
 import PeerLinks from "@/components/symbol/PeerLinks";
 import Range52 from "@/components/symbol/Range52";
@@ -33,8 +33,9 @@ function SymbolView() {
   const raw = params.get("s") || "US:AAPL";
   const symbol = normalizeSymbol(raw) ?? raw.toUpperCase();
   // 图表视图写进地址栏(?i=1wk&r=1y&cmp=US:MSFT);周期和区间还记在 localStorage,换一只股票时沿用
-  const [range, setRange] = useUrlState<RangeKey>("r", "2y", { allowed: RANGES, storageKey: "symbol:range" });
+  const [savedRange, setRange] = useUrlState<RangeKey>("r", "2y", { allowed: RANGES, storageKey: "symbol:range" });
   const [interval, setInterval] = useUrlState<IntervalKey>("i", "1d", { allowed: INTERVAL_KEYS, storageKey: "symbol:interval" });
+  const range = usableRange(symbol, interval, savedRange);
   const [compareSym, setCompareSym] = useUrlState<string>("cmp", "");
 
   const { bars, quote, an, err, loading } = useSymbolData(symbol, range, interval);

@@ -3,13 +3,14 @@
 说明见 docs/operations/market-state.md。步骤:
   1. 下载大盘样本(stock_core/research/universe.py)与 SPY 的日线;SPY 取不到或日线齐全的样本不足八成就报错退出,不发布。
   2. 计算市场状态快照(regime / 广度 / 拥挤代理),拥挤超过阈值时附一条告警。
-  3. 组装为统一 schema 的报告,publish 到 feed/(刷新 index 与 market/state.json)。
+  3. 组装为统一 schema 的报告,publish 到 feed/(刷新 index 与 market/state.json)。行情日期没有比已发布的新,就不重复发布。
 
 用法:
   python -m stock_core.jobs.market_state
 
 环境变量:
-  FEED_HMAC_SECRET  设置则给报告签名(与外部报告接入同一套校验)。
+  FEED_HMAC_SECRET    设置则给报告签名(与外部报告接入同一套校验)。
+  MARKET_STATE_FORCE  为 true 时,同一天的行情已经发布过也重做;因子工厂同样遵守。
 """
 from __future__ import annotations
 
@@ -20,6 +21,7 @@ from datetime import datetime, timezone
 
 import numpy as np
 
+from stock_core import nyse
 from stock_core.feed import lib as fl
 from stock_core.research import data as datamod
 from stock_core.research.universe import LARGE_CAPS
@@ -107,7 +109,7 @@ def build_report(ms: dict, asof: str, now: datetime, covered: int) -> dict:
     }
 
 
-def main() -> int:
+def main(now: datetime | None = None) -> int:
     print(f"[market-state] 下载 SPY 与 {len(LARGE_CAPS)} 只大盘样本的日线 ...")
     # 市场状态只用最近 200 根;取 10 年是给同一次运行里随后的公式因子工厂用的(读同一份本地缓存)
     bars = datamod.fetch_universe(LARGE_CAPS + ["SPY"], range_="10y", workers=12)
@@ -118,7 +120,15 @@ def main() -> int:
         return 1
     ms = market_state(closes)
     asof = datetime.fromtimestamp(datamod.load("SPY")["ts"][-1], timezone.utc).strftime("%Y-%m-%d")
-    report = build_report(ms, asof, datetime.now(timezone.utc), len(closes))
+    now = now or datetime.now(timezone.utc)
+    published = fl.load_json(os.path.join(fl.FEED, "market", "state.json"), {}).get("asof_data") or ""
+    if asof <= published and os.environ.get("MARKET_STATE_FORCE") != "true":
+        if asof < nyse.last_closed(now):
+            print(f"[market-state] 行情只到 {asof},最近收盘的 {nyse.last_closed(now)} 还取不到,不发布")
+            return 1
+        print(f"[market-state] {asof} 收盘的市场状态已经发布过(美股休市或重复触发),不重复发布")
+        return 0
+    report = build_report(ms, asof, now, len(closes))
 
     res = fl.publish_report(report, secret=os.environ.get("FEED_HMAC_SECRET"))
     if not res["ok"]:

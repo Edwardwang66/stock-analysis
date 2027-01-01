@@ -141,7 +141,7 @@ def analyze(symbol: str, bars: list[Bar], source: str = "") -> AnalysisResult:
         base_vol = sum(vols[-21:-1]) / 20
         if base_vol > 0:
             vr = vols[-1] / base_vol
-            if vr >= 1.5:
+            if 1.5 <= vr < 1000:   # 上证指数收盘后当天的成交量单位与历史不同,算出来是几千倍
                 if closes[-1] >= closes[-2]:
                     signals.append({"name": "量价", "verdict": "看多", "detail": f"量比 {vr:.1f} 放量上涨"})
                     score += 5

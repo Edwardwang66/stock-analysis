@@ -138,3 +138,11 @@ def test_output_matches_the_note_schema(tmp_path):
 
 def test_filing_url_points_at_the_document_folder():
     assert sec.filing_url("0001045810", "0001045810-26-000101") == "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/"
+
+
+def test_eps_filed_before_a_split_is_restated_to_todays_share_count():
+    # SNDK 2026-11-20 一拆八,三季报 10-30 就交了:每股收益还是拆股前的
+    facts = company(EarningsPerShareDiluted=[row(*Q3, 52.6), row(*Q3_LAST, 0.75)], NetIncomeLoss=[row(*Q3, 7_700_000_000)])
+    split = [{"date": "2026-11-20", "ratio": 8.0}]
+    assert values(sec.financials(facts, TODAY, split)["latest"]) == {"eps_diluted": (6.575, 0.0938), "net_income": (7_700_000_000, None)}
+    assert values(sec.financials(facts, TODAY, [{"date": "2026-10-20", "ratio": 8.0}])["latest"])["eps_diluted"] == (52.6, 0.75)   # 拆股在申报之前,已经换算过

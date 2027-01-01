@@ -210,10 +210,8 @@ def write_report_files(report: dict) -> str:
     if cands:
         store = load_json(os.path.join(FEED, "factory", "candidates.json"),
                           {"updated_at": None, "candidates": []})
-        for c in cands:
-            c = {**c, "_source": report["id"], "_at": report["produced_at"]}
-            store["candidates"].insert(0, c)
-        store["candidates"] = store["candidates"][:120]
+        new = [{**c, "_source": report["id"], "_at": report["produced_at"]} for c in cands]   # 报告里按强弱排好,保持原来的顺序
+        store["candidates"] = (new + store["candidates"])[:120]
         store["updated_at"] = report["produced_at"]
         save_json(os.path.join(FEED, "factory", "candidates.json"), store)
     return path

@@ -15,19 +15,17 @@ BAR_CASES = json.loads((PARITY / "yahoo-bars.json").read_text(encoding="utf-8"))
 
 @pytest.mark.parametrize("case", CASES, ids=lambda c: c["name"])
 def test_quote_uses_the_previous_session_close(case, monkeypatch):
-    """样例里的 day 是 1 天窗口的应答(null 表示请求失败);没有这一项的样例不许请求第二次。"""
-    asked = []
+    """样例里的 day 是 1 天窗口的应答,hours 是 5 天小时线的应答(null 表示请求失败);两项都没有的样例不许请求第二次。"""
+    asked, replies = [], {("1mo", "1d"): "chart", ("1d", "1d"): "day", ("5d", "1h"): "hours"}
 
-    def fetch_chart(code, range_="1mo", timeout=15):
-        asked.append(range_)
-        if range_ == "1mo":
-            return case["chart"]
-        if not case["day"]:
+    def fetch_chart(code, range_="1mo", timeout=15, interval="1d"):
+        asked.append(replies[range_, interval])
+        if not case[asked[-1]]:
             raise OSError("timeout")
-        return case["day"]
+        return case[asked[-1]]
     monkeypatch.setattr(yahoo, "fetch_chart", fetch_chart)
     quote, expected = yahoo.fetch_quote("X"), case["expected"]
-    assert asked == (["1mo", "1d"] if "day" in case else ["1mo"])
+    assert asked == ["chart"] + [k for k in ("day", "hours") if k in case]
     if expected is None:
         assert quote is None
         return
@@ -52,6 +50,9 @@ def test_snapshot_rebases_history_rows_on_daily_bars():
             row("2026-12-30T17:00:00+00:00", 104.5, 7.0),    # 盘中
             row("2027-01-01T22:46:00+00:00", 99.0, 0.0),     # 休市日,重复 12-30 的收盘
             {"at": "2026-12-30T22:46:00+00:00", "indices": {"^X": {"close": None, "change_pct": None}}}]
+    market_snapshot.rebase_changes(rows, "^X", chart)
+    assert [r["indices"]["^X"]["change_pct"] for r in rows] == [9.0, 10.0, 10.0, -5.0, -10.0, None]
+    chart["indicators"]["quote"][0]["close"][2] = None   # 收盘后当天那根还没有收盘价
     market_snapshot.rebase_changes(rows, "^X", chart)
     assert [r["indices"]["^X"]["change_pct"] for r in rows] == [9.0, 10.0, 10.0, -5.0, -10.0, None]
 
@@ -86,8 +87,8 @@ CLOSE_30 = OPEN + 2 * DAY + int(6.5 * HOUR)        # 2026-12-30 21:00 UTC
 
 @pytest.mark.parametrize("case", BAR_CASES, ids=lambda c: c["name"])
 def test_daily_bars_match_the_shared_cases(case):
-    """样例与前端共用(frontend/scripts/tests/lib/yahoo-bars.test.mjs)。"""
-    assert yahoo.daily_bars(case["chart"], at_utc(case["now"])) == case["expected"]
+    """样例与前端共用(frontend/scripts/tests/lib/yahoo-bars.test.mjs);hourly 是同一区间的小时线,只有港股占位行要用。"""
+    assert yahoo.daily_bars(case["chart"], at_utc(case["now"]), case.get("hourly")) == case["expected"]
 
 
 def test_daily_bars_fill_an_empty_close_from_the_session_quote():
@@ -159,3 +160,30 @@ def test_fetch_daily_leaves_halted_and_foreign_symbols_alone(monkeypatch):
     fake_charts(monkeypatch, daily_chart(HOLE, CLOSE_30))
     assert yahoo.fetch_daily("KR:005930", now=at_utc(CLOSE_30 + HOUR))["missing"] == []
     assert calls == [("1y", "1d")]
+
+
+HALF_DAY = next(c for c in BAR_CASES if "旧占位行用小时线重建" in c["name"])
+
+
+@pytest.mark.parametrize("hourly", [True, False])
+def test_fetch_daily_asks_for_hourly_bars_only_when_a_row_is_hollow(monkeypatch, hourly):
+    """港股半日市的占位行:多取一次同一区间的小时线;取不到就保留占位行,不影响其他日线。"""
+    calls = []
+
+    def fetch(code, range_="1mo", timeout=15, interval="1d"):
+        calls.append((code, range_, interval))
+        if interval == "1h" and not hourly:
+            raise OSError("timeout")
+        return HALF_DAY["hourly"] if interval == "1h" else HALF_DAY["chart"]
+    monkeypatch.setattr(yahoo, "fetch_chart", fetch)
+    bars = {b["session"]: b for b in yahoo.fetch_daily("HK:0700", "2y", now=at_utc(HALF_DAY["now"]))["bars"]}
+    assert calls == [("0700.HK", "2y", "1d"), ("0700.HK", "2y", "1h")]
+    assert bars["2026-12-24"]["close"] == (359 if hourly else 358.79998779296875) and bars["2026-12-31"]["close"] == 350.6
+
+
+def test_spin_offs_reported_as_splits_are_ignored(monkeypatch):
+    chart = daily_chart([bar(0, 100.0), bar(1, 101.0), bar(2, 103.0)], CLOSE_30)
+    chart["events"] = {"splits": {"a": {"date": OPEN, "numerator": 8, "denominator": 1}, "b": {"date": OPEN + DAY, "numerator": 1272, "denominator": 1000},
+                                  "c": {"date": OPEN + 2 * DAY, "numerator": 1, "denominator": 30}}}
+    monkeypatch.setattr(yahoo, "fetch_chart", lambda code, range_="1mo", timeout=15, interval="1d": chart)
+    assert yahoo.fetch_daily("US:A", now=at_utc(CLOSE_30 + HOUR))["splits"] == [{"date": "2026-12-28", "ratio": 8.0}, {"date": "2026-12-30", "ratio": 1 / 30}]

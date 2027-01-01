@@ -1,4 +1,5 @@
 """因子工厂:与现有因子共线的候选要剔除,它们的 t 值只是舍入误差。"""
+import json
 import sys
 
 import numpy as np
@@ -9,6 +10,14 @@ from stock_core.research import factor_factory as ff
 
 COLLINEAR = ["z(r21)", "z(vol63)", "z(hi52)", "-z(r21)", "-z(vol63)", "-z(hi52)", "z(r21) - z(vol63)", "z(r21) - z(hi52)",
              "z(vol63) - z(r21)", "z(hi52) - z(r21)", "z(hi52) - z(vol63)"]
+
+
+@pytest.fixture(autouse=True)
+def feed(tmp_path, monkeypatch):
+    monkeypatch.setattr(fl, "FEED", str(tmp_path / "feed"))
+    monkeypatch.delenv("FEED_PUBLICATION_MANIFEST", raising=False)
+    monkeypatch.delenv("FEED_HMAC_SECRET", raising=False)
+    return tmp_path / "feed"
 
 
 @pytest.fixture()
@@ -49,3 +58,16 @@ def test_dropped_candidates_stay_out_of_the_ledger_and_are_named(panel, monkeypa
     exprs = [c["expr"] for c in reports[0]["factory_candidates"]]
     assert len(exprs) == 304 - len(COLLINEAR) and not set(exprs) & set(COLLINEAR)
     assert "、".join(COLLINEAR) in reports[0]["notes"] and reports[0]["contribution"]["candidates_proposed"] == 304
+
+
+def test_the_same_prices_are_judged_once_and_the_ledger_keeps_the_order(panel, feed, monkeypatch, capsys):
+    """美股休市日行情没有前进:不再入账同样的 8 条。账本里最强的一条排在最前。"""
+    monkeypatch.setattr(ff, "build_panel", lambda: panel)
+    monkeypatch.setattr(ff.datamod, "load", lambda ticker: {"ts": [1798641000]})      # 2026-12-30
+    monkeypatch.setattr(sys, "argv", ["factor_factory", "--publish"])
+    ff.main()
+    ledger = json.loads((feed / "factory" / "candidates.json").read_text(encoding="utf-8"))["candidates"]
+    strength = [abs(c["t_stat"]) for c in ledger]
+    assert len(ledger) == 8 and strength == sorted(strength, reverse=True)
+    ff.main()
+    assert "已经入账" in capsys.readouterr().out and len(list((feed / "reports").glob("factory-local-*.json"))) == 1

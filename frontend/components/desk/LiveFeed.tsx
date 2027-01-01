@@ -6,6 +6,7 @@ import type { IntradayDoc } from "@/lib/feed";
 import { eventText } from "@/lib/feedText";
 import { useLang, useT } from "@/lib/i18n";
 import { nameOf } from "@/lib/markets";
+import { pastSession } from "@/lib/marketstatus";
 import { agoShort, fmtTime, type TzKey } from "@/lib/timefmt";
 
 import Segmented from "@/components/ui/Segmented";
@@ -23,6 +24,7 @@ interface Props {
 export default function LiveFeed({ live, evFilter, setEvFilter, tzKey, nowTick }: Props) {
   const t = useT();
   const lang = useLang();
+  const past = pastSession("US:SPY", live.summary.session ?? undefined); // 开盘前与休市日,快照里还是上一个交易日的涨跌
   return (
     <div className="section mt-1">
       <h2>⚡ {t("desk.live.title", { time: fmtTime(live.at, tzKey), ago: agoShort(live.at, nowTick), quoted: live.quoted, size: live.pool_size })}
@@ -34,6 +36,7 @@ export default function LiveFeed({ live, evFilter, setEvFilter, tzKey, nowTick }
           </span>
         )}
         <span className="src ml-3">
+          {past && <>{t("desk.live.session", { date: past })} </>}
           {t("desk.live.up")} <span className="up">{live.summary.up}</span> / {t("desk.live.down")} <span className="down">{live.summary.down}</span>
           {live.summary.median_pct != null && <> · {t("desk.live.median", { pct: `${live.summary.median_pct >= 0 ? "+" : ""}${live.summary.median_pct.toFixed(2)}` })}</>}
         </span>

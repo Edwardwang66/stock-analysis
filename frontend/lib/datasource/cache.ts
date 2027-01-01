@@ -36,6 +36,7 @@ const LS_BARS_INDEX = "ds:bidx:v2";
 export const QUOTE_STALE_MAX_MS = 10 * 60_000;   // 超过 10 分钟的旧报价不再用于首屏
 export const BARS_STALE_MAX_MS = 24 * 3600_000;  // K线断网降级上限
 const MAX_BAR_SERIES = 30;
+const MAX_CACHED_BARS = 2000;                    // 两年小时线有 3500 根、约 500 KB,几只就占满浏览器给的 5 MB,自选和提醒也会存不进去
 
 function lsRead<T>(key: string): T | null {
   if (typeof window === "undefined") return null;
@@ -76,6 +77,7 @@ export function readBarsCache(key: string): { bars: Bar[]; at: number } | null {
   return lsRead<{ bars: Bar[]; at: number }>(key);
 }
 export function writeBarsCache(key: string, bars: Bar[]): void {
+  if (bars.length > MAX_CACHED_BARS) return;
   lsWrite(key, { bars, at: Date.now() });
   const idx = lsRead<Record<string, number>>(LS_BARS_INDEX) ?? {};
   idx[key] = Date.now();

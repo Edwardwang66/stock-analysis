@@ -130,8 +130,7 @@ def watchlist_section(symbols: list[str], quotes: dict, notes: dict, batch: str 
     out = ["## ⭐ 自选池\n", "| 代码 | 现价 | 当日 | 个股解读 |", "|---|---|---|---|"]
     for s in symbols:
         q = quotes.get(s) or {}
-        expected = today if s.startswith("US:") else nyse.previous_session(today)
-        move = f"停在 {q['session']}" if q.get("session") and q["session"] < expected else fmt_pct(q.get("pct"))
+        move = f"停在 {q['session']}" if q.get("session") and q["session"] < today else fmt_pct(q.get("pct"))
         note = f"{notes[s]['stance']}({notes[s].get('session') or batch} 收盘)" if s in notes else "❌ 缺"
         out.append(f"| {s} | {fmt_price(q.get('price'))} | {move} | {note} |")
     return [*out, ""]

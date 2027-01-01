@@ -2,10 +2,12 @@
 //
 // ⚠️ 免费源仅供演示/自用;商用对外须换授权源(见 docs/compliance.md)。
 import { getLang, translate, type Lang } from "../i18n";
+import { BINANCE, fetchKlines } from "./binanceBars";
 import { CORS_PROXIES, fetchT } from "./http";
 import { parseSymbol, type Bar, type Quote } from "./types";
-import { parseYahooBars } from "./yahooBars";
+import { fetchYahooBars } from "./yahooBars";
 import { fetchYahooQuote } from "./yahooQuote";
+import { yahooChartUrl } from "./yahooRows";
 
 // ---- 盘中机器快照(live 分支)作为免代理报价缓存 ----
 // 心跳工作流每 5 分钟产出全池快照;6 分钟内视为可用。模块级 60s 记忆防重复拉取。
@@ -38,13 +40,6 @@ export async function getLiveSnapshot(): Promise<LiveSnap | null> {
 }
 
 // ---- Binance (crypto) ----
-const BINANCE = "https://data-api.binance.vision";
-const B_INTERVAL: Record<string, string> = {
-  "1m": "1m", "5m": "5m", "15m": "15m", "30m": "30m", "1h": "1h", "1d": "1d", "1wk": "1w",
-};
-// 不同周期下取的根数(配合 range 控制时间跨度)
-const B_LIMIT: Record<string, number> = { "1mo": 30, "3mo": 90, "6mo": 180, "1y": 365, "2y": 730, "5y": 1000 };
-
 async function binanceQuote(code: string, lang: Lang): Promise<Quote> {
   const r = await fetchT(`${BINANCE}/api/v3/ticker/24hr?symbol=${code}`);
   if (!r.ok) throw new Error(`Binance HTTP ${r.status}`);
@@ -56,19 +51,10 @@ async function binanceQuote(code: string, lang: Lang): Promise<Quote> {
     high: +d.highPrice, low: +d.lowPrice, currency: "USDT", source: "Binance",
   };
 }
-async function binanceOHLCV(code: string, range: string, interval: string): Promise<Bar[]> {
-  const bi = B_INTERVAL[interval] ?? "1d";
-  const intraday = ["1m", "5m", "15m", "30m", "1h"].includes(interval);
-  const limit = intraday ? 500 : B_LIMIT[range] ?? 365;
-  const r = await fetch(`${BINANCE}/api/v3/klines?symbol=${code}&interval=${bi}&limit=${limit}`);
-  const d: any[] = await r.json();
-  return d.map((k) => ({ time: Math.floor(k[0] / 1000), open: +k[1], high: +k[2], low: +k[3], close: +k[4], volume: +k[5] }));
-}
+const binanceOHLCV = (code: string, range: string, interval: string): Promise<Bar[]> =>
+  fetchKlines(async (url) => (await fetchT(url)).json(), code, range, interval);
 
 // ---- Yahoo (US/HK/CN) via CORS proxy ----
-const Y_RANGE: Record<string, string> = {
-  "1d": "1d", "5d": "5d", "1mo": "1mo", "3mo": "3mo", "6mo": "6mo", "1y": "1y", "2y": "2y", "5y": "5y",
-};
 function yahooCode(market: string, code: string): string {
   if (market === "US" || market === "IDX") return code; // IDX: Yahoo 代码原样直传(^GSPC / 000001.SS)
   if (market === "HK") return `${code.padStart(4, "0")}.HK`;
@@ -79,19 +65,8 @@ function yahooCode(market: string, code: string): string {
   if (market === "GB") return `${code}.L`;    // 伦交所
   return code;
 }
-const Y_INTERVAL: Record<string, string> = {
-  "1m": "1m", "5m": "5m", "15m": "15m", "30m": "30m", "1h": "60m", "1d": "1d", "1wk": "1wk",
-};
-// Yahoo 对分钟线有跨度上限:1m≤7d、5m/15m/30m≤60d、60m≤730d
-const Y_INTRADAY_MAX: Record<string, string> = { "1m": "5d", "5m": "1mo", "15m": "1mo", "30m": "3mo", "1h": "3mo" };
-const _RANGE_DAYS: Record<string, number> = { "1d": 1, "5d": 5, "1mo": 30, "3mo": 90, "6mo": 180, "1y": 365, "2y": 730, "5y": 1825 };
 async function yahooChart(ycode: string, range: string, interval: string, lang: Lang): Promise<any> {
-  // 分钟/小时线 Yahoo 限制跨度,range 上限收窄
-  const cap = Y_INTRADAY_MAX[interval];
-  const yr = cap
-    ? ((_RANGE_DAYS[range] ?? 999) <= (_RANGE_DAYS[cap] ?? 0) ? (Y_RANGE[range] ?? cap) : cap)
-    : (Y_RANGE[range] ?? "1y");
-  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${ycode}?range=${yr}&interval=${Y_INTERVAL[interval] ?? "1d"}`;
+  const url = yahooChartUrl(ycode, range, interval);
   let lastErr: any;
   for (const proxy of CORS_PROXIES) {
     try {
@@ -108,7 +83,7 @@ async function yahooChart(ycode: string, range: string, interval: string, lang: 
   throw new Error(translate(lang, "analysis.datasource.yahooProxiesFailed", { reason: String(lastErr?.message || lastErr) }));
 }
 async function yahooQuote(market: string, code: string, lang: Lang): Promise<Quote> {
-  const q = await fetchYahooQuote((range) => yahooChart(yahooCode(market, code), range, "1d", lang));
+  const q = await fetchYahooQuote((range, interval) => yahooChart(yahooCode(market, code), range, interval, lang));
   if (!q) throw new Error(translate(lang, "analysis.datasource.noQuote", { symbol: `${market}:${code}` }));
   return {
     symbol: `${market}:${code}`, price: q.price, change: q.change, changePct: q.changePct,
@@ -116,7 +91,7 @@ async function yahooQuote(market: string, code: string, lang: Lang): Promise<Quo
   };
 }
 async function yahooOHLCV(market: string, code: string, range: string, interval: string, lang: Lang): Promise<Bar[]> {
-  return parseYahooBars(await yahooChart(yahooCode(market, code), range, interval, lang), interval);
+  return (await fetchYahooBars((r, i) => yahooChart(yahooCode(market, code), r, i, lang), range, interval)) ?? [];
 }
 
 /** 逐只直连:加密走 Binance,其余走 Yahoo。lang 只决定出错信息的语言。 */

@@ -1,38 +1,31 @@
 // Vercel Edge Function:K线代理。GET /api/ohlcv/?symbol=US:AAPL&range=1y&interval=1d
 // 边缘缓存:日/周线 60s,分钟线 30s。
-import { parseYahooBars } from "@/lib/datasource/yahooBars";
+import { fetchKlines } from "@/lib/datasource/binanceBars";
+import { fetchYahooBars } from "@/lib/datasource/yahooBars";
+import { yahooChartUrl } from "@/lib/datasource/yahooRows";
 
 import { HEADERS, upstream, yahooCode } from "../upstream";
 
 export const runtime = "edge";
 
 const RANGES = new Set(["1d", "5d", "1mo", "3mo", "6mo", "1y", "2y", "5y"]);
-const INTERVALS: Record<string, string> = {
-  "1m": "1m", "5m": "5m", "15m": "15m", "30m": "30m", "1h": "60m", "1d": "1d", "1wk": "1wk",
-};
+const INTERVALS = new Set(["1m", "5m", "15m", "30m", "1h", "1d", "1wk"]);
 
 export async function GET(req: Request) {
   const u = new URL(req.url);
   const symbol = (u.searchParams.get("symbol") ?? "").toUpperCase();
   const range = RANGES.has(u.searchParams.get("range") ?? "") ? u.searchParams.get("range")! : "1y";
-  const interval = INTERVALS[u.searchParams.get("interval") ?? ""] ? (u.searchParams.get("interval") as string) : "1d";
+  const interval = INTERVALS.has(u.searchParams.get("interval") ?? "") ? u.searchParams.get("interval")! : "1d";
   const [market, ...rest] = symbol.split(":");
   const code = rest.join(":");
 
   try {
-    if (market === "CRYPTO") {
-      const bi = interval === "1wk" ? "1w" : interval === "1h" ? "1h" : interval;
-      const limit = ["1m", "5m", "15m", "30m", "1h"].includes(interval) ? 500
-        : ({ "1mo": 30, "3mo": 90, "6mo": 180, "1y": 365, "2y": 730, "5y": 1000 } as any)[range] ?? 365;
-      const d: any[] = await upstream(`https://data-api.binance.vision/api/v3/klines?symbol=${code}&interval=${bi}&limit=${limit}`);
-      const bars = d.map((k) => ({ time: Math.floor(k[0] / 1000), open: +k[1], high: +k[2], low: +k[3], close: +k[4], volume: +k[5] }));
-      return ok(bars, 30);
-    }
+    if (market === "CRYPTO") return ok(await fetchKlines(upstream, code, range, interval), 30);
     const yc = yahooCode(market, code);
     if (!yc) return new Response(JSON.stringify({ error: `unsupported market ${market}` }), { status: 400, headers: HEADERS });
-    const res = (await upstream(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yc)}?range=${range}&interval=${INTERVALS[interval]}`))?.chart?.result?.[0];
-    if (!res) return new Response(JSON.stringify({ error: "no data" }), { status: 404, headers: HEADERS });
-    return ok(parseYahooBars(res, interval), ["1d", "1wk"].includes(interval) ? 60 : 30);
+    const bars = await fetchYahooBars(async (r, i) => (await upstream(yahooChartUrl(encodeURIComponent(yc), r, i)))?.chart?.result?.[0], range, interval);
+    if (!bars) return new Response(JSON.stringify({ error: "no data" }), { status: 404, headers: HEADERS });
+    return ok(bars, ["1d", "1wk"].includes(interval) ? 60 : 30);
   } catch (e: any) {
     return new Response(JSON.stringify({ error: String(e?.message ?? e) }), { status: 502, headers: HEADERS });
   }

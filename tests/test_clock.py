@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import re
 import sys
 import unittest
 import urllib.error
@@ -29,8 +30,9 @@ class CronTests(unittest.TestCase):
         self.assertTrue(clock.matches("10 */2 * * *", utc(2026, 12, 13, 22, 10)))
         self.assertFalse(clock.matches("10 */2 * * *", utc(2026, 12, 13, 21, 10)))
         self.assertTrue(clock.matches("0 9,21 * * *", utc(2026, 12, 13, 21, 0)))
-        self.assertTrue(clock.matches("25 0-20 * * 1-5", utc(2026, 12, 9, 20, 25)))
-        self.assertFalse(clock.matches("25 0-20 * * 1-5", utc(2026, 12, 9, 21, 25)))
+        self.assertTrue(clock.matches("25 0-21,23 * * 1-5", utc(2026, 12, 9, 21, 25)))
+        self.assertFalse(clock.matches("25 0-21,23 * * 1-5", utc(2026, 12, 9, 22, 25)))
+        self.assertTrue(clock.matches("25 0-21,23 * * 1-5", utc(2026, 12, 9, 23, 25)))
         self.assertTrue(clock.matches("30 0 * * 6", utc(2026, 12, 12, 0, 30)))
         self.assertTrue(clock.matches("0 1 * * 2-6", utc(2026, 12, 12, 1, 0)))
         self.assertFalse(clock.matches("0 1 * * 2-6", utc(2026, 12, 14, 1, 0)))  # 周一
@@ -183,6 +185,13 @@ class ScheduleFileTests(unittest.TestCase):
                 self.assertEqual(job["if"], f"inputs.task == '{name}'")
                 self.assertIn("permissions", job, "每个任务单独声明权限")
         self.assertEqual(self.wf["concurrency"]["group"], "jobs-${{ inputs.task }}")
+
+    def test_the_intraday_window_covers_the_winter_close_and_the_watchdog_follows_it(self) -> None:
+        """美股冬令时 21:00 UTC 收盘:只写到 20:59 的话,快照里没有收盘价和收市竞价的成交。"""
+        last = {re.search(r'"\$H" -gt (\d+)', (WORKFLOWS / name).read_text(encoding="utf-8")).group(1) for name in (HEARTBEAT, self.workflow)}
+        self.assertEqual(last, {"21"}, "心跳与看门狗补跑的窗口要一致")
+        hours = {h for job in self.jobs if job["task"] == "feed-watchdog" for h in clock.parse_cron(job["cron"])[0][1]}
+        self.assertEqual(hours, {*range(22), 23}, "23 点那班在夜间任务之后,审计结果才是当晚的")
 
     def test_only_the_heartbeat_uses_github_schedule_and_it_ticks_the_clock(self) -> None:
         scheduled = sorted(p.name for p in WORKFLOWS.glob("*.yml") if "schedule" in load_workflow(p.name)["on"])

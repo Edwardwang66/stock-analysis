@@ -1,6 +1,7 @@
 // 情报看板各区块共用的颜色、数字格式和 feed 枚举值的显示名。
 import { createElement, Fragment, type ReactNode } from "react";
 
+import type { FeedHealth, FeedIndex, SourceFreshness } from "@/lib/feed";
 import type { Key, T } from "@/lib/i18n";
 
 // 状态(正常 / 异常)的颜色,固定不变。涨跌另用 --up/--down,会随设置里的涨跌配色对调
@@ -43,6 +44,19 @@ export const contribTypeLabel = enumLabel({
   risk_alert: "intel.contribType.riskAlert", regime_update: "intel.contribType.regimeUpdate",
   no_change: "intel.contribType.noChange",
 });
+
+/**
+ * 逐数据的新鲜度。审计(health.json)一天只有两次,之后又更新过的数据以 index.json 为准,
+ * 否则收盘后刚发布的市场状态要到第二天早上才不显示「落后 1 个交易日」。
+ */
+export function currentSources(health: FeedHealth, idx: FeedIndex | null): Record<string, SourceFreshness> {
+  const audited = health.sources ?? {}, latest = idx?.freshness?.sources ?? {};
+  if (!idx || Date.parse(idx.updated_at) <= Date.parse(health.checked_at)) return audited;
+  return Object.fromEntries(Object.entries(audited).map(([key, s]) => {
+    const now = latest[key];
+    return [key, now?.exists && now.asof !== s.asof ? now : s];
+  }));
+}
 
 /** 把文案里的 {name} 占位符换成 React 节点,用于句子中间夹着 <code>、<strong> 的情况。 */
 export function rich(text: string, parts: Record<string, ReactNode>): ReactNode[] {

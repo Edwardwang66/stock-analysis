@@ -109,7 +109,7 @@ const widgets = {
     cumMain: "Big money (X-Large + Large)",
     cumAll: "All orders",
     noteCrypto: "Crypto: covers only the latest Binance trades (aggTrades) named in the title, not the whole day, plus the live order book (depth). Trades are bucketed by value within this batch, direction comes from the aggressor side, big money = X-Large + Large.",
-    noteStock: "Stocks: free quotes carry no tick or depth data, so this is a transparent estimate — minute-bar turnover bucketed by quantile, direction from each bar's close change (big money = X-Large + Large). Trend reference only.",
+    noteStock: "Stocks: free quotes carry no tick or depth data, so this is a transparent estimate — minute-bar turnover bucketed by quantile, direction from each bar's close change (big money = X-Large + Large). Trend reference only. On days when minute volumes add up to more than the day's volume, the bars that stand out count as the median of their neighbours.",
     disclaimer: "Not investment advice.",
   },
   chan: {

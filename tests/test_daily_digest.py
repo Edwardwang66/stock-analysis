@@ -62,7 +62,7 @@ def test_quotes_from_an_earlier_session_are_not_todays_move():
     text = "\n".join(d.watchlist_section(symbols, quotes, notes, TODAY, TODAY))
     assert "| US:NVDA | 140.11 | +1.20% | 看多(2026-12-30 收盘) |" in text
     assert "| US:ROKU | 96.10 | 停在 2026-11-06 | ❌ 缺 |" in text
-    assert "| HK:0700 | 600.50 | -0.40% |" in text and "| CRYPTO:BTCUSDT | 50928.85 | +4.80% |" in text
+    assert f"| HK:0700 | 600.50 | 停在 {PREV} |" in text and "| CRYPTO:BTCUSDT | 50928.85 | +4.80% |" in text
     assert "| US:GONE | — | — |" in text
 
 

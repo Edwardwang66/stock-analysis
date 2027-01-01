@@ -8,7 +8,7 @@ feed 数据契约：存放位置、数据家族与生产者/消费者、写入�
 |---|---|
 | `data` 分支 `feed/` | 自动化任务生成的全部数据，是读取方的主源 |
 | `main` 分支 `feed/schema/`、`feed/inbox/`、本说明 | 由代码维护：各家族的 schema、外部投递入口 |
-| `live` 分支 `feed/intraday/latest.json` | 盘中 5 分钟快照（心跳工作流产出） |
+| `live` 分支 `feed/intraday/latest.json` | 盘中 5 分钟快照（心跳工作流产出）；涨跌家数只统计 `summary.session` 那个交易日的报价，`hi`、`lo` 是已经报过新高新低的价位 |
 | `live` 分支 `feed/intraday/event-heat.json` | 近 7 天盘中事件热度榜，心跳每轮累计 |
 | GitHub Release `feed-archive-YYYY-MM` | 超出保留期、已打包归档的历史文件 |
 

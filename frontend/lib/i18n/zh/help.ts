@@ -141,7 +141,7 @@ const zh: Shape<typeof help> = {
     title: "自动化(GitHub Actions 定时,你不用做任何事;时间均为 UTC)",
     intraday: {
       name: "盘中 5 分钟机器报告",
-      desc: "工作日 00:00-20:59 UTC:心跳工作流每 5 分钟生成快照推到 live 分支,同时累计事件热度榜;断流时 watchdog 补跑",
+      desc: "工作日 00:00-21:59 UTC:心跳工作流每 5 分钟生成快照推到 live 分支,同时累计事件热度榜;断流时 watchdog 补跑",
     },
     premarket: {
       name: "12:40 盘前要素包",

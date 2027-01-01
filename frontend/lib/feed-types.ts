@@ -459,6 +459,8 @@ export interface IntradayDoc {
   pool_size: number;
   quoted: number;
   summary: {
+    /** 涨跌家数与涨跌榜所属的美股交易日,只统计这一天的报价;池里没有美股时为 null,统计全部 */
+    session?: string | null;
     up: number;
     down: number;
     median_pct: number | null;
@@ -488,6 +490,10 @@ export interface IntradayDoc {
     low: number | null;
     /** 报价所属的交易日(交易所当地日期);加密货币固定为 24h */
     session?: string;
+    /** 这个交易日已经报到的高点;比它高出 0.05% 以上才再报一次新高 */
+    hi?: number | null;
+    /** 这个交易日已经报到的低点 */
+    lo?: number | null;
   }>;
   producer?: string;
 }

@@ -544,7 +544,7 @@ class FeedPublicationTests(unittest.TestCase):
         ) as recorder:
             recorder.side_effect = lambda path: self.assertTrue(writer.closed)
 
-            stock_notes.write_daily_analysis(self.NOTES_INDEX, self.NOTES_CONTEXT, 0, [])
+            stock_notes.write_daily_analysis(self.NOTES_INDEX, self.NOTES_CONTEXT, 0, 0, [])
 
         recorder.assert_called_once_with(str(out))
 
@@ -568,7 +568,7 @@ class FeedPublicationTests(unittest.TestCase):
             fl, "record_publication_path"
         ) as recorder:
             with self.assertRaisesRegex(OSError, "simulated Markdown write failure"):
-                stock_notes.write_daily_analysis(self.NOTES_INDEX, self.NOTES_CONTEXT, 0, [])
+                stock_notes.write_daily_analysis(self.NOTES_INDEX, self.NOTES_CONTEXT, 0, 0, [])
 
         recorder.assert_not_called()
 

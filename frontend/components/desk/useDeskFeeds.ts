@@ -24,7 +24,7 @@ async function latestBrief(kind: "premarket" | "close"): Promise<Brief | null> {
 }
 
 export function useDeskFeeds() {
-  // 盘中机器流(live 分支,60s 轮询;非交易时段自动为 null)
+  // 盘中机器流(live 分支,60s 轮询)。休市时是最近一个交易日的快照
   const [live, setLiveDoc] = useState<IntradayDoc | null>(null);
   // 最近的盘前与收盘前简报;5 分钟轮询
   const [mdPre, setMdPre] = useState<Brief | null>(null);

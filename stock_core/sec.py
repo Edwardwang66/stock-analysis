@@ -6,6 +6,7 @@ SEC 对不带邮箱的 User-Agent 返回 403,并要求填可联系的地址。�
 from __future__ import annotations
 
 import json
+import math
 import os
 import time
 import urllib.error
@@ -61,13 +62,13 @@ def _cik_table() -> dict[str, str]:
     return {row["ticker"].upper(): f"{int(row['cik_str']):010d}" for row in _get("https://www.sec.gov/files/company_tickers.json").values()}
 
 
-def company_financials(ticker: str) -> dict | None:
-    """美股代码 → financials() 的结果;没有 XBRL 财报的(ETF、基金等)返回 None,其他错误向上抛。"""
+def company_financials(ticker: str, splits: list[dict] = ()) -> dict | None:
+    """美股代码 → financials() 的结果;没有 XBRL 财报的(ETF、基金等)返回 None,其他错误向上抛。splits 见 _rows。"""
     cik = _cik_table().get(ticker.upper())
     if not cik:
         return None
     try:
-        return financials(_get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"))
+        return financials(_get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"), splits=splits)
     except urllib.error.HTTPError as exc:
         if exc.code == 404:
             return None
@@ -93,8 +94,11 @@ def _months(start: str, end: str) -> int:
     return 3 if days <= 125 else 6 if days <= 215 else 9 if days <= 310 else 12
 
 
-def _rows(facts: dict) -> list[dict]:
-    """摊平成 {metric, rank, unit, start, end, val, accn, form, filed};时点科目的 start 为 None。"""
+def _rows(facts: dict, splits: list[dict] = ()) -> list[dict]:
+    """摊平成 {metric, rank, unit, start, end, val, accn, form, filed};时点科目的 start 为 None。
+
+    申报之后才拆的股(splits,[{date, ratio}]),每股收益还按拆股前的股数写,这里换算成与现在的股价同一口径。
+    """
     spaces = [ns for name, ns in (facts.get("facts") or {}).items() if name in ("us-gaap", "ifrs-full")]
     out = []
     for metric, concepts in CONCEPTS.items():
@@ -103,6 +107,10 @@ def _rows(facts: dict) -> list[dict]:
                 for unit, values in ((ns.get(concept) or {}).get("units") or {}).items():
                     out += [{"metric": metric, "rank": rank, "unit": unit, "start": None, **v} for v in values
                             if v.get("form", "").removesuffix("/A") in FORMS and v["end"] <= v["filed"] and v.get("val") is not None]
+    for r in out:
+        ratio = math.prod(s["ratio"] for s in splits if s["date"] > r["filed"])
+        if r["metric"] == "eps_diluted" and ratio != 1:
+            r["val"] = round(r["val"] / ratio, 4)
     return out
 
 
@@ -159,13 +167,13 @@ def _latest(rows: list[dict], metrics, annual: bool = False) -> dict | None:
     return _period(rows, start, end, accn, metrics)
 
 
-def financials(facts: dict, today: date | None = None) -> dict | None:
+def financials(facts: dict, today: date | None = None, splits: list[dict] = ()) -> dict | None:
     """companyfacts → {cik, entity, latest, annual};没有可用的近期申报时返回 None。
 
     同一家公司的不同科目会停在不同年份(改过标签),所以先定下一份申报和一个报告期,所有数字都从里面取;
     那一期没有的指标就不写,不拿旧年份的数顶上。
     """
-    rows = _rows(facts)
+    rows = _rows(facts, splits)
     latest = _latest(rows, (*HEADLINE, "gross_profit"))
     if not latest or ((today or date.today()) - date.fromisoformat(latest["period_end"])).days > MAX_AGE_DAYS:
         return None

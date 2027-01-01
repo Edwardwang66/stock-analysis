@@ -43,7 +43,7 @@ test("新鲜期内再次请求直接用内存缓存,不发请求", async () => {
 
 test("K 线:没有 Edge 时加密直连 Binance", async () => {
   const calls = installFetch([
-    [/data-api\.binance\.vision\/api\/v3\/klines\?symbol=ETHUSDT&interval=1d&limit=90/, [[1765324800000, "1", "3", "0.5", "2", "7"]]],
+    [/data-api\.binance\.vision\/api\/v3\/klines\?symbol=ETHUSDT&interval=1d&limit=92&endTime=1798642800000/, [[1765324800000, "1", "3", "0.5", "2", "7"]]],
   ]);
   const bars = await getOHLCV("crypto:ethusdt", "3mo", "1d");
   assert.deepEqual(bars, [{ time: 1765324800, open: 1, high: 3, low: 0.5, close: 2, volume: 7 }]);

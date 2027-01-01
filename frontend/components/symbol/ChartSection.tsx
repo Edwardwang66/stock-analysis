@@ -12,7 +12,7 @@ import { LOCAL_SYMBOLS, nameOf } from "@/lib/markets";
 import Segmented from "@/components/ui/Segmented";
 import { LoadingState } from "@/components/ui/State";
 
-import { exportCSV, INTERVALS, pivotLevels, RANGES, type IntervalKey, type LoadError, type RangeKey } from "./helpers";
+import { exportCSV, INTERVALS, pivotLevels, rangesFor, type IntervalKey, type LoadError, type RangeKey } from "./helpers";
 
 interface Props {
   symbol: string;
@@ -41,7 +41,7 @@ export default function ChartSection(props: Props) {
         <Segmented<IntervalKey> label={t("symbol.chart.intervalLabel")} value={interval} onChange={onInterval} size="sm"
           options={INTERVALS.map((it) => ({ value: it.k, label: t(it.label) }))} />
         <Segmented<RangeKey> label={t("symbol.chart.rangeLabel")} value={range} onChange={onRange} size="sm"
-          options={RANGES.map((r) => ({ value: r, label: r }))} />
+          options={rangesFor(symbol, interval).map((r) => ({ value: r, label: r }))} />
         <input
           className="field field-sm" list="compare-list" placeholder={t("symbol.chart.comparePlaceholder")} value={compareSym}
           aria-label={t("symbol.chart.comparePlaceholder")}

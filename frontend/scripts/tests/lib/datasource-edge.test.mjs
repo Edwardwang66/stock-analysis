@@ -7,6 +7,7 @@ import { SNAPSHOT_URL, installFetch, yahooChart } from "./fake-fetch.mjs";
 process.env.NEXT_PUBLIC_EDGE_BASE = "https://edge.example.test/";
 const { getQuotes, getOHLCV, lastTradedOn } = await import("../../../lib/datasource/index.ts");
 const quoteRoute = await import("../../../app/api/quote/route.ts");
+const ohlcvRoute = await import("../../../app/api/ohlcv/route.ts");
 const { marketStatus } = await import("../../../lib/marketstatus.ts");
 const { breadth } = await import("../../../components/home/helpers.ts");
 
@@ -155,6 +156,37 @@ test("Edge 报价路由:带出所属交易日与成交时刻,上一根日线残�
   assert.equal(row.change_pct.toFixed(2), "4.76");                    // 拿 12-28 的收盘当基准会算成 +9.99%
   assert.deepEqual([row.session, row.at], ["2026-12-30", 1798664400]);
   assert.equal(calls.length, 2);
+});
+
+test("K 线:加密按请求的区间取够根数,超过 1000 根就翻页,拼起来不断不重", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-31T10:20:00Z") });
+  const STEP = { "1h": 3600e3, "1d": 86400e3, "1w": 7 * 86400e3 }, MONDAY = Date.parse("2026-12-28T00:00:00Z");
+  let calls;
+  const load = async (range, interval) => {
+    calls = installFetch([[/klines/, (url) => {
+      const p = new URL(url).searchParams, step = STEP[p.get("interval")], limit = +p.get("limit");
+      assert.ok(limit <= 1000);
+      const last = MONDAY + Math.floor((+p.get("endTime") - MONDAY) / step) * step;
+      // 2026-11-05 03:00 那一小时停机,没有 K 线,往前多给一根
+      const opens = Array.from({ length: limit + 1 }, (_, i) => last - i * step).filter((x) => x !== Date.parse("2026-11-05T03:00:00Z")).slice(0, limit);
+      return opens.reverse().map((x) => [x, "1", "1", "1", "1", "1"]);
+    }]]);
+    const reply = await ohlcvRoute.GET(new Request(`https://edge.example.test/api/ohlcv/?symbol=CRYPTO:BTCUSDT&range=${range}&interval=${interval}`));
+    return (await reply.json()).bars.map((b) => new Date(b.time * 1000).toISOString().slice(0, 13));
+  };
+  const weeks = await load("1y", "1wk");
+  assert.deepEqual([weeks.length, weeks[0], weeks.at(-1), calls.length], [53, "2025-12-29T00", "2026-12-28T00", 1]);
+  const days = await load("5y", "1d");
+  assert.deepEqual([days.length, days[0], days.at(-1), calls.length], [1827, "2021-12-31T00", "2026-12-31T00", 2]);
+  const hours = await load("6mo", "1h");
+  assert.deepEqual([hours[0], hours.at(-1), calls.length], ["2026-07-01T11", "2026-12-31T10", 5]);
+  assert.equal(new Set(hours).size, hours.length);
+  assert.equal(hours.length, 183 * 24 - 1);   // 只少停机的那一小时
+  assert.deepEqual([...hours].sort(), hours);
+
+  installFetch([[/klines/, { code: -1121, msg: "Invalid symbol." }]]);
+  const reply = await ohlcvRoute.GET(new Request("https://edge.example.test/api/ohlcv/?symbol=CRYPTO:NOPE&range=1y&interval=1d"));
+  assert.deepEqual([reply.status, (await reply.json()).error], [502, "Invalid symbol."]);
 });
 
 test("K 线:Edge 有数据就只请求 Edge;没有数据再直连", async () => {

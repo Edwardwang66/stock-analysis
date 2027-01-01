@@ -118,12 +118,15 @@ export function kdj(highs: number[], lows: number[], closes: number[], p = 9): {
   return { k, d, j: 3 * k - 2 * d };
 }
 
-/** 量比:最新一根成交量 / 近 p 根均量(>1 放量,<1 缩量)。 */
+// 量比到这个数就不是放量,是成交量的单位变了:上证指数收盘后当天的单位与历史不同,算出来是几千倍。与 stock_core/analysis/signals.py 相同
+export const MAX_VOLUME_RATIO = 1000;
+
+/** 量比:最新一根成交量 / 近 p 根均量(>1 放量,<1 缩量)。最新一根没有成交量,或比值大得离谱时为空。 */
 export function volumeRatio(volumes: number[], p = 20): Maybe {
   if (volumes.length < p + 1) return null;
   const recent = volumes[volumes.length - 1];
   const base = volumes.slice(-p - 1, -1).reduce((s, x) => s + x, 0) / p;
-  return base > 0 ? recent / base : null;
+  return base > 0 && recent > 0 && recent / base < MAX_VOLUME_RATIO ? recent / base : null;
 }
 
 // ---- TD9 神奇九转(仅 Setup 段,东方财富口径;见 docs/methodology.md)----

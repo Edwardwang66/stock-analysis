@@ -31,7 +31,7 @@
 
 ## 行情数据路径
 
-数据源选择集中在 `frontend/lib/datasource/`（`http`、`cache`、`providers`、`quotes`、`bars` 五个模块）。报价与 K 线的顺序不同，`frontend/scripts/tests/lib/datasource-*.test.mjs` 用假的 `fetch` 固定了这两个顺序。
+数据源选择集中在 `frontend/lib/datasource/`（`quotes` 与 `bars` 是入口，`providers` 直连各数据源，`yahoo*` 与 `binanceBars` 由直连与 Edge 路由共用）。报价与 K 线的顺序不同，`frontend/scripts/tests/lib/datasource-*.test.mjs` 用假的 `fetch` 固定了这两个顺序。
 
 报价：
 1. 内存或浏览器 `localStorage` 中仍在新鲜期内的报价。
@@ -40,7 +40,7 @@
 4. 加密标的直连 Binance；其余经公共 CORS 代理访问 Yahoo。
 5. 单个标的请求抛错时，才使用不超过 10 分钟的旧报价。
 
-除加密外，每条报价都带所属交易日 `session`（交易所当地日期）；Edge 与直连的报价还带最后成交时刻 `at`。涨跌以日线里上一交易日的收盘为基准；股票与 ETF 的那根日线没有收盘价或整根缺失时，另取一次 `range=1d` 的 `chartPreviousClose`。这套规则与 `stock_core/yahoo.py` 的 `fetch_quote` 相同，共用样例 `tests/fixtures/parity/yahoo-quotes.json`。
+除加密外，每条报价都带所属交易日 `session`（交易所当地日期）；Edge 与直连的报价还带最后成交时刻 `at`。涨跌以日线里上一交易日的收盘为基准；股票与 ETF 的那根日线没有收盘价或整根缺失时，另取一次 `range=1d` 的 `chartPreviousClose`。港股半日市那天的日线是占位（四个价停在 12:00，没有成交量，事后也不补正），改用小时线的末根。这套规则与 `stock_core/yahoo.py` 的 `fetch_quote` 相同，共用样例 `tests/fixtures/parity/yahoo-quotes.json`。
 
 停牌或退市的标的，免费源会一直返回最后那笔报价。`session` 比最近的美股交易日早 5 天以上（其他市场没有日历，最后成交在 11 天以前）时，涨跌置空，行情卡和个股页头写明最后成交日期。
 
@@ -52,7 +52,11 @@ K 线：
 3. 直连 Binance，或经公共 CORS 代理访问 Yahoo。
 4. 请求抛错时，才使用不超过 24 小时的旧序列；成功但为空的结果保持为空。
 
-Edge 与直连共用 `frontend/lib/datasource/yahooBars.ts` 解析 Yahoo 的 K 线：最近一个交易日那根日线缺收盘价时用同一应答里的现价补，规则与 `stock_core/yahoo.py` 的 `daily_bars` 相同（共用样例 `tests/fixtures/parity/yahoo-bars.json`），只是盘中没走完的那根前端保留；周线与分钟线末尾附带的最新报价并回上一根，成交量保留上一根的；指数期货当天那根只有最新价，开高低用最新价顶上。
+Edge 与直连共用 `frontend/lib/datasource/yahooBars.ts` 解析 Yahoo 的 K 线：
+
+- **日线**：最近一个交易日缺收盘价时用同一应答里的现价补；港股的占位日线用小时线重建（多一次请求，最多等 2 秒）。规则与 `stock_core/yahoo.py` 的 `daily_bars` 相同（共用样例 `tests/fixtures/parity/yahoo-bars.json`），只是盘中没走完的那根前端保留。指数期货当天那根只有最新价，开高低用最新价顶上。
+- **周线**：由日线按周一归组，时间戳是周一零点（UTC）。Yahoo 自己的周线按请求区间的起点分周，年初几天会把整条历史切错。
+- **分钟线与小时线**：末尾附带的最新报价并回上一根。小时线股票最多取两年；加密由 `binanceBars.ts` 翻页，取半年。
 
 个股页日线与周线的末根跟随实时报价。报价的 `session` 晚于末根（页面开着跨过了开盘）时不改那一根，重新拉取 K 线，直到新的一根出现；加密按 UTC 日期换日。
 
@@ -89,6 +93,6 @@ Edge 的地址来自构建时的 `NEXT_PUBLIC_EDGE_BASE`；页面在 `*.vercel.a
 ## 已知限制
 
 - 公共数据源、CORS 代理、raw GitHub 与托管平台都可能失败、限流或改变返回语义；市场目录不代表各市场能力等深。
-- 股票的资金流与筹码分布是由 K 线推算的估计；加密的资金流只统计 Binance 最近 1000 笔成交（BTC 约一两分钟），不是当日资金流；SEC 基本面只覆盖有 XBRL 的美国申报主体。
+- 股票的资金流与筹码分布是由 K 线推算的估计；Yahoo 的分钟成交量常有单根超过全天的毛刺，合计超过当日成交量的那天，资金流把突出的几根按前后的中位数计。加密的资金流只统计 Binance 最近 1000 笔成交（BTC 约一两分钟），不是当日资金流；SEC 基本面只覆盖有 XBRL 的美国申报主体。
 - Pages 不会因数据更新而重建，捆绑的 `public/feed` 只是兜底。
 - 研究依赖可变的数据源与本地缓存，历史结果不可逐字节复现，也不代表未来表现。
