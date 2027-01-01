@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import type { RsTable } from "@/lib/feed";
 import { term, useLang, useT, type T } from "@/lib/i18n";
 import { cnLimitTag, nameOf } from "@/lib/markets";
+import { pastSession } from "@/lib/marketstatus";
 import { sectorLabel } from "@/lib/names";
 import { nightGap, type NightBoard, type NightQuote } from "@/lib/nightquotes";
 import { toggleWatchlist } from "@/lib/watchlist";
@@ -104,6 +105,7 @@ export default function DeskTable({ view, quotes, rs, rsHist, night, localWl, no
             const q = quotes[r.symbol];
             const pc = q?.changePct ?? null;
             const lt = cnLimitTag(r.symbol, pc);
+            const past = pc == null ? null : pastSession(r.symbol, q?.session);
             return (
               <tr key={r.symbol} className="pointer"
                 onClick={(e) => {
@@ -133,7 +135,8 @@ export default function DeskTable({ view, quotes, rs, rsHist, night, localWl, no
                 <td>{rsCell(r.symbol, rs, rsHist, t)}</td>
                 <td>{fmt(q?.price)}</td>
                 <td className={pc == null ? "muted" : pc >= 0 ? "up" : "down"}>
-                  {pc == null ? "…" : `${pc >= 0 ? "+" : ""}${pc.toFixed(2)}%`}
+                  {pc == null ? (q === undefined ? "…" : "—") : `${pc >= 0 ? "+" : ""}${pc.toFixed(2)}%`}
+                  {past && <span className="ml-1 text-xs muted">{past}</span>}
                   {lt ? <span className="ml-1 text-xs c-warn">{term(t, lt)}</span> : null}
                 </td>
                 {showNight && nightCell(night.map[r.symbol], q?.price, t)}

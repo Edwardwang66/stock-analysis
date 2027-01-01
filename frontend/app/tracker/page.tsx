@@ -96,7 +96,7 @@ export default function TrackerPage() {
             {overall.avg != null && (
               <>
                 <span>{t("tracker.overall.samples", { n: overall.n })}</span>
-                <span className="up">{t("tracker.overall.winRate", { pct: (overall.wins / overall.n * 100).toFixed(0) })}</span>
+                <span className={overall.wins * 2 >= overall.n ? "up" : "down"}>{t("tracker.overall.winRate", { pct: (overall.wins / overall.n * 100).toFixed(0) })}</span>
                 <span className={overall.avg >= 0 ? "up" : "down"}>{t("tracker.overall.avg", { ret: `${overall.avg >= 0 ? "+" : ""}${overall.avg.toFixed(2)}` })}</span>
               </>
             )}

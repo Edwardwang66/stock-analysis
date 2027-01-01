@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { MarketSnapshot } from "@/lib/feed";
 import { useLang, useT } from "@/lib/i18n";
 import { nameOf } from "@/lib/markets";
+import { pastSession } from "@/lib/marketstatus";
 import { fngColor, type FearGreed } from "@/lib/sentiment";
 import { fmtDateTime, useTz } from "@/lib/timefmt";
 
@@ -46,11 +47,13 @@ export default function IndexStrip({ fng, idxList, idxQuotes, history }: Props) 
       {idxList.map((s) => {
         const q = idxQuotes[s];
         const d = q && q.changePct != null ? (q.changePct >= 0 ? "up" : "down") : "muted";
+        const past = pastSession(s, q?.session);
         return (
           <Link key={s} href={`/symbol/?s=${encodeURIComponent(s)}`} className="index-pill">
             <span className="muted">{nameOf(s, lang)}</span>
             <strong>{q?.price != null ? q.price.toLocaleString(undefined, { maximumFractionDigits: 2 }) : "—"}</strong>
             <span className={d}>{q?.changePct != null ? signedPct(q.changePct) : ""}</span>
+            {past && <span className="muted text-xs">{past}</span>}
             <Spark vals={sparkValues(history, s)} />
           </Link>
         );

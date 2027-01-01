@@ -46,7 +46,8 @@ export function useDeskData() {
     if (!rows.length) return;
     let alive = true;
     const syms = rows.map((r) => r.symbol);
-    getQuotes(syms, (q) => { if (alive) setQuotes((prev) => ({ ...prev, [q.symbol]: q })); }).catch(() => {});
+    getQuotes(syms, (q) => { if (alive) setQuotes((prev) => ({ ...prev, [q.symbol]: q })); })
+      .then(() => { if (alive) setQuotes((prev) => ({ ...Object.fromEntries(syms.map((s) => [s, null])), ...prev })); }).catch(() => {});
     const id = window.setInterval(() => {
       if (!document.hidden) getQuotes(syms, (q) => { if (alive) setQuotes((prev) => ({ ...prev, [q.symbol]: q })); }).catch(() => {});
     }, 30_000);

@@ -2,7 +2,7 @@
 // 最近的盘前与收盘前简报,以及盘前要素。
 import Link from "next/link";
 
-import { recentWeekdays } from "@/lib/etDate";
+import { recentSessions } from "@/lib/etDate";
 import type { OvernightBlock, OvernightDoc } from "@/lib/feed";
 import { useLang, useT } from "@/lib/i18n";
 import { displayName } from "@/lib/names";
@@ -34,7 +34,7 @@ export default function ReportCadence({ mdPre, mdClose, ovn }: Props) {
         </span>
         <Link href="/reports/" className="src ml-3 c-accent">{t("desk.cadence.reportsLink")}</Link>
       </h2>
-      {ovn?.futures && ovn.date && recentWeekdays(5).includes(ovn.date) && (
+      {ovn?.futures && ovn.date && ovn.date >= recentSessions(5)[4] && (
         <p className="src" style={{ margin: "4px 0 8px" }}>
           {t("desk.cadence.futures", { date: ovn.date.slice(5), list: list(ovn.futures) })}
           {ovn.asia && <> ｜ {t("desk.cadence.asia", { list: list(ovn.asia) })}</>}

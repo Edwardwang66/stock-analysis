@@ -8,6 +8,7 @@ import { eventText } from "@/lib/feedText";
 import { useLang, useT, type Key } from "@/lib/i18n";
 import { nameOf } from "@/lib/markets";
 import { nightGap, useStockQuotes, type NightBoard } from "@/lib/nightquotes";
+import { fmtTime, useTz } from "@/lib/timefmt";
 
 import { signedPct, type Movers } from "./helpers";
 
@@ -16,12 +17,13 @@ const symbolHref = (symbol: string) => `/symbol/?s=${encodeURIComponent(symbol)}
 // 盘中 feed 的事件类型是与 Python 任务约定的中文标识,展示时换成当前语言
 const EVENT_KEYS: Record<string, Key> = { 异动: "home.live.move", 新高: "home.live.high", 新低: "home.live.low" }; // i18n-ignore: feed 事件类型
 
-export function LiveTicker({ events }: { events: IntradayDoc["events"] }) {
+export function LiveTicker({ events, at }: { events: IntradayDoc["events"]; at: string }) {
   const t = useT();
   const lang = useLang();
+  const tz = useTz();
   return (
     <div className="movers">
-      <span className="src">⚡ {t("home.live.title")}</span>
+      <span className="src">⚡ {t("home.live.title")} {fmtTime(at, tz)}</span>
       {events.slice(0, 6).map((e, i) => (
         <Link key={i} href={symbolHref(e.symbol)}
           className={`mover ${e.type === "新低" ? "down" : e.type === "新高" ? "up" : ""}`}>{/* i18n-ignore: feed 事件类型 */}

@@ -48,13 +48,23 @@ export function updateHolding(id: string, patch: Partial<Pick<Holding, "qty" | "
   write(read().map((h) => (h.id === id ? { ...h, ...patch } : h)));
 }
 
-/** 持仓占比(0–1,从大到小):折成美元再比。还没报价的不算;有报价却折算不了的只要有一笔就返回 null,不给残缺的占比。 */
-export function allocation<R extends { currency: string; mv: number | null }>(rows: R[], fx: Forex | null): { row: R; share: number }[] | null {
-  const priced = rows.filter((r) => r.mv);
-  const usd = priced.map((r) => (r.mv as number) * (usdPer(fx, r.currency) ?? NaN));
-  const total = usd.reduce((a, b) => a + b, 0);
+/**
+ * 各标的占比(0–1,从大到小):折成美元再比,同一标的分几笔买的合在一起。
+ * 还没报价的不算;有报价却折算不了的只要有一笔就返回 null,不给残缺的占比。
+ */
+export function allocation(rows: { symbol: string; currency: string; mv: number | null }[], fx: Forex | null): { symbol: string; share: number }[] | null {
+  const usd = new Map<string, number>();
+  for (const r of rows) if (r.mv) usd.set(r.symbol, (usd.get(r.symbol) ?? 0) + r.mv * (usdPer(fx, r.currency) ?? NaN));
+  const total = [...usd.values()].reduce((a, b) => a + b, 0);
   if (Number.isNaN(total)) return null;
-  return priced.map((row, i) => ({ row, share: usd[i] / total })).sort((a, b) => b.share - a.share);
+  return [...usd].map(([symbol, value]) => ({ symbol, share: value / total })).sort((a, b) => b.share - a.share);
+}
+
+/** 占比图例:最大的几只逐个列,其余合成一项。只多一只时直接列出来。 */
+export function legend<P extends { share: number }>(parts: P[], max = 8): { shown: P[]; rest: P[]; restShare: number } {
+  const n = parts.length > max + 1 ? max : parts.length;
+  const rest = parts.slice(n);
+  return { shown: parts.slice(0, n), rest, restShare: rest.reduce((sum, p) => sum + p.share, 0) };
 }
 
 /** 折成美元的合计。没有报价、不知道币种或没有汇率的算不进去,放在 excluded 里由界面写明。 */

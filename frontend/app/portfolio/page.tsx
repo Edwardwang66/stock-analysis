@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { getQuotes, type Quote } from "@/lib/datasource";
 import { getForex, marketCurrency, type Forex } from "@/lib/forex";
 import { nameOf } from "@/lib/markets";
-import { addHolding, allocation, getHoldings, removeHolding, restoreHolding, usdTotal, type Holding } from "@/lib/portfolio";
+import { addHolding, allocation, getHoldings, legend, removeHolding, restoreHolding, usdTotal, type Holding } from "@/lib/portfolio";
 import { fmtPrice } from "@/lib/price";
 import { normalizeSymbol } from "@/lib/symbols";
 import { toast } from "@/lib/toast";
@@ -129,20 +129,27 @@ export default function PortfolioPage() {
           {(() => {
             const parts = allocation(rows, fx);
             if (!parts || parts.length < 2) return null;
-            const palette = ["var(--info)", "var(--green)", "var(--warn)", "var(--violet)", "var(--cyan)", "var(--red)", "color-mix(in srgb, var(--green) 50%, var(--warn))", "color-mix(in srgb, var(--red) 50%, var(--warn))", "color-mix(in srgb, var(--info) 50%, var(--violet))", "var(--muted)"];
+            const palette = ["var(--info)", "var(--green)", "var(--warn)", "var(--violet)", "var(--cyan)", "var(--red)", "color-mix(in srgb, var(--green) 50%, var(--warn))", "color-mix(in srgb, var(--red) 50%, var(--warn))", "color-mix(in srgb, var(--info) 50%, var(--violet))"];
+            const { shown, rest, restShare } = legend(parts);
+            const color = (i: number) => (i < shown.length ? palette[i] : "var(--muted)");
             return (
               <div className="section mb-3">
                 <h2>{t("portfolio.allocation.title")}<span className="src ml-2">{t("portfolio.allocation.caption")}</span></h2>
                 <div className="row" style={{ height: 14, borderRadius: 7, overflow: "hidden", border: "1px solid var(--border)" }}>
-                  {parts.map(({ row: r, share }, i) => (
-                    <div key={r.id} title={`${nameOf(r.symbol, lang)} ${(share * 100).toFixed(1)}%`}
-                      style={{ width: `${share * 100}%`, background: palette[i % palette.length] }} />
+                  {parts.map(({ symbol, share }, i) => (
+                    <div key={symbol} title={`${nameOf(symbol, lang)} ${(share * 100).toFixed(1)}%`}
+                      style={{ width: `${share * 100}%`, background: color(i) }} />
                   ))}
                 </div>
                 <div className="src text-xs row gap-3 wrap" style={{ marginTop: 5 }}>
-                  {parts.slice(0, 8).map(({ row: r, share }, i) => (
-                    <span key={r.id}><span style={{ color: palette[i % palette.length] }}>■</span> {nameOf(r.symbol, lang)} {(share * 100).toFixed(0)}%</span>
+                  {shown.map(({ symbol, share }, i) => (
+                    <span key={symbol}><span style={{ color: color(i) }}>■</span> {nameOf(symbol, lang)} {(share * 100).toFixed(0)}%</span>
                   ))}
+                  {rest.length > 0 && (
+                    <span title={rest.map((p) => `${nameOf(p.symbol, lang)} ${(p.share * 100).toFixed(1)}%`).join(" · ")}>
+                      <span className="muted">■</span> {t("portfolio.allocation.rest", { n: rest.length, pct: (restShare * 100).toFixed(0) })}
+                    </span>
+                  )}
                 </div>
               </div>
             );

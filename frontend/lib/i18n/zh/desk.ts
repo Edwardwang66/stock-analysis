@@ -20,7 +20,7 @@ const zh: Shape<typeof desk> = {
     copyHeader: "【{date} 看板要点】",
     copied: "已复制,可直接粘贴分享",
     copyFailed: "复制失败:浏览器不允许访问剪贴板。",
-    futures: "期货 {list}",
+    futures: "盘前期货({time}){list}",
     asiaTop: "亚洲最大异动 {name} {pct}",
     nightMovers: "自选隔夜(较正股 {date} 收盘):{list}",
     bigMovers: "自选大动:{list}",
