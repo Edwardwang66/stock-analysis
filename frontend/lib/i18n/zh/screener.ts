@@ -16,7 +16,7 @@ const zh: Shape<typeof screener> = {
   near52: {
     title: "52周新高接近榜",
     caption: "距 52 周盘中最高 ≤3%(George-Hwang 动量区)· 全宇宙扫描 · RS 同显",
-    partial: "共 {total} 只,列出最近的 {n} 只",
+    partial: "共 {total} 只,列出 {n} 只(当日新高在前,其余从近到远)",
   },
   report: {
     label: "当日个股解读汇总:",

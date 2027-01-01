@@ -19,7 +19,14 @@ export default function SectionNav({ items, label }: { items: SectionItem[]; lab
         const el = document.getElementById(it.id);
         if (!el?.offsetHeight) continue;
         found.push(it.id);
-        if (el.getBoundingClientRect().top <= 150) current = it.id;  // 最后一个已经滚过顶部的区块
+        // 最后一个已经滚到顶部的区块;点目录会停在 scroll-margin-top 处,留 2px 给取整
+        if (el.getBoundingClientRect().top <= parseFloat(getComputedStyle(el).scrollMarginTop) + 2) current = it.id;
+      }
+      // 页面到底了,剩下的区块滚不到顶部:刚点的那一项算当前,否则算最后一项
+      const rest = found.slice(current ? found.indexOf(current) + 1 : 0);
+      if (rest.length && window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        const clicked = window.location.hash.slice(1);
+        current = rest.includes(clicked) ? clicked : rest[rest.length - 1];
       }
       setPresent((prev) => (prev.join() === found.join() ? prev : found));
       setActive(current ?? found[0] ?? null);
@@ -29,10 +36,12 @@ export default function SectionNav({ items, label }: { items: SectionItem[]; lab
     const resized = new ResizeObserver(schedule);
     resized.observe(document.querySelector("main .container") ?? document.body);
     window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("hashchange", schedule);
     return () => {
       resized.disconnect();
       if (frame) cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
+      window.removeEventListener("hashchange", schedule);
     };
   }, [items]);
 

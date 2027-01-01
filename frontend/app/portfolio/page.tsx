@@ -136,17 +136,17 @@ export default function PortfolioPage() {
               <div className="section mb-3">
                 <h2>{t("portfolio.allocation.title")}<span className="src ml-2">{t("portfolio.allocation.caption")}</span></h2>
                 <div className="row" style={{ height: 14, borderRadius: 7, overflow: "hidden", border: "1px solid var(--border)" }}>
-                  {parts.map(({ row: r, share }, i) => (
-                    <div key={r.id} title={`${nameOf(r.symbol, lang)} ${(share * 100).toFixed(1)}%`}
+                  {parts.map(({ symbol, share }, i) => (
+                    <div key={symbol} title={`${nameOf(symbol, lang)} ${(share * 100).toFixed(1)}%`}
                       style={{ width: `${share * 100}%`, background: color(i) }} />
                   ))}
                 </div>
                 <div className="src text-xs row gap-3 wrap" style={{ marginTop: 5 }}>
-                  {shown.map(({ row: r, share }, i) => (
-                    <span key={r.id}><span style={{ color: color(i) }}>■</span> {nameOf(r.symbol, lang)} {(share * 100).toFixed(0)}%</span>
+                  {shown.map(({ symbol, share }, i) => (
+                    <span key={symbol}><span style={{ color: color(i) }}>■</span> {nameOf(symbol, lang)} {(share * 100).toFixed(0)}%</span>
                   ))}
                   {rest.length > 0 && (
-                    <span title={rest.map((p) => `${nameOf(p.row.symbol, lang)} ${(p.share * 100).toFixed(1)}%`).join(" · ")}>
+                    <span title={rest.map((p) => `${nameOf(p.symbol, lang)} ${(p.share * 100).toFixed(1)}%`).join(" · ")}>
                       <span className="muted">■</span> {t("portfolio.allocation.rest", { n: rest.length, pct: (restShare * 100).toFixed(0) })}
                     </span>
                   )}

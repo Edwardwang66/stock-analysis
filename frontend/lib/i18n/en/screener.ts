@@ -14,7 +14,7 @@ const screener = {
   near52: {
     title: "Near 52-week highs",
     caption: "Within 3% of the 52-week intraday high (George–Hwang momentum zone) · full-universe scan · RS shown alongside",
-    partial: "{total} in total, showing the closest {n}",
+    partial: "{total} in total, showing {n}: new highs first, then the closest",
   },
   report: {
     label: "Today's stock-note summary:",

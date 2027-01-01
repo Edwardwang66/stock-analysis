@@ -63,6 +63,7 @@ export default function SymbolHeader({ symbol, quote }: { symbol: string; quote:
             <span className={dir}>
               {quote.change != null ? `${quote.change >= 0 ? "+" : ""}${fmtPrice(quote.change, quote.price)} ` : ""}
               {quote.changePct != null ? `${quote.changePct >= 0 ? "+" : ""}${quote.changePct.toFixed(2)}%` : ""}
+              {past && quote.changePct != null && <span className="muted text-xs"> {past}</span>}
             </span>
           </span>
         )}

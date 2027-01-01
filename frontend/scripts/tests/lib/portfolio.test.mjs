@@ -39,17 +39,23 @@ test("合计逐笔折算;缺报价、币种或汇率的列进 excluded", () => {
 test("占比折成美元再比;有一笔折算不了就不给", () => {
   const rows = [row("US:NVDA", 134, 100, 100), row("GB:HSBA", 1215.6, 1000, 1000), row("US:MMATQ", null, 10, 5)];
   const parts = allocation(rows, FX);
-  assert.deepEqual(parts.map((p) => p.row.symbol), ["GB:HSBA", "US:NVDA"]);
+  assert.deepEqual(parts.map((p) => p.symbol), ["GB:HSBA", "US:NVDA"]);
   near(parts[0].share, 15446.78 / (15446.78 + 13400));   // 不折算会算成 99%
   assert.equal(allocation(rows, null), null);             // 没有汇率
   assert.equal(allocation(rows.slice(0, 1), null)[0].share, 1);
 });
 
-test("占比图例:列不下的合成一项,加起来仍是 100%;只多一笔就直接列出来", () => {
+test("同一只分几笔买的合成一项", () => {
+  const parts = allocation([row("US:NVDA", 100, 1, 90), row("US:MU", 100, 2, 90), row("US:NVDA", 100, 2, 80)], FX);
+  assert.deepEqual(parts.map((p) => p.symbol), ["US:NVDA", "US:MU"]);
+  near(parts[0].share, 0.6);
+});
+
+test("占比图例:列不下的合成一项,加起来仍是 100%;只多一只就直接列出来", () => {
   const parts = (n) => allocation(Array.from({ length: n }, (_, i) => row(`US:T${i}`, 10 + i, 10, 10)), FX);
   for (const [n, shown, rest] of [[1, 1, 0], [8, 8, 0], [9, 9, 0], [10, 8, 2], [25, 8, 17]]) {
     const out = legend(parts(n));
-    assert.deepEqual([out.shown.length, out.rest.length], [shown, rest], `${n} 笔`);
+    assert.deepEqual([out.shown.length, out.rest.length], [shown, rest], `${n} 只`);
     near(out.shown.reduce((sum, p) => sum + p.share, 0) + out.restShare, 1);
   }
 });

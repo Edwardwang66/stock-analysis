@@ -90,7 +90,7 @@ export function pickMovers(quotes: Quotes, symbols: string[]): Movers | null {
 
 /** 盘中快照里的事件。快照每 5 分钟一份,超过 30 分钟没更新就是收盘后或周末留下的,不能当成正在发生的。 */
 export function freshEvents(live: IntradayDoc | null, now: number): IntradayDoc["events"] {
-  return live && now - Date.parse(live.at) <= 30 * 60_000 ? live.events : [];
+  return live && now - Date.parse(live.at) <= 30 * 60_000 ? live.events ?? [] : [];
 }
 
 /** 带正负号的涨跌幅,如 "+1.23%"。 */

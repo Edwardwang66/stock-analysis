@@ -40,11 +40,14 @@ const INDEX_MARKETS: Record<string, string> = {
   "IDX:^N225": "JP", "IDX:^KS11": "KR", "IDX:^GDAXI": "DE", "IDX:^FTSE": "GB",
 };
 
-/** 报价属于哪个交易日:就是今天(交易所当地日期)时为空;休市、周末和开盘前给的是更早的交易日,返回 MM-DD。加密与期货没有这个概念。 */
+/**
+ * 报价的交易日早于今天(交易所当地日期)时返回 MM-DD:休市、周末和开盘前,给的都是上一个交易日的涨跌;其余为空。
+ * 期货的交易日从前一天 18:00 起算,会比当天的日期大,不算过去;加密全天交易,没有交易日。
+ */
 export function pastSession(symbol: string, session?: string, now = Date.now()): string | null {
-  const market = INDEX_MARKETS[symbol] ?? symbol.split(":")[0];
+  const market = symbol.endsWith("=F") ? "US" : INDEX_MARKETS[symbol] ?? symbol.split(":")[0];
   const tz = market === "US" ? "America/New_York" : HOURS[market]?.tz;
-  return session && tz && session !== localParts(tz, now).day ? session.slice(5) : null;
+  return session && tz && session < localParts(tz, now).day ? session.slice(5) : null;
 }
 
 /**
