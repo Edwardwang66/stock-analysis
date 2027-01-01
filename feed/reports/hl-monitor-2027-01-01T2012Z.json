@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "id": "hl-monitor-2027-01-01T2012Z",
+  "kind": "routine",
+  "produced_at": "2027-01-01T20:12:44Z",
+  "asof_data": "2027-01-01",
+  "producer": {
+    "name": "hyperliquid-monitor",
+    "agent_role": "crowding-monitor",
+    "run_url": "https://github.com/Edwardwang66/stock-analysis/actions/runs/53193185134"
+  },
+  "alerts": [
+    {
+      "level": "info",
+      "code": "funding-extreme",
+      "message": "VVV 资金费年化 133%(OI $90M)——挤压/单边持仓信号。",
+      "tickers": [
+        "VVV"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "funding-extreme",
+      "message": "POPCAT 资金费年化 82%(OI $3M)——挤压/单边持仓信号。",
+      "tickers": [
+        "POPCAT"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "afterhours-proxy",
+      "message": "24/7 美股代理:SP500 永续近 24 小时 -0.02%,含上一个正式盘,不等于盘后涨跌 (mark 7251.4,$79M/日)。",
+      "tickers": []
+    }
+  ],
+  "contribution": {
+    "type": "regime_update",
+    "summary": "HL 衍生品情报:19 流动永续持仓面,跨所错位 43,HIP-3 24/7 资产 123。"
+  },
+  "notes": "数据源 Hyperliquid 公开 info 接口;HIP-3 永续价为 mark 价,仅作参考,非证券报价。",
+  "signature": {
+    "alg": "HMAC-SHA256",
+    "key_id": "default",
+    "value": "5eb89c2e8ea670e63a4bc0905a270d8c39f0b49f29eee6bc0b904aa4efe8c39f"
+  }
+}
