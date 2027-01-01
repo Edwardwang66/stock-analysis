@@ -1,10 +1,11 @@
 {
   "date": "2026-12-21",
-  "generated_at": "2026-12-21T22:32:12.443825+00:00",
+  "generated_at": "2027-01-01T02:42:11.903574+00:00",
   "threshold": 80,
-  "universe_size": 516,
-  "scanned": 512,
-  "count": 17,
+  "universe_size": 518,
+  "scanned": 516,
+  "missing": [],
+  "count": 16,
   "items": [
     {
       "symbol": "TKO",
@@ -88,8 +89,7 @@
       "symbol": "CDW",
       "name": "CDW Corporation",
       "indices": [
-        "SP500",
-        "NDX100"
+        "SP500"
       ],
       "score": 85,
       "verdict": "强烈看多",
@@ -148,19 +148,6 @@
       "price": 81.05,
       "change_pct": 1.74,
       "rsi14": 65.2,
-      "bullish_signals": 8
-    },
-    {
-      "symbol": "ZS",
-      "name": "ZS",
-      "indices": [
-        "NDX100"
-      ],
-      "score": 80,
-      "verdict": "强烈看多",
-      "price": 286.19,
-      "change_pct": 0.61,
-      "rsi14": 63.5,
       "bullish_signals": 8
     },
     {
@@ -230,5 +217,5 @@
       "bullish_signals": 7
     }
   ],
-  "note": "规则化技术评分(SMA/RSI/MACD/布林,范围 -100..100),非 LLM、非投资建议。"
+  "note": "规则化技术评分(SMA/RSI/MACD/布林/52周位置/21日动量/量比,范围 -100..100),非 LLM、非投资建议。"
 }
