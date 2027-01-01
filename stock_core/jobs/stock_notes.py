@@ -3,7 +3,8 @@
 
 对 feed/watchlist.json 的全部标的逐只取数(Yahoo 日线与新闻、SEC 财报摘录)。价格、均线、评分与
 方法论字段都算到最后一根已收盘的日线(session),先写出规则版;配置了模型凭据时,叙述字段改由模型
-根据同一份事实撰写(stock_core/model/notes.py),任何失败都保留规则版。
+根据同一份事实撰写(stock_core/model/notes.py),任何失败都保留规则版。撰写走批量接口(半价),最多等
+NOTES_BATCH_MINUTES 分钟;到时没有应答的改为逐个同步调用,所以当晚总能写完。
 
 一轮解读的日期叫 batch(美东日期)。标的在上一份解读之后没有新的交易日(当地休市、停牌)时沿用原文,
 只把索引里的 batch 更新到这一轮;索引里 batch 与顶层相同的,就是当前有效的解读。
@@ -41,6 +42,8 @@ HALTED_PRODUCER = "halted-notes"    # 停牌或退市:只说明日线停在哪�
 HALT_DAYS = 14       # 最后一根日线早于这么多天就按停牌或退市处理;各市场最长的连休是 11 天
 NEWS_DAYS = 30       # 更早的新闻标题不算近期
 STANCE_ROUNDS = 30   # 立场历史保留的轮数
+BATCH_MIN = 5        # 至少这么多份才走批量接口;再少省不了几分钱,不值得等
+BATCH_MINUTES = 120  # 批量接口默认最多等这么久
 
 
 def note_relpath(symbol: str) -> str:
@@ -415,7 +418,8 @@ def report_model_usage(client, batch: str, fell_back: int) -> None:
         with open(step_summary, "a", encoding="utf-8") as fh:
             fh.write(
                 f"### 模型解读用量\n\n"
-                f"- 模型: `{summary['model']}`(effort `{summary['effort']}`),调用 {summary['calls']} 次;"
+                f"- 模型: `{summary['model']}`(effort `{summary['effort']}`),调用 {summary['calls']} 次,"
+                f"其中批量接口 {summary['batched']} 次(等了 {summary['batch_minutes']} 分钟);"
                 f"保留规则版 {fell_back} 份(接口失败 {summary['failures']},内容没通过校验 {summary['rejected']})\n"
                 f"- 输入 {summary['input_tokens']} / 输出 {summary['output_tokens']} / 缓存读取 {summary['cache_read_input_tokens']} token\n"
                 f"- 按标价估算: {'$' + format(cost, '.4f') if cost is not None else '无法估算'}\n"
@@ -427,9 +431,11 @@ def main() -> int:
     ap.add_argument("--watchlist", default=os.environ.get("NOTES_WATCHLIST"), help="额外的本地自选文件,每行一个 MARKET:CODE")
     ap.add_argument("--model-limit", type=int, default=int(os.environ.get("NOTES_MODEL_LIMIT") or 0),
                     help="只对自选池的前 N 只使用模型(0=全部)")
+    ap.add_argument("--batch-minutes", type=float, default=float(os.environ.get("NOTES_BATCH_MINUTES") or BATCH_MINUTES),
+                    help="批量接口最多等多少分钟,到时没有应答的改为同步调用(0=全部同步调用,全价)")
     ap.add_argument("--no-model", action="store_true", help="即使配置了模型凭据也只用规则版")
     ap.add_argument("--force", action="store_true", default=os.environ.get("NOTES_FORCE") == "true",
-                    help="全部重写,不沿用同一交易日的原文")
+                    help="全部重写,不沿用同一交易日的原文;同时限定了只数时只重写那几只")
     args = ap.parse_args()
 
     now = datetime.now(timezone.utc)
@@ -439,28 +445,18 @@ def main() -> int:
     by_model = set() if client is None else set(symbols[:args.model_limit] if args.model_limit > 0 else symbols)
     print(f"[notes] {batch} 这一轮共 {len(symbols)} 只,间隔 {throttle}s;"
           + (f"{len(by_model)} 只由模型 {client.model}(effort={client.effort})撰写,失败时保留规则版" if client else "全部使用规则版"))
-    written, kept, fell_back = set(), set(), []
+    written, kept, fell_back, answers = set(), set(), [], {}
 
-    def compose(item: tuple[dict, dict]) -> dict:
-        facts, note = item
-        if facts["symbol"] not in by_model or facts["halted"]:
-            return note
-        try:
-            return model_notes.model_note(note, facts, client)
-        except model_client.ModelError as e:
-            fell_back.append(facts["symbol"])
-            print(f"[notes] {facts['symbol']} 模型解读不可用,保留规则版: {e}")
-            return note
-
-    def attempt(todo: list[str]) -> list[str]:
-        """逐只取数、写规则版,再并发调用模型;返回失败的标的。"""
+    def gather(todo: list[str]) -> tuple[list, list[str]]:
+        """逐只取数并写好规则版,不需要重写的记进 kept;返回 (待撰写的, 取数失败的)。"""
         ready, failed = [], []
         for symbol in todo:
             time.sleep(throttle)
             try:
                 tech = technicals(symbol, now)
                 old = fl.load_json(os.path.join(fl.REPO_ROOT, note_relpath(symbol))) or {}
-                if not args.force and reusable(old, tech, symbol in by_model):
+                rewrite = args.force and (symbol in by_model or not by_model)   # 限定只数时只强制那几只;其余的没有新收盘就沿用,不退回规则版
+                if not rewrite and reusable(old, tech, symbol in by_model):
                     kept.add(symbol)
                     continue
                 facts = gather_facts(symbol, tech, ctx, now)
@@ -468,17 +464,41 @@ def main() -> int:
             except Exception as e:  # noqa: BLE001
                 failed.append(symbol)
                 print(f"[notes] {symbol} 失败: {e}")
-        with ThreadPoolExecutor(max_workers=4) as pool:
-            for note in pool.map(compose, ready):
-                save_note(note)
-                written.add(note["symbol"])
-        return failed
+        return ready, failed
 
-    failed = attempt(symbols)
+    def compose(item: tuple[dict, dict]) -> dict:
+        facts, note = item
+        if facts["symbol"] not in by_model or facts["halted"]:
+            return note
+        try:
+            return model_notes.model_note(note, facts, client, answers.get(facts["symbol"]))
+        except model_client.ModelError as e:
+            fell_back.append(facts["symbol"])
+            print(f"[notes] {facts['symbol']} 模型解读不可用,保留规则版: {e}")
+            return note
+
+    def publish(note: dict) -> None:
+        save_note(note)
+        written.add(note["symbol"])
+
+    ready, failed = gather(symbols)
     if failed:
         print(f"[notes] 首轮失败 {len(failed)} 只,20s 后重试一轮")
         time.sleep(20)
-        failed = attempt(failed)
+        more, failed = gather(failed)
+        ready += more
+    for_model = [item for item in ready if item[0]["symbol"] in by_model and not item[0]["halted"]]
+    if args.batch_minutes > 0 and len(for_model) >= BATCH_MIN:
+        first, *rest = for_model
+        publish(compose(first))     # 第一份同步写:系统提示进了缓存,批量里的请求才读得到
+        ready = [item for item in ready if item is not first]
+        try:
+            answers = model_notes.batch_answers([facts for facts, _ in rest], client, args.batch_minutes)
+        except model_client.ModelError as e:
+            print(f"[notes] {e};改为逐个同步调用")
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for note in pool.map(compose, ready):
+            publish(note)
     print(f"[notes] 新写 {len(written)} 只,沿用 {len(kept)} 只,失败 {len(failed)} 只" + (f": {'、'.join(failed)}" if failed else ""))
     if client is not None:
         report_model_usage(client, batch, len(fell_back))

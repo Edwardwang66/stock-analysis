@@ -17,9 +17,10 @@ GitHub Actions 负责 CI、Pages 部署、生成 feed 数据、维护 `live` 分
 GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5 个工作流各 40 次：中位延迟 4.5–7.8 小时，200 次里只有 1 次在 30 分钟内启动），所以定时不靠它：
 
 - 所有定时任务都在一个工作流 `jobs.yml` 里，每个任务是一个 job，由输入 `task` 选择；`run-name` 就是任务名。
-- 时间表在 `.github/schedule.json`（UTC），每项是任务名、cron 表达式、宽限分钟数和可选的输入。
+- 时间表在 `.github/schedule.json`（UTC），每项是任务名、cron 表达式、宽限分钟数，以及可选的 `after` 和输入。
 - 心跳工作流 `intraday-report.yml` 是一条靠 `workflow_dispatch` 自续的链，全天运行，每轮约 5 分钟调用一次 `python -m stock_core.jobs.clock tick`。
 - `tick` 对每个任务取最近一次已到点、且在宽限期内的计划时刻，查这个时刻之后有没有该任务的运行（按 `run-name` 识别）；没有才用 `workflow_dispatch` 触发。所以任务最多晚约 6 分钟；心跳中断后恢复时，宽限期内错过的任务会补跑；重复执行不会重复触发。
+- 写了 `after` 的任务到点后还要等那个任务这一轮跑完（不论成败）才触发；那个任务的宽限期过了就不再等。日报和 23:25 的审计这样排在个股解读后面，因为解读走批量接口，用时不固定。
 - `jobs.yml` 不能有自己的 `schedule`，否则 GitHub 迟到的触发会让任务多跑一次。`tests/test_clock.py` 会检查这一点、时间表里的任务都有对应的 job，以及只有心跳工作流使用 GitHub `schedule`。
 - 改时间：只改 `.github/schedule.json`，合并后下一棒心跳生效。查看时间表：`python -m stock_core.jobs.clock list`；演练：`python -m stock_core.jobs.clock tick --dry-run`（需要 `GH_TOKEN` 和 `GITHUB_REPOSITORY`）。
 - 心跳断了怎么办：GitHub cron `*/15 * * * *` 会重新点火，但可能迟到数小时；也可以手动运行一次心跳工作流。
@@ -46,10 +47,10 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 | `market-state` | 收盘后的市场状态，再跑一轮公式因子工厂（[市场状态与因子工厂](market-state.md)）；这一天的行情已发布过（休市日、重复触发）就直接结束；输入 `force`（已发布也重做） | `30 22 * * 1-5` | `data`（报告、市场状态、因子候选、索引） | `contents: write` |
 | `daily-screener` | 技术评分选股、RS 排名、进行中的缠论信号、当日 Issue；最后收盘日的清单已发布过（休市日）就直接结束；输入 `threshold`、`asof`（补算某个交易日，只替换存档与历史里那一天，不动 Issue）、`force`（当天的清单已发布也重做） | `30 22 * * 1-5` | `data`（`screener/`、`watchlist.json`、`signals/` 的 RS 文件与 `chan-active.json`）；Issue | `contents: write`、`issues: write` |
 | `market-snapshot` | 指数、FNG、BTC 历史 | `30 7 * * 1-5`、`45 22 * * 1-5` | `data`（`market/history.json`） | `contents: write` |
-| `daily-digest` | 选股前瞻胜率、研究简报；选股追踪入库与日报 Issue（美股休市日跳过这两项） | `30 23 * * 1-5` | `data`（`screener/history.json`、`screener/winrate.json`、`research/latest.json`）；Issue | `contents: write`、`issues: write` |
-| `stock-notes` | 个股解读：代码取数，模型撰写叙述字段，规则版兜底；接在选股之后、日报之前；输入 `throttle`、`model_limit`、`force` | `50 22 * * 1-5` | `data`（`stock-notes/`、当日汇总 Markdown） | `contents: write`；Secret `ANTHROPIC_API_KEY`（可缺） |
+| `daily-digest` | 选股前瞻胜率、研究简报；选股追踪入库与日报 Issue（美股休市日跳过这两项） | `30 23 * * 1-5`，等 `stock-notes` 跑完 | `data`（`screener/history.json`、`screener/winrate.json`、`research/latest.json`）；Issue | `contents: write`、`issues: write` |
+| `stock-notes` | 个股解读：代码取数，模型撰写叙述字段（走批量接口），规则版兜底；接在选股之后、日报之前；输入 `throttle`、`model_limit`、`batch_minutes`、`force` | `50 22 * * 1-5` | `data`（`stock-notes/`、当日汇总 Markdown） | `contents: write`；Secret `ANTHROPIC_API_KEY`（可缺） |
 | `hyperliquid-monitor` | Hyperliquid 衍生品快照与 Pre-IPO 历史 | `10 */2 * * *` | `data` | `contents: write` |
-| `feed-watchdog` | 审计新鲜度与一致性；盘中快照断流时补跑；critical 时开 Issue | `0 9,21 * * *`、`25 0-21,23 * * 1-5` | `data`（`health.json`）；`live`；Issue | `contents: write`、`issues: write` |
+| `feed-watchdog` | 审计新鲜度与一致性；盘中快照断流时补跑；critical 时开 Issue | `0 9,21 * * *`、`25 0-21 * * 1-5`、`25 23 * * 1-5`（等 `stock-notes` 跑完） | `data`（`health.json`）；`live`；Issue | `contents: write`、`issues: write` |
 | `funds-13f` | 13F 持仓，每次重新解析最新一期；有新披露才开 Issue | `0 10 * * 1,4` | `data`（`funds/`）；Issue | `contents: write`、`issues: write` |
 | `chan-stats` | 缠论买卖点的历史胜率统计 | `30 0 * * 6` | `data`（`signals/chan-stats.json`） | `contents: write` |
 | `data-archive` | 每月归档超期与已停用的 feed 文件 | `17 3 1 * *` | `data`；Release `feed-archive-YYYY-MM` | `contents: write` |
@@ -77,7 +78,7 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 - **feed-watchdog**：直接捕获 `stock_core.feed.audit` 的退出码；即使审计报告 critical，也照常发布 `health.json`。盘中补跑失败时这一步仍退出 0，绿色运行不代表 `live` 快照是新的。新鲜度的上限写在 `stock_core/feed/audit.py` 的 `SLA`：市场状态、选股、RS 排名、个股解读按美股交易日算，数据日期之后又收盘了 2 个交易日报 warn，4 个报 critical，周末与休市日不计；收盘后到当晚任务跑完之间落后 1 个是正常的。其余来源按天算。
 - **daily-screener**：标普 500 名单取不到，或超过 5% 的成分缺近期日线时任务失败，什么都不发布，清单停在上一份。时钟只看有没有运行、不看成败，所以失败后要手动重跑；补算（`asof`）同样会被当成当天已经跑过，要在 22:30 UTC 之前或当天的正常运行之后再做，也不要和 `daily-digest` 同时跑（两者都写 `screener/history.json`）。清单有误，或发布之后建 Issue 那步失败，手动运行并勾选 `force` 重做当天这一份。日志里「成分里取不到近期日线」总是同一只，说明成分名单过期。
 - **funds-13f**：发布失败时任务失败、不开 Issue；只是重新整理、没有新披露时也不开 Issue。
-- **stock-notes**：日线缺任何一个应有的交易日，该只就算失败；失败会重试一次，最后打印失败清单，索引里这只停在旧批次。可能以退出码 0 发布部分覆盖；一只都没取到时退出码为 1，什么都不发布。没有新交易日的标的（当地休市、停牌）沿用原文，不调用模型；要全部重写就手动运行并勾选 `force`。模型调用失败、拒答、被截断或输出没通过校验时，该只保留规则版并在日志里说明原因，同一天再跑一次会只补这些。每次运行的调用次数、接口失败次数（`failures`）、没通过校验的份数（`rejected`）、token 与估算费用写在运行摘要和 `stock-notes/model-usage.json`。
+- **stock-notes**：日线缺任何一个应有的交易日，该只就算失败；失败会重试一次，最后打印失败清单，索引里这只停在旧批次。可能以退出码 0 发布部分覆盖；一只都没取到时退出码为 1，什么都不发布。没有新交易日的标的（当地休市、停牌）沿用原文，不调用模型；要全部重写就手动运行并勾选 `force`，同时填了 `model_limit` 时只重写那几只（其余的若已有新的收盘，先写成规则版，到当晚那轮再由模型写）。模型撰写走批量接口：先同步写一份，其余作为一批提交（要写的不足 5 份时全部同步），每 30 秒查一次，最多等 120 分钟（输入 `batch_minutes`），到时就取消；出错、被取消和被拒答的改为同步调用，所以当晚总能写完，只是这部分按全价计。进度在日志里 `[model]` 开头的几行；整批结束之前什么都不发布，日报也在等，中途取消任务会丢掉这一晚的解读。模型调用失败、拒答、被截断或输出没通过校验时，该只保留规则版并在日志里说明原因，同一天再跑一次会只补这些。每次运行的调用次数、接口失败次数（`failures`）、没通过校验的份数（`rejected`）、批量接口应答的次数（`batched`）与等待分钟数（`batch_minutes`）、token 与估算费用写在运行摘要和 `stock-notes/model-usage.json`。
 - **market-brief**：数据部分总是发布；模型不可用、拒答、输出含交易指令用词，或有数字、涨跌方向与数据对不上时，只发布数据部分并在日志里说明原因。收盘前简报读 `live` 分支的盘中快照，取不到时用 `data` 上的每日副本，快照超过 30 分钟会在简报里标明；只统计报价属于当天的美股，停牌的不算。清单的拥挤与残差都算到上一个已收盘的交易日，日期写在简报里。
 - **Hyperliquid、市场状态与因子工厂的报告发布**：报告没通过校验时任务失败（退出码 1）。
 - **market-state**：SPY 取不到、日线齐全的样本不足八成，或行情还停在最近一个收盘日之前时任务失败，什么都不发布，`market/state.json` 停在上一份；过一会儿手动重跑。只有因子工厂失败时，任务也显示失败，但市场状态已经发布，重跑会跳过市场状态、只补因子工厂。已发布的有误，手动运行并勾选 `force` 两步都重做。

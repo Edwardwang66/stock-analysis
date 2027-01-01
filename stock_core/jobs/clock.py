@@ -13,6 +13,9 @@
 查询 S 之后有没有该任务的运行;没有才触发。心跳中断后恢复时,宽限期内错过的任务会被补上;
 重复执行 tick 不会重复触发。
 
+时间表里写了 after 的任务到点后先等一等:after 指的任务这一轮跑完(不论成败)才触发;那个任务的宽限期
+过了就不再等。用在用时不固定的任务后面,例如日报要等个股解读写完。
+
 这个工作流不能再保留自己的 schedule 触发,否则 GitHub 迟到的触发会让任务多跑一次
 (tests/test_clock.py 会检查)。全部时间为 UTC。
 """
@@ -131,17 +134,17 @@ class GitHub:
             raw = resp.read()
         return json.loads(raw) if raw else None
 
-    def ran_since(self, task: str, since: datetime) -> bool:
-        """since 之后是否已有这个任务的运行(按 run-name 识别)。"""
+    def latest_run(self, task: str, since: datetime) -> dict | None:
+        """since 之后这个任务最新的一次运行(按 run-name 识别;接口从新到旧返回);没有为 None。"""
         created = since.strftime("%Y-%m-%dT%H:%M:%SZ")
         page = 1
         while True:
             data = self._request("GET", f"/actions/workflows/{self.workflow}/runs?created=%3E%3D{created}&per_page=100&page={page}")
             runs = data.get("workflow_runs") or []
-            if any(run.get("display_title") == task for run in runs):
-                return True
+            if mine := next((run for run in runs if run.get("display_title") == task), None):
+                return mine
             if len(runs) < 100:
-                return False
+                return None
             page += 1
 
     def dispatch(self, task: str, ref: str, inputs: dict) -> None:
@@ -152,9 +155,14 @@ class GitHub:
 def tick(jobs: list[dict], now: datetime, gh, ref: str = "main", dry_run: bool = False) -> list[str]:
     """触发到点且尚未运行的任务,返回被触发的任务。单个任务出错不影响其他任务。"""
     fired: list[str] = []
-    for task, (s, job) in sorted(due(jobs, now).items()):
+    pending = due(jobs, now)
+    for task, (s, job) in sorted(pending.items()):
         try:
-            if gh.ran_since(task, s):
+            if gh.latest_run(task, s):
+                continue
+            first = job.get("after")
+            if first in pending and (gh.latest_run(first, pending[first][0]) or {}).get("status") != "completed":
+                print(f"{task} 已到点,等 {first} 跑完再触发")
                 continue
             late = int((now - s).total_seconds() // 60)
             print(f"到点: {task} 计划 {s:%m-%d %H:%M} UTC,晚 {late} 分钟,此后还没有运行")
@@ -177,7 +185,8 @@ def main(argv: list[str] | None = None) -> int:
     jobs = load_schedule()
     if args.command == "list":
         for job in sorted(jobs, key=lambda j: (j["task"], j["cron"])):
-            print(f"{job['cron']:<20} {job['task']:<22} 宽限 {job.get('grace_minutes', DEFAULT_GRACE_MINUTES)} 分钟 {job.get('inputs') or ''}")
+            print(f"{job['cron']:<20} {job['task']:<22} 宽限 {job.get('grace_minutes', DEFAULT_GRACE_MINUTES)} 分钟"
+                  + (f" 等 {job['after']} 跑完" if job.get("after") else "") + (f" {job['inputs']}" if job.get("inputs") else ""))
         return 0
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     repo = os.environ.get("GITHUB_REPOSITORY")

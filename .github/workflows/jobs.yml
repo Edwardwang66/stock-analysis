@@ -37,8 +37,11 @@ on:
       model_limit:
         description: "stock-notes:用模型撰写的只数上限(0 = 全池;留空用仓库变量 NOTES_MODEL_LIMIT,再没有就是全池)"
         default: ""
+      batch_minutes:
+        description: "stock-notes:批量接口最多等多少分钟,到时没有应答的改为同步调用(0 = 全部同步调用,全价;留空用仓库变量 NOTES_BATCH_MINUTES,再没有就是 120)"
+        default: ""
       force:
-        description: "stock-notes:全部重写,不沿用同一交易日的原文;daily-screener、market-state:当天已发布也重做"
+        description: "stock-notes:全部重写,不沿用同一交易日的原文(同时填了 model_limit 时只重写那几只);daily-screener、market-state:当天已发布也重做"
         type: boolean
         default: false
 
@@ -237,13 +240,13 @@ jobs:
         run: python -m stock_core.jobs.daily_digest
       - name: 发布到 data 分支
         run: |
-          python -m stock_core.feed.publish publish --author "daily-digest[bot]" -m "screener: 选股追踪入库 $(date -u +%F)" feed/screener/history.json feed/screener/winrate.json feed/research/latest.json
+          python -m stock_core.feed.publish publish --author "daily-digest[bot]" -m "screener: 选股追踪入库 $(TZ=America/New_York date +%F)" feed/screener/history.json feed/screener/winrate.json feed/research/latest.json
 
   # 全池个股解读
   stock-notes:
     if: inputs.task == 'stock-notes'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 200   # 取数约 10 分钟,批量接口最多等 120 分钟,取消再等 10 分钟,剩下的同步补写
     permissions:
       contents: write
     env:
@@ -259,12 +262,14 @@ jobs:
           STOCK_MODEL: ${{ vars.STOCK_MODEL }}
           STOCK_MODEL_EFFORT: ${{ vars.STOCK_MODEL_EFFORT }}
           NOTES_MODEL_LIMIT: ${{ inputs.model_limit || vars.NOTES_MODEL_LIMIT || '0' }}
+          NOTES_BATCH_MINUTES: ${{ inputs.batch_minutes || vars.NOTES_BATCH_MINUTES }}
           NOTES_FORCE: ${{ inputs.force }}
+          PYTHONUNBUFFERED: "1"   # 等批量接口时日志要实时可见
         run: python -m stock_core.jobs.stock_notes
 
       - name: 发布到 data 分支
         run: |
-          python -m stock_core.feed.publish publish --author "stock-notes[bot]" -m "notes: 每日个股解读 $(date -u +%F)"
+          python -m stock_core.feed.publish publish --author "stock-notes[bot]" -m "notes: 每日个股解读 $(TZ=America/New_York date +%F)"
 
   # Hyperliquid 衍生品快照与 Pre-IPO 历史
   hyperliquid-monitor:

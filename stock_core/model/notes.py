@@ -71,6 +71,9 @@ NOTE_SCHEMA = {
     "additionalProperties": False,
 }
 
+# 同步与批量用同一份参数,批量里的请求才能读到同步那次写下的系统提示缓存;批量常常超过 5 分钟,缓存留 1 小时
+REQUEST = {"system": SYSTEM_PROMPT, "schema": NOTE_SCHEMA, "max_tokens": 8000, "cache_ttl": "1h"}
+
 
 def _round(value: float | None, digits: int) -> float | None:
     return None if value is None else round(float(value), digits)
@@ -124,11 +127,20 @@ def check_note(data: dict) -> None:
             raise ModelError(f"出现交易指令用语: {term}")
 
 
-def model_note(rule_note: dict, facts: dict, client: ModelClient) -> dict:
-    """返回模型版解读;失败时抛 ModelError,调用方保留 rule_note。"""
+def _user_message(payload: dict) -> str:
+    return "事实包:\n" + json.dumps(payload, ensure_ascii=False, indent=1)
+
+
+def batch_answers(items: list[dict], client: ModelClient, wait_minutes: float) -> dict[str, object]:
+    """把这些标的的事实包交给批量接口,返回 {symbol: 应答};没有应答的不在里面。整批失败时抛 ModelError。"""
+    answers = client.batch(users=[_user_message(facts_payload(facts)) for facts in items], wait_minutes=wait_minutes, **REQUEST)
+    return {facts["symbol"]: answer for facts, answer in zip(items, answers) if answer is not None}
+
+
+def model_note(rule_note: dict, facts: dict, client: ModelClient, answer=None) -> dict:
+    """返回模型版解读;answer 是批量接口的应答,没有就同步调用一次。失败时抛 ModelError,调用方保留 rule_note。"""
     payload = facts_payload(facts)
-    user = "事实包:\n" + json.dumps(payload, ensure_ascii=False, indent=1)
-    data = client.complete_json(SYSTEM_PROMPT, user, NOTE_SCHEMA, max_tokens=8000)
+    data = client.complete_json(user=_user_message(payload), **REQUEST) if answer is None else client.read(answer)
     check_note(data)
     written = "\n".join([*(data[name] for name in NARRATIVE_FIELDS), *(data.get("fundamentals") or {}).values()])
     missing = ungrounded_numbers(written, payload)

@@ -152,7 +152,7 @@ const zh: Shape<typeof help> = {
       desc: "标普500∪纳指100 全扫描 ≥80 入池,当日 Issue 只保留一张;随后按当天收盘为全池写个股解读(配置模型密钥后由模型撰写叙述,否则为规则版)",
     },
     digest: {
-      name: "23:30 日报 Issue",
+      name: "日报 Issue(23:30,个股解读写完后)",
       desc: "选股入库 /tracker、昨日表现、自选异动、缠论信号;旧日报自动关闭",
     },
     snapshot: {

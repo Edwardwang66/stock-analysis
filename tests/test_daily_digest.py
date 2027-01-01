@@ -64,6 +64,13 @@ def test_quotes_from_an_earlier_session_are_not_todays_move():
     assert "| US:ROKU | 96.10 | 停在 2026-11-06 | ❌ 缺 |" in text
     assert f"| HK:0700 | 600.50 | 停在 {PREV} |" in text and "| CRYPTO:BTCUSDT | 50928.85 | +4.80% |" in text
     assert "| US:GONE | — | — |" in text
+    late = d.watchlist_section(["KR:005930"], {"KR:005930": q(71000.0, 0.42, "2026-12-31")}, {}, TODAY, TODAY)
+    assert "| KR:005930 | 71000.00 | +0.42%(12-31) | ❌ 缺 |" in late   # 日报等到 00:00 UTC 之后才发,韩国已经开盘
+
+
+def test_winrate_heading_keeps_the_new_york_date_after_midnight_utc():
+    winrate = {"generated_at": "2027-01-01T00:45:10+00:00", "windows": {"d1": {"n": 3, "win_rate": 1 / 3, "avg_ret": 0.01}}}
+    assert "(持有 N 个交易日,2026-12-31)" in d.winrate_section(winrate)[0]
 
 
 def test_sub_dollar_prices_keep_four_significant_digits():

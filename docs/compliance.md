@@ -25,6 +25,8 @@
 
 不要把 `stock-notes/` 下的每个文件或每个工作流产出都标成 AI 生成。个股解读记录了生成方：`rule-notes` 由确定性规则撰写，`halted-notes` 只说明日线停在哪天，`model-notes` 的叙述字段由 `model` 字段所写的模型撰写，其中的数字都与代码整理的数据核对过。盘前与收盘前简报在开头写明是否含模型解读。确定性指标与通过 schema 校验的报告，同样不代表经过人工审阅、分析被认可或适合投资。
 
+发给模型接口的事实包只有公开信息：行情与技术指标、财报摘录、新闻标题，以及本仓库已经公开的评分与信号。个股解读走批量接口，按[官方说明](https://platform.claude.com/docs/en/build-with-claude/batch-processing#data-retention)，提供方存放请求与结果最长 29 天；被其安全系统标记的内容[可能保留更久](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#retention-regardless-of-arrangement)。
+
 ## 密钥
 
 运维者负责保护令牌、HMAC 密钥与模型 API 密钥。

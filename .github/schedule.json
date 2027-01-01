@@ -1,5 +1,5 @@
 {
-  "comment": "任务时间表(UTC)。心跳工作流 intraday-report.yml 每轮调用 stock_core/jobs/clock.py tick,按这里的时间触发 workflow 里对应的 task;那个工作流不能再有自己的 schedule 触发。grace_minutes 是心跳中断后仍会补跑的最长迟到时间。",
+  "comment": "任务时间表(UTC)。心跳工作流 intraday-report.yml 每轮调用 stock_core/jobs/clock.py tick,按这里的时间触发 workflow 里对应的 task;那个工作流不能再有自己的 schedule 触发。grace_minutes 是心跳中断后仍会补跑的最长迟到时间。after 表示到点后还要等那个任务这一轮跑完(不论成败);那个任务的宽限期过了就不再等。",
   "workflow": "jobs.yml",
   "jobs": [
     {"task": "premarket-pack", "cron": "40 12 * * 1-5", "grace_minutes": 90},
@@ -10,10 +10,11 @@
     {"task": "market-snapshot", "cron": "30 7 * * 1-5", "grace_minutes": 120},
     {"task": "market-snapshot", "cron": "45 22 * * 1-5", "grace_minutes": 120},
     {"task": "stock-notes", "cron": "50 22 * * 1-5", "grace_minutes": 180},
-    {"task": "daily-digest", "cron": "30 23 * * 1-5", "grace_minutes": 180},
+    {"task": "daily-digest", "cron": "30 23 * * 1-5", "grace_minutes": 240, "after": "stock-notes"},
     {"task": "hyperliquid-monitor", "cron": "10 */2 * * *", "grace_minutes": 100},
     {"task": "feed-watchdog", "cron": "0 9,21 * * *", "grace_minutes": 120},
-    {"task": "feed-watchdog", "cron": "25 0-21,23 * * 1-5", "grace_minutes": 45},
+    {"task": "feed-watchdog", "cron": "25 0-21 * * 1-5", "grace_minutes": 45},
+    {"task": "feed-watchdog", "cron": "25 23 * * 1-5", "grace_minutes": 180, "after": "stock-notes"},
     {"task": "funds-13f", "cron": "0 10 * * 1,4", "grace_minutes": 360},
     {"task": "chan-stats", "cron": "30 0 * * 6", "grace_minutes": 360},
     {"task": "data-archive", "cron": "17 3 1 * *", "grace_minutes": 720}

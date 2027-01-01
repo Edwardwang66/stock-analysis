@@ -124,13 +124,14 @@ def performance_section(prev: dict | None, quotes: dict) -> list[str]:
 
 
 def watchlist_section(symbols: list[str], quotes: dict, notes: dict, batch: str | None, today: str) -> list[str]:
-    """报价停在更早交易日的标的只写停在哪天,不把那天的涨跌当成当日的。"""
+    """报价停在更早交易日的标的只写停在哪天,不把那天的涨跌当成当日的;日报发得晚时亚洲已经是下一个交易日,标出日期。"""
     if not symbols:
         return []
     out = ["## ⭐ 自选池\n", "| 代码 | 现价 | 当日 | 个股解读 |", "|---|---|---|---|"]
     for s in symbols:
         q = quotes.get(s) or {}
-        move = f"停在 {q['session']}" if q.get("session") and q["session"] < today else fmt_pct(q.get("pct"))
+        session = q.get("session") or today
+        move = f"停在 {session}" if session < today else fmt_pct(q.get("pct")) + (f"({session[5:]})" if session > today else "")
         note = f"{notes[s]['stance']}({notes[s].get('session') or batch} 收盘)" if s in notes else "❌ 缺"
         out.append(f"| {s} | {fmt_price(q.get('price'))} | {move} | {note} |")
     return [*out, ""]
@@ -166,7 +167,7 @@ def winrate_section(winrate: dict | None) -> list[str]:
         if not d.get("n"):
             return f"{key} 样本不足"
         return f"{key}:n={d['n']} 胜率 {round((d.get('win_rate') or 0) * 100)}% 平均 {round((d.get('avg_ret') or 0) * 100, 2)}%"
-    return [f"## 🏆 ≥80 选股胜率(持有 N 个交易日,{str(winrate.get('generated_at', ''))[:10]})\n",
+    return [f"## 🏆 ≥80 选股胜率(持有 N 个交易日,{nyse.today(datetime.fromisoformat(winrate['generated_at']))})\n",
             " · ".join(window(k) for k in ("d1", "d5", "d20")) + "\n"]
 
 
