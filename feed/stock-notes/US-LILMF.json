@@ -1,48 +1,44 @@
 {
   "symbol": "US:LILMF",
-  "date": "2026-12-31",
-  "model": "claude-opus-5-5",
-  "producer": "model-notes",
+  "date": "2027-01-01",
+  "session": "2026-12-31",
+  "model": "rules",
+  "producer": "rule-notes",
   "stance": "看空",
-  "thesis": "偏空的理由压倒性更强。现价 0.0001,距 52 周高点回撤 -99.7%,处于区间 0 分位;SMA20 与 SMA50 均为 0.0001,SMA200 为 0.0002,价格贴着最低报价单位运行,近 20 日和 60 日收益均为 0.0,说明几乎没有有效的价格发现。偏多的线索只有两条:SuperTrend 约 2 个交易日前翻为多头,缠论近似显示为震荡笔、接近中枢上沿,暂未见明显 MACD 面积背驰。但在这种价位上,最小报价单位的一次跳动就足以触发趋势翻转,这些技术信号的参考价值很低。TD9 当前为中断、计数 0,没有短线衰竭或连续计数信号。事实包未提供技术评分。",
-  "earnings": "本次事实包没有取得任何 SEC 财报数字,无法摘录营收、利润或现金状况。以下是一般性认识,并非来自当日数据:这个代码对应的 Lilium 电动垂直起降飞机项目,据公开报道其德国运营主体此前已进入破产程序。对这类公司而言,现金储备和持续经营能力比单期利润更关键,建议自行核实最新的公司状态与披露情况。",
-  "news": "近端只有一条行业性标题,内容是电动飞机市场预计到 2030 年将达到 37.2 亿美元,驱动力是可持续航空趋势。这条标题属于行业市场规模预测,并非针对这家公司的事件,不能说明其自身经营或融资有任何进展。即使行业前景向好,也未必惠及一家经营已陷入困境的公司。",
-  "risks": "最直接的风险是公司层面的存续问题。按一般认知,其运营主体已经历破产程序,股权在清算中可能被大幅稀释或归零,这一点需要读者自行核实。其次是流动性与交易机制风险:价格停在 0.0001,成交和报价可能极其稀疏,场外交易的价差和撮合难度会让任何技术信号失真。此外还要防范仅凭行业热点标题而出现的投机性波动。 本文仅信息参考,非投资建议。",
-  "view": "看空:价格停在 0.0001、处于 52 周 0 分位,距高点 -99.7%,SuperTrend 的多头翻转和缠论震荡笔在这种价位上基本是报价噪音,TD9 计数为 0 也没有提供额外信号,又缺少财报数据支撑,公司存续本身才是核心问题。",
-  "sources": [
-    {
-      "title": "Yahoo Finance chart: LILMF",
-      "url": "https://finance.yahoo.com/quote/LILMF/chart/"
-    },
-    {
-      "title": "Yahoo Finance search/news: LILMF",
-      "url": "https://finance.yahoo.com/quote/LILMF/news/"
-    },
-    {
-      "title": "Electric Aircraft Market to Reach $37.2 Billion by 2030 Driven by Sustainable Aviation Trends",
-      "url": "https://finance.yahoo.com/sectors/technology/articles/electric-aircraft-market-reach-37-133000684.html?.tsrc=rss"
-    }
-  ],
+  "thesis": "Lilium N.V.（Industrials、Aerospace & Defense）截至 2026-12-31 收盘 0.0001，20/50/200 日均线 9.1e-05/0.0001024/0.0001821，近 20/60 个交易日 +0.0%/-50.0%，技术评分 -45（范围 -100 到 100），RSI14 52.1。TD9 上行2；52 周位置 距高 -99.7% · 0分位；SuperTrend(10,3) 多头·已 4 根；缠论 下行笔，位于中枢内部，无显著背驰。",
+  "view": "看空: TD9 上行2；52 周位置 距高 -99.7% · 0分位；SuperTrend(10,3) 多头·已 4 根；缠论 下行笔，位于中枢内部，无显著背驰。",
   "methodology": {
-    "td9": "中断0",
+    "td9": "上行2",
     "week52": "距高 -99.7% · 0分位",
-    "supertrend": "多头·约 2 个交易日前翻转",
-    "chan": "震荡笔，接近中枢上沿，暂未见明显 MACD 面积背驰",
+    "supertrend": "多头·已 4 根",
+    "chan": "下行笔，位于中枢内部，无显著背驰",
     "data": {
-      "td9": null,
+      "td9": {
+        "dir": "up",
+        "count": 2
+      },
       "week52": {
         "from_high_pct": -99.7,
         "percentile": 0
       },
       "supertrend": {
         "dir": "up",
-        "flip_bars": 2
+        "flip_bars": 4
       },
       "chan": {
-        "stroke": "range",
-        "zone": "upper",
+        "stroke": "down",
+        "zone": "inside",
         "divergence": false
       }
     }
-  }
+  },
+  "sources": [
+    {
+      "title": "Yahoo Finance: LILMF",
+      "url": "https://finance.yahoo.com/quote/LILMF/"
+    }
+  ],
+  "earnings": "没有取到 SEC 财报数字（ETF、指数与只交 6-K 的外国公司本来就没有）。",
+  "news": "没有取到近 30 天的相关新闻。",
+  "risks": "这一版由规则生成，没有评估公司自身的风险。仅信息参考，非投资建议。"
 }
