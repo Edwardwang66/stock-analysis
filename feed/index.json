@@ -1,61 +1,61 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-01T02:10:33Z",
+  "updated_at": "2027-01-01T03:17:27Z",
   "freshness": {
     "last_report_at": "2027-01-01T02:10:32Z",
     "market_data_asof": "2026-12-31",
-    "report_age_hours": 0.0,
-    "data_age_days": 1.09,
+    "report_age_hours": 1.12,
+    "data_age_days": 1.14,
     "stale": false,
     "sources": {
       "market_state": {
         "exists": true,
         "asof": "2026-12-31",
-        "age_days": 1.09,
+        "age_days": 1.14,
         "sessions_behind": 0
       },
       "screener": {
         "exists": true,
         "asof": "2026-12-31",
-        "age_days": 1.09,
+        "age_days": 1.14,
         "sessions_behind": 0
       },
       "rs_ranks": {
         "exists": true,
         "asof": "2026-12-31",
-        "age_days": 1.09,
+        "age_days": 1.14,
         "sessions_behind": 0
       },
       "stock_notes": {
         "exists": true,
         "asof": "2026-12-31",
-        "age_days": 1.09,
+        "age_days": 1.14,
         "sessions_behind": 0
       },
       "intraday": {
         "exists": true,
         "asof": "2026-12-31T13:20:49+00:00",
-        "age_days": 0.53
+        "age_days": 0.58
       },
       "market_history": {
         "exists": true,
         "asof": "2026-12-31T22:46:11+00:00",
-        "age_days": 0.14
+        "age_days": 0.19
       },
       "funds_13f": {
         "exists": true,
         "asof": "2026-11-16",
-        "age_days": 46.09
+        "age_days": 46.14
       },
       "crypto_state": {
         "exists": true,
         "asof": "2027-01-01T02:10:31Z",
-        "age_days": 0.0
+        "age_days": 0.05
       },
       "research": {
         "exists": true,
         "asof": "2026-12-31T23:36:32+00:00",
-        "age_days": 0.11
+        "age_days": 0.15
       }
     }
   },
@@ -65,17 +65,17 @@
     "factory": "factory/candidates.json"
   },
   "stats": {
-    "total_reports": 534,
-    "archived_reports": 1631,
+    "total_reports": 468,
+    "archived_reports": 1697,
     "by_kind": {
-      "routine": 462,
-      "manual": 61,
+      "routine": 416,
+      "manual": 41,
       "openclaw": 11
     },
     "by_producer": {
       "hyperliquid-monitor": 277,
-      "factor-factory-local": 44,
-      "github-actions-routine": 185,
+      "factor-factory-local": 24,
+      "github-actions-routine": 139,
       "study-downshift": 7,
       "study-pbo": 7,
       "study-pit-bite": 1,
@@ -87,8 +87,8 @@
       "openclaw-agent:crowding-monitor": 2,
       "openclaw-agent:residual-analyst": 3
     },
-    "last_24h": 16,
-    "last_7d": 123
+    "last_24h": 15,
+    "last_7d": 122
   },
   "timeline": {
     "2026-06-06": 1,
@@ -98,29 +98,7 @@
     "2026-08-02": 2,
     "2026-09-02": 2,
     "2026-10-02": 2,
-    "2026-11-02": 3,
-    "2026-11-03": 3,
-    "2026-11-04": 4,
-    "2026-11-05": 4,
-    "2026-11-06": 4,
-    "2026-11-07": 3,
-    "2026-11-09": 1,
-    "2026-11-10": 3,
-    "2026-11-11": 4,
-    "2026-11-12": 3,
-    "2026-11-13": 3,
-    "2026-11-14": 3,
-    "2026-11-16": 1,
-    "2026-11-17": 3,
-    "2026-11-18": 3,
-    "2026-11-19": 3,
-    "2026-11-20": 3,
-    "2026-11-21": 2,
-    "2026-11-24": 4,
-    "2026-11-25": 3,
-    "2026-11-26": 3,
-    "2026-11-27": 3,
-    "2026-11-28": 2,
+    "2026-11-02": 2,
     "2026-12-01": 4,
     "2026-12-02": 6,
     "2026-12-03": 4,
