@@ -24,6 +24,7 @@ LLM 接入后只需替换「提案器」(propose_candidates),门控管线不变�
 通过全部 → decision="shadow"(60 日影子,绝不直接 accept);否则 "reject"。
 
 用法: python -m stock_core.research.factor_factory [--publish] [--top 8]
+--publish 时,行情日期没有比上一份因子报告新就不再跑一遍;环境变量 MARKET_STATE_FORCE=true 可以强制重做。
 行情读本地缓存,先运行 python -m stock_core.jobs.market_state 下载(同一份样本加 SPY)。
 运行 ~1-2 分钟(月度重平衡,横截面计算量小)。
 """
@@ -31,6 +32,7 @@ from __future__ import annotations
 
 import argparse
 import itertools
+import json
 import os
 import sys
 from datetime import datetime, timezone
@@ -39,6 +41,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
+from stock_core.feed import lib as fl  # noqa: E402
 from . import data as datamod        # noqa: E402
 from . import factors_xs as fx       # noqa: E402
 from . import validation as val      # noqa: E402
@@ -249,11 +252,27 @@ def by_fdr(pvals: np.ndarray, q=0.10) -> np.ndarray:
     return out
 
 
+def published_asof(feed: str) -> str:
+    """最近一份因子报告用的行情截至哪一天;没有报告时为空。"""
+    rdir = os.path.join(feed, "reports")
+    names = sorted(n for n in (os.listdir(rdir) if os.path.isdir(rdir) else []) if n.startswith("factory-local-"))
+    if not names:
+        return ""
+    with open(os.path.join(rdir, names[-1]), encoding="utf-8") as fh:
+        return json.load(fh).get("asof_data") or ""
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--publish", action="store_true")
     ap.add_argument("--top", type=int, default=8, help="入库的 top 候选数(按|t|)")
     args = ap.parse_args()
+
+    # asof_data = 底层价格数据真实末日(实效性:绝不声称比数据更新)
+    asof = datetime.fromtimestamp(int(datamod.load("SPY")["ts"][-1]), timezone.utc).strftime("%Y-%m-%d")
+    if args.publish and asof <= published_asof(fl.FEED) and os.environ.get("MARKET_STATE_FORCE") != "true":
+        print(f"行情仍截至 {asof},这一天的候选已经入账(美股休市或重复触发),不再跑一遍")
+        return
 
     print("构建月度面板(115 流动大盘,2021起)...")
     dates, cross = build_panel()
@@ -319,12 +338,8 @@ def main():
               f"净%/年={tr['net_ann']*100:+5.1f} → {decision}")
 
     if args.publish:
-        from stock_core.feed import lib as fl
         now = datetime.now(timezone.utc)
         n_shadow = sum(1 for c in out_cands if c["decision"] == "shadow")
-        # asof_data = 底层价格数据真实末日(实效性:绝不声称比数据更新)
-        spy_ts = datamod.load("SPY")["ts"]
-        asof = _dt.datetime.utcfromtimestamp(int(spy_ts[-1])).strftime("%Y-%m-%d")
         report = {
             "schema_version": "1.0",
             "id": f"factory-local-{now.strftime('%Y-%m-%dT%H%M')}Z",

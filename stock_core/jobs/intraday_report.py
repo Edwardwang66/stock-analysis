@@ -3,10 +3,10 @@
 
 覆盖池 = 云端自选池(含 SA LP)∪ 当日 screener ≥80 全名单。
 每轮:批量拉实时报价 → 与上一轮快照对比 → 产出:
-  - snapshot: 每只 {price, pct, high, low, session},session 是报价所属的交易日
+  - snapshot: 每只 {price, pct, high, low, session, hi, lo};session 是报价所属的交易日,hi、lo 见 compare
   - events:   5 分钟异动(|Δ|≥0.8%)、当日新高/新低;type/detail 是中文说明,kind/value 是供界面翻译的结构化字段。
-              只比较同一交易日的两份报价,开盘跳空不算「5 分钟异动」
-  - summary:  池内涨跌家数/中位涨跌/最强最弱
+              只比较同一交易日的两份报价,开盘跳空不算「5 分钟异动」;美股只在常规时段报事件
+  - summary:  涨跌家数/中位涨跌/最强最弱,只统计最近一个美股交易日(session)的报价
 写入 feed/intraday/latest.json,并把本轮事件累计进同目录的 event-heat.json(近 7 天事件热度榜)。
 两个文件都由心跳工作流 intraday-report.yml 提交到 live 分支,不进 main 与 data。
 """
@@ -21,13 +21,15 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from stock_core import yahoo
+from stock_core import nyse, yahoo
 
 ROOT = REPO_ROOT
 OUT = Path(os.environ.get("INTRADAY_OUT", ROOT / "feed" / "intraday" / "latest.json"))
 HEAT_OUT = OUT.with_name("event-heat.json")
 MOVE_THRESHOLD = 0.8   # 两轮之间 |Δ%| ≥ 0.8 记为异动事件
-MAX_PREV_AGE = 900     # 上一轮快照超过 15 分钟就不比较:断档后的差值不是「5 分钟异动」
+MAX_PREV_AGE = 900     # 上一轮快照超过 15 分钟就不比较价格:断档后的差值不是「5 分钟异动」
+EXTREME_STEP = 0.0005  # 越过已报的高低点 0.05% 以上才算新高新低
+CLOSE_GRACE_MIN = 15   # 美股收盘后这么多分钟内的快照才带上收市竞价的结果
 MAX_EVENTS = 50        # 文件里最多保留的事件数;先放涨跌幅大的异动,再放新高新低
 HEAT_DAYS = 7
 HEAT_KINDS = {"异动": "moves", "新高": "highs", "新低": "lows"}
@@ -68,19 +70,35 @@ def prev_is_fresh(prev_doc: dict, now: datetime) -> bool:
     return 0 <= age <= MAX_PREV_AGE
 
 
-def compare(symbol: str, prev: dict | None, cur: dict) -> list[dict]:
-    """两份快照之间的事件。报价不属于同一交易日时不比较:开盘前的快照也很新,但价格和高低点还是上一交易日的。"""
-    if not prev or not cur.get("session") or prev.get("session") != cur["session"]:
+def us_trading(now: datetime) -> bool:
+    """美股常规时段,到收盘后 CLOSE_GRACE_MIN 分钟为止。其余时间报价不再变化,比出来的只是数据源自己的跳动。"""
+    local = now.astimezone(nyse.TZ)
+    day, minute = local.date().isoformat(), local.hour * 60 + local.minute
+    return nyse.is_session(day) and 9 * 60 + 30 <= minute <= (13 if nyse.is_early_close(day) else 16) * 60 + CLOSE_GRACE_MIN
+
+
+def compare(symbol: str, prev: dict | None, cur: dict, fresh: bool = True) -> list[dict]:
+    """两份快照之间的事件。报价不属于同一交易日时不比较:开盘前的快照也很新,但价格和高低点还是上一交易日的。
+
+    fresh 为假表示上一份太旧,不报「5 分钟异动」。cur 会补上 hi、lo:已经报到的高低点,一直沿用到换日。雅虎的当日
+    高低点有两个版本来回跳,差一两分钱,只和上一份比会把同一个低点反复报成新低。加密是滚动 24 小时:旧的高低点移出
+    窗口后跟着现在的走,上一份太旧就整份不比。
+    """
+    cur["hi"], cur["lo"], rolling = cur.get("high"), cur.get("low"), cur.get("session") == "24h"
+    if not prev or not cur.get("session") or prev.get("session") != cur["session"] or (rolling and not fresh):
         return []
     out, price = [], cur["price"]
-    if prev.get("price") and price:
+    if fresh and prev.get("price") and price:
         move = (price / prev["price"] - 1) * 100
         if abs(move) >= MOVE_THRESHOLD:
             out.append({"symbol": symbol, "type": "异动", "detail": f"5分钟 {move:+.2f}%", "price": price, "kind": "move", "value": round(move, 2)})
-    if cur.get("high") and prev.get("high") and cur["high"] > prev["high"]:
-        out.append({"symbol": symbol, "type": "新高", "detail": f"刷新当日高点 {cur['high']}", "price": price, "kind": "high", "value": cur["high"]})
-    if cur.get("low") and prev.get("low") and cur["low"] < prev["low"]:
-        out.append({"symbol": symbol, "type": "新低", "detail": f"刷新当日低点 {cur['low']}", "price": price, "kind": "low", "value": cur["low"]})
+    for kind, mark, zh, sign in (("high", "hi", "高", 1), ("low", "lo", "低", -1)):
+        value, seen = cur.get(kind), prev.get(mark) or prev.get(kind)
+        beyond = (value - seen) * sign if value and seen else 0
+        if seen and beyond > seen * EXTREME_STEP:
+            out.append({"symbol": symbol, "type": f"新{zh}", "detail": f"刷新当日{zh}点 {value}", "price": price, "kind": kind, "value": value})
+        elif seen and not (rolling and beyond < 0):
+            cur[mark] = seen
     return out
 
 
@@ -115,15 +133,15 @@ def update_heat(prev: dict, events: list[dict], now: datetime) -> dict:
     }
 
 
-def main() -> int:
+def main(now: datetime | None = None) -> int:
     wl = jload(ROOT / "feed" / "watchlist.json", {})
     pool = list(dict.fromkeys(
         (wl.get("symbols") or [])
         + [f"US:{x['symbol']}" for x in (jload(ROOT / "feed" / "screener" / "latest.json", {}) or {}).get("items", [])]
     ))
-    now = datetime.now(timezone.utc)
+    now = now or datetime.now(timezone.utc)
     prev_doc = jload(OUT, {})
-    prev_snap = prev_doc.get("snapshot", {}) if prev_is_fresh(prev_doc, now) else {}
+    prev_snap, fresh, trading = prev_doc.get("snapshot") or {}, prev_is_fresh(prev_doc, now), us_trading(now)
 
     snap, events = {}, []
     for s in pool:
@@ -132,14 +150,17 @@ def main() -> int:
         if not q:
             continue
         snap[s] = q
-        events += compare(s, prev_snap.get(s), q)
+        found = compare(s, prev_snap.get(s), q, fresh)
+        events += found if trading or not s.startswith("US:") else []
 
     if not snap:
         # 空快照不落盘:带着新时间戳的空文件会让心跳、看门狗和界面都以为数据是新鲜的
         print(f"::error::盘中快照为空(候选池 {len(pool)} 只),保留上一份")
         return 1
 
-    rows = [(s, v["pct"]) for s, v in snap.items() if v.get("pct") is not None]
+    # 休市日与开盘前快照照常写,停牌和当地休市的标的停在更早的日子,混在一起统计就说不清是哪一天的涨跌
+    session = max((v["session"] for s, v in snap.items() if s.startswith("US:") and v.get("session")), default=None)
+    rows = [(s, v["pct"]) for s, v in snap.items() if v.get("pct") is not None and session in (None, v.get("session"))]
     rows.sort(key=lambda x: x[1], reverse=True)
     ups = sum(1 for _, p in rows if p > 0)
     doc = {
@@ -147,6 +168,7 @@ def main() -> int:
         "producer": os.environ.get("INTRADAY_PRODUCER", "local"),
         "pool_size": len(pool), "quoted": len(snap),
         "summary": {
+            "session": session,
             "up": ups, "down": sum(1 for _, p in rows if p < 0),
             "median_pct": rows[len(rows) // 2][1] if rows else None,
             "top": [{"symbol": s, "pct": p} for s, p in rows[:5]],

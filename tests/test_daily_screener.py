@@ -314,3 +314,21 @@ def test_sp500_list_is_retried_then_fails(monkeypatch):
     with pytest.raises(httpx.HTTPStatusError):
         ds.load_universe()
     assert not replies
+
+
+def test_force_also_replaces_the_day_already_recorded_in_history(market):
+    assert market.run() == 0
+    history = market.feed / "screener" / "history.json"
+    history.write_text(json.dumps([{"date": "2026-12-29", "items": []}, {"date": LAST, "items": [{"symbol": "US:GONE"}]}]))
+    assert market.run(force=True) == 0
+    days = market.read("screener/history.json")
+    assert days[0] == {"date": "2026-12-29", "items": []} and [d["date"] for d in days] == ["2026-12-29", LAST]
+    assert [i["symbol"] for i in days[1]["items"]] == [f"US:{r['symbol']}" for r in market.read("screener/latest.json")["items"]]
+
+
+def test_a_normal_night_leaves_history_to_the_digest(market):
+    history = market.feed / "screener" / "history.json"
+    (market.feed / "screener").mkdir(exist_ok=True)
+    history.write_text(json.dumps([{"date": "2026-12-29", "items": []}]))
+    before = history.read_bytes()
+    assert market.run() == 0 and history.read_bytes() == before

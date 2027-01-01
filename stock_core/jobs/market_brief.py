@@ -19,6 +19,7 @@ import json
 import os
 import statistics
 import urllib.request
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
@@ -63,14 +64,14 @@ def _live(name: str) -> dict | None:
 
 
 def methodology_for(symbols: list[str]) -> dict[str, dict]:
-    """这些标的在最近一轮解读里的立场与方法论读数,session 是读数截至的交易日。没有当前有效解读的不返回。"""
+    """这些标的在最近一轮解读里的立场与方法论读数,session 是读数截至的交易日。没有当前有效解读、或说不清是哪天读数的不返回。"""
     _, current = fl.current_notes(_feed("stock-notes/index.json", {}))
     out = {}
     for sym in dict.fromkeys(s for s in symbols if s in current):
         note = fl.load_json(os.path.join(fl.REPO_ROOT, sn.note_relpath(sym)), {})
         fields = {k: v for k, v in (note.get("methodology") or {}).items() if v not in (None, "") and k != "data"}
-        if fields:
-            out[sym] = {"session": note.get("session"), "stance": note.get("stance"), **fields}
+        if fields and note.get("session"):
+            out[sym] = {"session": note["session"], "stance": note.get("stance"), **fields}
     return out
 
 
@@ -261,15 +262,30 @@ def _state_line(state: dict) -> str | None:
     return f"- 市场状态(截至 {state.get('asof_data', '—')} 收盘):" + ",".join(parts) + "。"
 
 
-def _method_cells(sym: str, methodology: dict) -> str:
+def _reading_day(rows: list[dict], methodology: dict) -> str | None:
+    """表里这些标的的立场与方法论读数,多数截至哪个交易日。"""
+    days = Counter(methodology[r["symbol"]]["session"] for r in rows if r["symbol"] in methodology)
+    return days.most_common(1)[0][0] if days else None
+
+
+def _reading_note(day: str | None) -> list[str]:
+    return [f"立场与方法论读数截至 {day[5:]} 收盘。", ""] if day else []
+
+
+def _method_cells(sym: str, methodology: dict, day: str | None) -> str:
+    """读数不是 day 那天的(停牌、当地休市),在立场后面写上日期。"""
     m = methodology.get(sym) or {}
-    return " | ".join(str(m.get(k) or "—") for k in ("stance", "td9", "week52", "supertrend"))
+    cells = [str(m.get(k) or "—") for k in ("stance", "td9", "week52", "supertrend")]
+    if m and m["session"] != day:
+        cells[0] += f"({m['session'][5:]} 收盘)"
+    return " | ".join(cells)
 
 
 def _movers_table(rows: list[dict], methodology: dict) -> list[str]:
-    out = ["| 标的 | 涨跌 | 立场 | TD9 | 52 周位置 | SuperTrend |", "|---|---|---|---|---|---|"]
+    day = _reading_day(rows, methodology)
+    out = [*_reading_note(day), "| 标的 | 涨跌 | 立场 | TD9 | 52 周位置 | SuperTrend |", "|---|---|---|---|---|---|"]
     for r in rows:
-        out.append(f"| {r['symbol']} | {_pct(r.get('pct'))} | {_method_cells(r['symbol'], methodology)} |")
+        out.append(f"| {r['symbol']} | {_pct(r.get('pct'))} | {_method_cells(r['symbol'], methodology, day)} |")
     return out
 
 
@@ -278,8 +294,9 @@ def _perp_lines(facts: dict, methodology: dict) -> list[str]:
     if at := facts.get("perps_marked_at"):
         out.append(f"- 永续价格停在 {at[:16].replace('T', ' ')} UTC,不是现在的价格。")
     if gaps:
-        out += ["相对正股上一收盘的隔夜跳空(≥ 3%):", "", f"| 标的 | 较 {gaps[0]['prev_session'][5:]} 收盘 | 资金费年化 | 立场 | TD9 | 52 周位置 | SuperTrend |", "|---|---|---|---|---|---|---|"]
-        out += [f"| {g['symbol']} | {_pct(g['gap_pct'])} | {_pct(g['funding_apr_pct'], 1)} | {_method_cells(g['symbol'], methodology)} |" for g in gaps]
+        day = _reading_day(gaps, methodology)
+        out += ["相对正股上一收盘的隔夜跳空(≥ 3%):", "", *_reading_note(day), f"| 标的 | 较 {gaps[0]['prev_session'][5:]} 收盘 | 资金费年化 | 立场 | TD9 | 52 周位置 | SuperTrend |", "|---|---|---|---|---|---|---|"]
+        out += [f"| {g['symbol']} | {_pct(g['gap_pct'])} | {_pct(g['funding_apr_pct'], 1)} | {_method_cells(g['symbol'], methodology, day)} |" for g in gaps]
     if others:
         out += [*([""] if out else []), "没有美股正股可比的,过去 24 小时涨跌(≥ 4%):", "", "| 永续 | 24 小时 | 资金费年化 |", "|---|---|---|"]
         out += [f"| {o['symbol']} | {_pct(o['change_24h_pct'])} | {_pct(o['funding_apr_pct'], 1)} |" for o in others]

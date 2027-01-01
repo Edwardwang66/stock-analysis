@@ -248,7 +248,7 @@ def test_daily_analysis_lists_everything_without_caps(feed):
     feed("screener/2026-12-29.json", {"items": [{"symbol": f"OLD{i:02d}"} for i in range(30)]})
     feed("screener/2026-12-31.json", {"items": items})
     ctx = {**CTX, "screener": {"date": LAST, "threshold": 80, "items": items}, "scores": {"sectors": {it["symbol"]: sectors[i % 20] for i, it in enumerate(items)}}}
-    sn.write_daily_analysis(index_of("US:BBB", "US:S01"), ctx, 1, ["US:S02"])
+    sn.write_daily_analysis(index_of("US:BBB", "US:S01"), ctx, 1, 1, ["US:S02"])
     text = (feed.root / f"screener/analysis-{LAST}.md").read_text(encoding="utf-8")
     assert all(name in text for name in sectors)
     assert text.count("OLD") == 30 and "新进入 40 只" in text and "离开 30 只" in text
@@ -258,7 +258,7 @@ def test_daily_analysis_lists_everything_without_caps(feed):
 
 
 def test_no_daily_analysis_when_the_list_is_from_another_day(feed):
-    sn.write_daily_analysis(index_of("US:A", batch="2027-01-01"), CTX, 0, [])     # 美股休市,清单还是前一天的
+    sn.write_daily_analysis(index_of("US:A", batch="2027-01-01"), CTX, 0, 0, [])     # 美股休市,清单还是前一天的
     assert not list(feed.root.glob("screener/analysis-*"))
 
 

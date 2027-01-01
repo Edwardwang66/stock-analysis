@@ -95,6 +95,34 @@ function quantile(sorted: number[], p: number): number {
   return sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))];
 }
 
+const SPIKE = 8, NEIGHBOURS = 3;
+const utcDay = (t: number) => Math.floor(t / 86400);
+
+/**
+ * 压掉分钟成交量里的毛刺。雅虎的分钟线常有一两根混进大宗成交的补报或重复计数,单根就超过全天的量
+ * (2026-12-31 SPY 的 5 分钟量合计是日线的 2.8 倍,NVDA 当月 22 天里有 12 天超过日线)。
+ * 分钟量合计超过当天日线的日子,把比前后各 3 根的中位数大 8 倍以上的那几根按中位数计;没有日线可对照的日子同样处理。
+ * 合计不超的日子不动,大单可能是真的;每天首末两根含集合竞价,本来就大,也不动。
+ * 各市场交易时段的 UTC 日期都等于交易日,按它分天。
+ */
+export function dampSpikes(bars: Bar[], daily: Bar[]): Bar[] {
+  const official = new Map(daily.map((b) => [utcDay(b.time), b.volume]));
+  const days = new Map<number, number[]>();   // 交易日 → 有成交的那几根的下标
+  bars.forEach((b, i) => {
+    if (b.volume > 0) days.set(utcDay(b.time), [...(days.get(utcDay(b.time)) ?? []), i]);
+  });
+  const out = [...bars];
+  for (const [day, at] of days) {
+    if (at.reduce((sum, i) => sum + bars[i].volume, 0) <= (official.get(day) ?? 0)) continue;
+    for (let k = 1; k < at.length - 1; k++) {
+      const around = [...at.slice(Math.max(0, k - NEIGHBOURS), k), ...at.slice(k + 1, k + 1 + NEIGHBOURS)].map((i) => bars[i].volume).sort((a, b) => a - b);
+      const mid = (around[(around.length - 1) >> 1] + around[around.length >> 1]) / 2;
+      if (bars[at[k]].volume > SPIKE * mid) out[at[k]] = { ...bars[at[k]], volume: mid };
+    }
+  }
+  return out;
+}
+
 export function computeMoneyFlow(bars: Bar[], lang: Lang = getLang()): MoneyFlow {
   if (bars.length < 4) return emptyFlow(false, lang);
 

@@ -34,7 +34,7 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 | `deploy-pages.yml` | 构建并部署静态站，feed 快照取自 `data` 分支 | push `main` 的 `frontend/**`、`feed/schema/**`、`.node-version`、本文件；手动；npm 依赖合并后由 Dependabot 合并任务触发 | Pages | 构建 `contents: read`；部署 `pages: write`、`id-token: write` |
 | `dependabot-merge.yml` | CI 通过后按 CI 验证的 SHA 合并 Dependabot PR | `CI` 完成（`workflow_run`） | `main`（squash 合并） | 顶层 `{}`；任务 `contents/pull-requests/actions: write` |
 | `feed-validate.yml` | 校验外部签名报告并并入（[外部报告接入](../report-ingress.md)） | push `main` 的 `feed/inbox/**`；`pull_request_target`（只校验）；`repository_dispatch`（`openclaw-report`） | `data`（报告、索引）；`main`（删除已并入的 inbox 文件） | 校验 `contents: read`；发布 `contents: write` |
-| `intraday-report.yml`（心跳） | 全天自续的链，每轮约 5 分钟：运行任务时钟；工作日 00:00–20:59 UTC 另做盘中快照并累计事件热度榜 | 自续（`workflow_dispatch`）；GitHub cron `*/15 * * * *` 仅用于链断后重新点火；相关脚本 push；手动 | `live`；触发 `jobs.yml` | `contents: write`、`actions: write` |
+| `intraday-report.yml`（心跳） | 全天自续的链，每轮约 5 分钟：运行任务时钟；工作日 00:00–21:59 UTC 另做盘中快照并累计事件热度榜（美股的事件只在常规时段报） | 自续（`workflow_dispatch`）；GitHub cron `*/15 * * * *` 仅用于链断后重新点火；相关脚本 push；手动 | `live`；触发 `jobs.yml` | `contents: write`、`actions: write` |
 | `jobs.yml` | 全部定时任务，见下表 | 任务时钟；手动（选 `task`） | 见下表 | 顶层 `{}`；每个任务单独声明 |
 
 `jobs.yml` 的任务（共用的准备步骤在 `.github/actions/prepare`：装 Python、按需装依赖、读取 `data` 分支）：
@@ -43,13 +43,13 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 |---|---|---|---|---|
 | `premarket-pack` | 盘前要素包（永续异动按标记价相对正股上一收盘计算），并把 `live` 盘中快照存一份每日副本 | `40 12 * * 1-5` | `data`（`intraday/overnight.json`、`intraday/latest.json`） | `contents: write` |
 | `brief-premarket`、`brief-close` | 盘前与收盘前简报：代码整理数据，模型写解读（可缺）；美股休市日不发 | `55 12 * * 1-5`、`45 19 * * 1-5` | `data`（`screener/analysis-premarket-*.md`、`analysis-close-*.md`） | `contents: write`；Secret `ANTHROPIC_API_KEY`（可缺） |
-| `market-state` | 收盘后的市场状态，再跑一轮公式因子工厂（[市场状态与因子工厂](market-state.md)） | `30 22 * * 1-5` | `data`（报告、市场状态、因子候选、索引） | `contents: write` |
+| `market-state` | 收盘后的市场状态，再跑一轮公式因子工厂（[市场状态与因子工厂](market-state.md)）；这一天的行情已发布过（休市日、重复触发）就直接结束；输入 `force`（已发布也重做） | `30 22 * * 1-5` | `data`（报告、市场状态、因子候选、索引） | `contents: write` |
 | `daily-screener` | 技术评分选股、RS 排名、进行中的缠论信号、当日 Issue；最后收盘日的清单已发布过（休市日）就直接结束；输入 `threshold`、`asof`（补算某个交易日，只替换存档与历史里那一天，不动 Issue）、`force`（当天的清单已发布也重做） | `30 22 * * 1-5` | `data`（`screener/`、`watchlist.json`、`signals/` 的 RS 文件与 `chan-active.json`）；Issue | `contents: write`、`issues: write` |
 | `market-snapshot` | 指数、FNG、BTC 历史 | `30 7 * * 1-5`、`45 22 * * 1-5` | `data`（`market/history.json`） | `contents: write` |
 | `daily-digest` | 选股前瞻胜率、研究简报；选股追踪入库与日报 Issue（美股休市日跳过这两项） | `30 23 * * 1-5` | `data`（`screener/history.json`、`screener/winrate.json`、`research/latest.json`）；Issue | `contents: write`、`issues: write` |
 | `stock-notes` | 个股解读：代码取数，模型撰写叙述字段，规则版兜底；接在选股之后、日报之前；输入 `throttle`、`model_limit`、`force` | `50 22 * * 1-5` | `data`（`stock-notes/`、当日汇总 Markdown） | `contents: write`；Secret `ANTHROPIC_API_KEY`（可缺） |
 | `hyperliquid-monitor` | Hyperliquid 衍生品快照与 Pre-IPO 历史 | `10 */2 * * *` | `data` | `contents: write` |
-| `feed-watchdog` | 审计新鲜度与一致性；盘中快照断流时补跑；critical 时开 Issue | `0 9,21 * * *`、`25 0-20 * * 1-5` | `data`（`health.json`）；`live`；Issue | `contents: write`、`issues: write` |
+| `feed-watchdog` | 审计新鲜度与一致性；盘中快照断流时补跑；critical 时开 Issue | `0 9,21 * * *`、`25 0-21,23 * * 1-5` | `data`（`health.json`）；`live`；Issue | `contents: write`、`issues: write` |
 | `funds-13f` | 13F 持仓，每次重新解析最新一期；有新披露才开 Issue | `0 10 * * 1,4` | `data`（`funds/`）；Issue | `contents: write`、`issues: write` |
 | `chan-stats` | 缠论买卖点的历史胜率统计 | `30 0 * * 6` | `data`（`signals/chan-stats.json`） | `contents: write` |
 | `data-archive` | 每月归档超期与已停用的 feed 文件 | `17 3 1 * *` | `data`；Release `feed-archive-YYYY-MM` | `contents: write` |
@@ -80,7 +80,7 @@ GitHub 自带的 `schedule` 触发对本仓库延迟数小时（2026-12 实测 5
 - **stock-notes**：日线缺任何一个应有的交易日，该只就算失败；失败会重试一次，最后打印失败清单，索引里这只停在旧批次。可能以退出码 0 发布部分覆盖；一只都没取到时退出码为 1，什么都不发布。没有新交易日的标的（当地休市、停牌）沿用原文，不调用模型；要全部重写就手动运行并勾选 `force`。模型调用失败、拒答、被截断或输出没通过校验时，该只保留规则版并在日志里说明原因，同一天再跑一次会只补这些。每次运行的调用次数、接口失败次数（`failures`）、没通过校验的份数（`rejected`）、token 与估算费用写在运行摘要和 `stock-notes/model-usage.json`。
 - **market-brief**：数据部分总是发布；模型不可用、拒答、输出含交易指令用词，或有数字、涨跌方向与数据对不上时，只发布数据部分并在日志里说明原因。收盘前简报读 `live` 分支的盘中快照，取不到时用 `data` 上的每日副本，快照超过 30 分钟会在简报里标明；只统计报价属于当天的美股，停牌的不算。清单的拥挤与残差都算到上一个已收盘的交易日，日期写在简报里。
 - **Hyperliquid、市场状态与因子工厂的报告发布**：报告没通过校验时任务失败（退出码 1）。
-- **market-state**：SPY 取不到，或日线齐全的样本不足八成时任务失败，什么都不发布，`market/state.json` 停在上一份。只有因子工厂失败时，任务也显示失败，但市场状态已经发布。
+- **market-state**：SPY 取不到、日线齐全的样本不足八成，或行情还停在最近一个收盘日之前时任务失败，什么都不发布，`market/state.json` 停在上一份；过一会儿手动重跑。只有因子工厂失败时，任务也显示失败，但市场状态已经发布，重跑会跳过市场状态、只补因子工厂。已发布的有误，手动运行并勾选 `force` 两步都重做。
 - **心跳与 watchdog 的 `live` 推送**：尽力而为；以 `live` 上的 `at` 和 `producer` 字段为准。
 - **任务没有按时运行**：先看心跳工作流最近一次运行的日志里「到点」和「时钟」两行；心跳本身停了就手动运行一次。Actions 页里 `Scheduled jobs` 的每次运行以任务名为标题。
 

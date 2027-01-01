@@ -1,7 +1,7 @@
 // 规则化(非 LLM)技术分析,与 stock_core/analysis/signals.py 严格同口径(评分 v2)。
 // v1 缺陷:正分只有 趋势20+排列15+MACD15=50,RSI/布林加分与趋势互斥 → 看多股全卡 50。
 // v2:10 因子,强趋势+强动能+接近新高可拉开 50~90 区分度。口径见 docs/methodology.md。
-import { atr, bollinger, kdj, last, macd, pctReturn, rsi, sma, volumeRatio } from "./indicators";
+import { atr, bollinger, kdj, last, macd, MAX_VOLUME_RATIO, pctReturn, rsi, sma, volumeRatio } from "./indicators";
 import type { Bar } from "./datasource";
 import { getLang, term, translate, type Key, type Lang, type T } from "./i18n";
 import { priceDecimals } from "./price";
@@ -43,7 +43,7 @@ function byCount(bars: Bar[], view?: BarView): boolean {
 
 /**
  * 最近 52 周(365 天)的 K 线。不数根数:韩股、日股长假多,252 根日线会超过一年,加密又不到一年。
- * full 为假表示上市不满一年,从上市那天算起:第一根明显晚于请求的起点才算。小时线除外,它的数据源最多只给几个月;
+ * full 为假表示上市不满一年,从上市那天算起:第一根明显晚于请求的起点才算。小时线除外,它能取到多长因市场而异;
  * 只有一根也不算,那是数据源缺历史(US:ROKU 的两年日线只剩停牌那天)。
  * 两种情况都不是,说明取来的数据盖不住一年,返回 null。没有传 view 时当作足够长的日线,取 252 根,与 Python 侧同口径。
  */
@@ -156,7 +156,7 @@ export function analyze(bars: Bar[], lang: Lang = getLang(), view?: BarView): An
     const baseVol = volumes.slice(-21, -1).reduce((s, x) => s + x, 0) / 20;
     if (baseVol > 0) {
       const vr = volumes[volumes.length - 1] / baseVol;
-      if (vr >= 1.5) {
+      if (vr >= 1.5 && vr < MAX_VOLUME_RATIO) {
         const name = t("analysis.signals.name.volPrice");
         const params = { ratio: vr.toFixed(1) };
         if (closes[closes.length - 1] >= closes[closes.length - 2]) { signals.push({ name, verdict: BULL, detail: t("analysis.signals.detail.volUp", params) }); score += 5; }

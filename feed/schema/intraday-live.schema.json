@@ -31,6 +31,13 @@
         "bottom"
       ],
       "properties": {
+        "session": {
+          "description": "涨跌家数与涨跌榜所属的美股交易日,只统计这一天的报价;池里没有美股时为 null,统计全部",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "up": {
           "type": "number"
         },
@@ -159,6 +166,20 @@
           "session": {
             "description": "报价所属的交易日(交易所当地日期);加密货币固定为 24h",
             "type": "string"
+          },
+          "hi": {
+            "description": "这个交易日已经报到的高点;比它高出 0.05% 以上才再报一次新高",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "lo": {
+            "description": "这个交易日已经报到的低点",
+            "type": [
+              "number",
+              "null"
+            ]
           }
         },
         "additionalProperties": true

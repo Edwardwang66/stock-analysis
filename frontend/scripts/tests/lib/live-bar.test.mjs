@@ -1,8 +1,8 @@
-// 个股页末根 K 线跟价:只改报价所属的那一根。数字取自 2026-12-30、12-31 的真实日线与周线。
+// 个股页图表:末根 K 线跟价只改报价所属的那一根(数字取自 2026-12-30、12-31 的真实日线),各周期能选的区间。
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { patchLastBar, quoteVsBar } from "../../../components/symbol/helpers.ts";
+import { patchLastBar, quoteVsBar, rangesFor, usableRange } from "../../../components/symbol/helpers.ts";
 
 const at = (iso) => Date.parse(iso) / 1000;
 const bar = (time, open, high, low, close) => ({ time: at(time), open, high, low, close, volume: 1 });
@@ -25,13 +25,17 @@ test("新的一天开始后,新价不写进前一天;缓存里的旧报价也不
   assert.equal(quoteVsBar(opened[2], { symbol: "US:AAPL", price: 343.4, session: "2026-12-30" }, "1d"), -1);
 });
 
-test("周线:本周内跟价,下周一起是新的一根(各市场的周线从当地周一零点算)", () => {
-  for (const [symbol, start] of [["US:AAPL", "2026-12-28T05:00:00Z"], ["HK:0700", "2026-12-27T16:00:00Z"],
-    ["JP:7203", "2026-12-27T15:00:00Z"], ["DE:SAP", "2026-12-27T23:00:00Z"], ["GB:SHEL", "2026-12-28T00:00:00Z"]]) {
-    const last = bar(start, 1, 1, 1, 1);
-    const side = (session) => quoteVsBar(last, { symbol, price: 1, session }, "1wk");
-    assert.deepEqual(["2026-12-25", "2026-12-28", "2027-01-01", "2027-01-04"].map(side), [-1, 0, 0, 1], symbol);
-  }
+test("周线:本周内跟价,下周一起是新的一根", () => {
+  const last = bar("2026-12-28T00:00:00Z", 1, 1, 1, 1);
+  const side = (session) => quoteVsBar(last, { symbol: "HK:0700", price: 1, session }, "1wk");
+  assert.deepEqual(["2026-12-25", "2026-12-28", "2027-01-01", "2027-01-04"].map(side), [-1, 0, 0, 1]);
+});
+
+test("小时线:股票最多两年,加密只有半年;超出的选择换成能取到的最长一档", () => {
+  assert.deepEqual([rangesFor("US:AAPL", "1h"), rangesFor("CRYPTO:BTCUSDT", "1h")], [["6mo", "1y", "2y"], ["6mo"]]);
+  assert.deepEqual(rangesFor("CRYPTO:BTCUSDT", "1wk"), ["6mo", "1y", "2y", "5y"]);
+  assert.deepEqual([usableRange("US:AAPL", "1h", "5y"), usableRange("US:AAPL", "1h", "1y"), usableRange("CRYPTO:BTCUSDT", "1h", "2y"), usableRange("US:AAPL", "1d", "5y")],
+    ["2y", "1y", "6mo", "5y"]);
 });
 
 test("加密按 UTC 零点换日;没有交易日的报价照旧跟价", (t) => {

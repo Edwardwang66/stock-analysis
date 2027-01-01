@@ -108,10 +108,19 @@ class RenderTests(unittest.TestCase):
         self.assertIn("不是今天的(日期 2026-12-09)", md)
         self.assertIn("标普期货 7231.75(-0.45%)", md)
         self.assertIn("- 加密(24 小时涨跌):BTC 48718.5(+0.85%)", md)
+        self.assertIn("立场与方法论读数截至 12-09 收盘。\n\n| 标的 | 涨跌 | 立场 |", md)
         self.assertIn("| US:MU | +7.00% | 中性 | 上行1 | 距高 -38.3% | 空头 |", md)
         self.assertIn("没有读到看多清单", md)
         for absent in ("## 解读", "夜盘永续", "缠论"):
             self.assertNotIn(absent, md)
+
+    def test_readings_from_another_day_carry_their_own_date(self) -> None:
+        rows = [{"symbol": s, "pct": 3.5} for s in ("US:MU", "US:A", "US:HALTED", "US:NONE")]
+        md = mb.render("premarket", {**self.PRE, "yesterday_movers": rows, "methodology": {
+            "US:MU": METHOD, "US:A": METHOD, "US:HALTED": {**METHOD, "session": "2026-11-06"}}}, None, None)
+        self.assertIn("立场与方法论读数截至 12-09 收盘。", md)
+        self.assertIn("| US:HALTED | +3.50% | 中性(11-06 收盘) | 上行1 |", md)
+        self.assertIn("| US:NONE | +3.50% | — | — | — | — |", md)
 
     def test_model_section_comes_first(self) -> None:
         md = mb.render("premarket", self.PRE, GOOD, "claude-opus-5-5")
@@ -240,13 +249,14 @@ class CloseFactsTests(FeedFacts):
         from unittest import mock
         index = {"batch": "2026-12-30", "symbols": [
             {"symbol": "US:NEW", "stance": "看多", "date": "2026-12-30", "batch": "2026-12-30"},
+            {"symbol": "US:UNDATED", "stance": "看空", "date": "2026-12-30", "batch": "2026-12-30"},
             {"symbol": "US:OLD", "stance": "看空", "date": "2026-11-12", "batch": "2026-11-12"}]}
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(mb.fl, "REPO_ROOT", tmp):
             folder = Path(tmp, "feed", "stock-notes")
             folder.mkdir(parents=True)
-            for code in ("NEW", "OLD"):
-                (folder / f"US-{code}.json").write_text(json.dumps({"session": "2026-12-30", "stance": "看多", "methodology": {"td9": "上行8", "data": {"td9": {}}, "chan": None}}))
-            out = self.run_with({"stock-notes/index.json": index}, lambda: mb.methodology_for(["US:NEW", "US:OLD", "US:NEW", "US:NONE"]))
+            for code, session in (("NEW", "2026-12-30"), ("OLD", "2026-11-12"), ("UNDATED", None)):
+                (folder / f"US-{code}.json").write_text(json.dumps({"session": session, "stance": "看多", "methodology": {"td9": "上行8", "data": {"td9": {}}, "chan": None}}))
+            out = self.run_with({"stock-notes/index.json": index}, lambda: mb.methodology_for(["US:NEW", "US:OLD", "US:NEW", "US:NONE", "US:UNDATED"]))
         self.assertEqual(out, {"US:NEW": {"session": "2026-12-30", "stance": "看多", "td9": "上行8"}})
 
 

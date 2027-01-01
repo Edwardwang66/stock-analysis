@@ -38,7 +38,7 @@ on:
         description: "stock-notes:用模型撰写的只数上限(0 = 全池;留空用仓库变量 NOTES_MODEL_LIMIT,再没有就是全池)"
         default: ""
       force:
-        description: "stock-notes:全部重写,不沿用同一交易日的原文;daily-screener:当日清单已发布也重做"
+        description: "stock-notes:全部重写,不沿用同一交易日的原文;daily-screener、market-state:当天已发布也重做"
         type: boolean
         default: false
 
@@ -125,6 +125,7 @@ jobs:
       contents: write
     env:
       FEED_PUBLICATION_MANIFEST: /tmp/feed-publication-${{ github.run_id }}.json
+      MARKET_STATE_FORCE: ${{ inputs.force }}
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/prepare
@@ -301,10 +302,10 @@ jobs:
       - uses: ./.github/actions/prepare
       - name: 三级备胎:live 盘中流 >30 分钟陈旧则就地补跑一轮
         run: |
-          # 只在盘中流应当在岗的时段补跑(工作日 00-20 点 UTC,与 intraday-report.yml 的 cron 同窗,含 20:25 这一班);
+          # 只在盘中流应当在岗的时段补跑(工作日 00-21 点 UTC,与 intraday-report.yml 的窗口相同);
           # 周末/夜间 live 本来就静止,补跑只会产出无意义的重复快照。
           H=$(date -u +%H); DOW=$(date -u +%u)
-          if [ "$DOW" -gt 5 ] || [ "$H" -gt 20 ]; then echo "非盘中流时段,跳过备胎检查"; exit 0; fi
+          if [ "$DOW" -gt 5 ] || [ "$H" -gt 21 ]; then echo "非盘中流时段,跳过备胎检查"; exit 0; fi
           git fetch origin live:live 2>/dev/null || true
           AGE=99999
           if git show live:feed/intraday/latest.json > /tmp/live_latest.json 2>/dev/null; then

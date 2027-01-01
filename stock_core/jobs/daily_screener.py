@@ -238,6 +238,10 @@ def run(threshold: int, limit: int, concurrency: int, out_dir: Path, asof: str =
         "note": "规则化技术评分(SMA/RSI/MACD/布林/52周位置/21日动量/量比,范围 -100..100),非 LLM、非投资建议。",
     }
     _day_rs = {t: ranks[t]["rs"] for t in members}
+
+    def history_day() -> dict:
+        return {"date": today, "generated_at": payload["generated_at"], "threshold": threshold,
+                "items": [{"symbol": f"US:{r['symbol']}", "name": r["name"], "score": r["score"], "pick_price": r["price"]} for r in picks]}
     if asof:
         for r in picks:   # 清单里存的是当天的价格,而 Yahoo 的历史价按之后的拆股调整过
             splits = fetch_daily_closes(f"US:{r['symbol']}")[1]
@@ -247,8 +251,7 @@ def run(threshold: int, limit: int, concurrency: int, out_dir: Path, asof: str =
         if done:
             day_file.write_text(json.dumps(payload, ensure_ascii=False, indent=2))
         done += [path.name for path, day in (
-            (out_dir / "history.json", {"date": today, "generated_at": payload["generated_at"], "threshold": threshold,
-                                        "items": [{"symbol": f"US:{r['symbol']}", "name": r["name"], "score": r["score"], "pick_price": r["price"]} for r in picks]}),
+            (out_dir / "history.json", history_day()),
             (signals_dir / "rs-history.json", {"date": today, "rs": _day_rs}),
         ) if replace_day(path, day)]
         print(f"[asof] {today}:扫描 {len(scored)} / 命中 ≥{threshold}: {len(picks)} 只;已替换 {'、'.join(done) or '无(这些文件里没有这一天)'}")
@@ -258,6 +261,7 @@ def run(threshold: int, limit: int, concurrency: int, out_dir: Path, asof: str =
     (out_dir / "latest.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2))
     (out_dir / f"{today}.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2))
     (out_dir / "issue.md").write_text(render_issue(payload))
+    replace_day(out_dir / "history.json", history_day())   # 日报入库之后重做的,历史里那一天一起换掉;平时还没有这一天,不动
     rs_path = signals_dir / "rs-ranks.json"
     rs_path.parent.mkdir(parents=True, exist_ok=True)
     rs_path.write_text(json.dumps({

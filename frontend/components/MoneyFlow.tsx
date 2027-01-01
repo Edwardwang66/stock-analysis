@@ -1,20 +1,20 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { getIntraday, parseSymbol, type Bar } from "@/lib/datasource";
+import { getIntraday, getOHLCV, parseSymbol, type Bar } from "@/lib/datasource";
 import { flowSpan, getCryptoFlow, getOrderBook, type OrderBook } from "@/lib/crypto";
-import { computeMoneyFlow, fmtAmount, type MoneyFlow } from "@/lib/moneyflow";
+import { computeMoneyFlow, dampSpikes, fmtAmount, type MoneyFlow } from "@/lib/moneyflow";
 import { useLang, useT, type Key } from "@/lib/i18n";
 import { LoadingState } from "@/components/ui/State";
 import Segmented from "@/components/ui/Segmented";
 import { useUrlState } from "@/lib/urlState";
 
-// 周期:对标富途「分时 / 日 / 周 / 月」(免费股票源用分钟K近似)
+// 周期:对标富途「分时 / 日 / 周 / 月」(免费股票源用分钟K近似)。K 线取细一些,成交量里的毛刺才压得掉:小时线里它和正常成交混在一根
 type PeriodKey = "intraday" | "d5" | "m1";
 const PERIOD_KEYS: readonly PeriodKey[] = ["intraday", "d5", "m1"];
 const PERIODS: { k: PeriodKey; interval: string; range: string }[] = [
   { k: "intraday", interval: "5m", range: "1d" },
-  { k: "d5", interval: "15m", range: "5d" },
-  { k: "m1", interval: "1h", range: "1mo" },
+  { k: "d5", interval: "5m", range: "5d" },
+  { k: "m1", interval: "15m", range: "1mo" },
 ];
 
 // 分档名是 lib/moneyflow.ts 里的标识,展示时换成词典里的名称
@@ -149,7 +149,8 @@ export default function MoneyFlow({ symbol }: { symbol: string }) {
     const { code } = parseSymbol(symbol);
     const job = isCrypto
       ? Promise.all([getCryptoFlow(code), getOrderBook(code)]).then(([mf, o]) => { if (alive) { setCryptoMf(mf); setOb(o); } })
-      : getIntraday(symbol, period.interval, period.range).then((b) => { if (alive) setBars(b); });
+      : Promise.all([getIntraday(symbol, period.interval, period.range), getOHLCV(symbol, "1mo", "1d").catch(() => [])])
+        .then(([minutes, daily]) => { if (alive) setBars(dampSpikes(minutes, daily)); });
     job.then(() => alive && setLoading(false))
       .catch((e) => { if (alive) { setErr(e?.message || ""); setLoading(false); } });
     return () => { alive = false; };

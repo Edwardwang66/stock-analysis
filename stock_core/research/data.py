@@ -14,6 +14,8 @@ import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
+from stock_core import yahoo
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, "data_cache")
 BASE = "https://query1.finance.yahoo.com/v8/finance/chart/"
@@ -30,25 +32,16 @@ def _cache_path(ticker: str) -> str:
 
 
 def _fetch_rows(url: str) -> list[tuple]:
-    """请求 Yahoo chart 端点,返回 [(ts,o,h,l,c,adj,v), ...](过滤空 bar)。"""
+    """请求 Yahoo chart 端点的日线,返回 [(ts,o,h,l,c,adj,v), ...]。
+
+    规则与其他任务相同(yahoo.daily_bars):收盘后几小时内当天那根常常没有收盘价,用当日数据补上,不丢这一天。
+    """
     req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=20) as r:
-        data = json.loads(r.read().decode())
-    res = data["chart"]["result"][0]
-    ts = res.get("timestamp") or []
-    q = res["indicators"]["quote"][0]
-    adj = None
-    if "adjclose" in res["indicators"]:
-        adj = res["indicators"]["adjclose"][0].get("adjclose")
-    rows = []
-    for i, t in enumerate(ts):
-        o, h, l, c = q["open"][i], q["high"][i], q["low"][i], q["close"][i]
-        if None in (o, h, l, c):
-            continue
-        ac = adj[i] if (adj and adj[i] is not None) else c
-        v = (q.get("volume") or [0])[i] or 0
-        rows.append((int(t), o, h, l, c, ac, v))
-    return rows
+        res = json.loads(r.read().decode())["chart"]["result"][0]
+    adj = dict(zip(res.get("timestamp") or [], (res["indicators"].get("adjclose") or [{}])[0].get("adjclose") or []))
+    return [(b["time"], b["open"] or b["close"], b["high"], b["low"], b["close"], adj.get(b["time"]) or b["close"], b["volume"] or 0)
+            for b in yahoo.daily_bars(res)]
 
 
 def fetch_one(ticker: str, range_: str = "10y", interval: str = "1d",
@@ -78,8 +71,8 @@ def fetch_one(ticker: str, range_: str = "10y", interval: str = "1d",
                 for host in (BASE, BASE.replace("query1", "query2")):
                     try:
                         tail = _fetch_rows(f"{host}{_yahoo_symbol(ticker)}?interval=1d&range=5d")
-                        have = {r0[0] for r0 in rows}
-                        new = [r0 for r0 in tail if r0[0] not in have]
+                        have = {r0[0] // 86400 for r0 in rows}
+                        new = [r0 for r0 in tail if r0[0] // 86400 not in have]
                         if new:
                             rows += new
                             rows.sort(key=lambda r0: r0[0])

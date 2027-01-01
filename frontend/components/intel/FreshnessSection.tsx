@@ -5,7 +5,7 @@ import { getIntradayLive, type FeedHealth, type FeedIndex, type SourceFreshness 
 import { useT, type Key } from "@/lib/i18n";
 import { fmtDateTime, type TzKey } from "@/lib/timefmt";
 
-import { DOWN, MUT, UP, WARN } from "./helpers";
+import { currentSources, DOWN, MUT, UP, WARN } from "./helpers";
 import Stat from "./Stat";
 
 // health.json 里逐数据面板的键 → 显示名
@@ -25,6 +25,7 @@ export default function FreshnessSection({ idx, health, tzKey }: {
 }) {
   const t = useT();
   const fresh = idx?.freshness;
+  const sources = health?.sources ? currentSources(health, idx) : null;
   // 陈旧判定必须在客户端重算:index.json 里的 stale/report_age_hours 是「重建 index 时」
   // 冻结的值——投递链全挂(恰恰是要检测的故障)时 index 不再重建,冻结值会永远显示「最新 ✓」。
   const idxAgeH = idx?.updated_at ? (Date.now() - new Date(idx.updated_at).getTime()) / 3_600_000 : null;
@@ -51,11 +52,11 @@ export default function FreshnessSection({ idx, health, tzKey }: {
         <Stat label={t("intel.fresh.indexUpdated")} value={idx ? fmtDateTime(idx.updated_at, tzKey) : "—"} />
         {health && <Stat label={t("intel.fresh.audit")} value={health.ok ? t("intel.fresh.auditOk", { n: health.warn }) : t("intel.fresh.auditBad", { n: health.critical })} color={health.ok ? UP : DOWN} />}
       </div>
-      {/* 逐数据面板新鲜度(audit_feed.py 实测,非报告自报) */}
-      {health?.sources && (
+      {/* 逐数据面板新鲜度(审计实测,非报告自报) */}
+      {sources && (
         <div className="row wrap gap-2 mt-3">
           {SOURCES.map(([k, label]) => {
-            const s = health.sources[k];
+            const s = sources[k];
             const color = LEVEL_COLOR[s?.level ?? ""];
             return (
               <span key={k} className="badge" title={s?.asof ?? t("intel.fresh.missing")}

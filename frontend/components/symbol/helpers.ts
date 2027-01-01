@@ -13,6 +13,18 @@ export const INTERVALS: { k: IntervalKey; label: Key }[] = [
   { k: "1h", label: "symbol.chart.hourly" },
 ];
 
+/** 这个周期取得到的区间。小时线雅虎最多给两年;加密按每页 1000 根翻页,只取半年。 */
+export function rangesFor(symbol: string, interval: IntervalKey): readonly RangeKey[] {
+  if (interval !== "1h") return RANGES;
+  return symbol.startsWith("CRYPTO:") ? ["6mo"] : ["6mo", "1y", "2y"];
+}
+
+/** 选中的区间取不到那么长时,用能取到的最长一档;记住的选择不改,换回日线还是原来那档。 */
+export function usableRange(symbol: string, interval: IntervalKey, range: RangeKey): RangeKey {
+  const ranges = rangesFor(symbol, interval);
+  return ranges.includes(range) ? range : ranges[ranges.length - 1];
+}
+
 /** 加载失败的原因;message 为空时界面显示通用文案。 */
 export interface LoadError { message: string }
 
@@ -46,7 +58,7 @@ const utcDay = (t: number) => new Date(t * 1000).toISOString().slice(0, 10);
 
 /**
  * 报价的交易日与末根 bar 相比:0 就是这一根,1 新的一天(周线:新的一周)已经开始,-1 报价是更早的缓存。
- * 各市场日线时间戳的 UTC 日期都等于交易日;周线的时间戳是当地周一零点,亚洲市场落在 UTC 周日。
+ * 各市场日线时间戳的 UTC 日期都等于交易日;周线的时间戳一律是周一零点(UTC)。
  */
 export function quoteVsBar(last: Bar, q: Quote, interval: string): number {
   const session = q.symbol.startsWith("CRYPTO:") ? utcDay(Date.now() / 1000) : q.session;

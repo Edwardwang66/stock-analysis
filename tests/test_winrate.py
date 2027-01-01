@@ -65,6 +65,15 @@ class ForwardReturnTests(unittest.TestCase):
         picks = w.forward_returns(history, {"US:A": series(2, [100.0, 101.0, 102.0, 103.0])}, {})
         self.assertEqual([p["date"] for p in picks], ["2026-11-02", "2026-11-04"])
 
+    def test_two_identical_closes_follow_the_rest_of_the_list(self) -> None:
+        """US:B 在 11-02、11-03 收盘价相同;同一份清单里其他标的都是 11-02 的价格,它也算 11-02 入选。"""
+        bars = {"US:A": series(2, [100.0, 101.0, 102.0]), "US:B": series(2, [50.0, 50.0, 55.0]), "US:C": series(2, [70.0, 71.0, 72.0])}
+        day = {"date": "2026-11-03", "items": [{"symbol": s, "score": 85, "pick_price": bars[s][0][1]} for s in bars]}
+        self.assertEqual(w.list_session(day, bars, {}), "2026-11-02")
+        self.assertEqual([p["date"] for p in w.forward_returns([day], bars, {})], ["2026-11-02"] * 3)
+        alone = {**day, "items": day["items"][1:2]}       # 没有旁证时仍取离入库日期最近的一天
+        self.assertEqual([p["date"] for p in w.forward_returns([alone], bars, {})], ["2026-11-03"])
+
     def test_a_split_after_the_pick_is_not_a_loss(self) -> None:
         """入选价 170,之后 2:1 拆股,Yahoo 的历史收盘价变成 85:收益按 85 起算。"""
         bars, splits = {"US:A": series(2, [85.0, 86.7, 88.0])}, {"US:A": [{"date": "2026-11-04", "ratio": 2.0}]}

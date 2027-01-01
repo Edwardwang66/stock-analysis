@@ -2,6 +2,7 @@
 // GET /api/quote/?symbols=US:AAPL,HK:0700,IDX:^GSPC(末尾斜杠见 lib/datasource/http.ts)
 // 边缘缓存 s-maxage=10 + SWR 30:同一标的的并发用户共享一次上游请求。
 import { fetchYahooQuote } from "@/lib/datasource/yahooQuote";
+import { yahooChartUrl } from "@/lib/datasource/yahooRows";
 
 import { HEADERS, upstream, yahooCode } from "../upstream";
 
@@ -21,8 +22,8 @@ async function one(symbol: string): Promise<any> {
     const yc = yahooCode(market, code);
     if (!yc) return { symbol, error: `unsupported market ${market}` };
     let missing = false; // 雅虎明确答没有:代码不存在,或有记录但现价为空或 0(都是退市)。前端据此不再去别处找
-    const q = await fetchYahooQuote(async (range) => {
-      const chart = (await upstream(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yc)}?range=${range}&interval=1d`))?.chart;
+    const q = await fetchYahooQuote(async (range, interval) => {
+      const chart = (await upstream(yahooChartUrl(encodeURIComponent(yc), range, interval)))?.chart;
       const found = chart?.result?.[0];
       missing = chart?.error?.code === "Not Found" || (found != null && !found.meta?.regularMarketPrice);
       return found;

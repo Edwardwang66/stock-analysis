@@ -32,7 +32,9 @@ SERIES = {
     "range": walk(37, 260, 0.0, 0.015),
     "short": walk(41, 30, 0.001, 0.01),     # 不足 50 根:多数指标为空
     "divergence": walk(25, 200, 0.0, 0.013),   # 先后出现显著的顶背驰与底背驰
+    "volume_unit": walk(53, 60, 0.002, 0.01),  # 最后一根的成交量单位变了(上证指数收盘后就是这样),不能算放量
 }
+SERIES["volume_unit"][-1]["volume"] *= 5000
 
 if __name__ == "__main__":
     out = pathlib.Path(__file__).with_name("ohlcv.json")

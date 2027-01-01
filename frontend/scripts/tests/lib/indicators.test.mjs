@@ -55,5 +55,7 @@ test("KDJ / 量比 / 枢轴点", () => {
   near(k.k, 50); near(k.d, 50); near(k.j, 50);
   near(volumeRatio([...Array(20).fill(100), 250], 20), 2.5);
   assert.equal(volumeRatio(Array(20).fill(100), 20), null);
+  assert.equal(volumeRatio([...Array(20).fill(100), 0], 20), null);          // 最新一根没有成交量,不是缩量到 0 倍
+  assert.equal(volumeRatio([...Array(20).fill(100), 250000], 20), null);     // 上证收盘后当天的单位变了
   assert.deepEqual(pivotPoints(12, 8, 10), { P: 10, R1: 12, S1: 8, R2: 14, S2: 6 });
 });

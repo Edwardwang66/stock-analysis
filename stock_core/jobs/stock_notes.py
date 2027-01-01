@@ -105,7 +105,7 @@ def technicals(symbol: str, now: datetime) -> dict:
     return {
         "name": daily["meta"].get("longName"), "session": session,
         "halted": (now.date() - date.fromisoformat(session)).days > HALT_DAYS,
-        "price": closes[-1], **have, "ret20": ind.pct_return(closes, 20), "ret60": ind.pct_return(closes, 60),
+        "splits": daily.get("splits") or [], "price": closes[-1], **have, "ret20": ind.pct_return(closes, 20), "ret60": ind.pct_return(closes, 60),
         "score": result.score if have["sma50"] else None,   # 不足 50 根时大半因子缺席,分数没有意义
         "methodology": methodology(bars),
     }
@@ -196,7 +196,7 @@ def gather_facts(symbol: str, tech: dict, ctx: dict, now: datetime) -> dict:
     facts["industry"] = profile.get("industryDisp") or profile.get("industry")
     if facts["market"] == "US":
         try:
-            facts["financials"] = sec.company_financials(code)
+            facts["financials"] = sec.company_financials(code, facts.get("splits") or [])
         except Exception as e:  # noqa: BLE001  其余事实照常写,正文会说明没有取到
             print(f"[notes] {symbol} SEC 财报取不到: {e}")
     return facts
@@ -353,7 +353,7 @@ def _previous_picks(day: str) -> tuple[str | None, set[str]]:
     return prev, {it["symbol"] for it in _feed(f"screener/{prev}.json").get("items") or []} if prev else set()
 
 
-def write_daily_analysis(index: dict, ctx: dict, written: int, failed: list[str]) -> None:
+def write_daily_analysis(index: dict, ctx: dict, written: int, kept: int, failed: list[str]) -> None:
     """当日汇总 feed/screener/analysis-<清单日期>.md:日报会嵌入它,选股页也链接到它。"""
     batch, notes = fl.current_notes(index)
     screener, fund = ctx["screener"], ctx["fund"]
@@ -368,7 +368,7 @@ def write_daily_analysis(index: dict, ctx: dict, written: int, failed: list[str]
     lines = [
         f"# 个股解读汇总 {day}", "",
         "## 总览",
-        f"- 本轮覆盖 {len(notes)} 只：新写 {written} 只，没有新交易日而沿用原文 {len(notes) - written} 只"
+        f"- 本轮覆盖 {len(notes)} 只：新写 {written} 只，没有新交易日而沿用原文 {kept} 只"
         + (f"；没有取到 {len(failed)} 只（{'、'.join(failed)}）" if failed else "") + "。",
         "- 立场：" + "、".join(f"{s} {stances.count(s)}" for s in model_notes.STANCES) + "。",
         f"- 看多清单（{day} 收盘）：{len(items)} 只，阈值 {screener.get('threshold')}，最高 {items[0]['score'] if items else '—'} 分。",
@@ -488,7 +488,7 @@ def main() -> int:
     index = rebuild_index(batch, written | kept)
     if written:
         record_stances(index)
-    write_daily_analysis(index, ctx, len(written), failed)
+    write_daily_analysis(index, ctx, len(written), len(kept), failed)
     return 0
 
 

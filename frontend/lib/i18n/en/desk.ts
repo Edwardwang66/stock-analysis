@@ -43,6 +43,7 @@ const desk = {
   },
   live: {
     title: "Intraday feed (machine report · {time} ({ago}) · pool {quoted}/{size})",
+    session: "{date} close:",
     filterLabel: "Event type",
     producerHeartbeat: "Heartbeat",
     producerWatchdog: "Watchdog backfill",
