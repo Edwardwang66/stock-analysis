@@ -3,11 +3,11 @@
 # 运行时与 CI 都只安装 requirements.txt(pip install --require-hashes -r requirements.txt)。
 
 # 分析模型与选股任务
-httpx==0.28.1
+httpx==0.29.0
 pydantic>=2,<3
 
 # 模型分析层(个股解读等;没有配置 API 密钥时不调用,走规则兜底)
-anthropic>=2,<3
+anthropic>=2.25.0,<3
 
 # 自动化与研究
 numpy>=1.26,<3
@@ -16,6 +16,6 @@ jsonschema>=4,<5
 
 # 测试与工作流检查
 pytest>=8,<10
-pyyaml>=6,<7
+pyyaml>=6.0.5,<7
 actionlint-py>=1.7,<2
 zizmor>=1,<2
