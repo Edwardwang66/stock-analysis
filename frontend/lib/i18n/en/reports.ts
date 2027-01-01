@@ -8,7 +8,7 @@ const reports = {
   list: {
     scanning: "Scanning reports…",
     emptyTitle: "No reports yet",
-    empty: "No reports in the last {n} trading days. Scheduled jobs write the pre-market brief at 12:55 UTC, the pre-close brief at 19:45 UTC and the daily stock summary at 22:50 UTC.",
+    empty: "No reports in the last {n} trading days. Scheduled jobs write the pre-market brief at 12:55 UTC, the pre-close brief at 19:45 UTC and the daily stock summary after 22:50 UTC.",
     today: "Today",
     label: "Reports by day",
     all: "All reports",

@@ -131,7 +131,7 @@ const zh: Shape<typeof desk> = {
     live: "实时",
     liveText: "加密 WebSocket ~1s · 股票 Edge 代理/公共代理 5-10s 轮询 · 盘前盘后 30s · 指数/FNG 60s/10min",
     routine: "Routine",
-    routineText: "盘中 5 分钟快照(心跳工作流)· 盘前简报 12:55 UTC · 收盘前简报 19:45 UTC · screener 22:30 UTC · 个股解读 {ago} · 快照×2/日 · 13F 周检 · 日报 23:30 UTC",
+    routineText: "盘中 5 分钟快照(心跳工作流)· 盘前简报 12:55 UTC · 收盘前简报 19:45 UTC · screener 22:30 UTC · 个股解读 {ago} · 快照×2/日 · 13F 周检 · 日报 23:30 UTC 起",
   },
   disclaimer: {
     tags: "标签:⭐ 自选池(feed/watchlist.json,{n} 只)· 🦅 SA LP 13F 前 12 · 📈 评分档(v2 十因子,70 分起入板)。",

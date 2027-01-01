@@ -330,6 +330,12 @@ export interface ModelUsage {
   model: string;
   calls: number;
   failures: number;
+  /** 内容没通过校验、保留规则版的份数 */
+  rejected?: number;
+  /** calls 里由批量接口(半价)应答的次数 */
+  batched?: number;
+  /** 批量请求从提交到取回结果(或放弃)用的分钟数 */
+  batch_minutes?: number;
   input_tokens: number;
   output_tokens: number;
   cache_read_input_tokens: number;

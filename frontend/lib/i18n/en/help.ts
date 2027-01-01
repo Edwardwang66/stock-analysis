@@ -151,7 +151,7 @@ const help = {
       desc: "Full scan of S&P 500 ∪ Nasdaq 100, ≥80 enters the pool, only one Issue kept per day; then every stock in the pool gets a note based on that day's close (the narrative is model-written once a model key is configured, rule-based otherwise)",
     },
     digest: {
-      name: "23:30 daily digest Issue",
+      name: "Daily digest Issue (23:30, once the notes are done)",
       desc: "Picks recorded to /tracker, yesterday's performance, watchlist movers, Chan signals; older digests close automatically",
     },
     snapshot: {

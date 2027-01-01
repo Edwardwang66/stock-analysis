@@ -20,6 +20,18 @@
     "model": {"type": "string"},
     "calls": {"type": "number"},
     "failures": {"type": "number"},
+    "rejected": {
+      "description": "内容没通过校验、保留规则版的份数",
+      "type": "number"
+    },
+    "batched": {
+      "description": "calls 里由批量接口(半价)应答的次数",
+      "type": "number"
+    },
+    "batch_minutes": {
+      "description": "批量请求从提交到取回结果(或放弃)用的分钟数",
+      "type": "number"
+    },
     "input_tokens": {"type": "number"},
     "output_tokens": {"type": "number"},
     "cache_read_input_tokens": {"type": "number"},

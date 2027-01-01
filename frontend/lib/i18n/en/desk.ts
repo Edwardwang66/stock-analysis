@@ -129,7 +129,7 @@ const desk = {
     live: "Live",
     liveText: "Crypto WebSocket ~1s · stocks via Edge proxy / public proxy, 5-10s polling · pre-market and after hours 30s · indices/FNG 60s/10min",
     routine: "Routine",
-    routineText: "5-min intraday snapshot (heartbeat workflow) · pre-market brief 12:55 UTC · pre-close brief 19:45 UTC · screener 22:30 UTC · stock notes {ago} · snapshots ×2/day · 13F weekly check · daily digest 23:30 UTC",
+    routineText: "5-min intraday snapshot (heartbeat workflow) · pre-market brief 12:55 UTC · pre-close brief 19:45 UTC · screener 22:30 UTC · stock notes {ago} · snapshots ×2/day · 13F weekly check · daily digest from 23:30 UTC",
   },
   disclaimer: {
     tags: "Tags: ⭐ watchlist pool (feed/watchlist.json, {n} symbols) · 🦅 SA LP 13F top 12 · 📈 score tiers (v2 ten-factor, 70+ makes the board).",

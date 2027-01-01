@@ -5,12 +5,13 @@ import re
 import sys
 import unittest
 import urllib.error
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import yaml
 
-from stock_core.jobs import clock  # noqa: E402
+from stock_core.jobs import clock, stock_notes  # noqa: E402
+from stock_core.model import client as model_client  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOWS = ROOT / ".github" / "workflows"
@@ -64,15 +65,17 @@ class CronTests(unittest.TestCase):
 
 
 class FakeGitHub:
-    """模仿 clock.GitHub:runs 是 {task: [运行的创建时间]}。"""
+    """模仿 clock.GitHub:runs 是 {task: [运行的创建时间]};running 里的任务还没跑完。"""
 
-    def __init__(self, runs: dict[str, list[datetime]], fail: set[str] = frozenset()) -> None:
-        self.runs, self.fail, self.dispatched = runs, set(fail), []
+    def __init__(self, runs: dict[str, list[datetime]], fail: set[str] = frozenset(), running: set[str] = frozenset()) -> None:
+        self.runs, self.fail, self.running, self.dispatched = runs, set(fail), set(running), []
 
-    def ran_since(self, task: str, since: datetime) -> bool:
+    def latest_run(self, task: str, since: datetime) -> dict | None:
         if task in self.fail:
             raise urllib.error.URLError("boom")
-        return any(t >= since for t in self.runs.get(task, []))
+        if not any(t >= since for t in self.runs.get(task, [])):
+            return None
+        return {"display_title": task, "status": "in_progress" if task in self.running else "completed"}
 
     def dispatch(self, task: str, ref: str, inputs: dict) -> None:
         self.dispatched.append((task, ref, inputs))
@@ -124,10 +127,38 @@ class TickTests(unittest.TestCase):
         self.assertEqual(dry.dispatched, [])
 
 
+class AfterTests(unittest.TestCase):
+    """after:到点后等另一个任务这一轮跑完再触发。"""
+
+    JOBS = [{"task": "a-digest", "cron": "30 23 * * 1-5", "grace_minutes": 180, "after": "notes"},
+            {"task": "notes", "cron": "50 22 * * 1-5", "grace_minutes": 180}]
+    NOTES = {"notes": [utc(2026, 12, 9, 22, 51)]}
+
+    def test_waits_until_the_other_run_has_finished(self) -> None:
+        late = utc(2026, 12, 10, 0, 40)
+        self.assertEqual(clock.tick(self.JOBS, utc(2026, 12, 9, 23, 31), FakeGitHub(self.NOTES, running={"notes"})), [])
+        self.assertEqual(clock.tick(self.JOBS, late, FakeGitHub(self.NOTES, running={"notes"})), [])
+        self.assertEqual(clock.tick(self.JOBS, late, FakeGitHub(self.NOTES)), ["a-digest"])
+        self.assertEqual(clock.tick(self.JOBS, utc(2026, 12, 9, 23, 20), FakeGitHub(self.NOTES)), [])   # 对方早就跑完,也要到点才触发
+
+    def test_waits_for_a_run_that_has_not_started_yet(self) -> None:
+        """心跳中断后恢复:两个都到点了,先补跑前面那个。"""
+        self.assertEqual(clock.tick(self.JOBS, utc(2026, 12, 9, 23, 45), FakeGitHub({})), ["notes"])
+
+    def test_stops_waiting_once_the_other_job_is_past_its_grace(self) -> None:
+        stuck = FakeGitHub(self.NOTES, running={"notes"})
+        self.assertEqual(clock.tick(self.JOBS, utc(2026, 12, 10, 1, 50), stuck), [])
+        self.assertEqual(clock.tick(self.JOBS, utc(2026, 12, 10, 1, 51), stuck), ["a-digest"])
+
+    def test_not_knowing_the_other_runs_state_means_asking_again_next_time(self) -> None:
+        self.assertEqual(clock.tick(self.JOBS, utc(2026, 12, 9, 23, 31), FakeGitHub(self.NOTES, fail={"notes"})), [])
+
+
 class GitHubClientTests(unittest.TestCase):
-    def test_ran_since_matches_run_name_and_pages(self) -> None:
+    def test_latest_run_matches_run_name_and_pages(self) -> None:
         gh = clock.GitHub("o/r", "t", "jobs.yml")
-        pages = {1: [{"display_title": "feed-watchdog"}] * 100, 2: [{"display_title": "stock-notes"}]}
+        pages = {1: [{"display_title": "feed-watchdog"}] * 100,
+                 2: [{"display_title": "stock-notes", "status": "queued"}, {"display_title": "stock-notes", "status": "completed"}]}
         calls = []
 
         def fake(method, path, body=None):
@@ -135,11 +166,11 @@ class GitHubClientTests(unittest.TestCase):
             page = int(path.rsplit("page=", 1)[1])
             return {"workflow_runs": pages.get(page, [])}
         gh._request = fake
-        self.assertTrue(gh.ran_since("stock-notes", utc(2026, 12, 13, 1, 0)))
+        self.assertEqual(gh.latest_run("stock-notes", utc(2026, 12, 13, 1, 0))["status"], "queued")   # 接口从新到旧返回,取最新的
         self.assertEqual(len(calls), 2)
         self.assertIn("/actions/workflows/jobs.yml/runs?created=%3E%3D2026-12-13T01:00:00Z&per_page=100&page=1", calls[0])
         calls.clear()
-        self.assertFalse(gh.ran_since("chan-stats", utc(2026, 12, 13, 1, 0)))
+        self.assertIsNone(gh.latest_run("chan-stats", utc(2026, 12, 13, 1, 0)))
 
     def test_dispatch_sends_the_task_input(self) -> None:
         gh = clock.GitHub("o/r", "t", "jobs.yml")
@@ -192,6 +223,33 @@ class ScheduleFileTests(unittest.TestCase):
         self.assertEqual(last, {"21"}, "心跳与看门狗补跑的窗口要一致")
         hours = {h for job in self.jobs if job["task"] == "feed-watchdog" for h in clock.parse_cron(job["cron"])[0][1]}
         self.assertEqual(hours, {*range(22), 23}, "23 点那班在夜间任务之后,审计结果才是当晚的")
+
+    def evening(self, notes_end: datetime, start: datetime = utc(2027, 1, 8, 22, 46)) -> dict[str, datetime]:
+        """按真实的时间表每 5 分钟走一遍某个周五晚上;返回 {任务: 最后一次触发的时刻}。个股解读到 notes_end 才跑完。"""
+        gh, last = FakeGitHub({}, running={"stock-notes"}), {}
+        for step in range(60):
+            now = start + timedelta(minutes=5 * step)
+            if now >= notes_end:
+                gh.running.clear()
+            for task in clock.tick(self.jobs, now, gh):
+                gh.runs.setdefault(task, []).append(now)
+                last[task] = now
+        return last
+
+    def test_the_digest_and_the_evening_audit_follow_the_stock_notes(self) -> None:
+        quick = self.evening(notes_end=utc(2027, 1, 8, 23, 10))
+        self.assertEqual((quick["stock-notes"], quick["daily-digest"]), (utc(2027, 1, 8, 22, 51), utc(2027, 1, 8, 23, 31)))
+        slow = self.evening(notes_end=utc(2027, 1, 9, 0, 38))
+        self.assertEqual((slow["daily-digest"], slow["feed-watchdog"]), (utc(2027, 1, 9, 0, 41),) * 2)
+        stuck = self.evening(notes_end=utc(2027, 1, 9, 12, 0))
+        self.assertEqual((stuck["daily-digest"], stuck["feed-watchdog"]), (utc(2027, 1, 9, 1, 51),) * 2, "再慢也不能整晚没有日报")
+
+    def test_the_notes_job_has_time_for_the_whole_batch_wait(self) -> None:
+        """批量等到上限、取消、再同步补写,都要在 job 的时限之内,也要赶在日报不再等之前。"""
+        job = next(j for j in self.jobs if j["task"] == "stock-notes")
+        longest = 15 + stock_notes.BATCH_MINUTES + model_client.CANCEL_MINUTES + 20     # 取数与补写各留出余量
+        self.assertLessEqual(longest, self.wf["jobs"]["stock-notes"]["timeout-minutes"])
+        self.assertLessEqual(longest, job["grace_minutes"])
 
     def test_only_the_heartbeat_uses_github_schedule_and_it_ticks_the_clock(self) -> None:
         scheduled = sorted(p.name for p in WORKFLOWS.glob("*.yml") if "schedule" in load_workflow(p.name)["on"])

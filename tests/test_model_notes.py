@@ -107,7 +107,7 @@ class ModelNoteTests(unittest.TestCase):
         self.assertEqual(call["model"], "claude-opus-5-5")
         self.assertEqual(call["output_config"]["format"]["type"], "json_schema")
         self.assertEqual(call["output_config"]["effort"], "medium")
-        self.assertEqual(call["system"][0]["cache_control"], {"type": "ephemeral"})
+        self.assertEqual(call["system"][0]["cache_control"], {"type": "ephemeral", "ttl": "1h"})
         self.assertEqual(call["betas"], ["server-side-fallback-2026-07-01"])
         self.assertEqual(call["fallbacks"], "default")
         self.assertNotIn("thinking", call)       # 该模型的思考始终开启,不传参数
@@ -177,6 +177,13 @@ class ModelNoteTests(unittest.TestCase):
         # 两次正常调用各 (2000×4 + 3000×20 + 3500×0.2)/1e6 = 0.0687,第三次 (1000×4 + 500×20)/1e6 = 0.014
         self.assertAlmostEqual(summary["estimated_cost_usd"], 0.0687 * 2 + 0.014, places=4)
 
+    def test_cache_writes_are_priced_by_how_long_they_are_kept(self) -> None:
+        usage = {"input_tokens": 0, "output_tokens": 0, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 1_000_000}
+        hour = SimpleNamespace(**usage, cache_creation=SimpleNamespace(ephemeral_5m_input_tokens=0, ephemeral_1h_input_tokens=1_000_000))
+        self.assertEqual(model_client.cost_usd("claude-opus-5-5", SimpleNamespace(**usage)), 5.0)
+        self.assertEqual(model_client.cost_usd("claude-opus-5-5", hour), 8.0)
+        self.assertEqual(model_client.cost_usd("claude-opus-5-5", hour, batched=True), 4.0)   # 批量接口连缓存一起五折
+
     def test_cost_is_not_estimated_when_another_model_served(self) -> None:
         client, _ = make_client(response(GOOD, model="claude-opus-4-8"))
         model_notes.model_note(RULE_NOTE, FACTS, client)
@@ -192,8 +199,8 @@ class ModelNoteTests(unittest.TestCase):
             self.assertTrue(model_client.configured())
 
 
-class NotesJobWiringTests(unittest.TestCase):
-    """个股解读任务:试跑范围、沿用原文、失败兜底、索引批次、立场历史与用量落盘。"""
+class JobHarness:
+    """用假取数、假模型跑一遍个股解读任务的 main()。"""
 
     SYMBOLS = ["US:T0", "US:T1", "US:T2"]
 
@@ -212,8 +219,8 @@ class NotesJobWiringTests(unittest.TestCase):
         path = self.notes / name
         return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
-    def run_job(self, argv, responses, configured=True, now="2026-12-10T22:50:00+00:00", session="2026-12-10", broken=()):
-        """用假取数、假模型跑一遍 main();broken 里的标的取不到日线。"""
+    def run_job(self, argv, responses=(), configured=True, now="2026-12-10T22:50:00+00:00", session="2026-12-10", broken=(), client=None):
+        """broken 里的标的取不到日线;模型按顺序给出 responses,或者用现成的 client。"""
         import os
         import sys
         from datetime import datetime
@@ -229,7 +236,7 @@ class NotesJobWiringTests(unittest.TestCase):
 
         clock = mock.Mock(wraps=datetime)
         clock.now.return_value = datetime.fromisoformat(now)
-        client, sdk = make_client(*responses)
+        fake, sdk = make_client(*responses)
         with mock.patch.object(fl, "FEED", str(self.root / "feed")), mock.patch.object(fl, "REPO_ROOT", str(self.root)), \
                 mock.patch.object(job, "datetime", clock), mock.patch.object(job.time, "sleep"), \
                 mock.patch.object(job, "technicals", side_effect=technicals), \
@@ -237,17 +244,21 @@ class NotesJobWiringTests(unittest.TestCase):
                 mock.patch.object(job.sec, "company_financials", return_value=FACTS["financials"]), \
                 mock.patch.object(job, "write_daily_analysis"), \
                 mock.patch.object(job.model_client, "configured", return_value=configured), \
-                mock.patch.object(job.model_client, "ModelClient", return_value=client), \
+                mock.patch.object(job.model_client, "ModelClient", return_value=client or fake), \
                 mock.patch.dict(os.environ, {"NOTES_THROTTLE": "0"}, clear=False), \
                 mock.patch.object(sys, "argv", ["stock_notes", *argv]):
-            for name in ("FEED_PUBLICATION_MANIFEST", "GITHUB_STEP_SUMMARY", "NOTES_FORCE", "NOTES_MODEL_LIMIT", "NOTES_WATCHLIST"):
+            for name in ("FEED_PUBLICATION_MANIFEST", "GITHUB_STEP_SUMMARY", "NOTES_BATCH_MINUTES", "NOTES_FORCE", "NOTES_MODEL_LIMIT", "NOTES_WATCHLIST"):
                 os.environ.pop(name, None)
             code = job.main()
-        return SimpleNamespace(code=code, sdk=sdk, notes=[self.load(f"US-T{i}.json") for i in range(3)], usage=self.load("model-usage.json"),
+        return SimpleNamespace(code=code, sdk=sdk, notes=[self.load(s.replace(":", "-") + ".json") for s in self.SYMBOLS], usage=self.load("model-usage.json"),
                                index=self.load("index.json"), history=self.load("stance-history.json"))
 
     def producers(self, run):
         return [n and n["producer"] for n in run.notes]
+
+
+class NotesJobWiringTests(JobHarness, unittest.TestCase):
+    """个股解读任务:试跑范围、沿用原文、失败兜底、索引批次、立场历史与用量落盘。"""
 
     def test_pilot_limit_uses_model_for_first_n_only(self) -> None:
         run = self.run_job(["--model-limit", "2"], [response(GOOD), response(GOOD)])
@@ -274,6 +285,14 @@ class NotesJobWiringTests(unittest.TestCase):
         self.assertEqual(self.producers(run), ["model-notes"] * 3)
         forced = self.run_job(["--force"], [response(GOOD)] * 3)
         self.assertEqual(len(forced.sdk.calls), 3)
+
+    def test_a_forced_trial_run_leaves_the_other_model_notes_alone(self) -> None:
+        """只想重写前 1 只试一试,不能把其余的模型版退回规则版。"""
+        self.run_job([], [response(GOOD)] * 3)
+        trial = self.run_job(["--force", "--model-limit", "1"], [response({**GOOD, "stance": "看空"})])
+        self.assertEqual((len(trial.sdk.calls), self.producers(trial)), (1, ["model-notes"] * 3))
+        self.assertEqual([n["stance"] for n in trial.notes], ["看空", "中性", "中性"])
+        self.assertEqual(set(self.producers(self.run_job(["--force", "--no-model"]))), {"rule-notes"})   # 明确不用模型时才全部改写
 
     def test_a_holiday_keeps_the_notes_and_only_moves_the_batch(self) -> None:
         first = self.run_job([], [response(GOOD)] * 3)

@@ -32,7 +32,7 @@ const widgets = {
   aiNote: {
     title: "AI take",
     queued: "Queued",
-    queuedNote: "This symbol is in the cloud analysis pool (feed/watchlist.json) but has no note yet. Notes for the whole pool are refreshed after every US close (22:50 UTC).",
+    queuedNote: "This symbol is in the cloud analysis pool (feed/watchlist.json) but has no note yet. Notes for the whole pool are refreshed after every US close (from 22:50 UTC).",
     sample: "Sample",
     intraday: "Intraday update",
     basis: "Based on the {date} close",

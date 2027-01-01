@@ -33,7 +33,7 @@ const zh: Shape<typeof widgets> = {
   aiNote: {
     title: "AI 解读",
     queued: "排队中",
-    queuedNote: "本标的在云端分析池(feed/watchlist.json)里,还没有解读。个股解读在每个美股交易日收盘后(22:50 UTC)全池更新。",
+    queuedNote: "本标的在云端分析池(feed/watchlist.json)里,还没有解读。个股解读在每个美股交易日收盘后(22:50 UTC 起)全池更新。",
     sample: "占位示例",
     intraday: "盘中更新",
     basis: "依据 {date} 收盘",
