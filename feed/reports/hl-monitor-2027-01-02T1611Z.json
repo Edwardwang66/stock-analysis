@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "id": "hl-monitor-2027-01-02T1611Z",
+  "kind": "routine",
+  "produced_at": "2027-01-02T16:11:16Z",
+  "asof_data": "2027-01-02",
+  "producer": {
+    "name": "hyperliquid-monitor",
+    "agent_role": "crowding-monitor",
+    "run_url": "https://github.com/Edwardwang66/stock-analysis/actions/runs/53322607987"
+  },
+  "alerts": [
+    {
+      "level": "info",
+      "code": "funding-extreme",
+      "message": "ADA 资金费年化 -53%(OI $17M)——挤压/单边持仓信号。",
+      "tickers": [
+        "ADA"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "afterhours-proxy",
+      "message": "24/7 美股代理:SP500 永续近 24 小时 -1.34%,含上一个正式盘,不等于盘后涨跌 (mark 7153.7,$189M/日)。",
+      "tickers": []
+    }
+  ],
+  "contribution": {
+    "type": "regime_update",
+    "summary": "HL 衍生品情报:27 流动永续持仓面,跨所错位 79,HIP-3 24/7 资产 132。"
+  },
+  "notes": "数据源 Hyperliquid 公开 info 接口;HIP-3 永续价为 mark 价,仅作参考,非证券报价。",
+  "signature": {
+    "alg": "HMAC-SHA256",
+    "key_id": "default",
+    "value": "0a72f3979b51788d205dd8204127b878bb8e87a3157c06daf6d4c1c63bbc53b2"
+  }
+}
